@@ -1,0 +1,49 @@
+// includes/classes/tarba_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tarba_manamon : character {
+
+    tarba_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(148);
+        local_3 = string("");
+        this.set_name("Tarba", false, local_3);
+        this.set_initial_stats(135.0, 66.0, 60.0, 66.0, 63.0, 30.0, 0.0);
+        this.base_experience = 110.0;
+        this.base_gold = 16.0;
+        this.add_elements(2, -1);
+        this.add_elements(17, -1);
+        local_4 = (((this.name + " is a whale like creature. It has a 1 meter horn protruding from its head. The horn is bright white and has unique red markings all over it. ") + this.name) + " is light blue with a silver tail.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is an aquatic monster that lives underwater. It often jumps high into the air to display its happiness. Its horn is believed to be used for hunting.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(80);
+        this.set_height(3.53);
+        this.set_weight(358.77);
+        this.add_ability(7, -1);
+        this.add_alternate_ability(92, -1);
+        this.add_skill(53, 1);
+        this.add_skill(104, 1);
+        this.add_skill(14, 9);
+        this.add_skill(6, 13);
+        this.add_skill(205, 16);
+        this.add_skill(40, 21);
+        this.add_skill(89, 24);
+        this.add_skill(167, 28);
+        this.add_skill(24, 33);
+        this.add_skill(208, 38);
+        this.add_skill(41, 44);
+        @local_24 = this.add_transformation(149, 0, 45, -1, -1);
+    }
+
+}

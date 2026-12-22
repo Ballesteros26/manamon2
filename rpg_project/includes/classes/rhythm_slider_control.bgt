@@ -1,0 +1,73 @@
+// includes/classes/rhythm_slider_control.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class slider_control {
+        double end_position;
+        double start_value;
+        double end_value;
+        string event_id;
+        rhythm::tweener@ slider;
+        weakref<rhythm::sound_group_item> sg_item;
+        sound@ audio;
+        double start_position;
+        int type;
+        sound@ target_sound;
+
+        slider_control() {
+            event_id = string();
+            // OBJTYPE (unhandled)
+            start_position = -1.0;
+            end_position = -1.0;
+            start_value = -1.0;
+            end_value = -1.0;
+            @slider = null;
+            type = 0;
+            @audio = null;
+            @target_sound = null;
+        }
+
+        void act()
+        {
+            rhythm::sound_group_item@ local_10;
+            sound@ local_15;
+            sound@ local_16;
+            rhythm::slider_control@ local_17;
+            if (audio.get_position() >= start_position) {
+                if (sg_item != null) {
+                    if (type == 0) {
+                        @local_10 = sg_item.get();
+                        rhythm::pool.update_sound_start_values(local_10.slot, 0.0, 0.0, float(slider.get_value(start_position)));
+                    }
+                    if (type == 1) {
+                        @local_10 = sg_item.get();
+                        rhythm::pool.update_sound_start_values(local_10.slot, 0.0, float(slider.get_value(start_position)), 100.0);
+                    }
+                }
+                @local_15 = target_sound;
+                @local_16 = null;
+                if (local_15 !is local_16) {
+                    if (type == 0) {
+                        target_sound.set_pitch(slider.get_value(start_position));
+                    } else {
+                        target_sound.set_volume(slider.get_value(start_position));
+                    }
+                }
+                if (slider.concluded()) {
+                    @local_17 = this;
+                    rhythm::deregister_global_slider(local_17);
+                }
+            }
+        }
+
+        void set_end_position(song@ arg0)
+        {
+            rhythm::event@ local_2;
+            @local_2 = arg0.get_event_by_id(event_id);
+            end_position = local_2.position;
+        }
+
+    }
+}

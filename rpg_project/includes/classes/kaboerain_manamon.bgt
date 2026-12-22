@@ -1,0 +1,51 @@
+// includes/classes/kaboerain_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kaboerain_manamon : character {
+
+    kaboerain_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(164);
+        local_3 = string("");
+        this.set_name("Kaboerain", false, local_3);
+        this.set_initial_stats(80.0, 94.0, 84.0, 89.0, 80.0, 74.0, 0.0);
+        this.base_experience = 173.0;
+        this.base_gold = 36.0;
+        this.add_elements(2, -1);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a largely blue goat. Its horns are blue and have large bubbles at the end of them. The horns have thicker bases than those seen on its prior form. Its tail is strong and a little longer than its prior form's. It has slit-like pupils which seem to gleam. It has longer hair on its back and stomach which obscures a slippery scaly body. It has hypersensitive ears which give it an advantage on land and in the sea. It has a large mouth and spout-like nose.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " has long hair all over its body. This hair serves many purposes, one of which is to keep it warm in cold oceanic depths. It can convert water into oxygen, but after about half a day of constant conversion, it will become very tired. ") + this.name) + " in very watery habitats have been known to have very short or no hair because it slows ") + this.name) + " down when it is trying to swim quickly. This comes at a cost though, and is not adopted by every ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(2.61);
+        this.set_weight(141.44);
+        this.add_ability(29, -1);
+        this.add_skill(6, 1);
+        this.add_skill(207, 1);
+        this.add_skill(222, 7);
+        this.add_skill(14, 12);
+        this.add_skill(22, 17);
+        this.add_skill(175, 18);
+        this.add_skill(9, 21);
+        this.add_skill(56, 24);
+        this.add_skill(167, 27);
+        this.add_skill(122, 30);
+        this.add_skill(223, 33);
+        this.add_skill(224, 37);
+        this.add_skill(7, 43);
+        this.add_skill(82, 49);
+        this.add_skill(209, 53);
+        this.add_skill(260, 57);
+    }
+
+}

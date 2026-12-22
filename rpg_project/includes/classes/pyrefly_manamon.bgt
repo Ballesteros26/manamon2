@@ -1,0 +1,47 @@
+// includes/classes/pyrefly_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pyrefly_manamon : character {
+
+    pyrefly_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(219);
+        local_3 = string("");
+        this.set_name("Pyrefly", false, local_3);
+        this.set_initial_stats(100.0, 40.0, 68.0, 55.0, 68.0, 73.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 17.0;
+        this.set_rareness(110);
+        this.set_height(0.3400000000000001);
+        this.set_weight(0.0);
+        this.add_elements(8, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " looks to be a small humanoid figure with four shiny green butterfly wings on its back. However, its body is a smoky black blur and seemingly intangible. Essentially it looks like what humans would perceive as a \"fairy\". It is surrounded by a glowing aura.");
+        this.set_description(local_4);
+        local_4 = (((("Coming across a " + this.name) + " in the forest is seen as very good luck by some and very bad luck by others. Needless to say, there is much mystery surrounding these strange and skittish Manamon. ") + this.name) + " can spread a glittering substance through the air with a bat of its wings. Contact with these silver spores will put a person to sleep.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(72, -1);
+        this.add_skill(242, 1);
+        this.add_skill(276, 1);
+        this.add_skill(284, 5);
+        this.add_skill(294, 11);
+        this.add_skill(293, 17);
+        this.add_skill(296, 21);
+        this.add_skill(156, 25);
+        this.add_skill(31, 31);
+        this.add_skill(257, 36);
+        this.add_skill(297, 40);
+        @local_24 = this.add_transformation(220, 0, 45, -1, -1);
+    }
+
+}

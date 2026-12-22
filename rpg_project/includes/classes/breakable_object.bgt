@@ -1,0 +1,80 @@
+// includes/classes/breakable_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class breakable_object : interact {
+    string break_sound;
+    int[] break_items;
+    bool require_all;
+
+    breakable_object() {
+        break_sound = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 50;
+        this.solid = true;
+        this.pan_step = 4.0;
+        this.volume_step = 3.75;
+        break_sound = "";
+        break_items.resize(0);
+        require_all = false;
+    }
+
+    void act()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        int local_5;
+        string local_8;
+        string local_12;
+        local_1 = 0;
+        if (require_all) {
+            local_1 = 1;
+        }
+        local_3 = break_items.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            local_5 = (has_item(break_items[local_4]) ? 1 : 0);
+            if (!require_all && (local_5 != 0)) {
+                local_1 = 1;
+                break;
+            }
+            if (require_all && (local_5 == 0)) {
+                local_1 = 0;
+                break;
+            }
+        }
+        if (local_1 == 0) {
+            this.pause_on_act();
+            this.run_events_and_texts();
+            this.resume_on_act();
+            return;
+        }
+        local_8 = string("");
+        local_12 = break_sound;
+        this.play_sound(local_12, false, -2.0, -2.0, -2.0, local_8, false);
+        this.add_mode(1);
+        this.set_inactive();
+        if (this.has_something_to_do()) {
+            this.pause_on_act();
+            this.run_events_and_texts();
+            this.resume_on_act();
+        }
+    }
+
+    void get_examine_information()
+    {
+        interact::get_examine_information();
+    }
+
+    void add_break_item(int arg0)
+    {
+        break_items.insert_last(arg0);
+    }
+
+}

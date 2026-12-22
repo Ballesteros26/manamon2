@@ -1,0 +1,33 @@
+// includes/classes/audio_blast_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class audio_blast_skill : skill {
+
+    audio_blast_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        charging_status@ local_6;
+        string local_4;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 120;
+        this.set_max_up(5);
+        this.set_type(208);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(17);
+        @local_6 = this.add_charging(true, 1, "%name% begins quickly vibrating.", false);
+        this.set_ranges(1, 1);
+        this.set_description("The user releases a loud blast of sonic energy. The user must take a turn to charge up for this attack. The move hits multiple opponents.");
+        local_4 = string("");
+        local_7 = "Audio Blast";
+        this.set_name(local_7, local_4);
+    }
+
+}

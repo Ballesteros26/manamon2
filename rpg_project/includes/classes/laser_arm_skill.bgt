@@ -1,0 +1,31 @@
+// includes/classes/laser_arm_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class laser_arm_skill : skill {
+
+    laser_arm_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(15);
+        this.set_type(17);
+        this.accuracy = 80;
+        this.critical_rate = 20;
+        this.add_element(4);
+        this.add_element(20);
+        this.set_description("The user's arm glows brightly and beams issue from the outstretched fingers. The beams have electrical properties. The move has a high critical hit probability.");
+        local_3 = string("");
+        local_4 = "Laser Arm";
+        this.set_name(local_4, local_3);
+    }
+
+}

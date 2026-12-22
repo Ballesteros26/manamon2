@@ -1,0 +1,52 @@
+// includes/classes/chimerus_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chimerus_manamon : character {
+
+    chimerus_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(243);
+        local_3 = string("");
+        this.set_name("Chimerus", false, local_3);
+        this.set_initial_stats(93.0, 70.0, 100.0, 110.0, 71.0, 79.0, 0.0);
+        this.base_experience = 184.0;
+        this.base_gold = 33.0;
+        this.set_rareness(20);
+        this.add_elements(17, -1);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " is a majestic beast. A massive lion's body is crowned with a proud eagle's head and an enormous pair of wings. Their wingspan can be as wide as 7 M. Their coat is a shimmering golden-brown and their feathers are a brilliant white. Surrounding the air around their necks is a kind of magical collar, made of pure energy and patterned with strange glyphs.");
+        this.set_description(local_4);
+        local_4 = (("For a time, " + this.name) + " was thought to be only a myth. Records and depictions of them are littered through history but they are so rarely seen that generations would pass without one being tamed. However, they are very real, as is their roar, which when focused will blast a hole through 10 M of solid steel. Luckily, they are not naturally destructive creatures and prefer simply to be left alone.");
+        this.set_manapedia_entry(local_4);
+        this.set_height(1.6600000000000001);
+        this.set_weight(136.8);
+        this.add_ability(76, -1);
+        this.add_alternate_ability(105, -1);
+        this.add_skill(89, 1);
+        this.add_skill(190, 1);
+        this.add_skill(94, 6);
+        this.add_skill(136, 10);
+        this.add_skill(90, 14);
+        this.add_skill(319, 18);
+        this.add_skill(197, 22);
+        this.add_skill(211, 26);
+        this.add_skill(320, 31);
+        this.add_skill(65, 35);
+        this.add_skill(135, 38);
+        this.add_skill(321, 41);
+        this.add_skill(322, 46);
+        this.add_skill(313, 55);
+        this.add_skill(64, 64);
+        this.add_skill(216, 75);
+    }
+
+}

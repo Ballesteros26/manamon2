@@ -1,0 +1,27 @@
+// includes/classes/hathorilian_inside.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hathorilian_inside : status {
+
+    hathorilian_inside() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 15000001;
+        this.set_pseudo();
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+}

@@ -1,0 +1,230 @@
+// includes/classes/hacker.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hacker : minigame {
+    string code;
+    string user;
+    int combo;
+    int combo_start;
+    int score;
+    int total;
+    int time;
+    timer clock;
+    int clocksound;
+
+    hacker() {
+        code = string();
+        user = string();
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Manacode.";
+        this.info = "Each code broken will unleash a shower of credits...And maybe even gold! How many can you unlock in 30 seconds? Unlocking 2 or more within 5 seconds will give you 5 seconds extra time.";
+        this.token_cost = 5;
+    }
+
+    uint play()
+    {
+        this.prepare_sounds();
+        this.get_code();
+        this.prepare_user();
+        this.start_timer();
+        while (true) {
+            if (time <= 0) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            this.monitor();
+            waiting(true, true, 5, true);
+        }
+        this.timeout();
+        return score;
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/hacker/";
+        string[] __nvgt_list_2_84 = {"c", "combo", "i", "n", "time", "timeout", "type"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_84;
+        this.add_preloads(local_3);
+    }
+
+    void get_code()
+    {
+        int[]@ local_1;
+        int local_4;
+        int local_5;
+        int64 local_9;
+        int[] __nvgt_list_2_36 = {1, 2, 3, 4, 5};
+        @local_1 = __nvgt_list_2_36;
+        for (local_4 = 0; local_4 < 3; local_4++) {
+            local_5 = random(0, (local_1.get_length() - 1));
+            local_9 = int64(local_1[local_5]);
+            code += local_9;
+            local_1.remove_at(local_5);
+        }
+    }
+
+    void prepare_user()
+    {
+        timer@ local_1;
+        string local_6;
+        @local_1 = timer();
+        local_6 = "Ready?";
+        speak(local_6, true, true, true);
+        local_1.restart();
+        while (true) {
+            if (local_1.get_elapsed() >= 850.0) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    void start_timer()
+    {
+        string local_3;
+        total = 30;
+        time = total;
+        clock.restart();
+        local_3 = "time";
+        clocksound = this.play_sound(local_3, true);
+        combo_start = 0;
+        combo = 0;
+    }
+
+    void monitor()
+    {
+        int local_1;
+        double local_4;
+        double local_6;
+        for (local_1 = 1; local_1 <= 5; local_1++) {
+            if (number_key_pressed(local_1)) {
+                this.enter(local_1);
+            }
+        }
+        local_4 = clock.get_elapsed();
+        local_6 = 1000.0;
+        if (local_4 >= local_6) {
+            clock.restart();
+            time -= 1;
+        }
+        if ((combo < 2) && ((combo_start - time) > 5)) {
+            combo_start = 0;
+            combo = 0;
+        }
+    }
+
+    void enter(int arg0)
+    {
+        string local_3;
+        local_3 = "type";
+        this.play_sound(local_3, false);
+        user += int64(arg0);
+        this.validate();
+    }
+
+    void validate()
+    {
+        string local_4;
+        if (user.length() != code.length()) {
+            return;
+        }
+        local_4 = this.validate_code();
+        this.play_sequence(local_4);
+        if (user == code) {
+            this.next();
+        }
+        user = "";
+    }
+
+    string validate_code()
+    {
+        string local_1;
+        int local_2;
+        string local_4;
+        int local_5;
+        string local_6;
+        string local_7;
+        local_1 = "";
+        local_2 = 0;
+        while (local_2 < user.length()) {
+            local_4 = "i";
+            local_5 = 0;
+            for (; local_5 < code.length(); local_5++) {
+                local_6 = user[local_2];
+                local_7 = code[local_5];
+                if (local_6 != local_7) {
+                    continue;
+                }
+                if (local_2 != local_5) {
+                    local_4 = "n";
+                    break;
+                }
+                local_4 = "c";
+                break;
+            }
+            local_1 += local_4;
+            local_2++;
+        }
+        return local_1;
+    }
+
+    void play_sequence(string arg0)
+    {
+        int local_1;
+        string local_4;
+        for (local_1 = 0; local_1 < arg0.length(); local_1++) {
+            local_4 = arg0[local_1];
+            this.play_wait(local_4);
+        }
+    }
+
+    void next()
+    {
+        int local_3;
+        int local_8;
+        code = "";
+        user = "";
+        if (combo == 0) {
+            combo_start = time;
+        }
+        combo += 1;
+        local_3 = 0;
+        if (combo >= 2) {
+            combo = 0;
+            combo_start = 0;
+            local_3 = 1;
+            time += 5;
+            this.play_sound("combo", false);
+        }
+        this.get_code();
+        local_8 = random(4, 10);
+        if (random(1, 10) == 10) {
+            get_gold((local_8 * 2), default_gold_text, false);
+            return;
+        }
+        score += local_8;
+        if (local_3 != 0) {
+            score += 5;
+        }
+    }
+
+    void timeout()
+    {
+        string local_4;
+        this.game.destroy_sound(clocksound);
+        local_4 = "timeout";
+        this.play_wait(local_4);
+    }
+
+}

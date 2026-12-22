@@ -1,0 +1,24 @@
+// includes/classes/rocky_stairs.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rocky_stairs : connection {
+
+    rocky_stairs() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 2.5;
+        this.pan_step = 2.746999979019165;
+        this.sound_file = "rocky_stairs";
+        this.door_state = 4;
+        this.action_file = "rocky_stairs";
+        this.type = 27;
+        this.pause_entering_transition = 700;
+    }
+
+}

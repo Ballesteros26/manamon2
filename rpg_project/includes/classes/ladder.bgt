@@ -1,0 +1,22 @@
+// includes/classes/ladder.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ladder : connection {
+
+    ladder() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 2.5;
+        this.pan_step = 2.687000036239624;
+        this.sound_file = "ladder";
+        this.action_file = "ladder";
+        this.type = 21;
+    }
+
+}

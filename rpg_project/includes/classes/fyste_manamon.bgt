@@ -1,0 +1,44 @@
+// includes/classes/fyste_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fyste_manamon : character {
+
+    fyste_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(21);
+        local_3 = string("");
+        this.set_name("Fyste", false, local_3);
+        this.set_initial_stats(61.0, 70.0, 55.0, 35.0, 55.0, 60.0, 0.0);
+        this.base_experience = 72.0;
+        this.base_gold = 7.0;
+        this.set_rareness(190);
+        this.set_height(1.1400000000000001);
+        this.set_weight(36.32);
+        this.add_elements(18, -1);
+        local_4 = (this.name + " is humanoid in appearance. It has a fit body with visible muscles. It is generally very skinny as well. Its hands are always balled into fists. A helmet like growth covers its head.");
+        this.set_description(local_4);
+        local_4 = (((("Communities of " + this.name) + " choose their leader by making the potential candidates fight unarmed to the death. The winner becomes leader and the opponent is buried. The leader then stands vigil for the fallen ") + this.name) + " all through the following night.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(3, -1);
+        this.add_alternate_ability(89, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(24, 5);
+        this.add_skill(114, 9);
+        this.add_skill(18, 14);
+        this.add_skill(199, 17);
+        this.add_skill(71, 21);
+        @local_24 = this.add_transformation(22, 0, 25, -1, -1);
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/tigrath_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tigrath_manamon : character {
+
+    tigrath_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(14);
+        local_3 = string("");
+        this.set_name("Tigrath", false, local_3);
+        this.set_initial_stats(73.0, 105.0, 65.0, 88.0, 63.0, 80.0, 0.0);
+        this.base_experience = 173.0;
+        this.base_gold = 34.0;
+        this.set_rareness(70);
+        this.set_height(5.2);
+        this.set_weight(227.0);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " has a long tail roughly 0.8 meters in length. Its fur is black. It has a row of jagged spikes on the back of its neck. It has six claws on each of its four feet. It has red spots around its face.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " grow a lot larger than their previous form. The transformation can sometimes be traumatic for the new ") + this.name) + ", and it may have to rest for several days after the transformation. It is known that witches are highly fond of ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(56, -1);
+        this.add_skill(6, 1);
+        this.add_skill(2, 4);
+        this.add_skill(381, 7);
+        this.add_skill(164, 10);
+        this.add_skill(28, 13);
+        this.add_skill(198, 16);
+        this.add_skill(26, 20);
+        this.add_skill(393, 24);
+        this.add_skill(58, 27);
+        this.add_skill(317, 30);
+        this.add_skill(59, 34);
+        this.add_skill(60, 40);
+        this.add_skill(382, 44);
+        this.add_skill(61, 50);
+    }
+
+}

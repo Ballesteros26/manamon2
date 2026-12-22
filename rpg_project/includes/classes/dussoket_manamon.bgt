@@ -1,0 +1,52 @@
+// includes/classes/dussoket_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dussoket_manamon : character {
+
+    dussoket_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(138);
+        local_3 = string("");
+        this.set_name("Dussoket", false, local_3);
+        this.set_initial_stats(80.0, 105.0, 79.0, 78.0, 92.0, 82.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 28.0;
+        this.set_rareness(50);
+        this.set_height(1.7600000000000002);
+        this.set_weight(61.91);
+        this.add_elements(4, -1);
+        this.add_elements(11, -1);
+        local_3 = (((this.name + " looks like a metallic poll with wires crisscrossing around from the base to the top. It has two disks constantly rotating and moving from its base to its top. It also has electricity spiraling similarly around its body. It floats around a few inches off the ground. It has a large dark orb at the top of its body which rotates slowly. There are two dark gems in the upper middle of the orb which are twice the size as they were in ") + get_possessive(this.name)) + " prior form.");
+        this.set_description(local_3);
+        local_3 = (((("In addition to the internal generators most electric Manamon have, " + this.name) + " also generates energy from its rotating disks. If you are shocked by ") + this.name) + ", even just a little, you are at risk of an infection as its electricity carries very small bacteria which can be transfered into the bloodstream without the need for a cut in the skin.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(8, -1);
+        this.add_skill(60, 1);
+        this.add_skill(16, 1);
+        this.add_skill(32, 1);
+        this.add_skill(180, 4);
+        this.add_skill(3, 9);
+        this.add_skill(36, 13);
+        this.add_skill(344, 17);
+        this.add_skill(76, 21);
+        this.add_skill(381, 24);
+        this.add_skill(86, 28);
+        this.add_skill(198, 31);
+        this.add_skill(77, 35);
+        this.add_skill(120, 39);
+        this.add_skill(382, 42);
+        this.add_skill(83, 45);
+        this.add_skill(145, 49);
+        this.add_skill(84, 57);
+        this.add_skill(106, 68);
+    }
+
+}

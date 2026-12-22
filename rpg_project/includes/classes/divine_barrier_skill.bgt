@@ -1,0 +1,29 @@
+// includes/classes/divine_barrier_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class divine_barrier_skill : skill {
+
+    divine_barrier_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect@ local_9;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(10);
+        this.set_type(155);
+        this.add_element(13);
+        this.target_self = true;
+        this.set_description("The user puts up a barrier which halves the damage of special attacks for five rounds.");
+        local_3 = string("");
+        this.set_name("Divine Barrier", local_3);
+        local_3 = (this.name + "'s effect fades.");
+        @local_9 = this.add_field_effect(1, 1, 5, 5, "A wall of energy has formed.", local_3);
+    }
+
+}

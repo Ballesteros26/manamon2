@@ -1,0 +1,48 @@
+// includes/classes/alluppig_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class alluppig_manamon : character {
+
+    alluppig_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(235);
+        local_3 = string("");
+        this.set_name("Alluppig", false, local_3);
+        this.set_initial_stats(75.0, 110.0, 120.0, 70.0, 75.0, 30.0, 0.0);
+        this.base_experience = 177.0;
+        this.base_gold = 24.0;
+        this.set_rareness(50);
+        this.add_elements(15, -1);
+        local_3 = (("This large pig is entirely tan, having lost its prior form's urge to sunbathe. Its skin is also no longer bare, but instead is covered with coarse hairs. There is also a dark brown mane that runs down its back and head. " + get_possessive(this.name)) + " head is now sizably larger than the rest of its body. The tusks that grow from its mouth are curved and quite large.");
+        this.set_description(local_3);
+        local_3 = (this.name + " typically head-butt nearly everything they see. Their skulls are thick, so they get little to no brain damage while doing this. They are quite aggressive creatures and seem to live by the motto, \"don't worry about it, just headbutt it!\".");
+        this.set_manapedia_entry(local_3);
+        this.set_height(1.1900000000000002);
+        this.set_weight(43.87);
+        this.add_ability(75, -1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(42, 4);
+        this.add_skill(15, 8);
+        this.add_skill(272, 12);
+        this.add_skill(201, 16);
+        this.add_skill(118, 19);
+        this.add_skill(255, 23);
+        this.add_skill(157, 27);
+        this.add_skill(315, 30);
+        this.add_skill(189, 35);
+        this.add_skill(124, 39);
+        this.add_skill(53, 44);
+        this.add_skill(313, 51);
+        this.add_skill(314, 60);
+    }
+
+}

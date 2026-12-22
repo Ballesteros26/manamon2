@@ -1,0 +1,46 @@
+// includes/classes/girmarine_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class girmarine_manamon : character {
+
+    girmarine_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(5);
+        local_3 = string("");
+        this.set_name("Girmarine", false, local_3);
+        this.set_initial_stats(85.0, 70.0, 75.0, 65.0, 72.0, 58.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 17.0;
+        this.set_rareness(50);
+        this.set_height(1.51);
+        this.set_weight(66.05);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks like a fully matured giraffe, although smaller in size to many giraffe.. Its neck is about 30 inches, or 0.76 meters. It has a growth of black fur  around its lower neck, reminiscent of a collar. The rest of its fur is blue.");
+        this.set_description(local_4);
+        local_4 = (("When " + this.name) + " shoots water out of its mouth, the water becomes more concentrated in its neck and blasts out with increased pressure. It can move its long neck very freely, allowing it to easily blast any target with a focused blast of water.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(29, -1);
+        this.add_skill(0, 1);
+        this.add_skill(2, 1);
+        this.add_skill(14, 7);
+        this.add_skill(331, 11);
+        this.add_skill(39, 14);
+        this.add_skill(40, 17);
+        this.add_skill(42, 21);
+        this.add_skill(41, 25);
+        this.add_skill(364, 29);
+        this.add_skill(43, 32);
+        @local_24 = this.add_transformation(6, 0, 35, -1, -1);
+    }
+
+}

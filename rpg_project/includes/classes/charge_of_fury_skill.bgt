@@ -1,0 +1,30 @@
+// includes/classes/charge_of_fury_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class charge_of_fury_skill : skill {
+
+    charge_of_fury_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = -4;
+        this.set_max_up(5);
+        this.set_type(120);
+        this.accuracy = 90;
+        this.add_element(14);
+        this.set_description("The user angrily attacks the foe. It deals more damage the lower the user's health. When near death, it has well over 100 effect points, though it only has about 20 when the user is full health.");
+        this.set_damage_on_health(20, 130);
+        local_3 = string("");
+        local_5 = "Charge of Fury";
+        this.set_name(local_5, local_3);
+    }
+
+}

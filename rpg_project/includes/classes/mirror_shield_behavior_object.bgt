@@ -1,0 +1,34 @@
+// includes/classes/mirror_shield_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mirror_shield_behavior_object : ability {
+    int counter;
+
+    mirror_shield_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 100000017;
+        counter = 0;
+        this.add_runs(14);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        counter += 1;
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        if (counter < 2) {
+            return 0.0;
+        }
+        return arg1;
+    }
+
+}

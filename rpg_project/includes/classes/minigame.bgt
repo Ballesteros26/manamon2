@@ -1,0 +1,269 @@
+// includes/classes/minigame.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class minigame {
+    sound_pool game;
+    string[] preloads;
+    string path;
+    string intro;
+    string info;
+    int token_cost;
+    bool silent;
+    bool silence_ambience;
+    bool freeplay;
+    uint earned_credits;
+    bool force_save;
+    bool credits_asigned_in_game;
+
+    minigame() {
+        path = string();
+        intro = string();
+        info = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        @minigame_pool = @game;
+        silent = false;
+        silence_ambience = true;
+        freeplay = false;
+        earned_credits = 0;
+        force_save = false;
+        credits_asigned_in_game = false;
+    }
+
+    void end_game()
+    {
+        game.destroy_all();
+    }
+
+    int play_sound(string arg0, bool arg1 = false)
+    {
+        string local_5;
+        local_5 = ((path + arg0) + ".wav");
+        return game.play_stationary(local_5, arg1, false);
+    }
+
+    int play_sound(string arg0, int arg1, int arg2, int arg3, int arg4, bool arg5)
+    {
+        string local_5;
+        local_5 = ((path + arg0) + ".wav");
+        return game.play_2d(local_5, arg1, arg2, arg3, arg4, arg5, false);
+    }
+
+    void play_wait(string arg0)
+    {
+        string local_3;
+        int local_1;
+        local_3 = arg0;
+        local_1 = this.play_sound(local_3, false);
+        while (true) {
+            if (!game.sound_is_playing(local_1)) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    void add_preload(string arg0)
+    {
+        preloads.insert_last(((path + arg0) + ".wav"));
+    }
+
+    void add_preloads(string[] arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = arg0.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = arg0[local_3];
+            this.add_preload(local_4);
+        }
+    }
+
+    void preload_sounds()
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = preloads.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = preloads[local_3];
+            preload_add(local_4);
+        }
+    }
+
+    void unload_sounds()
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = preloads.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = preloads[local_3];
+            remove_preload(local_4);
+        }
+    }
+
+    uint play()
+    {
+        return 0;
+    }
+
+    int game_menu_options(string arg0)
+    {
+        string local_1;
+        secure_int@ local_2;
+        string local_9;
+        string local_10;
+        string local_11;
+        local_1 = "tokens";
+        @local_2 = @player.tokens;
+        if (local_2.opCmp(1) == 0) {
+            local_1 = "token";
+        }
+        arg0 = string_replace(arg0, "%tokenword%", local_1, true);
+        local_9 = "question";
+        local_10 = arg0;
+        local_11 = intro;
+        return multiple_choice(local_11, local_10, local_9, false, true, true);
+    }
+
+    string play_game_option()
+    {
+        string local_1;
+        string local_7;
+        string local_4;
+        local_1 = "Play a round";
+        if (!freeplay) {
+            local_7 = (" for " + int64(token_cost));
+            local_4 = (local_7 + " %tokenword%");
+            local_1 += local_4;
+        }
+        return local_1;
+    }
+
+    int game_menu()
+    {
+        string local_5;
+        int local_2;
+        string local_9;
+        string local_10;
+        while (true) {
+            local_5 = (this.play_game_option() + "[nc]More Info[nc]Cancel");
+            local_2 = this.game_menu_options(local_5);
+            if (local_2 == 3) {
+                return -1;
+            }
+            if (local_2 == 1) {
+                if (force_save) {
+                    if (!can_save()) {
+                        storyline_scroll("This minigame requires the game to be saved, but you can't save right now.", true, true, false);
+                        return -1;
+                    }
+                    local_9 = "No[nc]Yes";
+                    local_10 = "The game must be saved to continue, would you like to save?";
+                    if (multiple_choice(local_10, local_9, "question", false, true, true) == 2) {
+                        save_screen();
+                    } else {
+                        continue;
+                    }
+                }
+                this.play_game();
+            }
+            if (local_2 == 2) {
+                this.show_info();
+                continue;
+            }
+            break;
+        }
+        return 0;
+    }
+
+    void play_game()
+    {
+        secure_int@ local_2;
+        minigame@ local_11;
+        uint local_10;
+        string local_7;
+        @local_2 = @player.tokens;
+        if (!freeplay && (local_2.opCmp(token_cost) < 0)) {
+            storyline_scroll("Oops, looks like you don't have enough tokens to play!", false, true, false);
+            return;
+        }
+        if (!freeplay) {
+            player.tokens -= token_cost;
+        }
+        music.pause();
+        if (silence_ambience) {
+            ambience.pause(-1);
+        }
+        @local_11 = this;
+        set_current_minigame(local_11);
+        local_10 = this.play();
+        reset_current_minigame();
+        music.play_looped();
+        if (!freeplay) {
+            if (local_10 > 0) {
+                local_7 = (("You have won " + int64(local_10)) + " credits!");
+                speak(local_7, true, true, true);
+            } else {
+                speak("You didn't win anything!", true, true, true);
+            }
+            if (!credits_asigned_in_game) {
+                give_credits(local_10);
+            }
+        }
+        if (silence_ambience) {
+            ambience.play(0.0);
+        }
+        earned_credits = local_10;
+    }
+
+    void show_info()
+    {
+        string local_1;
+        string local_7;
+        local_1 = info;
+        local_7 = make_scrolling(local_1);
+        storyline_scroll(local_7, true, true, false);
+    }
+
+    uint get_awarded_credits()
+    {
+        if (freeplay) {
+            return 0;
+        }
+        return earned_credits;
+    }
+
+    void cleanup()
+    {
+    }
+
+    bool handle_exit()
+    {
+        string local_5;
+        int local_3;
+        if (key_pressed(KEY_ESCAPE)) {
+            this.cleanup();
+            game.pause_all(0);
+            local_5 = "sounds/sfx/scene/end_arcade_game.wav";
+            local_3 = game.play_stationary(local_5, false, false);
+            while (true) {
+                if (!game.sound_is_playing(local_3)) {
+                    break;
+                }
+                waiting(true, true, 5, true);
+            }
+            game.destroy_all();
+            return true;
+        }
+        return false;
+    }
+
+}

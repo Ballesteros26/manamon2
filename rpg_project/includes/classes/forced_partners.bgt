@@ -1,0 +1,13 @@
+// includes/classes/forced_partners.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class forced_partners {
+    tamer@[]@ partners;
+    tamer@ the_tamer;
+
+    forced_partners() {
+    }
+
+}

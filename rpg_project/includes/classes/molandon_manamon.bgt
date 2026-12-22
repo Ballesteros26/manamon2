@@ -1,0 +1,48 @@
+// includes/classes/molandon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class molandon_manamon : character {
+
+    molandon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(199);
+        local_3 = string("");
+        this.set_name("Molandon", false, local_3);
+        this.set_initial_stats(78.0, 93.0, 110.0, 62.0, 48.0, 60.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 30.0;
+        this.set_rareness(70);
+        this.set_height(0.49000000000000005);
+        this.set_weight(4.930000000000001);
+        this.add_elements(15, -1);
+        local_4 = (("This creature has a short cream colored coat. " + this.name) + " is very careful to clean itself often, as it gets quite dirty, and it usually likes the look of its clean coat. Its paws, tail, and snout are hairless and the same light pink color of its previous form, Hilimer. Its front set of paws are significantly bigger than its back set and almost resemble shovels. Its snout is long and nearly pointed.");
+        this.set_description(local_4);
+        local_4 = (("This is a nocturnal Manamon. A " + this.name) + " is much more adventurous than its previous form and will come out of the ground to look for berries and other vegetation to eat. They only come out at night because of their poor eye sight. Another factor which likely effects its nocturnal habit is the fact that the predators that typically would hunt Hilimer would do so during the daytime. Their nose makes up for their poor vision. They will often end up walking for hours as they follow their nose toward sweet smelling berries.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(48, -1);
+        this.add_alternate_ability(90, -1);
+        this.add_skill(0, 1);
+        this.add_skill(20, 1);
+        this.add_skill(58, 8);
+        this.add_skill(271, 11);
+        this.add_skill(103, 18);
+        this.add_skill(232, 22);
+        this.add_skill(157, 27);
+        this.add_skill(239, 31);
+        this.add_skill(272, 34);
+        this.add_skill(315, 38);
+        this.add_skill(222, 43);
+        this.add_skill(273, 49);
+        this.add_skill(376, 65);
+    }
+
+}

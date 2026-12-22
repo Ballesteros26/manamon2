@@ -1,0 +1,12 @@
+// includes/classes/field_effect_eliminator.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_effect_eliminator {
+    int field_effect;
+
+    field_effect_eliminator() {
+    }
+
+}

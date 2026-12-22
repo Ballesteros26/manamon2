@@ -1,0 +1,37 @@
+// includes/classes/evil_machine_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class evil_machine_manamon : character {
+
+    evil_machine_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000011);
+        local_3 = string("");
+        this.set_name("Evil Machine", false, local_3);
+        this.set_initial_stats(200.0, 20.0, 200.0, 20.0, 200.0, 1.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(1.0);
+        this.set_description("It is a cone shaped machine covered in a chrome coating. It very slowly turns about 45 degrees in each direction. There is a slot on the machine for the MS Drive, but it does not work on this unit.");
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        this.add_ability(100000011, -1);
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+}

@@ -1,0 +1,62 @@
+// includes/classes/paralysis.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class paralysis : status {
+
+    paralysis() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 3;
+        local_3 = "Paralysis";
+        this.set_name(local_3);
+        this.add_runs(8);
+        this.significant_status = true;
+        this.pseudo_status = false;
+        this.persistent = true;
+        this.run_if_cannot_attack = false;
+        this.status_message = "paralyzed";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_8;
+        sound@ local_11;
+        string local_10;
+        if (random(1, 100) < 80) {
+            return false;
+        }
+        local_8 = string("");
+        @local_11 = play_se("paralyze", true, 0.0, 0, local_8, false, 100.0);
+        fight.move.action = 1;
+        local_10 = (this.owner.display_name + " could not move due to the paralysis!");
+        battle_message(local_10, false, true);
+        this.owner.upon_abort_attack();
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has been paralyzed!");
+        battle_message(local_5, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        if (!status::can_infect(arg0)) {
+            return false;
+        }
+        if (arg0.has_element(4)) {
+            return false;
+        }
+        return true;
+    }
+
+}

@@ -1,0 +1,476 @@
+// includes/functions/part_11.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+string on_or_off(bool arg0)
+{
+    if (arg0) {
+        return "on";
+    }
+    return "off";
+}
+
+string yes_or_no(bool arg0)
+{
+    if (arg0) {
+        return "yes";
+    }
+    return "no";
+}
+
+double get_gold_multiplier()
+{
+    int local_1;
+    int local_3;
+    item@ local_5;
+    item@ local_6;
+    golden_metal_item@ local_8;
+    local_1 = your_party.get_length();
+    local_3 = 0;
+    for (; local_3 < local_1; local_3++) {
+        @local_5 = your_party[local_3].held_item;
+        @local_6 = null;
+        if (local_5 is local_6) {
+            continue;
+        }
+        if (your_party[local_3].held_item.type != 70) {
+            continue;
+        }
+        @local_8 = cast<golden_metal_item@>(your_party[local_3].held_item);
+        return local_8.multiplier;
+    }
+    return 1.0;
+}
+
+void show_lots_of_statistics()
+{
+    string local_14;
+    local_14 = (((((((((((((((((((((((("Adventure statistics.[/]You've played the game for " + calculate_gametime(gametime, true)) + ".[/]You took ") + total_steps) + " steps.[/]You obtained ") + total_gold_earned) + " gold and spent ") + total_gold_spent) + " gold.[/]You won ") + total_wins) + " battles, lost ") + total_losses) + " battles, and fled from ") + total_fleas) + " battles.[/]You dealt ") + round(total_damage_dealt, 0)) + " damage and you suffered ") + round(total_damage_received, 0)) + " damage.[/]You've seen ") + int64(get_seen_manamon_count())) + " unique Manamon and caught ") + int64(get_caught_manamon_count())) + " unique manamon out of a total of ") + 307) + ".");
+    storyline_scroll(local_14, true, true, false);
+}
+
+void setup_boss_irroadium(character@ arg0)
+{
+    arg0.set_skills(153, 53, 38, 144, 81, 70, true);
+    arg0.set_skills(119, 195, 78, 64, 171, 216, false);
+    arg0.force_learn_attack(406);
+    arg0.force_learn_attack(407);
+    arg0.force_learn_attack(408);
+    arg0.intellect = 100;
+    arg0.assign_flat_variation(20);
+    arg0.force_deviant(false);
+}
+
+string elemental_message(character@ arg0, bool arg1 = false)
+{
+    int[]@ local_3;
+    @local_3 = arg0.get_elements(!arg1);
+    return list_elements(local_3);
+}
+
+void received_manamon(character@ arg0)
+{
+    update_seen_and_caught(arg0);
+    if (arg0.unique_id == "") {
+        arg0.generate_creature_id();
+    }
+}
+
+int get_trade_id_index(string arg0)
+{
+    int local_2;
+    int local_3;
+    string local_5;
+    if (arg0 == "") {
+        return -1;
+    }
+    local_2 = trade_ids.get_length();
+    for (local_3 = 0; local_3 < local_2; local_3++) {
+        local_5 = trade_ids[local_3];
+        if (local_5 == arg0) {
+            return local_3;
+        }
+    }
+    return -1;
+}
+
+void add_trade_id(string arg0)
+{
+    string local_2;
+    if (arg0 == "") {
+        return;
+    }
+    local_2 = arg0;
+    if (trade_id_exists(local_2)) {
+        return;
+    }
+    if (trade_ids.get_length() >= 100) {
+        trade_ids.remove_at(0);
+    }
+    trade_ids.insert_last(arg0);
+}
+
+bool trade_id_exists(string arg0)
+{
+    if (get_trade_id_index(arg0) > -1) {
+        return true;
+    }
+    return false;
+}
+
+void remove_trade_id(string arg0)
+{
+    string local_3;
+    int local_2;
+    if (arg0 == "") {
+        return;
+    }
+    local_3 = arg0;
+    local_2 = get_trade_id_index(local_3);
+    if (local_2 > -1) {
+        trade_ids.remove_at(local_2);
+    }
+}
+
+character@ get_next_inactive_manamon(character@[]@ arg0)
+{
+    int local_2;
+    int local_4;
+    battle@ local_7;
+    battle@ local_8;
+    character@ local_5;
+    character@ local_1;
+    local_2 = arg0.get_length();
+    local_4 = 0;
+    for (; local_4 < local_2; local_4++) {
+        if (!arg0[local_4].is_living()) {
+            continue;
+        }
+        @local_7 = fight;
+        @local_8 = null;
+        @local_5 = arg0[local_4];
+        if ((local_7 !is local_8) && fight.is_participating(local_5)) {
+            continue;
+        }
+        @local_5 = arg0[local_4];
+        @local_1 = local_5;
+        break;
+    }
+    return local_1;
+}
+
+void add_to_postgame_counter()
+{
+    postgame_counter += 1;
+}
+
+void spell_word(string arg0)
+{
+    string local_1;
+    int local_2;
+    int local_4;
+    string local_5;
+    local_2 = arg0.length();
+    local_4 = 0;
+    for (; local_4 < local_2; local_4++) {
+        local_5 = arg0[local_4];
+        local_5 = replace_punctuation(local_5);
+        local_1 += local_5;
+        if (local_4 < (local_2 - 1)) {
+            local_1 += ", ";
+            continue;
+        }
+        local_1 += ".";
+    }
+    speak(local_1, false, true, true);
+}
+
+void insure_register(bool arg0 = true)
+{
+    if (!is_registered(true)) {
+        terminate_demo();
+    }
+}
+
+void speak_voice_message(string arg0)
+{
+    string local_5;
+    string local_9;
+    sound@ local_10;
+    local_5 = "sounds/game_voice/";
+    local_9 = arg0;
+    @local_10 = play_se(local_9, true, 0.0, 0, local_5, true, 100.0);
+}
+
+string get_wall_sonar_path()
+{
+    if (using_classic_wall_tones) {
+        return "old_sonar";
+    }
+    return "sonar";
+}
+
+void terminate_demo()
+{
+    string local_2;
+    local_2 = "forbidden_area";
+    speak_voice_message(local_2);
+    exit_game();
+}
+
+void end_demo()
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    string local_14;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 1000);
+    ambience.fade(9999.0, -60.0, 1000.0, true, false);
+    rest(50);
+    local_14 = "end_demo";
+    speak_voice_message(local_14);
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    play_map_music();
+    play_map_ambience();
+}
+
+string get_species_name(int arg0)
+{
+    string local_3;
+    character@ local_1;
+    @local_1 = create_manamon(arg0);
+    local_3 = local_1.name;
+    local_1.destroy();
+    return local_3;
+}
+
+int get_min_volume()
+{
+    int local_1;
+    local_1 = get_file_volume();
+    if (local_1 < 0) {
+        return local_1;
+    }
+    return -22;
+}
+
+int get_file_volume()
+{
+    file@ local_2;
+    string local_5;
+    @local_2 = file();
+    if (!file_exists("minv.config")) {
+        return 0;
+    }
+    local_2.open("minv.config", "rb");
+    local_5 = local_2.read(0.0);
+    if (local_5 == "") {
+        return 0;
+    }
+    return int(string_to_number(local_5));
+}
+
+void set_current_minigame(minigame@ arg0)
+{
+    @current_minigame = arg0;
+}
+
+void reset_current_minigame()
+{
+    @current_minigame = null;
+}
+
+string get_gendered(string arg0, string arg1, int arg2 = player . gender ( ))
+{
+    if (arg2 == 0) {
+        return arg0;
+    }
+    return arg1;
+}
+
+string gender_to_string(int arg0)
+{
+    if (arg0 <= 2) {
+        if (arg0 >= 0) {
+            switch (arg0) {
+                case 0:
+                    return "male";
+                case 1:
+                    return "female";
+                case 2:
+                    return "unknown";
+            }
+        }
+    }
+    return "As of yet unspecified";
+}
+
+bool has_healing_partner()
+{
+    tamer@[]@ local_2;
+    tamer@[]@ local_1;
+    int local_3;
+    int local_5;
+    @local_2 = player.tamer.partners;
+    @local_1 = local_2;
+    local_3 = local_1.get_length();
+    for (local_5 = 0; local_5 < local_3; local_5++) {
+        if (local_1[local_5].is_healing_partner()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool allow_debug_hotkeys()
+{
+    return !get_SCRIPT_COMPILED();
+}
+
+bool should_play_attack_animations(battle@ arg0 = null)
+{
+    if (arg0 !is null) {
+        if (arg0.is_online_battle()) {
+            return true;
+        }
+        if (arg0.is_recorded_battle()) {
+            return true;
+        }
+    }
+    if (display_attack_animations) {
+        return true;
+    }
+    return false;
+}
+
+void add_stat_change(stat_change_helper[]@ arg0, int arg1, int arg2, int arg3 = 100, bool arg4 = false)
+{
+    stat_change_helper@ local_1;
+    @local_1 = stat_change_helper();
+    local_1.stat = int8(arg1);
+    local_1.modifier = int8(arg2);
+    local_1.percent_chance = arg3;
+    local_1.target_self = arg4;
+    arg0.insert_last(local_1);
+}
+
+void completely_destroy_interact(interact@ arg0)
+{
+    map@ local_2;
+    map@ local_3;
+    map@ local_1;
+    interact@ local_5;
+    interact@[]@ local_6;
+    map@ local_7;
+    map@ local_8;
+    @local_2 = arg0.host_map;
+    @local_3 = null;
+    if (local_2 !is local_3) {
+        @local_2 = arg0.host_map;
+        @local_1 = local_2;
+    } else {
+        @local_3 = current_map;
+        @local_1 = local_3;
+    }
+    arg0.destroy_sound();
+    @local_5 = arg0;
+    @local_6 = global_interacts;
+    remove_interact(local_6, local_5);
+    @local_5 = arg0;
+    local_1.remove_interact(local_5);
+    @local_7 = current_map;
+    @local_8 = arg0.host_map;
+    if (local_7 is local_8) {
+        arg0.unregister_all_permissions_from_map();
+    }
+    arg0.reset();
+}
+
+void completely_destroy_interact(int arg0)
+{
+    completely_destroy_interact(global_interacts[arg0]);
+}
+
+void activate_game_disks()
+{
+    int local_1;
+    int local_3;
+    chest@ local_6;
+    local_1 = global_interacts.get_length();
+    local_3 = 0;
+    for (; local_3 < local_1; local_3++) {
+        if (global_interacts[local_3].type != 64) {
+            continue;
+        }
+        @local_6 = cast<chest@>(global_interacts[local_3]);
+        if (local_6.chest_is_open()) {
+            continue;
+        }
+        global_interacts[local_3].set_active();
+    }
+}
+
+minigame_disk@ create_disk(int arg0, string arg1)
+{
+    minigame_disk@ local_1;
+    @local_1 = minigame_disk();
+    local_1.type = arg0;
+    local_1.name = arg1;
+    return local_1;
+}
+
+bool has_bank_account()
+{
+    return bank !is null;
+}
+
+bool has_seen_species(int arg0)
+{
+    return db.manamon_get_seen(arg0);
+}
+
+bool has_caught_species(int arg0)
+{
+    return db.manamon_get_caught(arg0);
+}
+
+int find_manamon_in_party(character@[]@ arg0, character@ arg1)
+{
+    int local_1;
+    int local_3;
+    character@ local_4;
+    character@ local_5;
+    local_1 = arg0.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        @local_4 = arg0[local_3];
+        @local_5 = arg1;
+        if (local_4 is local_5) {
+            return local_3;
+        }
+    }
+    return -1;
+}
+
+void handle_counter_move(turn@ arg0)
+{
+    fight.handle_move(arg0);
+}
+
+int find_manamon_by_type(character@[]@ arg0, int arg1)
+{
+    int local_1;
+    int local_3;
+    local_1 = arg0.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        if (arg0[local_3].type == arg1) {
+            return local_3;
+        }
+    }
+    return -1;
+}

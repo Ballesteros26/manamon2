@@ -1,0 +1,22 @@
+// includes/classes/taming_license_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class taming_license_item : key_item, collect {
+
+    taming_license_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 73;
+        local_3 = "Taming License";
+        this.set_name(local_3);
+        this.description = (("License to permit " + player.name()) + " to tame and battle with Manamon and participate in the Stadium Challenge, as authorized by Alozza.");
+    }
+
+}

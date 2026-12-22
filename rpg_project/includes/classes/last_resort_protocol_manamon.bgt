@@ -1,0 +1,113 @@
+// includes/classes/last_resort_protocol_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class last_resort_protocol_manamon : character {
+
+    last_resort_protocol_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000017);
+        local_3 = string("");
+        local_4 = "Last Resort Protocol";
+        this.set_name(local_4, false, local_3);
+        this.set_initial_stats(500.0, 90.0, 150.0, 90.0, 150.0, 800.0, 0.0);
+        this.base_experience = 5000.0;
+        this.base_gold = 35000.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.set_original_form(307, false);
+        this.set_base_form_description();
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_ability(100000015, -1);
+        this.add_megaboss_abilities();
+        this.add_skill(351, 1);
+        this.add_skill(352, 1);
+        this.add_skill(273, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        skill@ local_2;
+        skill@ local_3;
+        int local_1;
+        turn@ local_8;
+        character@ local_9;
+        @local_2 = this.last_skill;
+        @local_3 = null;
+        if (local_2 is local_3) {
+        } else {
+        }
+        local_1 = ((this.last_skill.type != 414) ? 1 : 0);
+        if (!this.knows_skill(414, true)) {
+            local_1 = 0;
+        }
+        @local_2 = arg2;
+        @local_3 = null;
+        if (local_2 is local_3) {
+            @local_8 = arg3;
+            @local_2 = arg2;
+            @local_9 = arg0;
+            return character::calculate_score(local_9, arg1, local_2, local_8);
+        }
+        if (arg2.type == 414) {
+            if (local_1 != 0) {
+                @local_8 = arg3;
+                @local_3 = arg2;
+                @local_9 = arg0;
+                @local_2 = arg2;
+                @local_9 = arg0;
+                if (this.a_i_will_skill_fail(local_9, local_3, local_8) || is_immune(local_9, local_2)) {
+                    return -1.0;
+                }
+                return 1000.0;
+            }
+            return -1.0;
+        }
+        if (local_1 != 0) {
+            return -1.0;
+        }
+        @local_8 = arg3;
+        @local_2 = arg2;
+        @local_9 = arg0;
+        return character::calculate_score(local_9, arg1, local_2, local_8);
+    }
+
+    void speak_after_hit(int arg0)
+    {
+        if (arg0 <= 0) {
+            return;
+        }
+        character::speak_after_hit(arg0);
+    }
+
+    void on_kill()
+    {
+        last_resort_protocol_manamon@ local_2;
+        character@[]@ local_4;
+        character@[]@ local_1;
+        int local_5;
+        character@ local_8;
+        int __nvgt_out_7_62;
+        @local_2 = this;
+        @local_4 = fight.get_friendly_party(local_2);
+        @local_1 = local_4;
+        @local_4 = local_1;
+        local_5 = find_manamon_by_type(local_4, 100000019);
+        if (local_5 < 0) {
+            return;
+        }
+        @local_8 = local_1[local_5];
+        fight.remove_battler(local_8, __nvgt_out_7_62, true);
+    }
+
+}

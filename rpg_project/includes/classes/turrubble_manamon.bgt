@@ -1,0 +1,48 @@
+// includes/classes/turrubble_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class turrubble_manamon : character {
+
+    turrubble_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(187);
+        local_3 = string("");
+        this.set_name("Turrubble", false, local_3);
+        this.set_initial_stats(70.0, 75.0, 150.0, 30.0, 70.0, 50.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 16.0;
+        this.set_rareness(90);
+        this.set_height(0.24000000000000002);
+        this.set_weight(24.49);
+        this.add_elements(19, -1);
+        local_4 = (this.name + " looks like an odd, rocky version of a turtle. Its skin is a chalky gray. Its shell is darker with varying shades of gray and brown making up a beautiful rocky mosaic. Its shell is also raised and jagged since it is made out of stone. Its body is not nearly as smooth looking as its turtle counterparts, instead it's legs and arms look similar to sandpaper. Its face appears to be the smoothest and least rocky part of its body.");
+        this.set_description(local_4);
+        local_4 = (("Most often these creatures can be found in or around beach caves. They enjoy the darkness and coolness of caves. When it's time to eat, however, they go to tide pools. " + this.name) + " are always careful to not get too close to the edge of the ocean; they're terrible swimmers due to their weight and build. If a human comes they bury themselves in the sand in order to look like a small rock. This often results in them getting stepped on.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(44, -1);
+        this.add_skill(1, 1);
+        this.add_skill(15, 1);
+        this.add_skill(126, 1);
+        this.add_skill(121, 8);
+        this.add_skill(118, 13);
+        this.add_skill(201, 17);
+        this.add_skill(124, 20);
+        this.add_skill(129, 24);
+        this.add_skill(254, 28);
+        this.add_skill(255, 31);
+        this.add_skill(53, 34);
+        this.add_skill(383, 38);
+        this.add_skill(181, 43);
+        this.add_skill(256, 48);
+    }
+
+}

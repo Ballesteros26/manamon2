@@ -1,0 +1,23 @@
+// includes/classes/strong_will_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class strong_will_object : ability {
+
+    strong_will_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 45;
+        this.set_name("Strong Will");
+        this.description = "The Manamon cannot be stifled or restrained.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(16);
+        this.add_status_immunity(12);
+    }
+
+}

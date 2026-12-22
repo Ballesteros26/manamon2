@@ -1,0 +1,14 @@
+// includes/classes/online_tamer_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class online_tamer_container {
+    wireless_manager_item@ peer_info;
+    int side;
+    int side_slot;
+
+    online_tamer_container() {
+    }
+
+}

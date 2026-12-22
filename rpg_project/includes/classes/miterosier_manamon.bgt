@@ -1,0 +1,50 @@
+// includes/classes/miterosier_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class miterosier_manamon : character {
+
+    miterosier_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(11);
+        local_3 = string("");
+        this.set_name("Miterosier", false, local_3);
+        this.set_initial_stats(60.0, 78.0, 66.0, 84.0, 85.0, 87.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 13.0;
+        this.set_rareness(170);
+        this.set_height(0.91);
+        this.set_weight(40.86);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " Resembles a large squirrel standing on its hind feet. The fur around its lower body is a darker color of brown from its upper body fur. The lower body fur is also twice the length of the upper body fur. In its right paw it always holds a curly stick looking object. The fur on its head raises up to a single point, like a cone.");
+        this.set_description(local_4);
+        local_4 = (((("Throughout history, " + this.name) + " were believed to get their powers from God, however recent studies show that the power ") + this.name) + " manifest are psionic. Many people still believe that the psionic power is divine in origin.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(0, -1);
+        this.add_skill(353, 1);
+        this.add_skill(6, 1);
+        this.add_skill(7, 4);
+        this.add_skill(266, 7);
+        this.add_skill(9, 10);
+        this.add_skill(345, 13);
+        this.add_skill(54, 16);
+        this.add_skill(318, 20);
+        this.add_skill(55, 23);
+        this.add_skill(267, 26);
+        this.add_skill(56, 29);
+        this.add_skill(155, 32);
+        this.add_skill(24, 35);
+        this.add_skill(259, 40);
+        this.add_skill(57, 44);
+        this.add_skill(260, 50);
+    }
+
+}

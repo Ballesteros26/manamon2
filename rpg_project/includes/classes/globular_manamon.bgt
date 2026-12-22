@@ -1,0 +1,39 @@
+// includes/classes/globular_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class globular_manamon : character {
+
+    globular_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(19);
+        local_3 = string("");
+        this.set_name("Globular", false, local_3);
+        this.set_initial_stats(57.0, 40.0, 60.0, 35.0, 60.0, 30.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 7.0;
+        this.set_rareness(200);
+        this.set_height(0.23);
+        this.set_weight(1.7500000000000002);
+        this.add_elements(8, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a Wormar who has cocooned itself in a protective casing while its body changes. Its shape is not well defined, making it resemble a blob of some unknown consistency.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " is able to attack from its cocoon. Creatures unfamiliar with ") + this.name) + " may try and snatch it for an easy meal, but the ") + this.name) + " usually ends up taking out the predator with its poisonous attacks.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(13, -1);
+        this.add_skill(15, 1);
+        this.add_skill(15, 9);
+        @local_24 = this.add_transformation(20, 0, 15, -1, -1);
+    }
+
+}

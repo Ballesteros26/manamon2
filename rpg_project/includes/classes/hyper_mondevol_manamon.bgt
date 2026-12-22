@@ -1,0 +1,78 @@
+// includes/classes/hyper_mondevol_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_mondevol_manamon : character {
+
+    hyper_mondevol_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000002);
+        local_3 = string("");
+        this.set_name("Hyper Mondevol", false, local_3);
+        this.set_initial_stats(275.0, 160.0, 145.0, 130.0, 146.0, 10.0, 0.0);
+        this.base_experience = 255.0;
+        this.base_gold = 350.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(92.5);
+        this.add_elements(5, -1);
+        this.add_elements(4, -1);
+        this.set_original_form(24, false);
+        local_4 = (this.name + " is a humanoid robot. A small metal disk spins non-stop on its head. An intricate logo covers its back. It is black in coloration. Its eyes are blue and the disk on its head is a grayish-silver color. Its feet sometimes flicker red when it uses a powerful attack. It has rollers on its feet to allow it to move faster.");
+        this.set_description(local_4);
+        this.add_ability(4, -1);
+        this.add_primary_boss_abilities();
+        this.add_skill(75, 1);
+        this.add_skill(16, 1);
+        this.add_skill(76, 1);
+        this.add_skill(227, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        turn@ local_5;
+        skill@ local_6;
+        character@ local_7;
+        double __nvgt_out_4_27;
+        bool __nvgt_ret_27;
+        double local_2;
+        @local_5 = arg3;
+        @local_6 = arg2;
+        @local_7 = arg0;
+        __nvgt_ret_27 = this.basic_ai(__nvgt_out_4_27, local_7, arg1, local_6, local_5);
+        local_2 = __nvgt_out_4_27;
+        if (__nvgt_ret_27) {
+            return local_2;
+        }
+        if ((arg2.type == 16) || (arg2.type == 75)) {
+            if ((int(arg0.stat[4].stage) <= -4) || (percentage(this.stat[0].base, this.stat[0].current) < 50.0)) {
+                local_2 = 100.0;
+            } else {
+                local_2 = 1.0;
+            }
+        }
+        if (arg2.type == 227) {
+            if (int(arg0.stat[4].stage) <= -4) {
+                local_2 = 0.0;
+            } else {
+                local_2 = 100.0;
+            }
+        }
+        @local_6 = arg2;
+        @local_5 = arg3;
+        @local_7 = arg0;
+        if (arg0.stat[0].current.opCmp(double(this.get_skill_sample_damage(local_7, local_5, local_6))) <= 0) {
+            local_2 *= 250.0;
+        }
+        return local_2;
+    }
+
+}

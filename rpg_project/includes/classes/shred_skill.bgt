@@ -1,0 +1,36 @@
+// includes/classes/shred_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shred_skill : skill {
+
+    shred_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        int[]@ local_3;
+        int[]@ local_5;
+        string local_7;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 17;
+        this.set_max_up(15);
+        this.set_type(58);
+        this.accuracy = 85;
+        this.add_element(14);
+        this.set_multiturn(1, 6);
+        int[] __nvgt_list_4_82 = {20, 20, 18, 16, 13, 10};
+        @local_3 = __nvgt_list_4_82;
+        @local_5 = local_3;
+        this.set_multiturn_probabilities(local_5);
+        this.set_description("The user repeatedly slashes the opponent with its claws. The move hits 1 to 6 times.");
+        local_7 = string("");
+        local_8 = "Shred";
+        this.set_name(local_8, local_7);
+    }
+
+}

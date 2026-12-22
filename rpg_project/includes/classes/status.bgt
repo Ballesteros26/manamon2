@@ -1,0 +1,425 @@
+// includes/classes/status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class status : base_object {
+    int type;
+    character@ owner;
+    string name;
+    int[] run_criteria;
+    bool run_if_battle_finished;
+    bool silent;
+    object_info@ info;
+    bool persistent;
+    status_weaken_helper[] weakenings;
+    int length;
+    int turns_elapsed;
+    bool elapsed_reset_on_leaving_field;
+    bool significant_status;
+    bool active;
+    int priority;
+    bool run_if_cannot_attack;
+    bool pseudo_status;
+    skill@ creating_skill;
+    string custom_infect_text;
+    string status_message;
+    int minimum_turns;
+    int maximum_turns;
+    bool target_self;
+    int probability;
+    int check_effect_time;
+    int infect_identifier;
+    bool removing_from_field;
+
+    status() {
+        name = string();
+        custom_infect_text = string();
+        status_message = string();
+        super();
+        this.reset();
+    }
+
+    void reset()
+    {
+        type = 0;
+        @owner = null;
+        name = "";
+        silent = false;
+        run_criteria.resize(0);
+        run_if_battle_finished = false;
+        persistent = false;
+        this.reset_helper_values();
+        length = -1;
+        turns_elapsed = 0;
+        elapsed_reset_on_leaving_field = true;
+        significant_status = false;
+        priority = 5;
+        active = false;
+        run_if_cannot_attack = true;
+        pseudo_status = true;
+        @creating_skill = null;
+        custom_infect_text = "";
+        status_message = "";
+        minimum_turns = -1;
+        maximum_turns = -1;
+        probability = 100;
+        target_self = false;
+        check_effect_time = 2;
+        infect_identifier = -1;
+        removing_from_field = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        return false;
+    }
+
+    void set_name(string arg0)
+    {
+        name = arg0;
+    }
+
+    void reset_helper_values()
+    {
+        if (info !is null) {
+            @info = null;
+        }
+    }
+
+    void set_owner(character@ arg0)
+    {
+        @owner = arg0;
+    }
+
+    void set_info(object_info@ arg0)
+    {
+        @info = arg0;
+    }
+
+    bool infect()
+    {
+        string local_6;
+        turn@ local_7;
+        turn@ local_8;
+        skill@ local_9;
+        skill@ local_10;
+        active = true;
+        if (!silent) {
+            if (custom_infect_text != "") {
+                custom_infect_text = string_replace(custom_infect_text, "%targetname%", owner.display_name, true);
+                local_6 = custom_infect_text;
+                battle_message(local_6, false, true);
+            } else {
+                this.speak_infect_text();
+            }
+        }
+        silent = false;
+        @local_7 = owner.stuck_on_move;
+        @local_8 = null;
+        @local_9 = owner.stuck_on_move.the_skill;
+        @local_10 = null;
+        @local_9 = owner.stuck_on_move.the_skill;
+        if (((local_7 !is local_8) && (local_9 !is local_10)) && this.restricts_skill(local_9)) {
+            owner.upon_abort_attack();
+        }
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+        string local_3;
+        string local_7;
+        local_3 = name;
+        local_7 = (((owner.display_name + " has been ") + get_past_tense(local_3)) + "!");
+        battle_message(local_7, false, true);
+    }
+
+    void uninfect()
+    {
+        status@ local_3;
+        int local_2;
+        if (!silent) {
+            this.speak_uninfect_text();
+        }
+        @local_3 = this;
+        local_2 = owner.get_status_index(local_3);
+        if (local_2 > -1) {
+            owner.statuses.remove_at(local_2);
+        }
+        active = false;
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_3;
+        string local_7;
+        local_3 = name;
+        local_7 = (((owner.display_name + " is no longer ") + get_past_tense(local_3)) + "!");
+        battle_message(local_7, false, true);
+    }
+
+    void add_weakening(int arg0, int arg1)
+    {
+        status_weaken_helper@ local_1;
+        @local_1 = status_weaken_helper();
+        local_1.element = arg0;
+        local_1.amount = arg1;
+        weakenings.insert_last(local_1);
+    }
+
+    int modify_attack(character@ arg0, turn@ arg1)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        skill@ local_6;
+        int local_5;
+        int local_7;
+        local_1 = 1;
+        local_3 = weakenings.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            @local_6 = arg1.get_skill();
+            local_5 = local_6.elements.get_length();
+            for (local_7 = 0; local_7 < local_5; local_7++) {
+                @local_6 = arg1.get_skill();
+                if (local_6.elements[local_7] == weakenings[local_4].element) {
+                    local_1 *= weakenings[local_4].amount;
+                }
+            }
+        }
+        return local_1;
+    }
+
+    void set_pseudo()
+    {
+        pseudo_status = true;
+        significant_status = false;
+        persistent = false;
+    }
+
+    bool standard_status_handler()
+    {
+        if ((length > -1) && (turns_elapsed >= length)) {
+            this.uninfect();
+            return true;
+        }
+        turns_elapsed += 1;
+        return false;
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        if (arg0.has_status(type)) {
+            return false;
+        }
+        return true;
+    }
+
+    void set_creating_skill(skill@ arg0)
+    {
+        @creating_skill = arg0;
+    }
+
+    character@ get_infector()
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_4;
+        @local_1 = creating_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return null;
+        }
+        @local_4 = creating_skill.owner;
+        return local_4;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "type");
+        arg0.set(local_1, int64(type));
+        local_1 = (arg1 + "length");
+        arg0.set(local_1, int64(length));
+        local_1 = (arg1 + "turns_elapsed");
+        arg0.set(local_1, int64(turns_elapsed));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        int64 __nvgt_out_3_32;
+        int64 __nvgt_out_3_53;
+        local_1 = (arg1 + "type");
+        arg0.get(local_1, __nvgt_out_3_11);
+        type = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "length");
+        arg0.get(local_1, __nvgt_out_3_32);
+        length = int(__nvgt_out_3_32);
+        local_1 = (arg1 + "turns_elapsed");
+        arg0.get(local_1, __nvgt_out_3_53);
+        turns_elapsed = int(__nvgt_out_3_53);
+    }
+
+    bool restricts_skill(skill@ arg0)
+    {
+        return false;
+    }
+
+    bool is_primary_status()
+    {
+        if (significant_status) {
+            return true;
+        }
+        if (((type == 5) || (type == 6)) || (type == 11)) {
+            return true;
+        }
+        return false;
+    }
+
+    double get_defensive_critical_hit_modifier(turn@ arg0)
+    {
+        return 1.0;
+    }
+
+    double get_offensive_critical_hit_modifier(turn@ arg0)
+    {
+        return 1.0;
+    }
+
+    void repair_after_clone()
+    {
+        @owner = null;
+        @info = null;
+        @creating_skill = null;
+    }
+
+    bool is_charging_status()
+    {
+        return false;
+    }
+
+    bool force_dodge(turn@ arg0)
+    {
+        return false;
+    }
+
+    void upon_abort_attack()
+    {
+    }
+
+    bool runs(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = run_criteria.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (run_criteria[local_3] == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void add_runs(int arg0)
+    {
+        run_criteria.insert_last(arg0);
+    }
+
+    double override_attacking_advantage_multiplier(double arg0, character@ arg1, turn@ arg2)
+    {
+        return arg0;
+    }
+
+    double override_defending_advantage_multiplier(double arg0, character@ arg1, turn@ arg2)
+    {
+        return arg0;
+    }
+
+    double negate_immunity(int arg0)
+    {
+        return 0.0;
+    }
+
+    void set_infect_identifier(int arg0)
+    {
+        infect_identifier = arg0;
+    }
+
+    bool owner_fail(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        return false;
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        return false;
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        return true;
+    }
+
+    bool prevents_status(int arg0)
+    {
+        return false;
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 1.0;
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 1.0;
+    }
+
+    bool force_hit(turn@ arg0, bool arg1)
+    {
+        return false;
+    }
+
+    bool prevent_targeting()
+    {
+        return false;
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        return -1.0;
+    }
+
+    void update_references(character@ arg0, character@ arg1)
+    {
+        if (owner is arg0) {
+            @owner = arg1;
+        }
+    }
+
+    bool forbid_move_selection()
+    {
+        return false;
+    }
+
+    void on_use_item(collect@ arg0)
+    {
+    }
+
+    void upon_miss()
+    {
+    }
+
+    void upon_fail()
+    {
+    }
+
+    bool prevent_exit(int arg0, string&out arg1)
+    {
+        return false;
+    }
+
+}

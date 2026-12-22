@@ -1,0 +1,30 @@
+// includes/classes/snow_defense_collar_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snow_defense_collar_equipment : equipment, collect {
+
+    snow_defense_collar_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 149;
+        this.add_ability(80, false);
+        this.set_stat_boost(2, 5, -1.0);
+        this.set_stat_boost(4, 5, -1.0);
+        this.add_required_species(295);
+        this.add_required_species(296);
+        this.add_required_species(297);
+        local_6 = "Snow Defense Collar";
+        this.set_name(local_6);
+        this.cost = 13000;
+        this.description = "A very good collar for a very good boy or girl. It gives the Manamon Helpup and its transformations the ability Snow Defense.";
+    }
+
+}

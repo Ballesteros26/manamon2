@@ -1,0 +1,42 @@
+// includes/classes/focus_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class focus_status : critical_hit_modifier {
+
+    focus_status() {
+        super();
+    }
+
+    void reset()
+    {
+        critical_hit_modifier::reset();
+        this.type = 43;
+        this.modifier = 2.0;
+        this.defensive = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is focusing.");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is no longer intently focused.");
+        battle_message(local_5, false, true);
+    }
+
+}

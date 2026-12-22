@@ -1,0 +1,46 @@
+// includes/classes/ghost_lonar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ghost_lonar_manamon : character {
+
+    ghost_lonar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(50000001);
+        local_3 = string("");
+        this.set_name("Ghost Lonar", false, local_3);
+        this.set_initial_stats(52.0, 72.0, 40.0, 55.0, 47.0, 70.0, 0.0);
+        this.base_experience = 100.0;
+        this.base_gold = 13.0;
+        this.set_rareness(155);
+        this.set_height(2.67);
+        this.set_weight(148.5);
+        this.add_elements(14, -1);
+        this.add_elements(15, -1);
+        this.add_elements(9, -1);
+        this.set_original_form(55, false);
+        local_4 = (this.name + " is an alternate form of Lonar. It looks the same as this species, except it is thinner and has translucent skin which allows you to see through to its skeletle form beneath.");
+        this.set_description(local_4);
+        this.add_ability(56, -1);
+        this.add_alternate_ability(100, -1);
+        this.add_skill(235, 1);
+        this.add_skill(73, 1);
+        this.add_skill(381, 7);
+        this.add_skill(5, 12);
+        this.add_skill(315, 15);
+        this.add_skill(118, 20);
+        this.add_skill(94, 24);
+        this.add_skill(275, 29);
+        @local_24 = this.add_transformation(50000002, 0, 33, -1, -1);
+    }
+
+}

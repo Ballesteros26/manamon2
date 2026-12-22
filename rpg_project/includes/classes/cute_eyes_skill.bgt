@@ -1,0 +1,30 @@
+// includes/classes/cute_eyes_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cute_eyes_skill : skill {
+
+    cute_eyes_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(30);
+        this.set_type(132);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.add_stat_change(5, -1, 100, false);
+        this.add_element(14);
+        this.set_description("The user adopts a sad cute look in its eyes and looks at the opponent. The opponent becomes uncertain about attacking the user and their speed is decreased by a stage.");
+        local_6 = string("");
+        local_7 = "Cute Eyes";
+        this.set_name(local_7, local_6);
+    }
+
+}

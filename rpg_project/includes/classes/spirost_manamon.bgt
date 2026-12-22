@@ -1,0 +1,45 @@
+// includes/classes/spirost_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class spirost_manamon : character {
+
+    spirost_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(103);
+        local_3 = string("");
+        this.set_name("Spirost", false, local_3);
+        this.set_initial_stats(50.0, 58.0, 60.0, 65.0, 60.0, 60.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 10.0;
+        this.set_rareness(150);
+        this.set_height(0.8);
+        this.set_weight(0.45);
+        this.add_elements(9, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " looks like a transparent skeleton. It has a very faint glow surrounding its body. It wheres a mask which barely covers its face. There are many holes and imperfections in the mask. The skeleton is wearing black shoes with curvy spikes on the sides.");
+        this.set_description(local_4);
+        local_4 = (((("Like most ghosts, " + this.name) + " is believed to be a lost soul trying to fulfill some task which it was unable to fulfill in life. It can hypnotize a foe by waving its transparent fingers in odd configurations. ") + this.name) + " like being near humans, and many people speculate this is because they feed off brain waves.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(16, -1);
+        this.add_skill(173, 1);
+        this.add_skill(137, 1);
+        this.add_skill(276, 8);
+        this.add_skill(28, 11);
+        this.add_skill(32, 15);
+        this.add_skill(67, 19);
+        this.add_skill(284, 22);
+        this.add_skill(179, 25);
+        @local_24 = this.add_transformation(104, 0, 26, -1, -1);
+    }
+
+}

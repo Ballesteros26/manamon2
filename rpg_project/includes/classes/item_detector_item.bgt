@@ -1,0 +1,113 @@
+// includes/classes/item_detector_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class item_detector_item : key_item, collect {
+    int scope;
+
+    item_detector_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 116;
+        local_3 = "Item Detector";
+        this.set_name(local_3);
+        this.description = "It looks like a metal detector. In fact, that's what it is, but it detects hidden items rather than metallic objects. It can only detect items up to a certain range, however.";
+        this.field_item = true;
+        scope = 5;
+    }
+
+    bool use()
+    {
+        int local_1;
+        int local_5;
+        int local_6;
+        int local_7;
+        interact@[]@ local_9;
+        interact@[]@ local_8;
+        int local_10;
+        location@ local_12;
+        int local_14;
+        location@ local_13;
+        string local_21;
+        local_1 = (player.get_x() - scope);
+        if (local_1 < 0) {
+            local_1 = 0;
+        }
+        local_5 = (player.get_x() + scope);
+        if (local_5 >= current_map.level_width) {
+            local_5 = (current_map.level_width - 1);
+        }
+        local_6 = (player.get_y() - scope);
+        if (local_6 < 0) {
+            local_6 = 0;
+        }
+        local_7 = (player.get_y() + scope);
+        if (local_7 >= current_map.level_height) {
+            local_7 = (current_map.level_height - 1);
+        }
+        @local_9 = current_map.interacts;
+        @local_8 = local_9;
+        local_10 = local_8.get_length();
+        @local_12 = range_2d(local_1, local_5, local_7, local_6);
+        local_14 = 0;
+        for (; local_14 < local_10; local_14++) {
+            if (local_8[local_14].type != 20) {
+                continue;
+            }
+            if (!local_8[local_14].is_active()) {
+                continue;
+            }
+            if (!local_8[local_14].hidden) {
+                continue;
+            }
+            @local_13 = local_8[local_14].get_location();
+            if (!local_12.overlaps(local_13)) {
+                continue;
+            }
+            local_21 = "item_detected";
+            local_8[local_14].play_sound(local_21, false, 2.0, 2.0, 100.0, "sounds/items/", false);
+        }
+        if (false) {
+            this.play_item_se("no_item", false);
+        }
+        return true;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        int64 local_6;
+        string local_3;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::serialize(local_2, local_1);
+        local_6 = int64(scope);
+        local_3 = (arg1 + "scope");
+        arg0.set(local_3, local_6);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        int64 __nvgt_out_5_27;
+        bool __nvgt_ret_27;
+        int local_7;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::deserialize(local_2, local_1);
+        local_3 = (arg1 + "scope");
+        __nvgt_ret_27 = arg0.get(local_3, __nvgt_out_5_27);
+        local_7 = int(__nvgt_out_5_27);
+        scope = local_7;
+    }
+
+}

@@ -1,0 +1,28 @@
+// includes/classes/learn_ability_list.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class learn_ability_list {
+    int[] abilities;
+    int probability;
+
+    learn_ability_list() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        abilities.resize(0);
+        probability = 10;
+    }
+
+    void add_ability(int arg0, int arg1 = - 1)
+    {
+        abilities.insert_last(arg0);
+        if (arg1 > -1) {
+            probability = arg1;
+        }
+    }
+
+}

@@ -1,0 +1,81 @@
+// includes/classes/trap.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class trap : interact {
+    double percent_damage;
+    double flat_damage;
+    double hit_rate;
+
+    trap() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 26;
+        this.solid = false;
+        this.pan_step = 4.949999809265137;
+        this.volume_step = 4.0;
+        percent_damage = 20.0;
+        flat_damage = 0.0;
+        hit_rate = 500.0;
+    }
+
+    void act_always()
+    {
+        if (!this.is_inside(player.get_location())) {
+            return;
+        }
+        if (this.should_hurt_player()) {
+            this.deal_damage();
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+    void deal_damage()
+    {
+        trap@ local_7;
+        int local_6;
+        if (this.action_timer.get_elapsed() >= hit_rate) {
+            @local_7 = this;
+            local_6 = (player.immune_to_object(local_7) ? 1 : 0);
+            if ((local_6 == 0) || this.play_hit_sound_when_immune()) {
+                this.play_hit_sound();
+            }
+            this.action_timer.restart();
+            if (local_6 == 0) {
+                damage_first_in_party(int(flat_damage), percent_damage, false);
+            }
+        }
+    }
+
+    bool play_hit_sound_when_immune()
+    {
+        return false;
+    }
+
+    string get_hit_sound()
+    {
+        return ("sounds/interacts/" + this.sound_file) + "_hit.wav";
+    }
+
+    void play_hit_sound()
+    {
+        string local_4;
+        local_4 = this.get_hit_sound();
+        pool.play_stationary(local_4, false, false);
+    }
+
+    bool should_hurt_player()
+    {
+        return true;
+    }
+
+}

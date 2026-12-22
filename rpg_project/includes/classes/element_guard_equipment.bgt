@@ -1,0 +1,29 @@
+// includes/classes/element_guard_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class element_guard_equipment : equipment, collect {
+
+    element_guard_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 72;
+        this.add_element_modifier(1, 0.9, false);
+        this.add_element_modifier(2, 0.9, false);
+        this.add_element_modifier(3, 0.9, false);
+        this.set_stat_boost(1, -4, -1.0);
+        this.set_stat_boost(3, -4, -1.0);
+        local_6 = "Element Guard";
+        this.set_name(local_6);
+        this.cost = 8500;
+        this.description = "This armor offers 10 percent protection against flame, water, and plant attacks. The strength and magic attack stats are penalized slightly.";
+    }
+
+}

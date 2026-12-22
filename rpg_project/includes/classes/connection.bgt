@@ -1,0 +1,325 @@
+// includes/classes/connection.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class connection : interact {
+    location@ destination;
+    string destination_map_name;
+    bool speak_new_area;
+    int door_state;
+    bool locked;
+    string lock_text;
+    int pause_entering_transition;
+    int pause_exiting_transition;
+    int pause_in_transition;
+    location@ collision_destination;
+    bool strict_destination;
+    int locking_item;
+    bool deactivate_when_unlocked;
+    bool lock_on_exit;
+
+    connection() {
+        destination_map_name = string();
+        lock_text = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        if (destination !is null) {
+            destination.unset(0, -2);
+        } else {
+            @destination = make_unset_location(0, -2);
+        }
+        destination_map_name = "";
+        this.sound_file = "connection";
+        this.action_file = "";
+        this.type = 12;
+        this.solid = false;
+        this.volume_step = 3.0;
+        this.pan_step = 2.819999933242798;
+        speak_new_area = true;
+        door_state = 0;
+        locked = false;
+        lock_text = "";
+        pause_entering_transition = 0;
+        pause_exiting_transition = 0;
+        pause_in_transition = 0;
+        if (collision_destination !is null) {
+            collision_destination.unset(0, -2);
+        } else {
+            @collision_destination = make_unset_location(0, -2);
+        }
+        strict_destination = false;
+        locking_item = -1;
+        deactivate_when_unlocked = false;
+        lock_on_exit = false;
+    }
+
+    void act()
+    {
+        string local_5;
+        int local_6;
+        if (locked) {
+            this.pause_on_act();
+            local_5 = lock_text;
+            storyline_scroll(local_5, true, true, false);
+            local_6 = 1;
+            if ((locking_item > -1) && has_item(locking_item)) {
+                if (this.ask_to_unlock()) {
+                    this.unlock_with_key();
+                    local_6 = 0;
+                }
+            }
+            this.resume_on_act();
+            if (local_6 != 0) {
+                return;
+            }
+        }
+        this.transition();
+    }
+
+    void act_step(location@ arg0 = null)
+    {
+        if (!this.is_inside(player.get_location())) {
+            return;
+        }
+        this.transition();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        interact::serialize(arg0, arg1);
+        this.serialize_permissions(arg0, arg1);
+        arg0.set((arg1 + "locked"), locked);
+        arg0.set((arg1 + "lock_text"), lock_text);
+        arg0.set((arg1 + "solid"), this.solid);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        string local_3;
+        bool __nvgt_out_4_45;
+        string local_6;
+        bool __nvgt_ret_69;
+        bool __nvgt_out_4_98;
+        @local_2 = arg0;
+        interact::deserialize(local_2, arg1);
+        @local_2 = arg0;
+        this.deserialize_permissions(local_2, arg1);
+        local_3 = (arg1 + "locked");
+        arg0.get(local_3, __nvgt_out_4_45);
+        locked = __nvgt_out_4_45;
+        local_3 = (arg1 + "lock_text");
+        __nvgt_ret_69 = arg0.get(local_3, local_6);
+        lock_text = local_6;
+        local_3 = (arg1 + "solid");
+        arg0.get(local_3, __nvgt_out_4_98);
+        this.solid = __nvgt_out_4_98;
+    }
+
+    void get_examine_information()
+    {
+    }
+
+    void set_lock(bool arg0, string arg1 = "", int arg2 = - 1, bool arg3 = false)
+    {
+        locked = arg0;
+        if (locked) {
+            this.upon_lock();
+        } else {
+            this.upon_unlock();
+        }
+        if (arg1 != "") {
+            lock_text = arg1;
+        }
+        locking_item = arg2;
+        deactivate_when_unlocked = arg3;
+    }
+
+    void exit_area(map@ arg0)
+    {
+        map@ local_1;
+        string local_5;
+        @local_1 = arg0;
+        interact::exit_area(local_1);
+        if (lock_on_exit) {
+            local_5 = string("");
+            this.set_lock(true, local_5, -1, false);
+        }
+    }
+
+    bool is_connection()
+    {
+        return true;
+    }
+
+    bool can_collide(interact@ arg0)
+    {
+        if (this.hidden || !this.active) {
+            return false;
+        }
+        return true;
+    }
+
+    void set_permissions()
+    {
+        this.set_act_step(true, -9999999);
+    }
+
+    bool will_player_transition()
+    {
+        if (this.is_inside(player.get_location())) {
+            return true;
+        }
+        return false;
+    }
+
+    void transition()
+    {
+        int local_4;
+        location@ local_5;
+        location@ local_6;
+        location@ local_7;
+        map@ local_11;
+        map@ local_8;
+        connection@ local_12;
+        string local_10;
+        if (this.has_event() && (this.get_check_event_time() == 0)) {
+            this.pause_on_act();
+            local_4 = (this.manage_events() ? 1 : 0);
+            this.resume_on_act();
+            if (local_4 != 0) {
+                return;
+            }
+        }
+        @local_5 = destination;
+        if (!strict_destination) {
+            @local_6 = this.position;
+            @local_7 = destination.get_destination_location(local_6);
+            @local_5 = local_7;
+        }
+        if (destination_map_name != "") {
+            @local_11 = map_from_name(destination_map_name);
+            @local_8 = local_11;
+        } else {
+            @local_11 = current_map;
+            @local_8 = local_11;
+        }
+        @local_12 = this;
+        local_10 = this.get_transition_filename();
+        @local_11 = local_8;
+        @local_7 = local_5;
+        teleport(local_7, local_11, local_10, local_12);
+        if (this.has_event() && (this.get_check_event_time() == 1)) {
+            this.pause_on_act();
+            local_4 = (this.manage_events() ? 1 : 0);
+            this.resume_on_act();
+            if (local_4 != 0) {
+                return;
+            }
+        }
+    }
+
+    int find_pause_length()
+    {
+        int local_1;
+        local_1 = pause_entering_transition;
+        if (door_state == 1) {
+            local_1 = pause_exiting_transition;
+        }
+        return local_1 + pause_in_transition;
+    }
+
+    string get_transition_filename()
+    {
+        string local_2;
+        string local_4;
+        string local_3;
+        local_2 = get_connection_action(door_state);
+        local_4 = ("interacts/" + local_2);
+        local_3 = (local_4 + "_");
+        local_2 = (local_3 + this.action_file);
+        return local_2;
+    }
+
+    void set_collision_location(location@ arg0)
+    {
+        @collision_destination = arg0;
+    }
+
+    void upon_lock()
+    {
+        this.solid = true;
+        this.set_act_explicit_exclusive(true, -9999999);
+    }
+
+    void upon_unlock()
+    {
+        this.solid = false;
+        this.set_act_step_exclusive(true, -9999999);
+        if (deactivate_when_unlocked) {
+            this.set_inactive();
+        }
+    }
+
+    bool ask_to_unlock()
+    {
+        string local_9;
+        string local_10;
+        string local_11;
+        local_9 = "question";
+        local_10 = "Yes[nc]No";
+        local_11 = (("Use the " + get_item_name(locking_item)) + " to unlock the door?");
+        if (multiple_choice(local_11, local_10, local_9, false, true, true) == 2) {
+            return false;
+        }
+        return true;
+    }
+
+    void unlock_with_key()
+    {
+        string local_1;
+        inventory@ local_6;
+        collect@ local_9;
+        item@ local_10;
+        item@ local_4;
+        key_item@ local_11;
+        string local_13;
+        string local_14;
+        local_1 = ("unlock_" + this.action_file);
+        @local_6 = player.get_bag();
+        @local_9 = local_6.find_item(locking_item, false);
+        @local_10 = cast<item@>(local_9);
+        @local_4 = local_10;
+        if (local_4.is_key_item()) {
+            @local_11 = cast<key_item@>(local_4);
+            if (local_11.unlock_sound != "") {
+                local_1 = local_11.unlock_sound;
+            }
+        }
+        local_13 = "sounds/interacts/";
+        this.play_stationary_sound(local_1, true, local_13);
+        local_14 = string("");
+        this.set_lock(false, local_14, -1, false);
+    }
+
+    event@ get_transition_event()
+    {
+        event@ local_5;
+        if (this.has_event() && (this.get_check_event_time() == 3)) {
+            @local_5 = this.modes[int(this.mode)].get_event();
+            return local_5;
+        }
+        return null;
+    }
+
+    void set_destination(location@ arg0)
+    {
+        @destination = arg0;
+    }
+
+}

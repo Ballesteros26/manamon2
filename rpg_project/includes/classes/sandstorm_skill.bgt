@@ -1,0 +1,32 @@
+// includes/classes/sandstorm_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sandstorm_skill : skill {
+
+    sandstorm_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        weather@ local_7;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(315);
+        this.target_self = true;
+        this.add_element(15);
+        this.set_description("The user creates a vicious ssandstorm which damages all participating Manamon that are not stone, earth, or steel type for several turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Sandstorm", local_3);
+        local_3 = string("");
+        local_4 = string("");
+        @local_7 = this.add_weather(7, -1, -1, local_4, local_3);
+    }
+
+}

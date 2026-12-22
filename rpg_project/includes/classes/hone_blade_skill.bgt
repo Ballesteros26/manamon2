@@ -1,0 +1,29 @@
+// includes/classes/hone_blade_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hone_blade_skill : skill {
+
+    hone_blade_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(5);
+        this.set_type(66);
+        this.target_self = true;
+        this.add_stat_change(1, 2, 100, false);
+        this.add_element(14);
+        this.set_description("The user summons a number of brightly colored swords to hone its claws with. It raises the user's strength by 2 stages.");
+        local_6 = string("");
+        local_7 = "Hone Blade";
+        this.set_name(local_7, local_6);
+    }
+
+}

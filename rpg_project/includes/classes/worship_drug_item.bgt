@@ -1,0 +1,28 @@
+// includes/classes/worship_drug_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class worship_drug_item : walking_speed_booster_item, collect {
+
+    worship_drug_item() {
+        super();
+    }
+
+    void reset()
+    {
+        walking_speed_booster_item::reset();
+        this.type = 119;
+        this.action_file = "speed_booster";
+        this.duration = -99;
+        this.lock_to_map = true;
+    }
+
+    double get_modifier()
+    {
+        double local_5;
+        local_5 = double(random(-50, 100));
+        return local_5;
+    }
+
+}

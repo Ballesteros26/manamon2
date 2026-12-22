@@ -1,0 +1,52 @@
+// includes/classes/zapistan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class zapistan_manamon : character {
+
+    zapistan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(137);
+        local_3 = string("");
+        this.set_name("Zapistan", false, local_3);
+        this.set_initial_stats(60.0, 80.0, 64.0, 73.0, 67.0, 68.0, 0.0);
+        this.base_experience = 100.0;
+        this.base_gold = 13.0;
+        this.set_rareness(105);
+        this.set_height(0.92);
+        this.set_weight(47.3);
+        this.add_elements(4, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " looks like a metallic poll with wires crisscrossing around from the base to the top. It floats around a few inches off the ground. It has a dark orb at the top of its body which rotates slowly. There are two dark gems in the upper middle of the orb. It has a wire mesh tail.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " can send out signals that can only be received by other ") + this.name) + ". A signal can travel for up to 1200 miles. ") + this.name) + " have a built in encryption and decryption system based on their DNA, allowing ") + this.name) + " to send out signals which cannot be intercepted by other members of the same species.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(8, -1);
+        this.add_skill(16, 1);
+        this.add_skill(32, 1);
+        this.add_skill(180, 4);
+        this.add_skill(3, 9);
+        this.add_skill(36, 13);
+        this.add_skill(344, 17);
+        this.add_skill(76, 21);
+        this.add_skill(381, 24);
+        this.add_skill(86, 26);
+        this.add_skill(198, 30);
+        this.add_skill(120, 36);
+        this.add_skill(382, 42);
+        this.add_skill(41, 45);
+        this.add_skill(145, 48);
+        this.add_skill(84, 53);
+        @local_24 = this.add_transformation(138, 1, 14, -1, -1);
+    }
+
+}

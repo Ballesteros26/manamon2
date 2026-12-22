@@ -1,0 +1,32 @@
+// includes/classes/powerdown_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class powerdown_skill : skill {
+
+    powerdown_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        stat_change_override@ local_5;
+        string local_4;
+        string local_6;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(281);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.add_element(5);
+        this.set_description("The foe's strongest base stat is lowered by a single stage. Factors such as the current stage and the manamon's equipment are not taken into consideration.");
+        @local_5 = @powerdown_formula;
+        this.set_stat_change_formula(local_5);
+        local_4 = string("");
+        local_6 = "Powerdown";
+        this.set_name(local_6, local_4);
+    }
+
+}

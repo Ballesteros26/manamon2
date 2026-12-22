@@ -1,0 +1,27 @@
+// includes/classes/wooden_helmet_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wooden_helmet_equipment : equipment, collect {
+
+    wooden_helmet_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 70;
+        this.set_stat_boost(2, 14, -1.0);
+        this.set_stat_boost(4, 14, -1.0);
+        this.add_element_modifier(1, 1.5, false);
+        local_6 = "Wooden Helmet";
+        this.set_name(local_6);
+        this.cost = 3800;
+        this.description = "This helmet offers good defenses at a reasonable price. The wearer, however, should watch out for flame attacks as they will inflict 50 percent more damage.";
+    }
+
+}

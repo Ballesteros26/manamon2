@@ -1,0 +1,30 @@
+// includes/classes/charge_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class charge_skill : skill {
+
+    charge_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_boost@ local_10;
+        string local_3;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.target_self = true;
+        this.set_type(180);
+        this.add_element(4);
+        this.set_description("The user begins generating more electricity in its body. The power of electric moves is slightly increased for 5 turns.");
+        @local_10 = this.add_element_boost(100, 4, 1.27, true, 5, 5);
+        local_3 = string("");
+        local_11 = "Charge";
+        this.set_name(local_11, local_3);
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/unshackle_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class unshackle_skill : skill {
+
+    unshackle_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        custom_skill_effect_function@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(10);
+        this.set_type(397);
+        this.always_hits = true;
+        this.set_description("The user unshackles itself. Though it deals a little damage as the foe is hit by the chains when they snap, its primary purpose is that the user will enter its unbound form.");
+        @local_4 = @dormanoid_transform_to_unbound;
+        this.set_custom_skill_effect(local_4);
+        local_3 = string("");
+        local_5 = "Unshackle";
+        this.set_name(local_5, local_3);
+        this.set_delay(3829);
+    }
+
+}

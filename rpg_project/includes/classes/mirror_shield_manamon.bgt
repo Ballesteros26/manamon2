@@ -1,0 +1,54 @@
+// includes/classes/mirror_shield_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mirror_shield_manamon : character {
+    int[]@ primed_elements;
+
+    mirror_shield_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000019);
+        local_3 = string("");
+        this.set_name("Mirror Shield", false, local_3);
+        this.set_initial_stats(1000.0, 100.0, 700.0, 100.0, 700.0, 10.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(92.5);
+        this.set_description("An hourglass shaped glass shield which, despite a frail appearance seems all but impenetrable.");
+        this.add_ability(100000016, -1);
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+    double process_damage_from_manamon(double arg0, character@ arg1 = null, double arg2 = 1, turn@ arg3 = null)
+    {
+        character@[]@ local_2;
+        string local_6;
+        int[]@ local_7;
+        @local_2 = this.owner_party;
+        if (find_species(100000017, local_2) < 0) {
+            return arg0;
+        }
+        local_6 = "Last Resort Protocol has been primed.";
+        battle_message(local_6, false, true);
+        @local_7 = arg1.current_move.the_skill.elements;
+        @primed_elements = local_7;
+        return -1.0;
+    }
+
+}

@@ -1,0 +1,67 @@
+Flame is very effective against Plant, Insect, Ice and Steel.
+Flame is not very effective against Flame, Water, Magic, Dragon and Stone.
+
+Water is very effective against Flame, Earth and Stone.
+Water is not very effective against Water, Plant and Dragon.
+
+Plant is very effective against Water, Earth and Stone.
+Plant is not very effective against Flame, Plant, Dragon, Air, Insect, Ice and Steel.
+
+Electric is very effective against Water and Air.
+Electric is not very effective against Plant, Electric and Dragon.
+Electric does not effect Earth.
+
+Magic is very effective against Electric, Dragon, Holy, Poison and Fighting.
+Magic is not very effective against Magic, Insect, Ghost and Steel.
+Magic does not effect Undead and Shadow.
+
+Dragon is very effective against Dragon.
+Dragon is not very effective against Holy, Stone and Steel.
+Dragon does not effect Magic.
+
+Air is very effective against Plant, Insect and Fighting.
+Air is not very effective against Electric, Stone and Steel.
+
+Insect is very effective against Plant, Magic, Undead, Shadow and Holy.
+Insect is not very effective against Flame, Air, Insect, Ghost, Ice, Earth and Stone.
+
+Ghost is very effective against Magic, Ghost, Undead, Sound and Fighting.
+Ghost is not very effective against Shadow, Holy and Steel.
+
+Undead is very effective against Magic, Dragon, Ghost and Sound.
+Undead is not very effective against Insect, Undead, Shadow and Holy.
+
+Shadow is very effective against Magic and Ghost.
+Shadow is not very effective against Shadow, Holy, Fighting and Steel.
+
+Ice is very effective against Plant, Dragon, Air, Insect, Undead and Earth.
+Ice is not very effective against Flame, Water, Ice and Steel.
+
+Holy is very effective against Ghost, Undead, Shadow and Ice.
+Holy is not very effective against Plant, Insect, Holy, Earth, Fighting and Steel.
+
+Standard is very effective against nothing.
+Standard is not very effective against Stone and Steel.
+Standard does not effect Ghost.
+
+Earth is very effective against Flame, Electric, Poison, Stone and Steel.
+Earth is not very effective against Plant and Insect.
+Earth does not effect Air.
+
+Poison is very effective against Plant, Insect and Shadow.
+Poison is not very effective against Flame, Ghost, Undead, Earth and Poison.
+Poison does not effect Steel.
+
+Sound is very effective against Ice, Fighting and Stone.
+Sound is not very effective against Water, Plant, Insect, Undead, Sound and Steel.
+
+Fighting is very effective against Shadow, Ice, Standard, Stone and Steel.
+Fighting is not very effective against Magic, Air, Poison and Sound.
+Fighting does not effect Ghost.
+
+Stone is very effective against Flame, Air, Insect and Ice.
+Stone is not very effective against Earth, Fighting and Steel.
+
+Steel is very effective against Magic, Ice, Holy and Stone.
+Steel is not very effective against Flame, Water, Electric and Steel.
+

@@ -1,0 +1,32 @@
+// includes/classes/tricky_gaze_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tricky_gaze_skill : skill {
+
+    tricky_gaze_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 35;
+        this.set_max_up(28);
+        this.set_type(173);
+        this.accuracy = 100;
+        this.add_element(9);
+        @local_6 = this.add_status(3, 10, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user stares deeply into the foe's eyes. After a split second, the foe feels as if they had just been hit by an attack. This is caused by invisible rays firing from the user's eyes.");
+        local_8 = string("");
+        local_9 = "Tricky Gaze";
+        this.set_name(local_9, local_8);
+    }
+
+}

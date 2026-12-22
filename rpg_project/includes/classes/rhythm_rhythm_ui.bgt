@@ -1,0 +1,514 @@
+// includes/classes/rhythm_rhythm_ui.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class rhythm_ui {
+        rhythm::world@[]@ worlds;
+        int current_world;
+        int current_game;
+        rhythm::challenge@ next_challenge;
+        rhythm::campaign@[]@ campaigns;
+        dynamic_menu@ menu;
+        sound music;
+        sound jingle;
+        bool check_challenges;
+        string menu_prepend;
+        rhythm::on_results@ on_results_completed;
+
+        rhythm_ui() {
+            menu_prepend = string();
+            current_world = 0;
+            current_game = 0;
+            check_challenges = false;
+        }
+
+        void show_world_menu()
+        {
+            rhythm::world@ local_8;
+            string local_10;
+            music.load(rhythm::system.get_audio_filename("general/menu.wav"));
+            music.set_volume(-10.0);
+            menu_prepend = this.get_default_menu_prepend();
+            check_challenges = false;
+            while (true) {
+                if (false) {
+                    break;
+                }
+                if (!music.get_active()) {
+                    music.load(rhythm::system.get_audio_filename("general/menu.wav"));
+                    music.set_volume(-10.0);
+                }
+                music.play_looped();
+                if (check_challenges) {
+                    this.handle_perfect_challenges();
+                    check_challenges = false;
+                }
+                @local_8 = this.get_current_world();
+                rhythm::menu_reset();
+                rhythm::system.set_menu("world");
+                this.set_menu_attributes_for_world();
+                this.create_world_menu_options();
+                local_10 = "";
+                if (menu_prepend != "") {
+                    local_10 += (menu_prepend + " ");
+                }
+                local_10 += (("You are currently in " + local_8.name) + ".");
+                menu_prepend = "";
+                if (this.handle_world_menu_result(rhythm::menu_run_extended(local_10, true, (menu.get_item_count() - current_game), true))) {
+                    music.close();
+                    return;
+                }
+            }
+        }
+
+        void create_world_menu_options()
+        {
+            rhythm::world@ local_1;
+            int local_3;
+            rhythm::world_entry@ local_6;
+            string local_8;
+            string local_13;
+            string local_14;
+            rhythm::challenge@ local_15;
+            rhythm::challenge@ local_16;
+            string local_20;
+            string local_21;
+            @local_1 = this.get_current_world();
+            local_3 = (local_1.get_game_count() - 1);
+            for (; local_3 >= 0; local_3--) {
+                @local_6 = local_1.entries[local_3];
+                if (!local_6.unlocked) {
+                    continue;
+                }
+                local_8 = ("High score " + int64(local_6.high_score));
+                if (local_6.high_score < 0) {
+                    local_8 = "Never Played";
+                }
+                local_13 = " Perfect!";
+                if (!local_6.perfect) {
+                    local_13 = "";
+                }
+                local_14 = "";
+                @local_15 = next_challenge;
+                @local_16 = null;
+                if ((((local_15 !is local_16) && (next_challenge.when <= 0)) && (next_challenge.world == current_world)) && (next_challenge.level == local_3)) {
+                    local_14 = "Perfect challenge! ";
+                }
+                local_20 = string(local_3);
+                local_21 = (((((((local_14 + local_6.get_name()) + ". ") + local_8) + ".") + local_13) + " Description, ") + local_6.get_description());
+                rhythm::menu_add_item(local_21, local_20);
+            }
+        }
+
+        bool handle_world_menu_result(int arg0)
+        {
+            rhythm::world@ local_1;
+            int local_10;
+            string local_12;
+            string local_14;
+            sound@ local_15;
+            rhythm::world_entry@ local_20;
+            int local_21;
+            rhythm::challenge@ local_22;
+            rhythm::challenge@ local_23;
+            rhythm::world_entry@ local_24;
+            @local_1 = this.get_current_world();
+            if (arg0 == -1) {
+                alert("Error", "An error occurred.");
+                exit();
+            }
+            if (arg0 == 0) {
+                return true;
+            }
+            if (arg0 == -9) {
+                current_world -= 1;
+                this.recalculate_current_game();
+                return false;
+            }
+            if (arg0 == -10) {
+                current_world += 1;
+                this.recalculate_current_game();
+                return false;
+            }
+            if (arg0 == -11) {
+                this.game_menu();
+                return false;
+            }
+            if (arg0 == -12) {
+                if (!worlds[1].entries[4].unlocked) {
+                    return false;
+                }
+                music.stop();
+                campaigns[0].play();
+                return false;
+            }
+            music.stop();
+            if (key_down(KEY_LSHIFT)) {
+            } else {
+            }
+            local_10 = (key_down(KEY_RSHIFT) ? 1 : 0);
+            local_12 = string("");
+            local_14 = "big_select";
+            @local_15 = rhythm::play_se(local_14, true, 0.0, 0, local_12, false);
+            @local_20 = local_1.entries[int(string_to_number(rhythm::menu_get_item_name(arg0)))];
+            local_21 = 0;
+            @local_22 = next_challenge;
+            @local_23 = null;
+            @local_24 = next_challenge.get_game();
+            if (((local_22 !is local_23) && (next_challenge.when <= 0)) && (local_24 is local_20)) {
+                local_21 = 1;
+            }
+            local_20.set_perfect_challenge((local_21 != 0));
+            @local_23 = next_challenge;
+            @local_22 = null;
+            if ((local_23 !is local_22) && (next_challenge.when <= 0)) {
+                next_challenge.when -= 1;
+            }
+            rhythm::system.save();
+            local_20.play((local_10 != 0), true);
+            check_challenges = true;
+            menu_prepend = this.get_default_menu_prepend();
+            return false;
+        }
+
+        void recalculate_current_game()
+        {
+            if (current_game >= worlds[current_world].get_game_count()) {
+                current_game = (worlds[current_world].get_game_count() - 1);
+            }
+            while (true) {
+                if (worlds[current_world].entries[current_game].unlocked) {
+                    break;
+                }
+                current_game -= 1;
+            }
+        }
+
+        void handle_perfect_challenges()
+        {
+            rhythm::challenge@ local_1;
+            rhythm::challenge@ local_2;
+            @local_1 = next_challenge;
+            @local_2 = null;
+            if ((local_1 is local_2) || (next_challenge.when <= -3)) {
+                this.create_new_challenge();
+            } else {
+                if (next_challenge.when > 0) {
+                    next_challenge.when -= 1;
+                    if (next_challenge.when == 0) {
+                        this.notify_of_challenge();
+                    }
+                }
+            }
+            rhythm::system.save();
+        }
+
+        void create_new_challenge()
+        {
+            int local_7;
+            rhythm::world_entry@[]@ local_1;
+            int local_2;
+            int local_4;
+            int local_5;
+            int local_6;
+            int local_9;
+            rhythm::challenge@ local_12;
+            rhythm::challenge@ local_13;
+            rhythm::world_entry@ local_14;
+            rhythm::challenge@ local_16;
+            @local_1 = array<rhythm::world_entry@>();
+            local_2 = 0;
+            local_4 = 0;
+            local_5 = worlds.get_length();
+            local_6 = 0;
+            while (local_6 < local_5) {
+                local_7 = worlds[local_6].entries.get_length();
+                local_9 = 0;
+                for (; local_9 < local_7; local_9++) {
+                    local_2++;
+                    if (worlds[local_6].entries[local_9].high_score < 80) {
+                        continue;
+                    }
+                    local_4++;
+                    @local_12 = next_challenge;
+                    @local_13 = null;
+                    if (((local_12 !is local_13) && (local_6 == next_challenge.world)) && (local_9 == next_challenge.level)) {
+                        continue;
+                    }
+                    if (worlds[local_6].entries[local_9].perfect) {
+                        continue;
+                    }
+                    @local_14 = worlds[local_6].entries[local_9];
+                    local_1.insert_last(local_14);
+                }
+                local_6++;
+            }
+            if (local_4 < 4) {
+                return;
+            }
+            if (local_1.is_empty()) {
+                return;
+            }
+            local_6 = random(0, (local_1.get_length() - 1));
+            @local_16 = rhythm::challenge();
+            local_16.world = local_1[random(0, (local_1.get_length() - 1))].owner.world_index;
+            local_16.level = local_1[local_6].game_index;
+            local_16.when = random(3, 6);
+            @local_12 = local_16;
+            @next_challenge = local_12;
+        }
+
+        void notify_of_challenge()
+        {
+            string local_3;
+            sound@ local_8;
+            string local_7;
+            local_3 = string("");
+            @local_8 = rhythm::play_se("notify_challenge", false, 0.0, 0, local_3, false);
+            rhythm::rest(300);
+            local_7 = (("Hey, thought you should know there's a perfect challenge on " + worlds[next_challenge.world].entries[next_challenge.level].get_name()) + ".");
+            rhythm::speak(local_7, true, true, true);
+            key_pressed(KEY_RETURN);
+        }
+
+        void game_menu()
+        {
+            string[]@ local_1;
+            rhythm::world_entry@ local_2;
+            int local_12;
+            int local_13;
+            string local_11;
+            @local_1 = array<string>();
+            @local_2 = worlds[current_world].entries[current_game];
+            if (local_2.high_score >= 0) {
+                local_1.insert_last(("Try again: " + local_2.the_song.try_again_text));
+            }
+            if (local_2.high_score >= 60) {
+                local_1.insert_last(("OK: " + local_2.the_song.ok_text));
+            }
+            if (local_2.high_score >= 80) {
+                local_1.insert_last(("Superb: " + local_2.the_song.superb_text));
+            }
+            if (local_1.is_empty()) {
+                rhythm::speak("You can't access this yet.", true, true, false);
+                return;
+            }
+            local_12 = -1;
+            local_13 = -1;
+            rhythm::speak("Viewing epilogues.", false, true, true);
+            while (true) {
+                if (key_pressed(KEY_RETURN)) {
+                    break;
+                }
+                rhythm::system.waiting();
+                if (key_pressed(KEY_LEFT)) {
+                    local_12--;
+                }
+                if (key_pressed(KEY_RIGHT)) {
+                    local_12++;
+                }
+                if (local_12 != local_13) {
+                    if (local_12 < 0) {
+                        local_12 = (local_1.get_length() - 1);
+                    }
+                    if (local_12 >= local_1.get_length()) {
+                        local_12 = 0;
+                    }
+                    local_13 = local_12;
+                    local_11 = local_1[local_12];
+                    rhythm::speak(local_11, false, true, true);
+                }
+            }
+        }
+
+        void perfect_results(world_entry@ arg0)
+        {
+            rhythm::song@ local_1;
+            int local_2;
+            @local_1 = arg0.the_song;
+            local_2 = (local_1.got_perfect() ? 1 : 0);
+            if (local_2 == 0) {
+                rhythm::system.save();
+                jingle.load(rhythm::system.get_audio_filename("jingles/challenge_fail.wav"));
+                jingle.play();
+                while (true) {
+                    if (!jingle.get_playing()) {
+                        break;
+                    }
+                    rhythm::system.waiting();
+                }
+            }
+            if (local_2 != 0) {
+                arg0.perfect = true;
+                @rhythm::ui.next_challenge = null;
+                rhythm::system.save();
+                jingle.load(rhythm::system.get_audio_filename("jingles/perfect.wav"));
+                jingle.set_volume(-6.0);
+                jingle.play();
+                while (true) {
+                    if (!jingle.get_playing()) {
+                        break;
+                    }
+                    rhythm::system.waiting();
+                }
+                jingle.close();
+                music.stream(rhythm::system.get_audio_filename("general/perfect_loop.wav"));
+                music.set_volume(-8.0);
+                music.play_looped();
+                while (true) {
+                    if (key_down(KEY_RETURN)) {
+                        break;
+                    }
+                    rhythm::system.waiting();
+                }
+                music.close();
+            }
+        }
+
+        void normal_results(world_entry@ arg0)
+        {
+            rhythm::song@ local_1;
+            int local_2;
+            rhythm::world@ local_7;
+            rhythm::world@ local_8;
+            rhythm::world_entry@ local_9;
+            string local_12;
+            sound@ local_16;
+            string local_18;
+            string local_19;
+            string local_15;
+            sound@ local_20;
+            string local_21;
+            string local_22;
+            rhythm::on_results@ local_23;
+            rhythm::on_results@ local_24;
+            rhythm::song@ local_25;
+            @local_1 = arg0.the_song;
+            local_2 = int(local_1.calculate_score());
+            if (local_2 > arg0.high_score) {
+                arg0.high_score = local_2;
+            }
+            if (arg0.high_score >= 60) {
+                @local_7 = arg0.owner;
+                @local_8 = null;
+                if (local_7 !is local_8) {
+                    @local_9 = arg0;
+                    arg0.owner.unlock_next_game(local_9);
+                }
+            }
+            rhythm::system.save();
+            rhythm::rest(1500);
+            local_12 = string("");
+            @local_16 = rhythm::play_se("results", false, 0.0, 0, local_12, false);
+            rhythm::rest(1000);
+            rhythm::speak("The results are in!", true, true, false);
+            rhythm::rest(1000);
+            local_12 = ("Your score is. " + int64(local_2));
+            rhythm::speak(local_12, true, true, true);
+            local_18 = "Try again";
+            local_19 = "try_again";
+            if (local_2 >= 60) {
+                local_18 = "OK";
+                local_19 = "ok";
+            }
+            if (local_2 >= 80) {
+                local_18 = "Superb!";
+                local_19 = "superb";
+            }
+            local_15 = string("");
+            @local_20 = rhythm::play_se(local_19, false, 0.0, 0, local_15, false);
+            if (local_2 >= 80) {
+                rhythm::rest(1000);
+            } else {
+                if (local_2 < 60) {
+                    rhythm::rest(500);
+                } else {
+                    rhythm::rest(300);
+                }
+            }
+            rhythm::speak(local_18, false, true, true);
+            while (true) {
+                if (!local_20.get_playing()) {
+                    break;
+                }
+                rhythm::system.waiting();
+            }
+            local_12 = (("general/" + local_19) + "_loop.wav");
+            music.stream(rhythm::system.get_audio_filename(local_12));
+            music.set_volume(-5.0);
+            music.play_looped();
+            while (true) {
+                if (key_pressed(KEY_RETURN)) {
+                    break;
+                }
+                rhythm::system.waiting();
+            }
+            music.close();
+            local_21 = "success";
+            if (local_2 < 60) {
+                local_21 = "failure";
+            }
+            music.close();
+            local_12 = (("jingles/" + local_21) + ".wav");
+            jingle.load(rhythm::system.get_audio_filename(local_12));
+            jingle.set_volume(-10.0);
+            jingle.play();
+            rhythm::rest(1000);
+            if (local_2 < 60) {
+                local_22 = local_1.try_again_text;
+            } else {
+                if (local_2 < 80) {
+                    local_22 = local_1.ok_text;
+                } else {
+                    local_22 = local_1.superb_text;
+                }
+            }
+            rhythm::speak(local_22, false, true, true);
+            while (true) {
+                if (key_pressed(KEY_RETURN)) {
+                    break;
+                }
+                rhythm::system.waiting();
+                if (key_pressed(KEY_SPACE)) {
+                    rhythm::speak(local_22, false, true, true);
+                }
+            }
+            jingle.close();
+            @local_23 = on_results_completed;
+            @local_24 = null;
+            if (local_23 !is local_24) {
+                @local_25 = local_1;
+                on_results_completed(local_25, local_2);
+            }
+        }
+
+        void set_menu_attributes_for_world()
+        {
+            menu.allow_escape = false;
+            menu.wrap = false;
+        }
+
+        void make_menu()
+        {
+            dynamic_menu@ local_1;
+            @local_1 = dynamic_menu();
+            @menu = local_1;
+            local_1.set_tts_object(rhythm::voice);
+        }
+
+        world@ get_current_world()
+        {
+            rhythm::world@ local_3;
+            @local_3 = worlds[current_world];
+            return local_3;
+        }
+
+        string get_default_menu_prepend()
+        {
+            return "Select a game.";
+        }
+
+    }
+}

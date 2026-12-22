@@ -1,0 +1,31 @@
+// includes/classes/full_moon_blessing_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class full_moon_blessing_skill : skill {
+
+    full_moon_blessing_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_7;
+        skill::reset();
+        this.effect = 1;
+        this.set_max_up(5);
+        this.set_type(233);
+        this.add_element(13);
+        this.set_description("The moon's blessing is bestowed upon the user. Though this will restore the user to full health, the defenses are cut by 2 stages.");
+        this.add_stat_change(2, -2, 100, true);
+        this.add_stat_change(4, -2, 100, true);
+        this.target_self = true;
+        this.percent_to_heal = 100;
+        local_3 = string("");
+        local_7 = "Full Moon Blessing";
+        this.set_name(local_7, local_3);
+    }
+
+}

@@ -1,0 +1,26 @@
+// includes/classes/megaphone_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class megaphone_equipment : equipment, collect {
+
+    megaphone_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 1;
+        local_3 = "Megaphone";
+        this.set_name(local_3);
+        this.add_element_modifier(17, 1.1500000000000001, true);
+        this.set_stat_boost(3, 5, -1.0);
+        this.cost = 5000;
+        this.description = "A device used to amplify the effects of sound type moves. All sound type attacks receive a twenty-five percent boost in damage.";
+    }
+
+}

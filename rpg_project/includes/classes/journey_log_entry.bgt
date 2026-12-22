@@ -1,0 +1,46 @@
+// includes/classes/journey_log_entry.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class journey_log_entry {
+    int type;
+    string text;
+    calendar time;
+
+    journey_log_entry() {
+        text = string();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_6;
+        dictionary@ local_7;
+        calendar@ local_5;
+        arg0.set((arg1 + "type"), int64(type));
+        arg0.set((arg1 + "text"), text);
+        local_6 = (arg1 + "time");
+        @local_7 = arg0;
+        @local_5 = time;
+        serialize_calendar(local_5, local_7, local_6);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_3_11;
+        string __nvgt_out_6_37;
+        bool __nvgt_ret_37;
+        string local_8;
+        dictionary@ local_9;
+        calendar@ local_7;
+        arg0.get((arg1 + "type"), __nvgt_out_3_11);
+        type = int(__nvgt_out_3_11);
+        __nvgt_ret_37 = arg0.get((arg1 + "text"), __nvgt_out_6_37);
+        text = __nvgt_out_6_37;
+        local_8 = (arg1 + "time");
+        @local_9 = arg0;
+        @local_7 = time;
+        deserialize_calendar(local_7, local_9, local_8);
+    }
+
+}

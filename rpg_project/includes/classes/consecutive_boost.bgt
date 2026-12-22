@@ -1,0 +1,93 @@
+// includes/classes/consecutive_boost.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class consecutive_boost : status {
+    double boost_by_add;
+    double boost_by_mult;
+    int current_turns;
+    int max_turns;
+    bool uninfect_on_reach_max;
+
+    consecutive_boost() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 44;
+        boost_by_mult = 1.0;
+        boost_by_add = 0.0;
+        current_turns = 1;
+        this.add_runs(7);
+        this.add_runs(8);
+        max_turns = -1;
+        uninfect_on_reach_max = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_3;
+        skill@ local_4;
+        if (this.info.runs == 8) {
+            @local_3 = this.owner.current_move.the_skill;
+            @local_4 = this.creating_skill;
+            if (local_3 !is local_4) {
+                this.uninfect();
+                return true;
+            }
+            return false;
+        }
+        if ((uninfect_on_reach_max && (max_turns >= 0)) && (current_turns >= max_turns)) {
+            this.uninfect();
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        @local_1 = arg1;
+        @local_2 = this.creating_skill;
+        if (local_1 !is local_2) {
+            return 1.0;
+        }
+        if ((max_turns < 0) || (current_turns < max_turns)) {
+            current_turns += 1;
+        }
+        return (boost_by_mult * double((current_turns - 1))) + (boost_by_add * double((current_turns - 1)));
+    }
+
+    void on_use_item(collect@ arg0)
+    {
+        this.uninfect();
+    }
+
+    void upon_miss()
+    {
+        this.uninfect();
+    }
+
+    void upon_fail()
+    {
+        this.uninfect();
+    }
+
+    void on_abort_attack()
+    {
+        this.uninfect();
+    }
+
+}

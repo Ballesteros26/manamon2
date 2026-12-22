@@ -1,0 +1,31 @@
+// includes/classes/unknown_virus_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class unknown_virus_status : element_changer {
+
+    unknown_virus_status() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        element_changer::reset();
+        this.type = 40;
+        this.add_runs(14);
+        this.length = -1;
+        this.new_elements.insert_last(10);
+        local_3 = "Unknown Virus";
+        this.set_name(local_3);
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has been infected with an unknown virus!");
+        battle_message(local_5, false, true);
+    }
+
+}

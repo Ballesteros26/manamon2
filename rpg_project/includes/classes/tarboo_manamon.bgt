@@ -1,0 +1,57 @@
+// includes/classes/tarboo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tarboo_manamon : character {
+
+    tarboo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_20;
+        string local_4;
+        character::reset();
+        this.set_type(149);
+        local_3 = string("");
+        this.set_name("Tarboo", false, local_3);
+        this.set_initial_stats(200.0, 79.0, 82.0, 82.0, 74.0, 37.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 23.0;
+        this.add_elements(2, -1);
+        this.add_elements(17, -1);
+        local_20 = (this.name + " has the body of a large whale. It has a horn protruding from its head, ranging from one to 2 meters in length. ");
+        local_20 = ((local_20 + this.name) + " is dark blue with a silver tail.");
+        this.set_description(local_20);
+        local_20 = (get_possessive(this.name) + " cry is very musical. Female ");
+        local_20 = ((local_20 + this.name) + " usually choose their mates by how much they like the other ");
+        local_20 = ((local_20 + get_possessive(this.name)) + " cry. ");
+        local_4 = ((local_20 + this.name) + " live in naturally formed underwater caverns, but are rarely in them except to sleep.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(30);
+        this.set_height(5.26);
+        this.set_weight(850.6);
+        this.add_ability(7, -1);
+        this.add_alternate_ability(92, -1);
+        this.add_skill(53, 1);
+        this.add_skill(104, 1);
+        this.add_skill(14, 9);
+        this.add_skill(6, 13);
+        this.add_skill(205, 16);
+        this.add_skill(40, 21);
+        this.add_skill(89, 24);
+        this.add_skill(167, 28);
+        this.add_skill(24, 33);
+        this.add_skill(208, 38);
+        this.add_skill(41, 41);
+        this.add_skill(209, 45);
+        this.add_skill(210, 45);
+        this.add_skill(211, 45);
+        this.add_skill(67, 53);
+        this.add_skill(175, 58);
+    }
+
+}

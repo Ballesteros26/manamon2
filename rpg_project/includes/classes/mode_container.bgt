@@ -1,0 +1,164 @@
+// includes/classes/mode_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mode_container {
+    private event@ event;
+    private bool event_completed;
+    private string speech;
+    private item_event@ item_event;
+    private bool item_event_completed;
+    private hidden_object@ hidden_object;
+    private bool obtained_hidden_items;
+    uint8 check_event_function;
+    int check_event_time;
+
+    mode_container() {
+        speech = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        @event = null;
+        event_completed = false;
+        speech = "";
+        @item_event = null;
+        item_event_completed = false;
+        check_event_function = 0;
+        check_event_time = 0;
+        @hidden_object = null;
+        obtained_hidden_items = false;
+    }
+
+    hidden_object_item@[]@ get_hidden_items()
+    {
+        hidden_object@ local_1;
+        hidden_object@ local_2;
+        hidden_object_item@[]@ local_5;
+        @local_1 = hidden_object;
+        @local_2 = null;
+        if ((local_1 is local_2) || obtained_hidden_items) {
+            return null;
+        }
+        @local_5 = hidden_object.items;
+        return local_5;
+    }
+
+    hidden_object@ get_hidden_item_container()
+    {
+        return hidden_object;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        arg0.set((arg1 + "event_completed"), event_completed);
+        arg0.set((arg1 + "item_event_completed"), item_event_completed);
+        arg0.set((arg1 + "obtained_hidden_items"), obtained_hidden_items);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        bool __nvgt_out_2_13;
+        bool __nvgt_out_3_34;
+        bool __nvgt_out_2_55;
+        arg0.get((arg1 + "event_completed"), __nvgt_out_2_13);
+        event_completed = __nvgt_out_2_13;
+        arg0.get((arg1 + "item_event_completed"), __nvgt_out_3_34);
+        item_event_completed = __nvgt_out_3_34;
+        arg0.get((arg1 + "obtained_hidden_items"), __nvgt_out_2_55);
+        obtained_hidden_items = __nvgt_out_2_55;
+    }
+
+    void obtained_items()
+    {
+        obtained_hidden_items = true;
+    }
+
+    void create_hidden_item_container()
+    {
+        @hidden_object = hidden_object();
+    }
+
+    void set_event(event@ arg0)
+    {
+        @event = arg0;
+    }
+
+    event@ get_event()
+    {
+        event@ local_2;
+        if (event_completed) {
+            return null;
+        }
+        @local_2 = event;
+        return local_2;
+    }
+
+    void set_speech(string arg0)
+    {
+        speech = arg0;
+    }
+
+    string get_speech()
+    {
+        return speech;
+    }
+
+    void set_item_event(item_event@ arg0)
+    {
+        @item_event = arg0;
+    }
+
+    item_event@ get_item_event()
+    {
+        return item_event;
+    }
+
+    void complete_event()
+    {
+        event_completed = true;
+    }
+
+    bool useless_mode()
+    {
+        int local_1;
+        event@ local_3;
+        event@ local_4;
+        item_event@ local_6;
+        item_event@ local_7;
+        hidden_object@ local_8;
+        hidden_object@ local_9;
+        local_1 = 1;
+        @local_3 = event;
+        @local_4 = null;
+        if (local_3 !is local_4) {
+            local_1 = 0;
+        }
+        if (event_completed) {
+            local_1 = 0;
+        }
+        if (speech != "") {
+            local_1 = 0;
+        }
+        @local_6 = item_event;
+        @local_7 = null;
+        if (local_6 !is local_7) {
+            local_1 = 0;
+        }
+        if (item_event_completed) {
+            local_1 = 0;
+        }
+        @local_8 = hidden_object;
+        @local_9 = null;
+        if (local_8 !is local_9) {
+            local_1 = 0;
+        }
+        if (obtained_hidden_items) {
+            local_1 = 0;
+        }
+        return local_1 != 0;
+    }
+
+}

@@ -1,0 +1,49 @@
+// includes/classes/pandourbit_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pandourbit_manamon : character {
+
+    pandourbit_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(39);
+        local_3 = string("");
+        this.set_name("Pandourbit", false, local_3);
+        this.set_initial_stats(100.0, 105.0, 100.0, 50.0, 95.0, 20.0, 0.0);
+        this.base_experience = 110.0;
+        this.base_gold = 40.0;
+        this.set_rareness(65);
+        this.set_height(1.3);
+        this.set_weight(272.4);
+        this.add_elements(15, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " resembles a large treasure chest, well adorned with decorations. It has two large rocky legs it can retract into its body. When not using its legs, it can float. It has the ability to alter its appearance to look like a standard treasure chest.");
+        this.set_description(local_4);
+        local_4 = (((((("Many travelers have been delighted to find a treasure chest whilst walking through some area, only to discover upon opening it that it was actually a disguised " + this.name) + ". If nobody is around, ") + this.name) + " will drop their disguises at night and terrorize the wildlife. Unless prevented, ") + this.name) + " will always return to the same spot when finished.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(9, -1);
+        this.add_alternate_ability(85, 1);
+        this.add_skill(59, 1);
+        this.add_skill(100, 1);
+        this.add_skill(94, 7);
+        this.add_skill(276, 10);
+        this.add_skill(31, 15);
+        this.add_skill(121, 19);
+        this.add_skill(257, 23);
+        this.add_skill(101, 26);
+        this.add_skill(161, 31);
+        this.add_skill(102, 37);
+        this.add_skill(15, 42);
+        this.add_skill(320, 45);
+        this.add_skill(53, 49);
+    }
+
+}

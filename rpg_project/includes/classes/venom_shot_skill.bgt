@@ -1,0 +1,32 @@
+// includes/classes/venom_shot_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class venom_shot_skill : skill {
+
+    venom_shot_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 35;
+        this.set_max_up(35);
+        this.set_type(12);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(16);
+        @local_6 = this.add_status(0, 20, false, -1, -1);
+        this.set_description("The user releases a blob of poisonous mass from its mouth. It may poison the foe.");
+        local_8 = string("");
+        local_9 = "Venom Shot";
+        this.set_name(local_9, local_8);
+    }
+
+}

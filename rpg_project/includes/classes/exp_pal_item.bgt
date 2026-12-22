@@ -1,0 +1,29 @@
+// includes/classes/exp_pal_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class exp_pal_item : exp_item, collect {
+
+    exp_pal_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        exp_item::reset();
+        this.type = 67;
+        local_3 = "EXP Pal";
+        this.set_name(local_3);
+        this.description = "An item which, when held by a Manamon, allows the holder to obtain experience from battles without participating. The Manamon will only receive some of the experience from the battle, not as much as if it had participated.";
+        this.cost = 6000;
+        this.exp_cut = 0.5;
+    }
+
+    bool is_exp_sharing_item()
+    {
+        return true;
+    }
+
+}

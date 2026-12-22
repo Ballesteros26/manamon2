@@ -1,0 +1,46 @@
+// includes/classes/torto_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class torto_manamon : character {
+
+    torto_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(129);
+        local_3 = string("");
+        this.set_name("Torto", false, local_3);
+        this.set_initial_stats(45.0, 48.0, 70.0, 55.0, 65.0, 40.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 7.0;
+        this.set_rareness(160);
+        this.set_height(1.4);
+        this.set_weight(21.66);
+        this.add_elements(2, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a water dwelling monster with the body of a lizard and a large shell protecting its back. Its body is blue, gray and scaly while its shell is dark blue and leathery. A variety of colorful ocean coral grows on the shell of Torto.");
+        this.set_description(local_4);
+        local_4 = (this.name + " can sometimes live to be over 400 years old. It is a largely defensive creature, but can go on the offensive with a mean bite. It will sometimes mistake refuse as seaweed and become very ill. It has also been known to take a nip at the feet of human gawkers who feed it.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(13, -1);
+        this.add_alternate_ability(87, -1);
+        this.add_skill(96, 1);
+        this.add_skill(103, 1);
+        this.add_skill(22, 8);
+        this.add_skill(12, 13);
+        this.add_skill(289, 16);
+        this.add_skill(152, 18);
+        this.add_skill(104, 23);
+        this.add_skill(239, 27);
+        @local_24 = this.add_transformation(130, 0, 28, -1, -1);
+    }
+
+}

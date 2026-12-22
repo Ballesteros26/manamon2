@@ -1,0 +1,921 @@
+// includes/classes/player_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class player_object : person {
+    tamer@ tamer;
+    string objective;
+    int[] forbidden_movements;
+    inventory@ bag;
+    secure_int gold;
+    secure_int credits;
+    secure_int tokens;
+    manapedia_object@ manapedia;
+    bool unlocked_online_play;
+    bool disable_game_keys;
+    int controlling_interact_index;
+    datapoint@[] datapoints;
+    bool has_ice_shoes;
+    bool currently_on_conveyor_belt;
+    int last_moved_direction;
+    int[] object_immunities;
+    location@ last_set_perspective;
+    string position_hash;
+
+    player_object() {
+        objective = string();
+        position_hash = string();
+        super();
+    }
+
+    void reset()
+    {
+        tamer@ local_2;
+        tamer@ local_3;
+        inventory@ local_4;
+        inventory@ local_5;
+        location@ local_7;
+        string local_15;
+        string local_16;
+        person::reset();
+        this.sound_file = "";
+        this.type = 67;
+        @local_2 = tamer;
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            tamer.reset(true);
+        }
+        @tamer = local_3;
+        this.verify_movement_object();
+        this.movement.speed = 250;
+        objective = "";
+        forbidden_movements.resize(0);
+        @local_4 = bag;
+        @local_5 = null;
+        if (local_4 !is local_5) {
+            bag.reset();
+        }
+        @bag = local_5;
+        gold = 0;
+        credits = 0;
+        tokens = 0;
+        @manapedia = null;
+        unlocked_online_play = false;
+        disable_game_keys = false;
+        datapoints.resize(0);
+        has_ice_shoes = false;
+        controlling_interact_index = -1;
+        currently_on_conveyor_belt = false;
+        last_moved_direction = -1;
+        object_immunities.resize(0);
+        @last_set_perspective = null;
+        @local_7 = location_3d(0, 0, 0, 0, 0, 0);
+        this.set_location(local_7);
+        local_15 = (int64(this.position.x) + "\x00");
+        local_16 = (local_15 + int64(this.position.y));
+        local_15 = (local_16 + "\x00");
+        local_16 = (local_15 + int64(this.position.z));
+        local_15 = string_hash(local_16, 1, true);
+        position_hash = local_15;
+    }
+
+    void act()
+    {
+        int local_3;
+        landscape@ local_5;
+        landscape@ local_6;
+        if (player.ready_to_move()) {
+            local_3 = -1;
+            if (key_down(KEY_UP)) {
+                local_3 = 0;
+            } else {
+                if (key_down(KEY_RIGHT)) {
+                    local_3 = 3;
+                } else {
+                    if (key_down(KEY_DOWN)) {
+                        local_3 = 1;
+                    } else {
+                        if (key_down(KEY_LEFT)) {
+                            local_3 = 2;
+                        }
+                    }
+                }
+            }
+            if ((local_3 > -1) && this.direction_forbidden(local_3)) {
+                local_3 = -1;
+            }
+            @local_5 = current_map.landscape;
+            @local_6 = null;
+            if ((local_5 !is local_6) && current_map.landscape.forbid_player_movement(local_3)) {
+                local_3 = -1;
+            }
+            if (local_3 > -1) {
+                this.walk(local_3, false);
+            }
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        string local_1;
+        secure_int@ local_9;
+        int local_10;
+        int local_11;
+        int local_16;
+        @local_2 = arg0;
+        this.save_original_coordinates(local_2, arg1);
+        @local_2 = arg0;
+        this.save_position(local_2, arg1);
+        local_1 = (arg1 + "tamer.");
+        @local_2 = arg0;
+        tamer.serialize(local_2, local_1);
+        arg0.set((arg1 + "facing"), int64(this.movement.facing));
+        arg0.set((arg1 + "objective"), objective);
+        arg0.set((arg1 + "has_manapedia"), this.has_manapedia());
+        arg0.set((arg1 + "unlocked_online_play"), unlocked_online_play);
+        local_1 = (arg1 + "bag.");
+        @local_2 = arg0;
+        bag.serialize(local_2, local_1);
+        @local_9 = @gold;
+        local_1 = (arg1 + "gold");
+        @local_2 = arg0;
+        serialize_secure(local_2, local_1, local_9);
+        @local_9 = @credits;
+        local_1 = (arg1 + "credits");
+        @local_2 = arg0;
+        serialize_secure(local_2, local_1, local_9);
+        @local_9 = @tokens;
+        local_1 = (arg1 + "tokens");
+        @local_2 = arg0;
+        serialize_secure(local_2, local_1, local_9);
+        local_10 = forbidden_movements.get_length();
+        arg0.set((arg1 + "forbidden_movements"), int64(local_10));
+        for (local_11 = 0; local_11 < local_10; local_11++) {
+            arg0.set(((arg1 + "forbidden_movements_") + int64(local_11)), int64(forbidden_movements[local_11]));
+        }
+        arg0.set((arg1 + "disable_game_keys"), disable_game_keys);
+        arg0.set((arg1 + "controlling_interact_index"), int64(controlling_interact_index));
+        arg0.set((arg1 + "has_ice_shoes"), has_ice_shoes);
+        local_11 = datapoints.get_length();
+        arg0.set((arg1 + "datapoints"), int64(datapoints.get_length()));
+        for (local_16 = 0; local_16 < local_11; local_16++) {
+            local_1 = ((arg1 + "datapoints") + int64(local_16));
+            @local_2 = arg0;
+            datapoints[local_16].serialize(local_2, local_1);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_18;
+        dictionary@ local_2;
+        string local_1;
+        int64 __nvgt_out_5_165;
+        string __nvgt_out_7_196;
+        bool __nvgt_ret_196;
+        bool __nvgt_out_9_229;
+        bool __nvgt_out_8_255;
+        secure_int@ local_13;
+        int64 __nvgt_out_5_432;
+        bool __nvgt_ret_432;
+        int local_14;
+        int local_15;
+        int64 __nvgt_out_17_480;
+        bool __nvgt_out_3_513;
+        bool __nvgt_ret_513;
+        int64 __nvgt_out_5_546;
+        bool __nvgt_ret_546;
+        bool __nvgt_out_3_583;
+        int64 __nvgt_out_17_611;
+        bool __nvgt_ret_611;
+        int local_19;
+        datapoint@ local_20;
+        datapoint@ local_21;
+        @local_2 = arg0;
+        this.load_original_coordinates(local_2, arg1);
+        @local_2 = arg0;
+        this.load_position(local_2, arg1);
+        position_hash = string_hash(((((int64(this.position.x) + "\x00") + int64(this.position.y)) + "\x00") + int64(this.position.z)), 1, true);
+        this.set_basics();
+        local_1 = (arg1 + "tamer.");
+        @local_2 = arg0;
+        tamer.deserialize(local_2, local_1, false);
+        arg0.get((arg1 + "facing"), __nvgt_out_5_165);
+        this.movement.facing = int(__nvgt_out_5_165);
+        __nvgt_ret_196 = arg0.get((arg1 + "objective"), __nvgt_out_7_196);
+        objective = __nvgt_out_7_196;
+        arg0.get((arg1 + "has_manapedia"), __nvgt_out_9_229);
+        if (__nvgt_out_9_229) {
+            this.give_manapedia();
+        }
+        arg0.get((arg1 + "unlocked_online_play"), __nvgt_out_8_255);
+        unlocked_online_play = __nvgt_out_8_255;
+        local_1 = (arg1 + "bag.");
+        @local_2 = arg0;
+        bag.deserialize(local_2, local_1);
+        @local_13 = @gold;
+        local_1 = (arg1 + "gold");
+        @local_2 = arg0;
+        deserialize_secure(local_2, local_1, local_13);
+        @local_13 = @credits;
+        local_1 = (arg1 + "credits");
+        @local_2 = arg0;
+        deserialize_secure(local_2, local_1, local_13);
+        @local_13 = @tokens;
+        local_1 = (arg1 + "tokens");
+        @local_2 = arg0;
+        deserialize_secure(local_2, local_1, local_13);
+        if (arg0.exists((arg1 + "forbidden_movements"))) {
+            __nvgt_ret_432 = arg0.get((arg1 + "forbidden_movements"), __nvgt_out_5_432);
+            local_14 = int(__nvgt_out_5_432);
+        } else {
+            local_14 = 0;
+        }
+        forbidden_movements.resize(local_14);
+        for (local_15 = 0; local_15 < local_14; local_15++) {
+            arg0.get(((arg1 + "forbidden_movements_") + int64(local_15)), __nvgt_out_17_480);
+            forbidden_movements[local_15] = int(__nvgt_out_17_480);
+        }
+        __nvgt_ret_513 = arg0.get((arg1 + "disable_game_keys"), __nvgt_out_3_513);
+        disable_game_keys = __nvgt_out_3_513;
+        if (!__nvgt_ret_513) {
+            disable_game_keys = false;
+        }
+        __nvgt_ret_546 = arg0.get((arg1 + "controlling_interact_index"), __nvgt_out_5_546);
+        controlling_interact_index = int(__nvgt_out_5_546);
+        if (!__nvgt_ret_546) {
+            controlling_interact_index = -1;
+        }
+        arg0.get((arg1 + "has_ice_shoes"), __nvgt_out_3_583);
+        has_ice_shoes = __nvgt_out_3_583;
+        __nvgt_ret_611 = arg0.get((arg1 + "datapoints"), __nvgt_out_17_611);
+        local_18 = int(__nvgt_out_17_611);
+        if (arg0.get((arg1 + "datapoints"), __nvgt_out_17_611)) {
+            datapoints.resize(int(__nvgt_out_17_611));
+            for (local_19 = 0; local_19 < local_18; local_19++) {
+                @local_20 = datapoint();
+                @local_21 = local_20;
+                @datapoints[local_19] = local_21;
+                local_1 = ((arg1 + "datapoints") + int64(local_19));
+                @local_2 = arg0;
+                datapoints[local_19].deserialize(local_2, local_1);
+            }
+        }
+    }
+
+    void set_new_position(location@ arg0)
+    {
+        location@ local_1;
+        string local_5;
+        string local_6;
+        this.verify_authentic_position();
+        @local_1 = arg0;
+        interact::set_new_position(local_1);
+        local_5 = (int64(this.position.x) + "\x00");
+        local_6 = (local_5 + int64(this.position.y));
+        local_5 = (local_6 + "\x00");
+        local_6 = (local_5 + int64(this.position.z));
+        local_5 = string_hash(local_6, 1, true);
+        position_hash = local_5;
+    }
+
+    bool ready_to_move()
+    {
+        int local_1;
+        local_1 = (interact::ready_to_move() ? 1 : 0);
+        if ((local_1 != 0) && (this.movement.move_timer.get_elapsed() < 40.0)) {
+            return false;
+        }
+        return local_1 != 0;
+    }
+
+    void restore_original_position(location@ arg0 = null)
+    {
+        location@ local_1;
+        string local_5;
+        string local_6;
+        @local_1 = arg0;
+        interact::restore_original_position(local_1);
+        update(true);
+        local_5 = (int64(this.position.x) + "\x00");
+        local_6 = (local_5 + int64(this.position.y));
+        local_5 = (local_6 + "\x00");
+        local_6 = (local_5 + int64(this.position.z));
+        local_5 = string_hash(local_6, 1, true);
+        position_hash = local_5;
+    }
+
+    double get_movement_speed()
+    {
+        double local_2;
+        int local_5;
+        int local_7;
+        walking_speed_booster_item@ local_11;
+        local_2 = interact::get_movement_speed();
+        local_5 = global_items.get_length();
+        local_7 = 0;
+        for (; local_7 < local_5; local_7++) {
+            if (!global_items[local_7].is_walking_speed_booster()) {
+                continue;
+            }
+            @local_11 = cast<walking_speed_booster_item@>(global_items[local_7]);
+            local_2 += local_11.get_modifier();
+        }
+        return local_2;
+    }
+
+    bool can_object_act()
+    {
+        return false;
+    }
+
+    bool object_allowed_to_interact_with_player()
+    {
+        return false;
+    }
+
+    void forbid_movement(int[]@ arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = arg0.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (arg0[local_3] < 0) {
+                continue;
+            }
+            forbidden_movements.insert_last(arg0[local_3]);
+        }
+    }
+
+    void forbid_movement(int arg0 = - 1, int arg1 = - 1, int arg2 = - 1, int arg3 = - 1)
+    {
+        int[] __nvgt_list_2_22 = {arg0, arg1, arg2, arg3};
+        this.forbid_movement(__nvgt_list_2_22);
+    }
+
+    void allow_movement()
+    {
+        forbidden_movements.resize(0);
+    }
+
+    bool walk(int arg0, bool arg1 = false)
+    {
+        location@ local_2;
+        location@ local_4;
+        int local_10;
+        if (!arg1) {
+            this.movement.move_timer.restart();
+        }
+        this.movement.facing = arg0;
+        last_moved_direction = arg0;
+        this.set_original_values(true);
+        @local_2 = make_unset_location(0, -2);
+        @local_4 = local_2;
+        if (!this.anticipate_new_position(arg0, local_4, true, true, true)) {
+            return false;
+        }
+        if (!arg1) {
+            total_steps += 1;
+            this.add_steps_for_party();
+        }
+        @local_4 = local_2;
+        this.set_new_position(local_4);
+        local_10 = (current_map.will_player_transition() ? 1 : 0);
+        if (local_10 == 0) {
+            @local_4 = local_2;
+            this.play_footstep_sound(local_4, true);
+        }
+        this.moved_to_tile(!arg1, !arg1, !arg1, (local_10 != 0));
+        return true;
+    }
+
+    void moved_to_tile(bool arg0, bool arg1, bool arg2, bool arg3 = false)
+    {
+        location@ local_2;
+        find_tile@[]@ local_5;
+        if (!arg3) {
+            update(false);
+        }
+        if (arg1) {
+            @local_2 = this.position;
+            this.check_interacts_on_step(local_2);
+        }
+        if (!current_map.is_active()) {
+            return;
+        }
+        @local_5 = sonars;
+        find_tiles(local_5);
+        if (arg0) {
+            current_map.check_interacts(false, false, false);
+        }
+        if (arg2) {
+            current_map.query_encounters();
+        }
+    }
+
+    string name()
+    {
+        return tamer.name;
+    }
+
+    int gender()
+    {
+        return tamer.gender;
+    }
+
+    void exit_area()
+    {
+        this.original_position.fill(-1);
+        this.unset_controlling_interact();
+    }
+
+    int previous_x()
+    {
+        if (this.original_position.x < 0) {
+            return this.position.x;
+        }
+        return this.original_position.x;
+    }
+
+    int previous_y()
+    {
+        if (this.original_position.y < 0) {
+            return this.position.y;
+        }
+        return this.original_position.y;
+    }
+
+    void restore_position()
+    {
+        this.restore_original_position(null);
+    }
+
+    void resolve_rx_and_by()
+    {
+        this.position.rx = this.position.x;
+        this.position.by = this.position.y;
+        this.position.hz = this.position.z;
+    }
+
+    void set_objective(string arg0)
+    {
+        objective = arg0;
+    }
+
+    bool anticipate_new_position(int arg0, location@ arg1, bool arg2 = true, bool arg3 = true, bool arg4 = true)
+    {
+        int local_1;
+        int local_3;
+        location@ local_4;
+        location@ local_5;
+        local_1 = this.position.x;
+        local_3 = this.position.y;
+        if (arg0 == 0) {
+            local_3++;
+        }
+        if (arg0 == 1) {
+            local_3--;
+        }
+        if (arg0 == 3) {
+            local_1++;
+        }
+        if (arg0 == 2) {
+            local_1--;
+        }
+        arg1.x = local_1;
+        arg1.y = local_3;
+        @local_4 = this.position;
+        @local_5 = arg1;
+        if (arg3 && current_map.solid_tile_in_location(local_5, arg2, false, local_4)) {
+            return false;
+        }
+        @local_5 = arg1;
+        if (arg4 && current_map.interact_in_location(local_5, arg2, true)) {
+            return false;
+        }
+        return true;
+    }
+
+    void check_interacts_on_step(location@ arg0)
+    {
+        location@ local_4;
+        if ((arg0.x != this.position.x) || (arg0.y != this.position.y)) {
+            return;
+        }
+        @local_4 = this.original_position;
+        current_map.run_step_actors(local_4);
+    }
+
+    bool direction_forbidden(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = forbidden_movements.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (arg0 == forbidden_movements[local_3]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void set_bag(inventory@ arg0)
+    {
+        @bag = arg0;
+    }
+
+    inventory@ get_bag()
+    {
+        return bag;
+    }
+
+    void give_bag()
+    {
+        inventory@ local_1;
+        @local_1 = inventory();
+        local_1.create_pockets();
+        this.set_bag(local_1);
+    }
+
+    void set_basics()
+    {
+        tamer@ local_1;
+        tamer@ local_2;
+        tamer@ local_4;
+        inventory@ local_5;
+        inventory@ local_6;
+        @local_1 = tamer;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_4 = tamer();
+            @local_1 = local_4;
+            @tamer = local_1;
+        }
+        @local_5 = bag;
+        @local_6 = null;
+        if (local_5 is local_6) {
+            this.give_bag();
+        }
+    }
+
+    void check_input()
+    {
+        if (!disable_game_keys) {
+            this.game_keys();
+        }
+        this.system_keys();
+        this.manage_debug_hotkeys();
+    }
+
+    void manage_debug_hotkeys()
+    {
+        int[]@ local_4;
+        if (debug_panel && !get_SCRIPT_COMPILED()) {
+            if (key_pressed(KEY_F1)) {
+                @local_4 = pause_audio(4, false);
+                debug_panel_menu();
+                resume_audio(4);
+            }
+        }
+        debug_hotkeys();
+    }
+
+    void system_keys()
+    {
+        string local_8;
+        event_timer@ local_10;
+        event_timer@ local_11;
+        string local_18;
+        if (key_pressed(KEY_G)) {
+            local_8 = (int64(gold) + " gold");
+            speak(local_8, false, true, true);
+        }
+        if (!shift_keys_down() && key_pressed(KEY_T)) {
+            local_8 = calculate_gametime(gametime, true);
+            speak(local_8, false, true, true);
+        }
+        @local_10 = current_timer;
+        @local_11 = null;
+        if (((local_10 !is local_11) && shift_keys_down()) && key_pressed(KEY_T)) {
+            local_8 = calculate_gametime(current_timer.get_time_remaining(), true);
+            speak(local_8, false, true, true);
+        }
+        if (!shift_keys_down() && key_pressed(KEY_R)) {
+            local_8 = ("Location, " + current_map.name);
+            speak(local_8, false, true, true);
+            return;
+        }
+        if (shift_keys_down() && key_pressed(KEY_R)) {
+            if (current_map.visits == 1) {
+                speak("This is your first time visiting this area.", false, true, true);
+                return;
+            }
+            local_18 = "times";
+            if ((current_map.visits - 1) == 1) {
+                local_18 = "time";
+            }
+            local_8 = (((((("You've visited this map " + int64((current_map.visits - 1))) + " ") + local_18) + " in the past, and you were last here ") + calculate_gametime(int(absolute(double((gametime - current_map.last_visited_seconds)))), false)) + " ago.");
+            speak(local_8, false, true, true);
+        }
+    }
+
+    void game_keys()
+    {
+        string local_8;
+        string local_9;
+        sound@ local_10;
+        find_tile@[]@ local_11;
+        if (this.allow_menu_access()) {
+            manage_quick_item_keys();
+        }
+        if (this.allow_menu_access() && (key_pressed(KEY_ESCAPE) || key_pressed(KEY_X))) {
+            pause_game(true, 2);
+            local_8 = string("");
+            local_9 = "menu";
+            @local_10 = play_se(local_9, false, 0.0, 0, local_8, false, 100.0);
+            rest(200);
+            pause_menu();
+            resume_game(true, 6);
+            @local_11 = sonars;
+            find_tiles(local_11);
+        }
+    }
+
+    interact@ get_controlling_interact()
+    {
+        interact@ local_3;
+        if (controlling_interact_index < 0) {
+            return null;
+        }
+        @local_3 = current_map.interacts[controlling_interact_index];
+        return local_3;
+    }
+
+    void set_controlling_interact(interact@ arg0)
+    {
+        controlling_interact_index = current_map.get_interact_index(arg0);
+    }
+
+    void unset_controlling_interact()
+    {
+        controlling_interact_index = -1;
+    }
+
+    bool immune_to_object(interact@ arg0)
+    {
+        if (this.has_object_immunity(arg0.type)) {
+            return true;
+        }
+        return false;
+    }
+
+    void add_object_immunity(int arg0)
+    {
+        object_immunities.insert_last(arg0);
+    }
+
+    void remove_object_immunity(int arg0)
+    {
+        int local_2;
+        local_2 = this.get_object_immunity(arg0);
+        object_immunities.remove_at(local_2);
+    }
+
+    bool has_object_immunity(int arg0)
+    {
+        if (this.get_object_immunity(arg0) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    int get_object_immunity(int arg0)
+    {
+        return object_immunities.find(arg0);
+    }
+
+    void add_steps_for_party()
+    {
+        character@[]@ local_1;
+        int local_2;
+        int local_4;
+        @local_1 = tamer.party;
+        local_2 = local_1.get_length();
+        for (local_4 = 0; local_4 < local_2; local_4++) {
+            local_1[local_4].steps_taken += 1;
+            if (local_4 == 0) {
+                local_1[local_4].steps_taken_lead += 1;
+            }
+        }
+    }
+
+    bool allow_menu_access()
+    {
+        map@ local_4;
+        map@ local_5;
+        landscape@ local_6;
+        landscape@ local_7;
+        if (!menu_properties.is_available()) {
+            return false;
+        }
+        @local_4 = current_map;
+        @local_5 = null;
+        @local_6 = current_map.landscape;
+        @local_7 = null;
+        if (((local_4 !is local_5) && (local_6 !is local_7)) && !current_map.landscape.allow_menu_access()) {
+            return false;
+        }
+        return true;
+    }
+
+    void add_datapoint(datapoint@ arg0)
+    {
+        datapoints.insert_last(arg0);
+    }
+
+    datapoint@ get_datapoint_by_id(int arg0)
+    {
+        int local_1;
+        int local_3;
+        datapoint@ local_4;
+        local_1 = datapoints.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (datapoints[local_3].id == arg0) {
+                @local_4 = datapoints[local_3];
+                return local_4;
+            }
+        }
+        return null;
+    }
+
+    datapoint@ get_last_datapoint_by_id(int arg0)
+    {
+        int local_3;
+        datapoint@ local_4;
+        for (local_3 = (datapoints.get_length() - 1); local_3 >= 0; local_3--) {
+            if (datapoints[local_3].id == arg0) {
+                @local_4 = datapoints[local_3];
+                return local_4;
+            }
+        }
+        return null;
+    }
+
+    void delete_datapoint(datapoint@ arg0)
+    {
+        int local_1;
+        int local_3;
+        datapoint@ local_4;
+        datapoint@ local_5;
+        local_1 = datapoints.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = datapoints[local_3];
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                datapoints.remove_at(local_3);
+                return;
+            }
+        }
+    }
+
+    void force_walk(int arg0)
+    {
+        player.walk(arg0, true);
+    }
+
+    void set_gold(int arg0)
+    {
+        gold = arg0;
+    }
+
+    int get_gold()
+    {
+        return gold;
+    }
+
+    void add_gold(int arg0)
+    {
+        gold += arg0;
+    }
+
+    void subtract_gold(int arg0)
+    {
+        gold -= arg0;
+    }
+
+    void set_perspective(location@ arg0 = null)
+    {
+        location@ local_1;
+        location@ local_2;
+        @local_1 = arg0;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = this.position;
+            @arg0 = local_1;
+        }
+        pool.update_listener_2d(arg0.x, arg0.y);
+        @last_set_perspective = arg0;
+    }
+
+    int listen_x()
+    {
+        if (last_set_perspective is null) {
+            return this.position.x;
+        }
+        return last_set_perspective.x;
+    }
+
+    int listen_y()
+    {
+        if (last_set_perspective is null) {
+            return this.position.y;
+        }
+        return last_set_perspective.y;
+    }
+
+    bool has_manapedia()
+    {
+        return manapedia !is null;
+    }
+
+    void give_manapedia()
+    {
+        @manapedia = manapedia_object();
+    }
+
+    datapoint@ get_or_make_datapoint(int arg0)
+    {
+        datapoint@ local_1;
+        datapoint@ local_2;
+        datapoint@ local_4;
+        @local_1 = this.get_datapoint_by_id(arg0);
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_4 = datapoint();
+            local_4.id = arg0;
+            @local_2 = local_4;
+            this.add_datapoint(local_2);
+            @local_2 = local_4;
+            @local_1 = local_2;
+        }
+        return local_1;
+    }
+
+    datapoint@ no_dungeon()
+    {
+        datapoint@ local_2;
+        @local_2 = this.get_or_make_datapoint(2);
+        return local_2;
+    }
+
+    datapoint@ death_point()
+    {
+        datapoint@ local_2;
+        @local_2 = this.get_or_make_datapoint(3);
+        return local_2;
+    }
+
+    void change_tamer(tamer@ arg0)
+    {
+        character@[]@ local_2;
+        int local_3;
+        character@ local_4;
+        tamer@ local_6;
+        @tamer = arg0;
+        tamer.controlled = true;
+        @local_2 = tamer.party;
+        @your_party = local_2;
+        for (local_3 = 0; local_3 < tamer.party.get_length(); local_3++) {
+            @local_2 = tamer.party;
+            @local_4 = tamer.party[local_3];
+            if (local_4.original_tamer == "") {
+                local_4.original_tamer = tamer.name;
+            }
+            @local_2 = tamer.party;
+            @local_4.owner_party = local_2;
+            @local_6 = tamer;
+            @local_4.owner_tamer = local_6;
+            local_4.set_controlled(true);
+        }
+    }
+
+    void verify_authentic_position()
+    {
+        string local_8;
+        string local_4;
+        string local_5;
+        local_8 = position_hash;
+        local_4 = (int64(this.position.x) + "\x00");
+        local_5 = (local_4 + int64(this.position.y));
+        local_4 = (local_5 + "\x00");
+        local_5 = (local_4 + int64(this.position.z));
+        local_4 = string_hash(local_5, 1, true);
+        if (local_8 != local_4) {
+            cheaters_abort();
+        }
+    }
+
+}

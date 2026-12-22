@@ -1,0 +1,41 @@
+// includes/classes/kiduddle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kiduddle_manamon : character {
+
+    kiduddle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(162);
+        local_3 = string("");
+        this.set_name("Kiduddle", false, local_3);
+        this.set_initial_stats(50.0, 55.0, 55.0, 55.0, 50.0, 45.0, 0.0);
+        this.base_experience = 65.0;
+        this.base_gold = 4.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " is a baby goat. Its short horns are blue and have bubbles at the end of them. Its short tail also has a bubble at the tip, though this bubble is larger than the bubbles at the ends of its horns. It has slit-like pupils which seem to gleam. It has longer hair on its back and stomach which obscures a slippery scaly body. It has small, hypersensitive ears which allow it to hear very quiet sounds both on land and in the water.");
+        this.set_description(local_4);
+        local_4 = (("A " + this.name) + "'s scaly body is displeasing to the eye, but it never has to be seen due to its long hair. This is thought to be important for courtship. Using its partitioned large stomach, it is able to store a large amount of water it can then use to attack foes. It cannot breathe under water, but it can convert small amounts of water to oxygen, long enough to stay submerged for ten minutes comfortably, and for an additional ten minutes of very painful submarine activity.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.9);
+        this.set_weight(19.7);
+        this.add_ability(29, -1);
+        this.add_skill(6, 1);
+        this.add_skill(207, 1);
+        this.add_skill(222, 7);
+        this.add_skill(14, 12);
+        this.add_skill(22, 17);
+        @local_24 = this.add_transformation(163, 0, 18, -1, -1);
+    }
+
+}

@@ -1,0 +1,26 @@
+// includes/classes/antidote_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class antidote_item : status_cure, collect {
+
+    antidote_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        status_cure::reset();
+        local_2 = "Antidote";
+        this.set_name(local_2);
+        this.type = 3;
+        this.cost = 50;
+        this.add_status_type(0);
+        this.add_status_type(1);
+        this.item_classification = 1;
+        this.description = "A clear liquid which, when consumed, will cure the user's poison.";
+    }
+
+}

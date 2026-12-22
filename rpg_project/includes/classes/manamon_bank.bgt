@@ -1,0 +1,152 @@
+// includes/classes/manamon_bank.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manamon_bank {
+    secure_double gold;
+    double last_checked_balance;
+    calendar last_accessed_date;
+    bank_inventory item_vault;
+    int last_interest_gametime;
+    int last_interest_total_wins;
+
+    manamon_bank() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        gold = 0.0;
+        last_checked_balance = 0.0;
+        last_accessed_date.reset();
+        item_vault.reset();
+        last_interest_gametime = 0;
+        last_interest_total_wins = 0;
+    }
+
+    void create_account()
+    {
+        item_vault.create_pockets();
+        this.reset_interest_values();
+    }
+
+    void reset_interest_values()
+    {
+        last_interest_gametime = gametime;
+        last_interest_total_wins = int(total_wins);
+    }
+
+    void monitor()
+    {
+        this.handle_interest();
+    }
+
+    void handle_interest()
+    {
+        secure_double@ local_1;
+        double local_13;
+        @local_1 = @gold;
+        if (local_1.opCmp(100.0) < 0) {
+            return;
+        }
+        if (absolute(double((gametime - last_interest_gametime))) < 3600.0) {
+            return;
+        }
+        if (absolute(double((total_wins - int64(last_interest_total_wins)))) < 10.0) {
+            return;
+        }
+        local_13 = (gold * 0.025);
+        @local_1 = @gold;
+        if ((local_1 + local_13) > 50000000.0) {
+            local_13 = (50000000.0 - gold);
+            if (local_13 < 0.0) {
+                local_13 = 0.0;
+            }
+        }
+        total_gold_earned += local_13;
+        gold += local_13;
+        this.reset_interest_values();
+    }
+
+    void deposit(int arg0)
+    {
+        secure_double@ local_1;
+        string local_15;
+        @local_1 = @gold;
+        @local_1 = @gold;
+        if ((local_1.opCmp(100.0) < 0) && ((local_1 + double(arg0)) >= 100.0)) {
+            this.reset_interest_values();
+        }
+        take_gold(arg0, true);
+        play_gold_sound(arg0);
+        gold += double(arg0);
+        local_15 = (((player.name() + " depositted ") + int64(arg0)) + " gold.");
+        speak(local_15, true, true, false);
+        this.set_last_checked_balance();
+    }
+
+    void set_last_checked_balance()
+    {
+        last_checked_balance = gold;
+    }
+
+    void withdraw(int arg0)
+    {
+        string local_5;
+        local_5 = (player.name() + " withdrew %goldamount% gold.");
+        get_gold(arg0, local_5, false);
+        bank.gold -= double(arg0);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        secure_double@ local_2;
+        string local_3;
+        dictionary@ local_4;
+        calendar@ local_8;
+        @local_2 = @gold;
+        local_3 = (arg1 + "gold");
+        @local_4 = arg0;
+        serialize_secure(local_4, local_3, local_2);
+        arg0.set((arg1 + "last_checked_balance"), last_checked_balance);
+        arg0.set((arg1 + "last_interest_gametime"), int64(last_interest_gametime));
+        arg0.set((arg1 + "last_interest_total_wins"), int64(last_interest_total_wins));
+        local_3 = (arg1 + "last_accessed_date");
+        @local_4 = arg0;
+        @local_8 = last_accessed_date;
+        serialize_calendar(local_8, local_4, local_3);
+        local_3 = (arg1 + "item_vault");
+        @local_4 = arg0;
+        item_vault.serialize(local_4, local_3);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        secure_double@ local_2;
+        string local_3;
+        dictionary@ local_4;
+        double __nvgt_out_7_44;
+        int64 __nvgt_out_7_63;
+        int64 __nvgt_out_7_84;
+        calendar@ local_9;
+        @local_2 = @gold;
+        local_3 = (arg1 + "gold");
+        @local_4 = arg0;
+        deserialize_secure(local_4, local_3, local_2);
+        arg0.get((arg1 + "last_checked_balance"), __nvgt_out_7_44);
+        last_checked_balance = __nvgt_out_7_44;
+        arg0.get((arg1 + "last_interest_gametime"), __nvgt_out_7_63);
+        last_interest_gametime = int(__nvgt_out_7_63);
+        arg0.get((arg1 + "last_interest_total_wins"), __nvgt_out_7_84);
+        last_interest_total_wins = int(__nvgt_out_7_84);
+        local_3 = (arg1 + "last_accessed_date");
+        @local_4 = arg0;
+        @local_9 = last_accessed_date;
+        deserialize_calendar(local_9, local_4, local_3);
+        local_3 = (arg1 + "item_vault");
+        @local_4 = arg0;
+        item_vault.deserialize(local_4, local_3);
+    }
+
+}

@@ -1,0 +1,40 @@
+// includes/classes/resister_advance_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class resister_advance_equipment : equipment, collect {
+
+    resister_advance_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 124;
+        this.set_stat_boost(2, -10, -1.0);
+        this.set_stat_boost(4, -10, -1.0);
+        local_6 = "Resister Advance";
+        this.set_name(local_6);
+        this.cost = 10500;
+        this.description = "A spin off product from the manufacturers of the Resister; the Resister Advance offers its effects to Manamon who are just weak to a move, but it also only reduces the damage by one third.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        character@ local_5;
+        int[]@ local_3;
+        int[]@ local_4;
+        @local_5 = arg0;
+        @local_3 = this.owner.elements;
+        @local_4 = arg1.elements;
+        if (round(calculate_advantage_multiplier(local_4, local_3, local_5), 0) >= 2.0) {
+            return 0.6666670000000001;
+        }
+        return 1.0;
+    }
+
+}

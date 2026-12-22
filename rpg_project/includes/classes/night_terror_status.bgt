@@ -1,0 +1,70 @@
+// includes/classes/night_terror_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class night_terror_status : status {
+
+    night_terror_status() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 20;
+        local_3 = "Night Terror";
+        this.set_name(local_3);
+        this.persistent = false;
+        this.add_runs(7);
+        this.status_message = "experiencing a night terror";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_4;
+        string local_14;
+        sound@ local_18;
+        string local_17;
+        if (!this.owner.has_status(9)) {
+            this.uninfect();
+            return true;
+        }
+        local_4 = int(percentage(this.owner.stat[0].base, 20.0));
+        if (local_4 < 1) {
+            local_4 = 1;
+        }
+        local_14 = string("");
+        @local_18 = play_se("night_terror", true, 0.0, 0, local_14, false, 100.0);
+        this.owner.hurt(local_4, null, false, 1.0);
+        local_17 = (((this.owner.display_name + " suffered ") + int64(local_4)) + " damage from its night terror.");
+        battle_message(local_17, false, true);
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " dreams are being altered.");
+        battle_message(local_6, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        if (!status::can_infect(arg0)) {
+            return false;
+        }
+        if (!arg0.has_status(9)) {
+            return false;
+        }
+        return true;
+    }
+
+}

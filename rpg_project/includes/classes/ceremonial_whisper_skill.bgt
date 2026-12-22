@@ -1,0 +1,31 @@
+// includes/classes/ceremonial_whisper_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ceremonial_whisper_skill : skill {
+
+    ceremonial_whisper_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_boost@ local_10;
+        string local_3;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.target_self = true;
+        this.set_type(378);
+        this.add_element(10);
+        this.set_description("The user contacts the world beyond the one it inhabits. The power of ghost and undead moves is boosted for 5 turns.");
+        @local_10 = this.add_element_boost(100, 10, 1.25, true, 5, 5);
+        @local_10 = this.add_element_boost(100, 9, 1.25, true, 5, 5);
+        local_3 = string("");
+        local_11 = "Ceremonial Whisper";
+        this.set_name(local_11, local_3);
+    }
+
+}

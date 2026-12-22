@@ -1,0 +1,48 @@
+// includes/classes/bearran_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bearran_manamon : character {
+
+    bearran_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(146);
+        local_3 = string("");
+        this.set_name("Bearran", false, local_3);
+        this.set_initial_stats(75.0, 85.0, 65.0, 58.0, 90.0, 60.0, 0.0);
+        this.base_experience = 173.0;
+        this.base_gold = 25.0;
+        this.set_rareness(80);
+        this.set_height(2.68);
+        this.set_weight(161.0);
+        this.add_elements(14, -1);
+        local_4 = (this.name + " is covered in light brown fur. Its tail and ears are so small they cannot be seen. Its jaws contain many sharp teeth and it has two overly developed fangs that constantly hang out of its mouth. It has large paws on all four of its legs.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("Its hair gets lighter and shorter the older it gets. When young, the coat varies in length, growing longer in winter and shorter in summer, but the winter growth is almost unnoticeable during the last few years of its life.");
+        this.add_ability(50, -1);
+        this.add_alternate_ability(85, -1);
+        this.add_skill(0, 1);
+        this.add_skill(132, 1);
+        this.add_skill(92, 10);
+        this.add_skill(381, 13);
+        this.add_skill(68, 17);
+        this.add_skill(222, 20);
+        this.add_skill(43, 23);
+        this.add_skill(26, 28);
+        this.add_skill(111, 32);
+        this.add_skill(205, 35);
+        this.add_skill(221, 38);
+        this.add_skill(100, 41);
+        @local_24 = this.add_transformation(147, 2, -1, -1, -1);
+    }
+
+}

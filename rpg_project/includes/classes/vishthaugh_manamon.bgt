@@ -1,0 +1,47 @@
+// includes/classes/vishthaugh_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vishthaugh_manamon : character {
+
+    vishthaugh_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(183);
+        local_3 = string("");
+        this.set_name("Vishthaugh", false, local_3);
+        this.set_initial_stats(75.0, 82.0, 60.0, 82.0, 60.0, 82.0, 0.0);
+        this.base_experience = 151.0;
+        this.base_gold = 41.0;
+        this.set_rareness(50);
+        this.set_height(0.29000000000000004);
+        this.set_weight(0.13);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a small fairy-like spirit. It looks like a minuscule girl with a dress woven from grass. It creates itself many adornments from its unimaginable collection of treasures it has amassed all its life. It has a necklace, earrings and several bracelets, though the exact details naturally vary. It has an odd bow type weapon resting on its shoulder. The shape of the object may remind one of a diamond.");
+        this.set_description(local_4);
+        local_4 = (((("Though it loves wealth, and will do almost anything for it, it will not steal or harm to obtain it. It is a creature of pure heart and respects the desires and hard work of its fellow lifeforms. It is rare for a " + this.name) + " to ever give any of its riches as a gift, but it has been known to happen when two ") + this.name) + " become so close that one would die for the other.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(41, -1);
+        this.add_skill(22, 1);
+        this.add_skill(54, 1);
+        this.add_skill(9, 7);
+        this.add_skill(55, 16);
+        this.add_skill(155, 16);
+        this.add_skill(56, 18);
+        this.add_skill(237, 23);
+        this.add_skill(209, 27);
+        this.add_skill(248, 30);
+        this.add_skill(141, 34);
+        this.add_skill(211, 34);
+        this.add_skill(165, 39);
+        this.add_skill(230, 47);
+    }
+
+}

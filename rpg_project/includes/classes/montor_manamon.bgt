@@ -1,0 +1,49 @@
+// includes/classes/montor_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class montor_manamon : character {
+
+    montor_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(23);
+        local_3 = string("");
+        this.set_name("Montor", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 70.0, 58.0, 68.0, 50.0, 0.0);
+        this.base_experience = 105.0;
+        this.base_gold = 14.0;
+        this.set_rareness(65);
+        this.set_height(1.08);
+        this.set_weight(99.43);
+        this.add_elements(5, -1);
+        this.add_elements(4, -1);
+        this.set_male_rate(-1);
+        local_4 = (this.name + " is a humanoid robot. A small metal disk spins non-stop on its head. An intricate logo covers its back. It is black in coloration. Its eyes are blue and the disk on its head is a grayish-silver color.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " are known as the memory Manamon because ") + this.name) + " have the best memory of any manamon. In addition to being a capable and fierce battler, ") + this.name) + " have many other functions for household users. A group of these creatures escaped from the factory where they had been created and managed to reproduce other ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(4, -1);
+        this.add_skill(75, 1);
+        this.add_skill(15, 1);
+        this.add_skill(16, 7);
+        this.add_skill(76, 11);
+        this.add_skill(281, 15);
+        this.add_skill(19, 18);
+        this.add_skill(227, 21);
+        this.add_skill(5, 25);
+        this.add_skill(77, 32);
+        this.add_skill(17, 39);
+        this.add_skill(78, 45);
+        @local_24 = this.add_transformation(24, 1, 12, -1, -1);
+    }
+
+}

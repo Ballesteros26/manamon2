@@ -1,0 +1,23 @@
+// includes/classes/antitoxin_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class antitoxin_object : ability {
+
+    antitoxin_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 3;
+        this.set_name("Antitoxin");
+        this.description = "The antibodies in the Manamon's body make it immune to poison.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(0);
+        this.add_status_immunity(1);
+    }
+
+}

@@ -1,0 +1,53 @@
+// includes/classes/turoison_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class turoison_manamon : character {
+
+    turoison_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_20;
+        character::reset();
+        this.set_type(130);
+        local_3 = string("");
+        this.set_name("Turoison", false, local_3);
+        this.set_initial_stats(66.0, 63.0, 120.0, 60.0, 115.0, 44.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 17.0;
+        this.set_rareness(70);
+        this.set_height(1.8900000000000001);
+        this.set_weight(100.0);
+        this.add_elements(2, -1);
+        this.add_elements(16, -1);
+        local_20 = (this.name + " is a large turtle. Its shell is molded to its body and the shell has a slimy reptilian texture. Its shell is extremely large and crowded with growing bacteria, fungus, and coral.");
+        this.set_description(local_20);
+        local_20 = (get_possessive(this.name) + " shell is extremely poisonous due to the fungus and bacteria living on it. The shell alone weighs over 80 percent of ");
+        local_20 = ((local_20 + get_possessive(this.name)) + " total weight.");
+        this.set_manapedia_entry(local_20);
+        this.add_ability(13, -1);
+        this.add_alternate_ability(87, -1);
+        this.add_skill(96, 1);
+        this.add_skill(103, 1);
+        this.add_skill(22, 8);
+        this.add_skill(12, 13);
+        this.add_skill(289, 16);
+        this.add_skill(152, 18);
+        this.add_skill(104, 23);
+        this.add_skill(239, 27);
+        this.add_skill(336, 28);
+        this.add_skill(70, 31);
+        this.add_skill(318, 34);
+        this.add_skill(167, 37);
+        this.add_skill(42, 41);
+        this.add_skill(46, 47);
+        this.add_skill(223, 50);
+        this.add_skill(278, 55);
+    }
+
+}

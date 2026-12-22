@@ -1,0 +1,25 @@
+// includes/classes/genius_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class genius_class : tamer_class {
+
+    genius_class() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        tamer_class::reset();
+        this.id = 7;
+        local_3 = string("");
+        local_4 = "Genius";
+        this.set_name(local_4, local_3);
+        this.intellect = 90;
+        this.bgm = "encounter_genius";
+    }
+
+}

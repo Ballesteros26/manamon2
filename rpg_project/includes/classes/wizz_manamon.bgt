@@ -1,0 +1,48 @@
+// includes/classes/wizz_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wizz_manamon : character {
+
+    wizz_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(67);
+        local_3 = string("");
+        this.set_name("Wizz", false, local_3);
+        this.set_initial_stats(45.0, 50.0, 59.0, 60.0, 61.0, 62.0, 0.0);
+        this.base_experience = 78.0;
+        this.base_gold = 8.0;
+        this.set_rareness(180);
+        this.set_height(0.8500000000000001);
+        this.set_weight(37.0);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " has a similar body type to a weasel. It is a creature of magical powers which can cast magical spells using its tail as a focusing point. The tail is devoid of fur and always glows.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " relies on its tail to generate magic and occasionally as a flashlight. ") + this.name) + " is much loved by children, and often is a prominent figure in children's stories. In many legends, ") + this.name) + " is able to conjure a variety of forest fairies for assistance - some as small as rabbits, others as large as trolls. This myth is likely brought about by the illusions of such beings ") + this.name) + " will create to scare off larger Manamon.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(13, -1);
+        this.add_alternate_ability(1, -1);
+        this.add_skill(140, 1);
+        this.add_skill(132, 1);
+        this.add_skill(5, 5);
+        this.add_skill(75, 10);
+        this.add_skill(318, 14);
+        this.add_skill(139, 17);
+        this.add_skill(386, 21);
+        this.add_skill(137, 24);
+        this.add_skill(205, 28);
+        this.add_skill(138, 30);
+        this.add_skill(227, 33);
+        @local_24 = this.add_transformation(68, 0, 37, -1, -1);
+    }
+
+}

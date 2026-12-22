@@ -1,0 +1,25 @@
+// includes/classes/magic_points_stat.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magic_points_stat : internal_stat {
+
+    magic_points_stat() {
+        super();
+    }
+
+    void reset()
+    {
+        internal_stat::reset();
+        this.stat_type = 2;
+    }
+
+    double stat_formula(int arg0)
+    {
+        secure_double@ local_7;
+        @local_7 = @this.variation;
+        return ceiling(((((((local_7 + (2.0 * this.initial)) + (this.trained / 4.0)) * double(arg0)) / 100.0) + 25.0) + double(arg0)));
+    }
+
+}

@@ -1,0 +1,51 @@
+// includes/classes/tenshaino_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tenshaino_manamon : character {
+
+    tenshaino_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        string local_22;
+        character::reset();
+        this.set_type(90);
+        local_3 = string("");
+        this.set_name("Tenshaino", false, local_3);
+        this.set_initial_stats(75.0, 88.0, 105.0, 50.0, 77.0, 64.0, 0.0);
+        this.base_experience = 171.0;
+        this.base_gold = 33.0;
+        this.set_rareness(20);
+        this.set_height(3.64);
+        this.set_weight(110.0);
+        this.add_elements(18, -1);
+        this.add_elements(13, -1);
+        local_4 = (((this.name + " wears a white shining robe and carries a holy staff. Its face is that of a bearded man and both its long flowing hair and rugged beard are pure white. ") + this.name) + " rides a white stallion that has golden eyes and hooves.");
+        this.set_description(local_4);
+        local_22 = (((((((this.name + " is a holy warrior that relies on its holy powers instead of weapons and armor. Both ") + this.name) + " and its horse are bare, aside from ") + get_possessive(this.name)) + " white robe. In legend, ") + get_possessive(this.name)) + " staff was a gift from one of the Gods, though various religions disagree on which god.");
+        this.set_manapedia_entry(local_22);
+        this.add_ability(45, -1);
+        this.add_skill(114, 1);
+        this.add_skill(7, 1);
+        this.add_skill(64, 8);
+        this.add_skill(133, 13);
+        this.add_skill(163, 18);
+        this.add_skill(309, 20);
+        this.add_skill(122, 24);
+        this.add_skill(73, 28);
+        this.add_skill(269, 33);
+        this.add_skill(57, 37);
+        this.add_skill(80, 41);
+        this.add_skill(357, 44);
+        this.add_skill(71, 47);
+        this.add_skill(130, 53);
+        this.add_skill(66, 62);
+    }
+
+}

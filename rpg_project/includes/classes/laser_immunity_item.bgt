@@ -1,0 +1,42 @@
+// includes/classes/laser_immunity_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class laser_immunity_item : action_item, collect {
+
+    laser_immunity_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.type = 103;
+        this.action_file = "laser_immunity";
+        this.duration = 30000;
+        this.sound_file = "laser_immunity";
+    }
+
+    void start_effect()
+    {
+        player.add_object_immunity(41);
+    }
+
+    void end_effect(bool arg0 = false)
+    {
+        string local_7;
+        string local_11;
+        sound@ local_12;
+        local_7 = "sounds/interacts/";
+        local_11 = (this.action_file + "_end");
+        @local_12 = play_se(local_11, true, 0.0, 0, local_7, false, 100.0);
+        player.remove_object_immunity(41);
+    }
+
+    bool start_effect_upon_deserialize()
+    {
+        return true;
+    }
+
+}

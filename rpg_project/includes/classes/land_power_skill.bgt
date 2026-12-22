@@ -1,0 +1,36 @@
+// includes/classes/land_power_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class land_power_skill : skill {
+
+    land_power_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(10);
+        this.set_type(272);
+        this.add_element(15);
+        this.set_special(true, true);
+        this.add_stat_change(1, 1, 0, true);
+        this.add_stat_change(2, 1, 0, true);
+        this.add_stat_change(3, 1, 0, true);
+        this.add_stat_change(4, 1, 0, true);
+        this.add_stat_change(5, 1, 0, true);
+        this.set_total_stat_change_probability(10.0);
+        this.set_description("The user draws an odd line in the ground which causes white dust to cover the foe. It may increase all of the users stats.");
+        this.accuracy = 100;
+        local_8 = string("");
+        local_9 = "Land Power";
+        this.set_name(local_9, local_8);
+    }
+
+}

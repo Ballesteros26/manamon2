@@ -1,0 +1,27 @@
+// includes/classes/power_dagger_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class power_dagger_equipment : equipment, collect {
+
+    power_dagger_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 3;
+        this.set_stat_boost(1, 12, -1.0);
+        this.set_stat_boost(2, -5, -1.0);
+        this.set_stat_boost(4, -5, -1.0);
+        local_6 = "Power Dagger";
+        this.set_name(local_6);
+        this.cost = 4500;
+        this.description = "The power dagger is black with a red tip. The handle molds to the holder's grasp so any species can easily wield the powerful weapon.";
+    }
+
+}

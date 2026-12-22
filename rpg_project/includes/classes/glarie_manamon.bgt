@@ -1,0 +1,43 @@
+// includes/classes/glarie_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class glarie_manamon : character {
+
+    glarie_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(218);
+        local_3 = string("");
+        this.set_name("Glarie", false, local_3);
+        this.set_initial_stats(80.0, 30.0, 55.0, 40.0, 55.0, 63.0, 0.0);
+        this.base_experience = 62.0;
+        this.base_gold = 3.0;
+        this.set_rareness(190);
+        this.set_height(0.24000000000000002);
+        this.set_weight(0.0);
+        this.add_elements(8, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " appears very similar to a green butterfly with wings that seemingly glitter. These green wings are marked with a splotchy but symmetrical pattern of small black markings. No corporeal form aside from its wings are visible to the naked eye.");
+        this.set_description(local_4);
+        local_4 = (("When looking at " + this.name) + ", the Manamon appears to phase in and out existence. It's said that when a person perishes while lost in the woods, their spirit becomes a Glarie. Following the twinkling trail of a Glarie can help lost travelers find their way out of the forest.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(72, -1);
+        this.add_skill(242, 1);
+        this.add_skill(276, 1);
+        this.add_skill(284, 5);
+        this.add_skill(294, 11);
+        this.add_skill(293, 17);
+        this.add_skill(296, 21);
+        @local_24 = this.add_transformation(219, 0, 25, -1, -1);
+    }
+
+}

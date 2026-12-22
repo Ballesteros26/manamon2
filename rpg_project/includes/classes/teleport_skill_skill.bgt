@@ -1,0 +1,29 @@
+// includes/classes/teleport_skill_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class teleport_skill_skill : skill {
+
+    teleport_skill_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 11;
+        this.target_self = true;
+        this.set_max_up(25);
+        this.set_type(139);
+        this.add_element(5);
+        this.set_description("In a feral battle, the user teleports away, effectively fleeing the battle. It has no effect in tamer battles.");
+        local_3 = string("");
+        local_4 = "Teleport";
+        this.set_name(local_4, local_3);
+        this.add_special_text("%targetname% teleported away.");
+    }
+
+}

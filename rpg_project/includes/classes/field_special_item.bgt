@@ -1,0 +1,48 @@
+// includes/classes/field_special_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_special_item : field_item {
+    string obtain_sound;
+
+    field_special_item() {
+        obtain_sound = string();
+        super();
+    }
+
+    void reset()
+    {
+        field_item::reset();
+        this.type = 49;
+        obtain_sound = "";
+    }
+
+    void init()
+    {
+        interact::init();
+    }
+
+    void give_hidden_item(collect@ arg0, bool arg1)
+    {
+        collect@ local_3;
+        inventory@ local_2;
+        string local_8;
+        sound@ local_13;
+        string local_12;
+        @local_3 = arg0;
+        @local_2 = player.get_bag();
+        local_2.store_item(local_3);
+        local_8 = "sounds/interacts/";
+        @local_13 = play_se(obtain_sound, false, 0.0, 0, local_8, false, 100.0);
+        rest(250);
+        @local_3 = arg0;
+        local_12 = ("You found " + get_collect_name(local_3, false));
+        storyline_scroll(local_12, true, true, false);
+    }
+
+    void play_open_chest()
+    {
+    }
+
+}

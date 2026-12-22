@@ -1,0 +1,51 @@
+// includes/classes/tabalus_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tabalus_manamon : character {
+
+    tabalus_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(157);
+        local_3 = string("");
+        this.set_name("Tabalus", false, local_3);
+        this.set_initial_stats(130.0, 100.0, 100.0, 100.0, 100.0, 100.0, 0.0);
+        this.base_experience = 200.0;
+        this.base_gold = 70.0;
+        this.set_rareness(10);
+        this.set_height(4.0);
+        this.set_weight(900.0);
+        this.add_elements(5, -1);
+        this.add_elements(6, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is a dragon with turquoise colored scales. An aura of pure energy circles its entire body. It has sharp claws and teeth. Its eyes convey a feeling of deep loss and regret. Its wings are strong and have odd symbols running across them.");
+        this.set_description(local_4);
+        local_4 = (((((((((("In Tangerian legend, " + this.name) + " is the creator of the universe and everything in it. ") + this.name) + " is said to have created two creatures to insure evil was not rewarded. These creatures were known as Verbunden. Where as one of the Verbunden did as ") + this.name) + " ordered, the other wanted evil to take route in the world, so he nurtured evil creatures and rewarded misdeed. The two creatures ") + this.name) + " created slowly transformed into Zeognioss, the good one, and Irroadium, the evil doer. It is unknown how much of this legend is true, but scientists are certain ") + this.name) + " did not create the universe.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(30, -1);
+        this.add_skill(192, 1);
+        this.add_skill(58, 1);
+        this.add_skill(75, 1);
+        this.add_skill(13, 1);
+        this.add_skill(141, 10);
+        this.add_skill(142, 15);
+        this.add_skill(194, 20);
+        this.add_skill(153, 30);
+        this.add_skill(197, 40);
+        this.add_skill(143, 50);
+        this.add_skill(215, 60);
+        this.add_skill(31, 80);
+        this.add_skill(64, 90);
+        this.add_skill(367, 95);
+        this.add_skill(216, 100);
+    }
+
+}

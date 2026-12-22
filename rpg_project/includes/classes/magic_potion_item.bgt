@@ -1,0 +1,25 @@
+// includes/classes/magic_potion_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magic_potion_item : stat_item, collect {
+
+    magic_potion_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        stat_item::reset();
+        this.type = 60;
+        this.add_stat_change(3, 1, 100);
+        this.add_stat_change(4, 1, 100);
+        local_5 = "Magic Potion";
+        this.set_name(local_5);
+        this.description = "A nutrient packed drink which raises the user's magic attack and magic defense by one stage.";
+        this.cost = 900;
+    }
+
+}

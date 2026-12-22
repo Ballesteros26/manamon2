@@ -1,0 +1,530 @@
+// includes/classes/inventory.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class inventory {
+    pocket@[] pockets;
+    int pocket_cursor;
+
+    inventory() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        int local_1;
+        int local_3;
+        pocket@ local_4;
+        pocket@ local_5;
+        local_1 = pockets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = pockets[local_3];
+            @local_5 = null;
+            if (local_4 !is local_5) {
+                pockets[local_3].reset();
+            }
+        }
+        pockets.resize(0);
+        pocket_cursor = 0;
+    }
+
+    void create_pockets()
+    {
+        this.create_pockets(4);
+    }
+
+    void create_pockets(int arg0)
+    {
+        int local_1;
+        pocket@ local_3;
+        pocket@ local_4;
+        pockets.resize(arg0);
+        for (local_1 = 0; local_1 < arg0; local_1++) {
+            @local_3 = pocket();
+            @local_4 = local_3;
+            @pockets[local_1] = local_4;
+        }
+    }
+
+    pocket@[]@ get_pockets()
+    {
+        return pockets;
+    }
+
+    int get_pocket_cursor()
+    {
+        return pocket_cursor;
+    }
+
+    void set_pocket_cursor(int arg0)
+    {
+        pocket_cursor = arg0;
+    }
+
+    collect@ open_menu(bool arg0 = true, bool arg1 = true, bool arg2 = false)
+    {
+        collect@ local_3;
+        string local_7;
+        collect@ local_2;
+        collect@ local_8;
+        item@ local_13;
+        item@ local_14;
+        if (all_menus_cancel) {
+            return null;
+        }
+        this.speak_pocket_and_item();
+        pause_new_interacts = true;
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (key_pressed(KEY_ESCAPE) || key_pressed(KEY_X)) {
+                play_cancel_noise();
+                @local_3 = local_2;
+                break;
+            }
+            if (key_pressed(KEY_F5) || all_menus_cancel) {
+                if (!all_menus_cancel) {
+                    play_cancel_noise();
+                }
+                all_menus_cancel = true;
+                @local_3 = local_2;
+                break;
+            }
+            if (arg0) {
+                if (key_pressed(KEY_RIGHT)) {
+                    this.move_pocket_right();
+                } else {
+                    if (key_pressed(KEY_LEFT)) {
+                        this.move_pocket_left();
+                    }
+                }
+            }
+            if (key_pressed(KEY_UP)) {
+                this.move_item_up();
+            } else {
+                if (key_pressed(KEY_DOWN)) {
+                    this.move_item_down();
+                } else {
+                    if (home_key_pressed()) {
+                        this.jump_to_first_item();
+                    } else {
+                        if (end_key_pressed()) {
+                            this.jump_to_last_item();
+                        }
+                    }
+                }
+            }
+            local_7 = this.get_inventory_item_text();
+            allow_copy_text(local_7);
+            @local_2 = pockets[pocket_cursor].get_focused_item();
+            @local_8 = local_2;
+            @local_2 = local_8;
+            view_item_keystrokes(local_2);
+            waiting(true, true, 5, true);
+            if (interact_keys()) {
+                @local_2 = null;
+                if ((local_8 is local_2) || !arg1) {
+                    play_cancel_noise();
+                    @local_3 = local_2;
+                    break;
+                }
+                play_menu_confirm_noise();
+                if (arg2) {
+                    @local_3 = local_8;
+                    break;
+                }
+                if (battle_in_progress() && !local_8.is_battle_item()) {
+                    speak("This item cannot be used here.", true, true, false);
+                    continue;
+                }
+                @local_2 = local_8;
+                @local_13 = last_item;
+                @local_14 = null;
+                if (collect_actions_menu(local_2) || ((local_13 !is local_14) && last_item.exit_bag)) {
+                    @local_3 = local_8;
+                    break;
+                }
+                this.speak_pocket_and_item();
+            }
+        }
+        pause_new_interacts = false;
+        return local_3;
+    }
+
+    void speak_item(bool arg0 = true)
+    {
+        string local_5;
+        local_5 = this.get_inventory_item_text();
+        speak(local_5, false, arg0, true);
+    }
+
+    string get_inventory_item_text()
+    {
+        string local_1;
+        int local_2;
+        string local_8;
+        local_2 = pockets[pocket_cursor].item_cursor;
+        if (pockets[pocket_cursor].is_focused_valid()) {
+            local_1 = pockets[pocket_cursor].items[local_2].get_name();
+            local_8 = pockets[pocket_cursor].items[local_2].get_additional_display_information();
+            if (local_8 != "") {
+                local_1 += (", " + local_8);
+            }
+        } else {
+            local_1 = "Cancel";
+        }
+        return local_1;
+    }
+
+    void move_item_up()
+    {
+        int local_1;
+        local_1 = pockets[pocket_cursor].item_cursor;
+        pockets[pocket_cursor].item_up();
+        if (local_1 != pockets[pocket_cursor].item_cursor) {
+            play_menu_move_noise();
+            this.speak_item(true);
+        }
+    }
+
+    void move_item_down()
+    {
+        int local_1;
+        local_1 = pockets[pocket_cursor].item_cursor;
+        pockets[pocket_cursor].item_down();
+        if (local_1 != pockets[pocket_cursor].item_cursor) {
+            play_menu_move_noise();
+            this.speak_item(true);
+        }
+    }
+
+    void jump_to_first_item()
+    {
+        int local_1;
+        string local_7;
+        string local_11;
+        sound@ local_12;
+        local_1 = pockets[pocket_cursor].item_cursor;
+        pockets[pocket_cursor].jump_to_first();
+        if (local_1 != pockets[pocket_cursor].item_cursor) {
+            local_7 = string("");
+            local_11 = "home";
+            @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+            this.speak_item(true);
+        }
+    }
+
+    void jump_to_last_item()
+    {
+        int local_1;
+        string local_7;
+        string local_11;
+        sound@ local_12;
+        local_1 = pockets[pocket_cursor].item_cursor;
+        pockets[pocket_cursor].jump_to_last();
+        if (local_1 != pockets[pocket_cursor].item_cursor) {
+            local_7 = string("");
+            local_11 = "end";
+            @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+            this.speak_item(true);
+        }
+    }
+
+    void move_pocket_left()
+    {
+        int local_2;
+        play_pocket_switch_noise();
+        this.set_pocket_cursor((pocket_cursor - 1));
+        local_2 = pocket_cursor;
+        if (local_2 < 0) {
+            pocket_cursor = (pockets.get_length() - 1);
+        }
+        this.speak_pocket_and_item();
+    }
+
+    void move_pocket_right()
+    {
+        play_pocket_switch_noise();
+        this.set_pocket_cursor((pocket_cursor + 1));
+        if (pocket_cursor >= pockets.get_length()) {
+            pocket_cursor = 0;
+        }
+        this.speak_pocket_and_item();
+    }
+
+    void speak_pocket()
+    {
+        string local_6;
+        local_6 = this.get_pocket_name(pocket_cursor);
+        speak(local_6, false, true, true);
+    }
+
+    void speak_pocket_and_item()
+    {
+        this.speak_pocket();
+        this.speak_item(false);
+    }
+
+    string get_pocket_name(int arg0)
+    {
+        if (arg0 <= 3) {
+            if (arg0 >= 0) {
+                switch (arg0) {
+                    case 0:
+                        return "items";
+                    case 1:
+                        return "status";
+                    case 2:
+                        return "equipment";
+                    case 3:
+                        return "other items";
+                }
+            }
+        }
+        return "";
+    }
+
+    void swap_items(collect@ arg0)
+    {
+        int local_1;
+        collect@ local_3;
+        collect@ local_6;
+        collect@ local_7;
+        pocket@ local_9;
+        int local_8;
+        string local_16;
+        string local_18;
+        sound@ local_19;
+        local_1 = pocket_cursor;
+        pocket_cursor = arg0.get_item_classification();
+        @local_3 = this.open_menu(false, true, true);
+        @local_6 = null;
+        if (local_3 is local_6) {
+            return;
+        }
+        @local_7 = arg0;
+        if (local_3 is local_7) {
+            return;
+        }
+        @local_9 = pockets[arg0.get_item_classification()];
+        local_8 = this.get_index_of_item_in_pocket(local_9, arg0.get_item_type(), arg0.is_equipment());
+        @local_9 = pockets[arg0.get_item_classification()];
+        @pockets[pocket_cursor].items[local_8] = local_3;
+        @pockets[pocket_cursor].items[this.get_index_of_item_in_pocket(local_9, local_3.get_item_type(), local_3.is_equipment())] = arg0;
+        pocket_cursor = local_1;
+        voice.stop();
+        local_16 = string("");
+        local_18 = "swap";
+        @local_19 = play_se(local_18, true, 0.0, 0, local_16, false, 100.0);
+    }
+
+    pocket@ get_pocket(int arg0)
+    {
+        return pockets[arg0];
+    }
+
+    void cleanup_pocket(int arg0)
+    {
+        pockets[arg0].cleanup();
+    }
+
+    void clean_current_pocket()
+    {
+        this.cleanup_pocket(pocket_cursor);
+    }
+
+    bool has_item(int arg0)
+    {
+        collect@ local_1;
+        collect@ local_3;
+        @local_1 = this.find_item(arg0, false);
+        @local_3 = null;
+        if (local_1 !is local_3) {
+            return true;
+        }
+        return false;
+    }
+
+    void store_item(collect@ arg0)
+    {
+        int local_2;
+        int local_3;
+        pocket@ local_4;
+        int local_6;
+        int local_8;
+        int local_9;
+        collect@ local_11;
+        if (arg0.obtain()) {
+            return;
+        }
+        local_2 = arg0.get_quantity();
+        local_3 = 0;
+        @local_4 = this.get_pocket(arg0.get_item_classification());
+        local_6 = arg0.get_item_type();
+        if (!arg0.store_separately()) {
+            local_8 = local_4.items.get_length();
+            for (local_9 = 0; local_9 < local_8; local_9++) {
+                if (local_4.items[local_9].get_item_type() == local_6) {
+                    local_3 = 1;
+                    local_4.items[local_9].add_quantity(local_2);
+                }
+            }
+        }
+        if (local_3 == 0) {
+            @local_11 = arg0;
+            local_4.items.insert_last(local_11);
+        }
+    }
+
+    bool remove_item(collect@ arg0, int arg1 = 1)
+    {
+        pocket@ local_1;
+        int local_3;
+        collect@ local_5;
+        collect@ local_6;
+        equipment@ local_7;
+        character@ local_9;
+        character@ local_10;
+        equipment@ local_8;
+        @local_1 = pockets[arg0.get_item_classification()];
+        for (local_3 = 0; local_3 < local_1.items.get_length(); local_3++) {
+            @local_5 = local_1.items[local_3];
+            @local_6 = arg0;
+            if (local_5 is local_6) {
+                if (arg0.is_equipment()) {
+                    @local_7 = cast<equipment@>(local_1.items[local_3]);
+                    @local_9 = local_7.owner;
+                    @local_10 = null;
+                    if (local_9 !is local_10) {
+                        @local_8 = local_7;
+                        local_7.owner.unequip_accessory(local_8);
+                    }
+                    local_1.items.remove_at(local_3);
+                    return true;
+                }
+                local_1.items[local_3].subtract_quantity(arg1);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int find_equipment_index(equipment@ arg0)
+    {
+        pocket@ local_1;
+        int local_3;
+        int local_4;
+        collect@ local_6;
+        collect@ local_7;
+        @local_1 = pockets[2];
+        local_3 = local_1.items.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            @local_6 = local_1.items[local_4];
+            @local_7 = arg0;
+            if (local_6 is local_7) {
+                return local_4;
+            }
+        }
+        return -1;
+    }
+
+    collect@ find_item(int arg0, bool arg1 = false)
+    {
+        int local_1;
+        int local_3;
+        pocket@ local_5;
+        collect@ local_4;
+        collect@ local_6;
+        local_1 = pockets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_5 = pockets[local_3];
+            @local_4 = this.find_item_in_pocket(local_5, arg0, arg1);
+            @local_6 = null;
+            if (local_4 !is local_6) {
+                return local_4;
+            }
+        }
+        return null;
+    }
+
+    int get_index_of_item_in_pocket(pocket@ arg0, int arg1, bool arg2 = false)
+    {
+        collect@[]@ local_2;
+        collect@[]@ local_1;
+        int local_3;
+        int local_5;
+        @local_2 = arg0.items;
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        local_5 = 0;
+        for (; local_5 < local_3; local_5++) {
+            if ((!arg2 ? 1 : 0) != (!local_1[local_5].is_equipment() ? 1 : 0)) {
+                continue;
+            }
+            if (arg1 != local_1[local_5].get_item_type()) {
+                continue;
+            }
+            return local_5;
+        }
+        return -1;
+    }
+
+    collect@ find_item_in_pocket(pocket@ arg0, int arg1, bool arg2 = false)
+    {
+        collect@[]@ local_2;
+        collect@[]@ local_1;
+        int local_3;
+        int local_5;
+        collect@ local_6;
+        @local_2 = arg0.items;
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        local_5 = 0;
+        for (; local_5 < local_3; local_5++) {
+            if ((!arg2 ? 1 : 0) != (!local_1[local_5].is_equipment() ? 1 : 0)) {
+                continue;
+            }
+            if (arg1 != local_1[local_5].get_item_type()) {
+                continue;
+            }
+            @local_6 = local_1[local_5];
+            return local_6;
+        }
+        return local_6;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int local_5;
+        string local_8;
+        dictionary@ local_9;
+        local_1 = pockets.get_length();
+        arg0.set(arg1, int64(local_1));
+        for (local_5 = 0; local_5 < local_1; local_5++) {
+            local_8 = (((arg1 + "_") + int64(local_5)) + ".");
+            @local_9 = arg0;
+            pockets[local_5].serialize(local_9, local_8);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_2;
+        int local_3;
+        string local_8;
+        dictionary@ local_9;
+        if (pockets.is_empty()) {
+            this.create_pockets();
+        }
+        local_2 = pockets.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            local_8 = (((arg1 + "_") + int64(local_3)) + ".");
+            @local_9 = arg0;
+            pockets[local_3].deserialize(local_9, local_8);
+        }
+    }
+
+}

@@ -1,0 +1,67 @@
+// includes/classes/misusage_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class misusage_object : ability {
+
+    misusage_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 30;
+        this.add_runs(12);
+        local_3 = "Misusage";
+        this.set_name(local_3);
+        this.description = "Causes the foe to use more usage points when targeting the Manamon with the ability. Takes effect even if the move misses the manamon. It also effects Manamon with Aptitude.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        object_info@ local_1;
+        object_info@ local_2;
+        turn@ local_4;
+        turn@ local_5;
+        skill@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        character@[]@ local_9;
+        character@ local_10;
+        character@ local_12;
+        @local_1 = this.info;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = this.info.move;
+        @local_5 = null;
+        if (local_4 is local_5) {
+            return;
+        }
+        @local_6 = this.info.move.the_skill;
+        @local_7 = null;
+        if (local_6 is local_7) {
+            return;
+        }
+        @local_8 = this.info.move.the_skill;
+        @local_6 = null;
+        if (local_8 is local_6) {
+            return;
+        }
+        @local_9 = this.info.move.targets;
+        @local_10 = this.owner;
+        if (!is_part_of_party(local_10, local_9)) {
+            return;
+        }
+        @local_12 = this.info.move.user.opImplCast();
+        local_8.usage_points -= 1;
+        if (local_8.usage_points < 0) {
+            local_8.usage_points = 0;
+        }
+    }
+
+}

@@ -1,0 +1,47 @@
+// includes/classes/galvana_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class galvana_manamon : character {
+
+    galvana_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(152);
+        local_3 = string("");
+        this.set_name("Galvana", false, local_3);
+        this.set_initial_stats(100.0, 90.0, 80.0, 95.0, 90.0, 120.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 50.0;
+        this.set_rareness(10);
+        this.set_height(2.0);
+        this.set_weight(130.0);
+        this.add_elements(4, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is a large four legged beast with yellow fur. Its legs are long and covered in orange fur. Sparks fly from each of its four feet when it runs. It has one long sharp claw on each of its feet. It has a mane like that of a horse.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is one of a trio of sacred Manamon of Tangeria. It can run at up to 800 miles per hour. Touching it can be dangerous, as if it is angered, a powerful current of electricity will run across its body.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(12, -1);
+        this.add_skill(150, 1);
+        this.add_skill(3, 1);
+        this.add_skill(192, 1);
+        this.add_skill(22, 1);
+        this.add_skill(92, 10);
+        this.add_skill(5, 20);
+        this.add_skill(144, 30);
+        this.add_skill(82, 40);
+        this.add_skill(349, 45);
+        this.add_skill(64, 50);
+        this.add_skill(83, 60);
+        this.add_skill(145, 70);
+    }
+
+}

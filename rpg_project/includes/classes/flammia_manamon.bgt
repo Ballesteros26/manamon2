@@ -1,0 +1,41 @@
+// includes/classes/flammia_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flammia_manamon : character {
+
+    flammia_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(1);
+        local_3 = string("");
+        this.set_name("Flammia", false, local_3);
+        this.set_initial_stats(40.0, 45.0, 50.0, 50.0, 45.0, 50.0, 0.0);
+        this.base_experience = 64.0;
+        this.base_gold = 5.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + " has a scaly, reptilian body. It stands on four legs. Midway along its back, there is a hole which is constantly releasing small amounts of smoke into the air. It has no visible ears, nose, or tale, and it's mouth appears as only a thin line. If it opens its mouth, a minimal number of teeth can be seen around a bright orange tongue.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " put most of their weight on their back legs so they are prepared to lunge at any foes that may show up around them. The small hole on the manamon's back allows the ") + this.name) + " to expel some of the heat which builds up inside of it by way of smoke or steam.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.25);
+        this.set_weight(4.54);
+        this.add_ability(26, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(13, 7);
+        this.add_skill(24, 12);
+        this.add_skill(327, 15);
+        @local_24 = this.add_transformation(2, 0, 17, -1, -1);
+    }
+
+}

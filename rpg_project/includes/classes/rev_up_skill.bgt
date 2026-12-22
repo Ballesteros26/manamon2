@@ -1,0 +1,30 @@
+// includes/classes/rev_up_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rev_up_skill : skill {
+
+    rev_up_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        stat_changer@ local_7;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.target_self = true;
+        this.set_type(191);
+        this.add_element(1);
+        @local_7 = this.add_progressive_stat_change(100, 5, 1, true, 5, 5);
+        this.set_description("The user starts a gradual speed boost that lasts five turns. At the end of each round, the user will gain a stage of speed.");
+        local_9 = string("");
+        local_10 = "Rev up";
+        this.set_name(local_10, local_9);
+    }
+
+}

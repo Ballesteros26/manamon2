@@ -1,0 +1,49 @@
+// includes/classes/leonatar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class leonatar_manamon : character {
+
+    leonatar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(56);
+        local_3 = string("");
+        this.set_name("Leonatar", false, local_3);
+        this.set_initial_stats(57.0, 95.0, 68.0, 48.0, 77.0, 90.0, 0.0);
+        this.base_experience = 146.0;
+        this.base_gold = 23.0;
+        this.set_rareness(80);
+        this.set_height(1.7400000000000002);
+        this.set_weight(209.7);
+        this.add_elements(14, -1);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " is an extremely large feline with bright yellow eyes. Its fur and mane are both golden brown. While its fur is short, its mane is extremely long and drags on the ground below its feet.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("Its roar causes earthquakes in the near surrounding area. It can start avalanches, rock falls, and mudslides all by letting out an alpha roar.");
+        this.add_ability(56, -1);
+        this.add_alternate_ability(94, -1);
+        this.add_skill(0, 1);
+        this.add_skill(73, 1);
+        this.add_skill(22, 7);
+        this.add_skill(5, 12);
+        this.add_skill(315, 15);
+        this.add_skill(118, 20);
+        this.add_skill(94, 23);
+        this.add_skill(119, 28);
+        this.add_skill(254, 32);
+        this.add_skill(103, 35);
+        this.add_skill(53, 42);
+        this.add_skill(383, 45);
+        this.add_skill(120, 48);
+        this.add_skill(382, 60);
+    }
+
+}

@@ -1,0 +1,44 @@
+// includes/classes/jackanaipe_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class jackanaipe_manamon : character {
+
+    jackanaipe_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(65);
+        local_3 = string("");
+        this.set_name("Jackanaipe", false, local_3);
+        this.set_initial_stats(30.0, 40.0, 56.0, 60.0, 75.0, 55.0, 0.0);
+        this.base_experience = 71.0;
+        this.base_gold = 6.0;
+        this.set_rareness(200);
+        this.set_height(0.7500000000000001);
+        this.set_weight(58.0);
+        this.add_elements(5, -1);
+        local_4 = (((this.name + " is a small chimp like monkey. Its fur is light brown and its covered in dark red stripes. ") + this.name) + " has extremely large hands proportionate to its body and a tail that is as strong as its arms.");
+        this.set_description(local_4);
+        local_4 = (this.name + " can warp to any place it can think up in its head, provided it can think about the area clearly enough and that the area actually exists. This allows it to be virtually uncatchable by larger animals, insuring its continued existence as a species.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(16, -1);
+        this.add_skill(136, 1);
+        this.add_skill(139, 1);
+        this.add_skill(103, 5);
+        this.add_skill(27, 11);
+        this.add_skill(379, 15);
+        this.add_skill(33, 17);
+        this.add_skill(371, 20);
+        this.add_skill(138, 25);
+        @local_24 = this.add_transformation(66, 0, 27, -1, -1);
+    }
+
+}

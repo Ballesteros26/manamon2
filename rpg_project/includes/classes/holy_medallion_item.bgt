@@ -1,0 +1,63 @@
+// includes/classes/holy_medallion_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class holy_medallion_item : key_item, collect {
+
+    holy_medallion_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 136;
+        local_3 = "Holy Medallion";
+        this.set_name(local_3);
+        this.description = "A beautiful medallion. Though it appears as if it should be cold to the touch, it is in fact warm as if it had been placed near a fireplace for an hour before being touched. It never loses this heat.";
+        this.field_item = true;
+    }
+
+    bool use()
+    {
+        map@ local_4;
+        map@ local_3;
+        interact@ local_8;
+        int local_10;
+        location@ local_13;
+        location@ local_11;
+        string local_17;
+        @local_4 = current_map;
+        @local_3 = map_from_name("sancot_church");
+        if (local_4 !is local_3) {
+            speak("The item doesn't seem to work here.", true, true, false);
+            return false;
+        }
+        @local_8 = global_interacts[zeognioss_statue_slot];
+        local_10 = 1;
+        @local_13 = player.get_location();
+        @local_11 = local_8.get_location();
+        if (local_11.is_in_x_range(local_13, 5, 5)) {
+            local_10 = 0;
+        }
+        @local_11 = player.get_location();
+        @local_13 = local_8.get_location();
+        if (local_13.is_in_y_range(local_11, 5, 5)) {
+            local_10 = 0;
+        }
+        if (local_10 == 0) {
+            speak("The medallion seems to shine brighter here, but it still seems as if something is missing.", true, true, false);
+            return false;
+        }
+        speak("The Medallion shines blindingly bright.", true, true, false);
+        local_17 = "sfx/scene/holy_warp";
+        @local_3 = map_from_name("faith_room");
+        @local_13 = location_2d(15, 15, -2, -2);
+        teleport(local_13, local_3, local_17);
+        this.exit_bag = true;
+        return true;
+    }
+
+}

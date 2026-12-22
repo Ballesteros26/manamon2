@@ -1,0 +1,44 @@
+// includes/classes/rythmond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rythmond_manamon : character {
+
+    rythmond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(303);
+        local_3 = string("");
+        this.set_name("Rythmond", false, local_3);
+        this.set_initial_stats(74.0, 73.0, 75.0, 105.0, 80.0, 100.0, 0.0);
+        this.base_experience = 149.0;
+        this.base_gold = 21.0;
+        this.add_elements(17, -1);
+        local_4 = (this.name + " looks like a purple Fox. It has very fat floppy ears that trail the ground. It appears as if it is wearing bulky headsets which, despite their large size, barely cover any of the ear. Its legs seem to be interconnected by a network of tiny wires, however this Manamon does not seem slowed down or in any way restricted by this formation.");
+        this.set_description(local_4);
+        local_4 = (("This Manamon regulates its heartbeat based on the activity it is engaging in. The heartbeat will remain at the exact regulated speed until the activity concludes. This rate differs from creature to creature, but some examples tend to be 70 BPM for sleeping, 80 BPM for eating, 120 BPM for battling, 165 BPM for running, etc. Its emotions do not regulate this heartbeat, except that they, of course, may change what " + this.name) + " decides to do about the situation in which it finds itself. Nobody knows what the purpose of the wires crisscrossing its underside connecting its legs together is. There is a rather bazaar theory that is becoming more mainstream that this creature passes noises through these wires in a loop to massively amplify the noises in order to deal more damage with its sound type attacks. (Citation needed.)");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.8400000000000001);
+        this.set_weight(30.0);
+        this.add_ability(39, -1);
+        this.add_skill(1, 1);
+        this.add_skill(2, 1);
+        this.add_skill(4, 7);
+        this.add_skill(319, 12);
+        this.add_skill(20, 18);
+        this.add_skill(300, 24);
+        this.add_skill(230, 30);
+        this.add_skill(86, 36);
+        this.add_skill(321, 43);
+        this.add_skill(5, 49);
+    }
+
+}

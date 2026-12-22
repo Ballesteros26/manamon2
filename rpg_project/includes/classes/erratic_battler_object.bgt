@@ -1,0 +1,61 @@
+// includes/classes/erratic_battler_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class erratic_battler_object : ability {
+
+    erratic_battler_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 49;
+        this.add_runs(0);
+        this.add_runs(14);
+        local_3 = "Erratic Battler";
+        this.set_name(local_3);
+        this.description = "All of the Manamon's stats start with an increase of one stage, but the stats silently fall by one stage at the end of every round. The Manamon cannot be swapped in the middle of a battle.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_3;
+        string local_5;
+        string local_6;
+        if (this.info.runs == 0) {
+            for (local_3 = 1; local_3 <= 5; local_3++) {
+                local_5 = string("");
+                local_6 = string("");
+                this.change_stat(local_3, 1, null, false, local_6, local_5, true);
+            }
+        }
+        if (this.info.runs == 14) {
+            if (this.owner.turn_count == 0) {
+                return;
+            }
+            for (local_3 = 1; local_3 <= 5; local_3++) {
+                local_6 = string("");
+                local_5 = string("");
+                this.change_stat(local_3, -1, null, false, local_5, local_6, true);
+            }
+        }
+    }
+
+    bool can_owner_exit_field(int arg0, string&out arg1)
+    {
+        string local_4;
+        string local_2;
+        if (arg0 != 0) {
+            local_4 = ("Erratic Battler prevents " + this.owner.display_name);
+            local_2 = (local_4 + " from being substituted.");
+            arg1 = local_2;
+            return false;
+        }
+        return true;
+    }
+
+}

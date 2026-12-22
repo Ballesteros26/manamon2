@@ -1,0 +1,46 @@
+// includes/classes/centiplex_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class centiplex_manamon : character {
+
+    centiplex_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(178);
+        local_3 = string("");
+        this.set_name("Centiplex", false, local_3);
+        this.set_initial_stats(57.0, 75.0, 70.0, 63.0, 70.0, 90.0, 0.0);
+        this.base_experience = 126.0;
+        this.base_gold = 16.0;
+        this.add_elements(8, -1);
+        local_4 = (this.name + " is a centipede like monster with one large body and two heads. It has around 350 body segments and 700 legs. Its colored dark brown with vibrant streaks of yellow dashed about. Each head contains a pair of strong pincers.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is able to climb and move around with extreme speed and agility due to its hundreds of legs. Its double set of heads is both controlled by one brain. It has limited poison producing abilities.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(95);
+        this.set_height(0.8400000000000001);
+        this.set_weight(19.959999999999997);
+        this.add_ability(40, -1);
+        this.add_skill(10, 1);
+        this.add_skill(5, 1);
+        this.add_skill(163, 7);
+        this.add_skill(204, 13);
+        this.add_skill(176, 16);
+        this.add_skill(242, 20);
+        this.add_skill(58, 24);
+        this.add_skill(111, 29);
+        this.add_skill(201, 34);
+        this.add_skill(218, 40);
+        this.add_skill(243, 46);
+        this.add_skill(119, 53);
+    }
+
+}

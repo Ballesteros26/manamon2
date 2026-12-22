@@ -1,0 +1,30 @@
+// includes/classes/wallow_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wallow_skill : skill {
+
+    wallow_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_boost@ local_10;
+        string local_3;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(232);
+        this.target_self = true;
+        this.add_element(15);
+        this.set_description("The user wallows around in the mud. The power of fighting type moves used against the user are reduced by 75%.");
+        @local_10 = this.add_element_boost(100, 18, 0.25, false, 5, 5);
+        local_3 = string("");
+        local_11 = "Wallow";
+        this.set_name(local_11, local_3);
+    }
+
+}

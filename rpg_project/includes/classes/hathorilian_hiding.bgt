@@ -1,0 +1,39 @@
+// includes/classes/hathorilian_hiding.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hathorilian_hiding : status {
+
+    hathorilian_hiding() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 15000002;
+        this.add_runs(5);
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        this.owner.set_no_move_selection();
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool prevent_targeting()
+    {
+        return true;
+    }
+
+}

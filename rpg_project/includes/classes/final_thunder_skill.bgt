@@ -1,0 +1,31 @@
+// includes/classes/final_thunder_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class final_thunder_skill : skill {
+
+    final_thunder_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 140;
+        this.set_max_up(5);
+        this.set_type(351);
+        this.add_element(4);
+        this.accuracy = 100;
+        this.add_stat_change(3, -2, 100, true);
+        this.set_special(true, true);
+        this.set_description("An intimidating thunderclap is followed by a powerful lightning bolt. This very powerful move causes the user's magic attack to drop 2 stages.");
+        local_6 = string("");
+        local_7 = "Final Thunder";
+        this.set_name(local_7, local_6);
+    }
+
+}

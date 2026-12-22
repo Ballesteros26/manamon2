@@ -1,0 +1,57 @@
+// includes/classes/sandstorm_weather.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sandstorm_weather : weather {
+
+    sandstorm_weather() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        weather::reset();
+        this.type = 7;
+        this.bgs = "sandstorm";
+        local_3 = "The sandstorm has subsided.";
+        local_4 = "A sandstorm is brewing!";
+        this.set_texts(local_4, local_3);
+        this.damage_percent = 6.25;
+    }
+
+    void play_round_damage_sound()
+    {
+    }
+
+    void speak_round_damage_text()
+    {
+        string local_4;
+        local_4 = "The sandstorm continues on the battlefield!";
+        battle_message(local_4, false, true);
+    }
+
+    void play_hit_sound()
+    {
+        string local_5;
+        string local_9;
+        sound@ local_10;
+        local_5 = string("");
+        local_9 = "normaldamage";
+        @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+    }
+
+    bool should_damage_manamon(character@ arg0)
+    {
+        if (!weather::should_damage_manamon(arg0)) {
+            return false;
+        }
+        if ((arg0.has_element(19) || arg0.has_element(15)) || arg0.has_element(20)) {
+            return false;
+        }
+        return true;
+    }
+
+}

@@ -1,0 +1,49 @@
+// includes/classes/javoltrik_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class javoltrik_manamon : character {
+
+    javoltrik_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(191);
+        local_3 = string("");
+        this.set_name("Javoltrik", false, local_3);
+        this.set_initial_stats(100.0, 95.0, 85.0, 77.0, 105.0, 60.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 38.0;
+        this.set_rareness(50);
+        this.set_height(2.3299999999999996);
+        this.set_weight(168.0);
+        this.add_elements(18, -1);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " looks like a walking hammer. It has two legs, a torso, a strong tail, and a massive hammer shaped head. It has two metal claws extending from the back of its hammer head. Its whole body is the color gold and its head is constantly flashing yellow. Its head is made out of unbreakable and highly conductive steel.");
+        this.set_description(local_4);
+        local_4 = (("There is no possible way to handle a " + this.name) + " in a way as to always avoid injury. Every part of its hammer head is dangerous, from the powerful front of the head to the spiky claws in back of the head. Any part of its body that doesn't appear dangerous is either charged with energy, or can be charged with energy in a matter of nanoseconds. It has the ability to pry anything apart with its claws.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(21, -1);
+        this.add_skill(16, 1);
+        this.add_skill(76, 1);
+        this.add_skill(180, 5);
+        this.add_skill(18, 10);
+        this.add_skill(263, 13);
+        this.add_skill(133, 18);
+        this.add_skill(371, 23);
+        this.add_skill(145, 26);
+        this.add_skill(172, 30);
+        this.add_skill(181, 35);
+        this.add_skill(144, 41);
+        this.add_skill(168, 44);
+        this.add_skill(122, 47);
+        this.add_skill(307, 55);
+    }
+
+}

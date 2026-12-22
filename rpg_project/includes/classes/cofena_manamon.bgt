@@ -1,0 +1,47 @@
+// includes/classes/cofena_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cofena_manamon : character {
+
+    cofena_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(237);
+        local_3 = string("");
+        this.set_name("Cofena", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 70.0, 60.0, 65.0, 60.0, 0.0);
+        this.base_experience = 100.0;
+        this.base_gold = 10.0;
+        this.set_rareness(140);
+        this.set_height(0.25);
+        this.set_weight(1.0);
+        this.add_elements(5, -1);
+        this.add_elements(20, -1);
+        local_4 = (this.name + " resembles a large handheld camera with two metal sticks poking out from the bottom. Attached to the bottom of the sticks are two small rectangular steel bars which it can move in similar fashion to feet, though that look more like stands.");
+        this.set_description(local_4);
+        local_3 = (((((this.name + " is able to capture, store, and recall images with amazing clarity. Watch out, though, as it is no stranger to photo editing, and can edit an image with incredible precision. Some people make it their job to train ") + this.name) + " to edit images given their instructions. When achieved, photo-editing software just can't compare to ") + get_possessive(this.name)) + " uncanny capabilities.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(25, -1);
+        this.add_skill(136, 1);
+        this.add_skill(128, 1);
+        this.add_skill(100, 4);
+        this.add_skill(237, 8);
+        this.add_skill(259, 13);
+        this.add_skill(138, 18);
+        this.add_skill(267, 22);
+        this.add_skill(31, 25);
+        this.add_skill(261, 30);
+        this.add_skill(313, 34);
+        @local_25 = this.add_transformation(238, 0, 35, -1, -1);
+    }
+
+}

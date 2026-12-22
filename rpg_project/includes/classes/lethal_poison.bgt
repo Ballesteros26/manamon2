@@ -1,0 +1,67 @@
+// includes/classes/lethal_poison.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lethal_poison : status {
+    int current_damage;
+
+    lethal_poison() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 1;
+        local_3 = "Lethal Poison";
+        this.set_name(local_3);
+        this.add_runs(7);
+        this.significant_status = true;
+        this.pseudo_status = false;
+        this.persistent = true;
+        current_damage = 10;
+        this.status_message = "infected with a lethal poison";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_1;
+        string local_13;
+        sound@ local_17;
+        string local_16;
+        local_1 = int(percentage(this.owner.stat[0].base, double(current_damage)));
+        if (local_1 < 1) {
+            local_1 = 1;
+        }
+        local_13 = string("");
+        @local_17 = play_se("poison", true, 0.0, 0, local_13, false, 100.0);
+        this.owner.hurt(local_1, null, false, 1.0);
+        current_damage = int((double(current_damage) * 1.2));
+        local_16 = (((this.owner.display_name + " suffered ") + int64(local_1)) + " damage from poison.");
+        battle_message(local_16, false, true);
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has been infected with a lethal poison!");
+        battle_message(local_5, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        character@ local_1;
+        @local_1 = arg0;
+        if (!status::can_infect(local_1)) {
+            return false;
+        }
+        if (((arg0.has_element(16) || arg0.has_element(9)) || arg0.has_element(10)) || arg0.has_element(20)) {
+            return false;
+        }
+        return true;
+    }
+
+}

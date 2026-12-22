@@ -1,0 +1,26 @@
+// includes/classes/dragon_guard_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragon_guard_equipment : equipment, collect {
+
+    dragon_guard_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 109;
+        this.add_element_modifier(6, 0.5, false);
+        this.add_element_modifier(5, 1.25, false);
+        local_6 = "Dragon Guard";
+        this.set_name(local_6);
+        this.cost = 8000;
+        this.description = "A shield designed to lessen the damage of dragon attacks. The wearer only suffers 30 percent of the damage inflicted by dragon type attacks, but as a penalty, the wearer suffers 25 percent more damage from magic attacks.";
+    }
+
+}

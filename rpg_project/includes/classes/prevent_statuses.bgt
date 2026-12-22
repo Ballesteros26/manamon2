@@ -1,0 +1,29 @@
+// includes/classes/prevent_statuses.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class prevent_statuses : field_effect {
+
+    prevent_statuses() {
+        super();
+    }
+
+    void reset()
+    {
+        field_effect::reset();
+        this.type = 11;
+    }
+
+    bool allow_status(character@ arg0, character@ arg1, status@ arg2)
+    {
+        if (arg0 is arg1) {
+            return true;
+        }
+        if (!arg2.pseudo_status) {
+            return false;
+        }
+        return true;
+    }
+
+}

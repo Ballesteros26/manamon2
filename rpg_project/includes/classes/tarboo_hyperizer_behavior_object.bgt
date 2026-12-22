@@ -1,0 +1,62 @@
+// includes/classes/tarboo_hyperizer_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tarboo_hyperizer_behavior_object : ability {
+    int counter;
+    int damage_amount;
+
+    tarboo_hyperizer_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000024;
+        this.add_runs(13);
+        this.add_runs(14);
+        local_3 = "Tarboo Hyperizer Handler";
+        this.set_name(local_3);
+        this.description = "Tarboo hyperizer behavior.";
+        damage_amount = 0;
+        counter = 0;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@[]@ local_8;
+        int local_7;
+        character@ local_9;
+        string local_11;
+        sound@ local_15;
+        string local_14;
+        if (this.info.runs == 13) {
+            damage_amount = int((double(damage_amount) + this.info.damage_dealt));
+            return;
+        }
+        if (damage_amount > 0) {
+            counter += 1;
+        }
+        if (counter < 2) {
+            return;
+        }
+        @local_8 = arg0;
+        local_7 = find_species(100000022, local_8);
+        if (local_7 < 0) {
+            return;
+        }
+        @local_9 = arg0[local_7];
+        local_11 = string("");
+        @local_15 = play_se("boss/tarboo_hyperizer_backfire", false, 0.0, 0, local_11, false, 100.0);
+        rest(4000);
+        local_9.hurt(damage_amount, null, false, 1.0);
+        local_14 = (((("The Hyperizer has backfired, dealing " + int64(damage_amount)) + " damage to ") + local_9.display_name) + "!");
+        battle_message(local_14, false, true);
+        counter = 0;
+        damage_amount = 0;
+    }
+
+}

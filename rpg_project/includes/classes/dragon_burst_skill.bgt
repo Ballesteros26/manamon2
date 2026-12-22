@@ -1,0 +1,32 @@
+// includes/classes/dragon_burst_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragon_burst_skill : skill {
+
+    dragon_burst_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = -4;
+        this.set_max_up(15);
+        this.set_type(193);
+        this.accuracy = 100;
+        this.add_element(6);
+        this.set_description("A dark burst of red energy bursts from the user's gaping jaws. It always deals 40 damage.");
+        @local_4 = @always_40_damage;
+        this.set_alternate_damage_formula(local_4);
+        local_3 = string("");
+        local_5 = "Dragon Burst";
+        this.set_name(local_5, local_3);
+    }
+
+}

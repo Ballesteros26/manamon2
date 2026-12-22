@@ -1,0 +1,51 @@
+// includes/classes/sanctosole_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sanctosole_manamon : character {
+
+    sanctosole_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(285);
+        local_3 = string("");
+        this.set_name("Sanctosole", false, local_3);
+        this.set_initial_stats(60.0, 90.0, 118.0, 85.0, 61.0, 75.0, 0.0);
+        this.base_experience = 130.0;
+        this.base_gold = 30.0;
+        this.set_rareness(100);
+        this.set_height(1.26);
+        this.set_weight(64.5);
+        this.add_elements(13, -1);
+        this.add_elements(9, -1);
+        local_3 = (((this.name + " body is a strange composition. A large white tortoise shell glows with golden glyphs and runes and appears to be hollow - however, filling this shell is a ghostly image of a turtles body. ") + get_possessive(this.name)) + " neck, head and limbs are not solid, instead existing more as a spiritual projection.");
+        this.set_description(local_3);
+        local_4 = (((((("After Cloritus reaches transcendence, it Transforms into " + this.name) + " and its body enters an astral state. ") + get_possessive(this.name)) + " shell is not a dead thing, however. ") + this.name) + " inhabits the shell but its spirit is often away from its vessel on the astral plane. When uninhabited, the empty shell will lay motionless on the ground.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(45, -1);
+        this.add_skill(205, 1);
+        this.add_skill(15, 1);
+        this.add_skill(266, 5);
+        this.add_skill(356, 10);
+        this.add_skill(64, 14);
+        this.add_skill(108, 17);
+        this.add_skill(257, 23);
+        this.add_skill(54, 26);
+        this.add_skill(357, 30);
+        this.add_skill(358, 30);
+        this.add_skill(293, 33);
+        this.add_skill(229, 37);
+        this.add_skill(248, 44);
+        this.add_skill(149, 47);
+        this.add_skill(55, 55);
+        this.add_skill(155, 60);
+    }
+
+}

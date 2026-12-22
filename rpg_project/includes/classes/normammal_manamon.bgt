@@ -1,0 +1,49 @@
+// includes/classes/normammal_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class normammal_manamon : character {
+
+    normammal_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(256);
+        local_3 = string("");
+        this.set_name("Normammal", false, local_3);
+        this.set_initial_stats(80.0, 74.0, 60.0, 35.0, 53.0, 66.0, 0.0);
+        this.base_experience = 101.0;
+        this.base_gold = 16.0;
+        this.set_rareness(120);
+        this.set_height(1.47);
+        this.set_weight(48.0);
+        this.add_elements(14, -1);
+        this.add_elements(18, -1);
+        local_3 = (((("Covered in golden yellow fur striped with red in places, " + get_possessive(this.name)) + " colorful appearance contradicts its serious nature. Its gray face is usually set in a stern stare. The hair on its head sweeps back into a spike pattern. On its hands, ") + this.name) + " wears a pair of wooden knuckle dusters fashioned from the hard bark of their native trees.");
+        this.set_description(local_3);
+        local_3 = (this.name + " are prideful creatures, never refusing a challenge and never backing down from a fight. In fact, the only time this Manamon seems to express joy is in the heat of battle. They spend less time in the canopy than Impanzee, preferring to patrol on the ground, watching out for danger and, if it is lucky, a good fight.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(77, -1);
+        this.add_alternate_ability(94, -1);
+        this.add_skill(114, 1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 6);
+        this.add_skill(304, 10);
+        this.add_skill(36, 14);
+        this.add_skill(58, 17);
+        this.add_skill(80, 20);
+        this.add_skill(331, 20);
+        this.add_skill(209, 24);
+        this.add_skill(71, 27);
+        this.add_skill(332, 30);
+        this.add_skill(204, 34);
+        @local_25 = this.add_transformation(257, 0, 39, -1, -1);
+    }
+
+}

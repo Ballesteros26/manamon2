@@ -1,0 +1,32 @@
+// includes/classes/mudslide_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mudslide_skill : skill {
+
+    mudslide_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 120;
+        this.set_max_up(5);
+        this.set_type(125);
+        this.accuracy = 70;
+        this.add_element(15);
+        this.set_ranges(1, 1);
+        @local_6 = this.add_status(26, 15, false, -1, -1);
+        this.set_description("The user causes a massive mound of rocks and earth to strike the opponent. It may cause the opponent to recoil. It can hit the Manamon on either side of the target, if applicable.");
+        local_8 = string("");
+        local_9 = "Mudslide";
+        this.set_name(local_9, local_8);
+    }
+
+}

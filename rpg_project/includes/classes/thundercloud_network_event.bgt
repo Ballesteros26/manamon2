@@ -1,0 +1,20 @@
+// includes/classes/thundercloud_network_event.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thundercloud_network_event {
+    int type;
+    uint peer_id;
+    uint channel;
+    string message;
+
+    thundercloud_network_event() {
+        message = string();
+        type = 0;
+        peer_id = 0;
+        channel = 0;
+        message = "";
+    }
+
+}

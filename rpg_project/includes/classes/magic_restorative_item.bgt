@@ -1,0 +1,71 @@
+// includes/classes/magic_restorative_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magic_restorative_item : healer_item, collect {
+
+    magic_restorative_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        healer_item::reset();
+        local_2 = "Magic Restorative";
+        this.set_name(local_2);
+        this.type = 6;
+        this.cost = 80;
+        this.healing_amount = 50;
+        this.description = (("An oddly colored pill. It will regain up to " + int64(this.healing_amount)) + " magic points.");
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        secure_double@ local_6;
+        secure_double@ local_7;
+        string local_13;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        @local_6 = @this.user.stat[6].current;
+        @local_7 = @this.user.stat[6].base;
+        @local_7 = @this.user.stat[6].current;
+        if ((local_6.opCmp(local_7) >= 0) || (local_7.opCmp(0.0) <= 0)) {
+            local_13 = "It won't have any effect";
+            speak(local_13, true, true, false);
+            return false;
+        }
+        @local_1 = this.user;
+        heal_magic_points(local_1, this.healing_amount);
+        this.play_use_sfx();
+        @local_6 = @this.user.stat[6].current;
+        this.speak_healed_amount(int((local_6 - double(int(this.user.stat[6].current)))));
+        return true;
+    }
+
+    void play_use_sfx()
+    {
+        this.play_item_se("drink", false);
+        this.item_wait(250);
+        this.play_item_se("heal", true);
+    }
+
+    void speak_healed_amount(int arg0)
+    {
+        string local_1;
+        string local_10;
+        local_1 = "magic points";
+        if (arg0 == 1) {
+            local_1 = "magic point";
+        }
+        local_10 = (((((((this.user.name + " drinks the ") + this.name) + ", healing ") + int64(arg0)) + " ") + local_1) + ".");
+        speak(local_10, true, true, false);
+    }
+
+}

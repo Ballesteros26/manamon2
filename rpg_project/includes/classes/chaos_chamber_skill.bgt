@@ -1,0 +1,35 @@
+// includes/classes/chaos_chamber_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chaos_chamber_skill : skill {
+
+    chaos_chamber_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status_override@ local_3;
+        string local_5;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(0);
+        this.set_type(413);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.critical_rate = -1;
+        this.set_ranges(100, 100);
+        this.always_hits = true;
+        @local_3 = @chaos_chamber_formula;
+        this.set_status_formula(local_3);
+        local_5 = string("");
+        local_6 = "Chaos Chamber";
+        this.set_name(local_6, local_5);
+        this.set_delay(5950);
+    }
+
+}

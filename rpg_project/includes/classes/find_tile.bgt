@@ -1,0 +1,388 @@
+// includes/classes/find_tile.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class find_tile {
+    int[] slots;
+    int volume;
+    int x;
+    int y;
+    int direction;
+    bool direction_sounds;
+    int[] tile_types;
+    dictionary tile_type_index;
+    bool include_boundaries;
+    bool ignore_count;
+    tile@[][]@ world;
+    string filename;
+    bool stop_if_on_tile;
+    int[] only_on_tiles;
+    float volume_step;
+    int pan;
+    bool is_wall;
+    int search_length;
+    bool allow_fake;
+    bool enabled;
+    int[] counters(4);
+    bool paused;
+    double north_volume_boost;
+    double south_volume_boost;
+
+    find_tile() {
+        filename = string();
+        volume = -3;
+        pan = 4;
+        this.reset();
+    }
+
+    void reset()
+    {
+        slots.resize(4);
+        this.reset_slots(false);
+        volume = -3;
+        x = 0;
+        y = 0;
+        filename = "";
+        direction = 0;
+        direction_sounds = false;
+        tile_types.resize(0);
+        tile_type_index.delete_all();
+        include_boundaries = false;
+        ignore_count = false;
+        @world = null;
+        stop_if_on_tile = true;
+        only_on_tiles.resize(0);
+        volume_step = 8.0;
+        pan = 4;
+        is_wall = false;
+        search_length = 5;
+        allow_fake = false;
+        enabled = true;
+        paused = false;
+        north_volume_boost = 0.0;
+        south_volume_boost = 0.0;
+    }
+
+    bool allowed_on_tile(tile@ arg0)
+    {
+        int local_2;
+        if (only_on_tiles.is_empty()) {
+            return true;
+        }
+        local_2 = only_on_tiles.find(arg0.id);
+        if (local_2 > -1) {
+            return true;
+        }
+        return false;
+    }
+
+    void set_only_on_tile(int arg0)
+    {
+        only_on_tiles.insert_last(arg0);
+    }
+
+    void activate()
+    {
+        find_tile@ local_4;
+        find_tile@[]@ local_2;
+        enabled = true;
+        @local_4 = this;
+        find_tile@[] __nvgt_list_3_24 = {local_4};
+        @local_2 = __nvgt_list_3_24;
+        find_tiles(local_2);
+    }
+
+    void deactivate()
+    {
+        enabled = false;
+        this.reset_slots(true);
+    }
+
+    void reset_slots(bool arg0 = false)
+    {
+        int local_1;
+        int local_3;
+        local_1 = slots.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (slots[local_3] > -1) {
+                pool.destroy_sound(slots[local_3]);
+            }
+            slots[local_3] = -1;
+        }
+    }
+
+    int get_pan(int arg0)
+    {
+        int local_3;
+        if ((arg0 == 0) || (arg0 == 1)) {
+            return 0;
+        }
+        if (pan == 0) {
+            return 0;
+        }
+        local_3 = 1;
+        if (arg0 == 2) {
+            local_3 = -1;
+        }
+        return pan * local_3;
+    }
+
+    bool initialize(location@ arg0)
+    {
+        map@ local_2;
+        map@ local_3;
+        tile@[][]@ local_6;
+        location@ local_9;
+        location@ local_7;
+        tile@ local_10;
+        paused = false;
+        if (!enabled) {
+            return false;
+        }
+        @local_2 = current_map;
+        @local_3 = null;
+        if ((is_wall && (local_2 !is local_3)) && current_map.disable_wall_noises) {
+            return false;
+        }
+        x = arg0.x;
+        y = arg0.y;
+        @local_6 = current_map.world;
+        @world = local_6;
+        @local_9 = player.get_location();
+        @local_7 = local_9;
+        if (stop_if_on_tile) {
+            @local_9 = local_7;
+            @local_10 = this.tile_at(local_9);
+            if (this.has_id(local_10.id)) {
+                this.reset_slots(true);
+                return false;
+            }
+        }
+        @local_9 = local_7;
+        @local_10 = this.tile_at(local_9);
+        if (!this.allowed_on_tile(local_10)) {
+            this.reset_slots(true);
+            return false;
+        }
+        ignore_count = false;
+        return true;
+    }
+
+    bool handle_stop_searching(int arg0, int arg1)
+    {
+        ignore_count = false;
+        if (this.stop_searching(arg0, arg1)) {
+            if (ignore_count) {
+                counters[arg0] = -9999;
+            } else {
+                counters[arg0] = arg1;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    void play_sonar(int arg0)
+    {
+        int local_3;
+        double local_8;
+        string local_11;
+        string local_26;
+        soundsystem_object@ local_29;
+        if (counters[arg0] == -9999) {
+            local_3 = slots[arg0];
+            if (local_3 > -1) {
+                pool.destroy_sound(local_3);
+            }
+            slots[arg0] = -1;
+            return;
+        }
+        if (slots[arg0] != -1) {
+            if ((arg0 == 3) || (arg0 == 2)) {
+                pool.update_sound_2d(slots[arg0], counters[arg0], y);
+            } else {
+                pool.update_sound_2d(slots[arg0], x, counters[arg0]);
+            }
+        }
+        if (slots[arg0] == -1) {
+            pool.volume_step = volume_step;
+            pool.behind_pitch_decrease = 0.0;
+            local_8 = double(volume);
+            if (is_wall && using_classic_wall_tones) {
+                local_8 = 0.0;
+            }
+            local_11 = "sounds/";
+            if (is_wall) {
+                local_11 += (get_wall_sonar_path() + "/");
+            } else {
+                local_11 += "sonar/";
+            }
+            if ((arg0 == 3) || (arg0 == 2)) {
+                local_26 = ((local_11 + this.get_sonar_filename(arg0)) + ".wav");
+                slots[arg0] = pool.play_extended_2d(local_26, player.listen_x(), player.listen_y(), counters[arg0], y, 0, 0, 0, 0, true, 0.0, float(this.get_pan(arg0)), float(-100.0), 100.0, true);
+            } else {
+                if (arg0 == 0) {
+                    local_8 += north_volume_boost;
+                }
+                if (arg0 == 1) {
+                    local_8 += south_volume_boost;
+                }
+                local_26 = ((local_11 + this.get_sonar_filename(arg0)) + ".wav");
+                slots[arg0] = pool.play_extended_2d(local_26, player.listen_x(), player.listen_y(), x, counters[arg0], 0, 0, 0, 0, true, 0.0, 0.0, float(-100.0), 100.0, true);
+            }
+            restore_pool_defaults();
+            @local_29 = audio.fade_pool(slots[arg0], int(-100.0), int(local_8), 10);
+        }
+    }
+
+    void pause()
+    {
+        int local_1;
+        for (local_1 = 0; local_1 < 4; local_1++) {
+            pool.pause_sound(slots[local_1]);
+        }
+        paused = true;
+    }
+
+    void resume()
+    {
+        int local_1;
+        for (local_1 = 0; local_1 < 4; local_1++) {
+            pool.resume_sound(slots[local_1]);
+        }
+        paused = false;
+    }
+
+    bool stop_searching(int arg0, int arg1)
+    {
+        tile@ local_10;
+        tile@ local_6;
+        int local_7;
+        int local_8;
+        location@ local_11;
+        find_tile@ local_12;
+        if ((arg0 == 3) || (arg0 == 2)) {
+            if ((search_length >= 0) && (get_delta(x, arg1) > search_length)) {
+                ignore_count = true;
+                return true;
+            }
+            if (((arg1 < 0) || (world.get_length() <= arg1)) || (world[arg1].get_length() <= y)) {
+                if (!include_boundaries) {
+                    ignore_count = true;
+                }
+                return true;
+            }
+        }
+        if ((arg0 == 0) || (arg0 == 1)) {
+            if ((search_length >= 0) && (get_delta(y, arg1) > search_length)) {
+                ignore_count = true;
+                return true;
+            }
+            if ((arg1 < 0) || (world[x].get_length() <= arg1)) {
+                if (!include_boundaries) {
+                    ignore_count = true;
+                }
+                return true;
+            }
+        }
+        if ((arg0 == 3) || (arg0 == 2)) {
+            @local_10 = world[arg1][y];
+            @local_6 = local_10;
+            local_7 = arg1;
+            local_8 = y;
+        } else {
+            @local_10 = world[x][arg1];
+            @local_6 = local_10;
+            local_7 = x;
+            local_8 = arg1;
+        }
+        @local_11 = location_2d(local_7, local_8, -2, -2);
+        @local_12 = this;
+        if (this.has_id(local_6.id) || (allow_fake && current_map.fake_sonar(local_12, local_11))) {
+            return true;
+        }
+        return false;
+    }
+
+    string get_sonar_filename(int arg0)
+    {
+        string local_3;
+        string local_2;
+        if (!direction_sounds) {
+            return filename;
+        }
+        if (direction_sounds) {
+            if (arg0 == 0) {
+                local_3 = (filename + "_north");
+                return local_3;
+            }
+            if (arg0 == 1) {
+                local_2 = (filename + "_south");
+                return local_2;
+            }
+            if (arg0 == 3) {
+                local_3 = (filename + "_east");
+                return local_3;
+            }
+            if (arg0 == 2) {
+                local_2 = (filename + "_west");
+                return local_2;
+            }
+        }
+        return "";
+    }
+
+    void add_tile(int arg0)
+    {
+        string local_5;
+        tile_types.insert_last(arg0);
+        local_5 = string(arg0);
+        tile_type_index.set(local_5, int64((tile_types.get_length() - 1)));
+    }
+
+    void add_default_tiles()
+    {
+        int[]@ local_1;
+        int[]@ local_3;
+        int local_5;
+        int local_6;
+        @local_1 = array<int>();
+        local_1.reserve(tiles.get_length());
+        @local_3 = local_1;
+        set_default_encounter_tiles(local_3);
+        tile_types.reserve((tile_types.get_length() + local_1.get_length()));
+        local_5 = local_1.get_length();
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            this.add_tile(local_1[local_6]);
+        }
+    }
+
+    bool has_id(int arg0)
+    {
+        return tile_type_index.exists(string(arg0));
+    }
+
+    tile@ tile_at(location@ arg0)
+    {
+        tile@ local_5;
+        @local_5 = world[arg0.x][arg0.y];
+        return local_5;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        arg0.set((arg1 + "enabled"), enabled);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        bool __nvgt_out_2_13;
+        arg0.get((arg1 + "enabled"), __nvgt_out_2_13);
+        enabled = __nvgt_out_2_13;
+        if (!enabled) {
+            this.reset_slots(true);
+        }
+    }
+
+}

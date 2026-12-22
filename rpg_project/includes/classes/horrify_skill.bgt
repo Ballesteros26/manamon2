@@ -1,0 +1,31 @@
+// includes/classes/horrify_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class horrify_skill : skill {
+
+    horrify_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(20);
+        this.set_type(134);
+        this.accuracy = 70;
+        this.add_element(10);
+        @local_6 = this.add_status(11, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user forms a psychic projection of a horrific event. The opponent becomes horrified, meaning they might miss a turn every now and then.");
+        local_8 = string("");
+        local_9 = "Horrify";
+        this.set_name(local_9, local_8);
+    }
+
+}

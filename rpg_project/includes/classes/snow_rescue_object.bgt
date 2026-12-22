@@ -1,0 +1,30 @@
+// includes/classes/snow_rescue_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snow_rescue_object : ability {
+
+    snow_rescue_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 81;
+        local_3 = "Snow Rescue";
+        this.set_name(local_3);
+        this.description = "Its speed is doubled in snowy weather.";
+    }
+
+    double dynamic_stat_boost(int arg0, double arg1)
+    {
+        if ((arg0 == 5) && fight.battlefield.has_effect(10)) {
+            return arg1 * 2.0;
+        }
+        return arg1;
+    }
+
+}

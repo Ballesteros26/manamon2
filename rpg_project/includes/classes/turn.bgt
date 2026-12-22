@@ -1,0 +1,828 @@
+// includes/classes/turn.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class turn : base_object {
+    int action;
+    weakref<character> user;
+    weakref<character> target;
+    character@[] targets;
+    skill@ the_skill;
+    bool critical;
+    bool missed;
+    weakref<item> used_item;
+    bool taken_magic_points;
+    bool failed;
+    bool not_ready;
+    double elemental_multiplier;
+    int number_of_hits;
+    string fail_sound;
+    string fail_text;
+    int[] target_indexes;
+    int target_index;
+    bool first_time;
+    int current_hit_count;
+    int current_target;
+
+    turn() {
+        // OBJTYPE (unhandled)
+        // OBJTYPE (unhandled)
+        // OBJTYPE (unhandled)
+        fail_sound = string();
+        fail_text = string();
+        super();
+        this.reset();
+    }
+
+    void reset()
+    {
+        action = 0;
+        user.opHndlAssign(null);
+        target.opHndlAssign(null);
+        targets.resize(0);
+        @the_skill = null;
+        critical = false;
+        missed = false;
+        used_item.opHndlAssign(null);
+        taken_magic_points = false;
+        failed = false;
+        not_ready = false;
+        elemental_multiplier = 1.0;
+        number_of_hits = 1;
+        fail_sound = "";
+        fail_text = "";
+        target_indexes.resize(0);
+        target_index = -1;
+        first_time = true;
+        current_hit_count = 0;
+        current_target = 0;
+    }
+
+    void set_failed()
+    {
+        skill@ local_1;
+        turn@ local_4;
+        character@ local_10;
+        string __nvgt_out_9_68;
+        string __nvgt_out_8_68;
+        bool __nvgt_ret_68;
+        int local_7;
+        character@ local_14;
+        skill@ local_15;
+        string local_11;
+        string local_12;
+        @local_1 = the_skill;
+        if (missed) {
+            return;
+        }
+        if (action != 3) {
+            return;
+        }
+        @local_4 = this;
+        @local_1.move = local_4;
+        @local_10 = target.opImplCast();
+        __nvgt_ret_68 = local_1.will_fail(local_10, __nvgt_out_9_68, __nvgt_out_8_68);
+        local_7 = (__nvgt_ret_68 ? 1 : 0);
+        if (local_7 != 0) {
+            if (local_1.ready_to_use()) {
+                this.set_failure((local_7 != 0), __nvgt_out_9_68, __nvgt_out_8_68);
+            }
+            return;
+        }
+        @local_1.move = local_4;
+        @local_14 = local_1.owner;
+        @local_15 = the_skill;
+        @local_10 = target.opImplCast();
+        if ((target != local_14) && is_immune(local_10, local_15)) {
+            if (local_1.ready_to_use()) {
+                this.set_immunity_failure();
+            }
+            return;
+        }
+        local_11 = string("");
+        local_12 = string("");
+        this.set_failure(false, local_12, local_11);
+    }
+
+    void set_critical()
+    {
+        int local_10;
+        skill@ local_1;
+        int[]@ local_6;
+        character@ local_5;
+        damage_formula_override@ local_8;
+        damage_formula_override@ local_9;
+        turn@ local_11;
+        @local_1 = the_skill;
+        if ((failed || missed) || !this.check_for_miss_or_crit()) {
+            critical = false;
+            return;
+        }
+        @local_6 = local_1.elements;
+        @local_5 = this.get_target();
+        if (local_5.immune_to_critical_hit(local_6)) {
+            critical = false;
+            return;
+        }
+        if (local_1.effect != 0) {
+            critical = false;
+            return;
+        }
+        @local_8 = local_1.alternate_damage_formula;
+        @local_9 = null;
+        if (local_8 !is local_9) {
+            critical = false;
+            return;
+        }
+        if ((local_1.damage_to_deal > 0) || (local_1.percent_damage_to_deal > 0)) {
+            critical = false;
+            return;
+        }
+        local_10 = local_1.critical_rate;
+        if (local_1.critical_rate == -1) {
+            critical = false;
+            return;
+        }
+        @local_11 = this;
+        @local_5 = this.get_target();
+        local_10 = int((double(local_10) * local_5.get_defensive_critical_modifier(local_11)));
+        @local_11 = this;
+        @local_5 = this.get_user();
+        if (random(1, 100) < int((double(local_10) * local_5.get_offensive_critical_modifier(local_11)))) {
+            critical = true;
+            return;
+        }
+        critical = false;
+    }
+
+    void play_move_fx()
+    {
+        int local_1;
+        skill@ local_3;
+        int local_5;
+        string local_13;
+        string local_15;
+        sound@ local_9;
+        pause_network();
+        local_1 = 1;
+        @local_3 = this.get_skill();
+        if (local_3.play_intro_at_pitch >= 0) {
+            local_1 = 0;
+        }
+        @local_3 = this.get_skill();
+        local_5 = local_3.get_delay();
+        if (local_5 > 0) {
+            local_1 = 0;
+        }
+        @local_3 = this.get_skill();
+        local_13 = "sounds/moves/";
+        @local_3 = this.get_skill();
+        local_15 = ((local_3.internal_name + "/") + local_3.get_attack_filename());
+        @local_9 = play_se(local_15, (local_1 != 0), 0.0, 0, local_13, false, 100.0);
+        @local_3 = this.get_skill();
+        if (local_3.play_intro_at_pitch >= 0) {
+            @local_3 = this.get_skill();
+            local_3.play_intro(true);
+        }
+        if (local_5 > 0) {
+            if (double(local_5) < local_9.get_length()) {
+                while (true) {
+                    if (local_9.get_position() >= double(local_5)) {
+                        break;
+                    }
+                    rest(10);
+                }
+            } else {
+                while (true) {
+                    if (!local_9.get_playing()) {
+                        break;
+                    }
+                    rest(10);
+                }
+                rest(int((double(local_5) - local_9.get_length())));
+            }
+        }
+        resume_network();
+    }
+
+    void set_miss()
+    {
+        skill@ local_3;
+        int local_4;
+        turn@ local_8;
+        character@ local_7;
+        skill@ local_9;
+        int local_12;
+        if (!this.check_for_miss_or_crit()) {
+            return;
+        }
+        @local_3 = this.get_skill();
+        if (local_3.target_self) {
+            return;
+        }
+        local_4 = (this.force_miss() ? 1 : 0);
+        assert((user != null));
+        @local_8 = this;
+        @local_7 = this.get_user();
+        if (local_7.force_hit(local_8, (local_4 != 0))) {
+            missed = false;
+            return;
+        }
+        if (local_4 != 0) {
+            missed = true;
+            return;
+        }
+        @local_3 = the_skill;
+        @local_9 = null;
+        @local_3 = this.get_skill();
+        if ((local_3 !is local_9) && local_3.always_hits) {
+            missed = false;
+            return;
+        }
+        local_12 = (this.calculate_accuracy() + this.calculate_evasiveness());
+        if (local_12 < 1) {
+            local_12 = 1;
+        }
+        if (random(0, 100) < (100 - local_12)) {
+            missed = true;
+            return;
+        }
+        missed = false;
+    }
+
+    void set_target(character@ arg0)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_5;
+        character@ local_6;
+        character@ local_7;
+        character@[]@ local_10;
+        character@[]@ local_8;
+        int local_11;
+        @local_1 = the_skill;
+        @local_2 = null;
+        @local_1 = this.get_skill();
+        @local_5 = arg0;
+        if (((local_1 !is local_2) && local_1.target_self) && (user != local_5)) {
+            return;
+        }
+        @local_6 = arg0;
+        if (this.already_has_target(local_6)) {
+            return;
+        }
+        @local_6 = arg0;
+        target.opHndlAssign(local_6);
+        @local_6 = arg0;
+        targets.insert_last(local_6);
+        @local_6 = arg0;
+        @local_7 = null;
+        if (local_6 is local_7) {
+            return;
+        }
+        @local_6 = arg0;
+        @local_10 = fight.get_friendly_party(local_6);
+        @local_8 = local_10;
+        if (action == 4) {
+            @local_10 = arg0.owner_party;
+            @local_8 = local_10;
+        }
+        @local_7 = arg0;
+        @local_10 = local_8;
+        local_11 = get_party_member_index(local_10, local_7);
+        target_index = local_11;
+        target_indexes.insert_last(local_11);
+    }
+
+    void set_targets(character@[]@ arg0)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        local_1 = arg0.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = arg0[local_3];
+            this.set_target(local_4);
+        }
+    }
+
+    void set_skill(skill@ arg0)
+    {
+        character@ local_2;
+        @the_skill = arg0;
+        if (arg0.target_self) {
+            @local_2 = user.opImplCast();
+            this.set_target(local_2);
+        }
+    }
+
+    void clear_targets()
+    {
+        targets.resize(0);
+        target_index = -1;
+    }
+
+    bool check_for_miss_or_crit()
+    {
+        skill@ local_3;
+        if (action != 3) {
+            return false;
+        }
+        @local_3 = this.get_skill();
+        @local_3 = this.get_skill();
+        if (local_3.is_chargeup_skill() && !local_3.ready_to_use()) {
+            return false;
+        }
+        return true;
+    }
+
+    bool is_damaging_move()
+    {
+        skill@ local_2;
+        @local_2 = this.get_skill();
+        if ((local_2.effect == 0) || (local_2.effect == 6)) {
+            return true;
+        }
+        return false;
+    }
+
+    bool force_miss()
+    {
+        character@ local_1;
+        character@ local_2;
+        turn@ local_4;
+        @local_1 = this.get_target();
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        @local_4 = this;
+        return local_1.force_dodge(local_4);
+    }
+
+    character@[]@ get_auto_set_targets(int arg0, character@[]@ arg1, int arg2 = - 1, int arg3 = - 1, int[]@&out arg4 = void)
+    {
+        int[]@ local_1;
+        int[]@ local_2;
+        skill@ local_3;
+        skill@ local_4;
+        string local_8;
+        character@ local_9;
+        character@[]@ local_10;
+        character@ local_11;
+        int local_12;
+        int local_13;
+        character@ local_20;
+        character@[]@ local_21;
+        @local_1 = array<int>();
+        @local_2 = local_1;
+        @arg4 = local_2;
+        @local_3 = the_skill;
+        @local_4 = null;
+        if (local_3 !is local_4) {
+            if (arg2 < 0) {
+                @local_3 = this.get_skill();
+                arg2 = local_3.hit_above;
+            }
+            if (arg3 < 0) {
+                @local_4 = this.get_skill();
+                arg3 = local_4.hit_below;
+            }
+        }
+        if ((arg0 < 0) || (arg0 >= arg1.get_length())) {
+            local_8 = "Initial target nonsensical.";
+            error(local_8);
+        }
+        @local_9 = arg1[arg0];
+        @local_10 = array<character@>();
+        @local_11 = local_9;
+        local_10.insert_last(local_11);
+        arg4.insert_last(arg0);
+        local_12 = (arg0 - arg2);
+        for (; local_12 <= (arg0 + arg3); local_12++) {
+            local_13 = local_12;
+            if (local_12 < 0) {
+                local_13 = int((double(arg1.get_length()) - absolute(double(local_12))));
+            }
+            if (local_12 >= arg1.get_length()) {
+                local_13 = (local_12 - arg1.get_length());
+            }
+            if ((local_13 < 0) || (local_13 >= arg1.get_length())) {
+                continue;
+            }
+            @local_20 = arg1[local_13];
+            @local_11 = local_20;
+            @local_21 = local_10;
+            if (get_party_member_index(local_21, local_11) > -1) {
+                continue;
+            }
+            @local_11 = local_20;
+            local_10.insert_last(local_11);
+            arg4.insert_last(local_13);
+        }
+        return local_10;
+    }
+
+    void auto_set_targets(int arg0, character@[]@ arg1, int arg2 = - 1, int arg3 = - 1, bool arg4 = true)
+    {
+        int[]@ local_2;
+        character@[]@ local_3;
+        character@[]@ __nvgt_ret_12;
+        character@[]@ local_1;
+        int local_4;
+        int local_6;
+        character@ local_7;
+        skill@ local_8;
+        skill@ local_9;
+        turn@ local_10;
+        @local_3 = arg1;
+        @__nvgt_ret_12 = this.get_auto_set_targets(arg0, local_3, arg2, arg3, local_2);
+        @local_3 = __nvgt_ret_12;
+        @local_1 = local_3;
+        local_4 = local_1.get_length();
+        for (local_6 = 0; local_6 < local_4; local_6++) {
+            @local_7 = local_1[local_6];
+            this.set_target(local_7);
+        }
+        if (arg4) {
+            @local_8 = the_skill;
+            @local_9 = null;
+            if (local_8 !is local_9) {
+                @local_10 = this;
+                @local_8 = this.get_skill();
+                local_8.add_other_targets(local_10);
+            }
+        }
+    }
+
+    void play_fail_fx()
+    {
+        string local_6;
+        character@ local_3;
+        string local_10;
+        sound@ local_11;
+        if (fail_sound != "") {
+            local_6 = string("");
+            @local_3 = this.get_user();
+            local_10 = fail_sound;
+            @local_11 = play_se(local_10, false, float(local_3.voice_pan), 0, local_6, false, 100.0);
+        }
+    }
+
+    void speak_fail_text()
+    {
+        character@ local_1;
+        string local_7;
+        @local_1 = this.get_target();
+        fail_text = string_replace(fail_text, "%targetname%", local_1.display_name, true);
+        local_7 = fail_text;
+        battle_message(local_7, false, true);
+    }
+
+    void set_failure(bool arg0, string arg1 = "The move failed!", string arg2 = "fail")
+    {
+        failed = arg0;
+        fail_text = arg1;
+        fail_sound = arg2;
+    }
+
+    bool has_failed()
+    {
+        return failed;
+    }
+
+    void verify_targets()
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        local_1 = targets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = targets[local_3];
+            if ((targets[local_3].is_dead() || !targets[local_3].is_valid_target()) || !fight.is_participating(local_4)) {
+                @local_4 = targets[local_3];
+                if (!this.assign_new_target(local_4, target_indexes[local_3])) {
+                    local_3--;
+                    local_1--;
+                    assert((local_1 == targets.get_length()));
+                }
+            }
+        }
+    }
+
+    bool assign_new_target(character@ arg0, int arg1)
+    {
+        character@ local_1;
+        character@[]@ local_4;
+        character@[]@ local_2;
+        character@ local_6;
+        int local_9;
+        int local_11;
+        @local_1 = arg0;
+        this.remove_target(local_1);
+        @local_1 = arg0;
+        @local_4 = fight.get_friendly_party(local_1);
+        @local_2 = local_4;
+        @local_1 = local_2[arg1];
+        @local_6 = null;
+        @local_1 = local_2[arg1];
+        if (((((local_2.get_length() > arg1) && (local_1 !is local_6)) && !local_2[arg1].is_dead()) && local_2[arg1].is_valid_target()) && !this.has_target(local_1)) {
+            @local_1 = local_2[arg1];
+            this.set_target(local_1);
+            return true;
+        }
+        local_9 = local_2.get_length();
+        local_11 = 0;
+        for (; local_11 < local_9; local_11++) {
+            @local_1 = local_2[local_11];
+            if (this.has_target(local_1)) {
+                continue;
+            }
+            if (local_2[local_11].is_dead() || !local_2[local_11].is_valid_target()) {
+                continue;
+            }
+            @local_1 = local_2[local_11];
+            this.set_target(local_1);
+            break;
+        }
+        return true;
+    }
+
+    void remove_target(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        character@ local_5;
+        local_1 = targets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = targets[local_3];
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                targets.remove_at(local_3);
+                return;
+            }
+        }
+    }
+
+    bool has_target(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        character@ local_5;
+        local_1 = targets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = targets[local_3];
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        skill@ local_6;
+        int local_7;
+        int local_8;
+        arg0.set((arg1 + "action"), int64(action));
+        if (action == 3) {
+            @local_6 = this.get_skill();
+            arg0.set((arg1 + "skill_type"), int64(local_6.type));
+        }
+        local_7 = target_indexes.get_length();
+        arg0.set((arg1 + "target_indexes"), int64(local_7));
+        for (local_8 = 0; local_8 < local_7; local_8++) {
+            arg0.set(((arg1 + "target_indexes_") + int64(local_8)), int64(target_indexes[local_8]));
+        }
+        arg0.set((arg1 + "target_index"), int64(target_index));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1, character@ arg2)
+    {
+        int local_8;
+        int local_14;
+        int local_1;
+        int64 __nvgt_out_5_13;
+        character@ local_7;
+        int64 __nvgt_out_5_55;
+        skill@ local_11;
+        character@ local_12;
+        skill@[]@ local_9;
+        turn@ local_13;
+        int64 __nvgt_out_5_211;
+        bool __nvgt_ret_211;
+        character@[]@ local_17;
+        character@[]@ local_15;
+        skill@ local_18;
+        int local_19;
+        int64 __nvgt_out_22_367;
+        character@ local_23;
+        int64 __nvgt_out_5_438;
+        local_1 = -1;
+        arg0.get((arg1 + "action"), __nvgt_out_5_13);
+        action = int(__nvgt_out_5_13);
+        @local_7 = arg2;
+        user.opHndlAssign(local_7);
+        if (action == 3) {
+            arg0.get((arg1 + "skill_type"), __nvgt_out_5_55);
+            local_8 = int(__nvgt_out_5_55);
+            @local_7 = this.get_user();
+            local_1 = local_7.get_skill_index(local_8, null);
+            if (local_1 >= 0) {
+                @local_7 = this.get_user();
+                @local_11 = local_7.skills[local_1];
+                @the_skill = local_11;
+            } else {
+                @local_12 = this.get_user();
+                @local_9 = local_12.special_skills;
+                @local_7 = this.get_user();
+                local_1 = local_7.get_skill_index(local_8, local_9);
+                @local_12 = this.get_user();
+                @local_11 = local_12.special_skills[local_1];
+                @the_skill = local_11;
+            }
+            if (local_8 == 403) {
+                @local_13 = this;
+                set_final_endeavor(local_13);
+            }
+        }
+        __nvgt_ret_211 = arg0.get((arg1 + "target_indexes"), __nvgt_out_5_211);
+        local_14 = int(__nvgt_out_5_211);
+        target_indexes.resize(int(__nvgt_out_5_211));
+        @local_7 = user.opImplCast();
+        @local_17 = fight.get_opposing_party(local_7);
+        @local_15 = local_17;
+        @local_11 = the_skill;
+        @local_18 = null;
+        @local_11 = this.get_skill();
+        if ((local_11 !is local_18) && local_11.target_self) {
+            @local_12 = user.opImplCast();
+            @local_17 = fight.get_friendly_party(local_12);
+            @local_15 = local_17;
+        }
+        if (action == 4) {
+            @local_12 = this.get_user();
+            @local_17 = local_12.owner_party;
+            @local_15 = local_17;
+        }
+        for (local_19 = 0; local_19 < local_14; local_19++) {
+            arg0.get(((arg1 + "target_indexes_") + int64(local_19)), __nvgt_out_22_367);
+            target_indexes[local_19] = int(__nvgt_out_22_367);
+            if (target_indexes[local_19] > -1) {
+                @local_23 = local_15[target_indexes[local_19]];
+                @local_12 = local_23;
+                this.set_target(local_12);
+            }
+        }
+        arg0.get((arg1 + "target_index"), __nvgt_out_5_438);
+        target_index = int(__nvgt_out_5_438);
+        if (target_index > -1) {
+            @local_12 = local_15[target_index];
+            target.opHndlAssign(local_12);
+        }
+        @local_11 = the_skill;
+        @local_18 = null;
+        if (local_11 !is local_18) {
+            @local_12 = this.get_user();
+            local_12.last_move_index = local_1;
+        }
+    }
+
+    bool already_has_target(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        character@ local_5;
+        local_1 = targets.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = targets[local_3];
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void set_immunity_failure()
+    {
+        string local_2;
+        string local_3;
+        local_2 = string("");
+        local_3 = "The move does not effect %targetname%.";
+        this.set_failure(true, local_3, local_2);
+    }
+
+    skill@ get_skill()
+    {
+        return the_skill;
+    }
+
+    character@ get_target()
+    {
+        character@ local_1;
+        @local_1 = target.opImplCast();
+        return local_1;
+    }
+
+    character@ get_user()
+    {
+        character@ local_1;
+        @local_1 = user.opImplCast();
+        return local_1;
+    }
+
+    bool play_miss_sound()
+    {
+        skill@ local_3;
+        skill@ local_4;
+        if (missed && !failed) {
+            @local_3 = the_skill;
+            @local_4 = null;
+            if ((local_3 !is local_4) && the_skill.play_sound_when_move_misses()) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    bool play_fail_sound()
+    {
+        return this.has_failed();
+    }
+
+    int calculate_accuracy()
+    {
+        character@ local_2;
+        int local_6;
+        skill@ local_7;
+        int local_1;
+        @local_2 = this.get_user();
+        local_6 = (100 - int(local_2.get_current_stat_modified(7)));
+        @local_7 = this.get_skill();
+        @local_2 = this.get_user();
+        local_1 = (int(local_2.modify_accuracy(local_7)) - local_6);
+        if (local_1 < 1) {
+            local_1 = 1;
+        }
+        @local_7 = this.get_skill();
+        @local_7 = this.get_skill();
+        if ((local_7.max_accuracy > 0) && (local_1 > local_7.max_accuracy)) {
+            @local_7 = this.get_skill();
+            local_1 = local_7.max_accuracy;
+        }
+        return local_1;
+    }
+
+    int calculate_evasiveness()
+    {
+        character@ local_2;
+        double local_5;
+        int local_6;
+        @local_2 = this.get_target();
+        local_5 = local_2.get_current_stat_modified(8);
+        local_6 = (100 - int(local_5));
+        return local_6;
+    }
+
+    bool on_last_target()
+    {
+        weakref<character> local_3;
+        character@ local_4;
+        local_3 = target;
+        @local_4 = targets[(targets.get_length() - 1)];
+        if (local_3 == local_4) {
+            return true;
+        }
+        return false;
+    }
+
+    void update_references(character@ arg0, character@ arg1)
+    {
+        character@ local_2;
+        character@ local_4;
+        character@ local_6;
+        character@[]@ local_5;
+        @local_2 = arg0;
+        if (user == local_2) {
+            @local_4 = arg1;
+            user.opHndlAssign(local_4);
+        }
+        @local_2 = arg0;
+        if (target == local_2) {
+            @local_4 = arg1;
+            target.opHndlAssign(local_4);
+        }
+        @local_4 = arg1;
+        @local_6 = arg0;
+        @local_5 = targets;
+        fight.update_references_in_party(local_5, local_6, local_4);
+    }
+
+}

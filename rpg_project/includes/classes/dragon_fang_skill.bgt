@@ -1,0 +1,30 @@
+// includes/classes/dragon_fang_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragon_fang_skill : skill {
+
+    dragon_fang_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(15);
+        this.set_type(153);
+        this.accuracy = 100;
+        this.add_element(6);
+        this.add_attribute(skill_biting);
+        this.set_description("The user sinks its white hot sharp fangs deep into the foe's body.");
+        local_4 = string("");
+        local_5 = "Dragon Fang";
+        this.set_name(local_5, local_4);
+    }
+
+}

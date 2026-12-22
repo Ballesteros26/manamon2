@@ -1,0 +1,54 @@
+// includes/classes/timed_event.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class timed_event : field_event {
+    int ms_value;
+
+    timed_event() {
+        super();
+    }
+
+    void reset()
+    {
+        field_event::reset();
+        this.type = 8;
+        ms_value = 0;
+    }
+
+    void init()
+    {
+        this.action_timer.restart();
+        interact::init();
+    }
+
+    void act_always()
+    {
+        mode_container@ local_2;
+        mode_container@ local_3;
+        double local_7;
+        @local_2 = this.modes[int(this.mode)];
+        @local_3 = null;
+        if (local_2 is local_3) {
+            return;
+        }
+        local_7 = double(ms_value);
+        if (this.action_timer.get_elapsed() < local_7) {
+            return;
+        }
+        this.check_events();
+        this.action_timer.restart();
+    }
+
+    void set_mode(int arg0)
+    {
+        interact::set_mode(arg0);
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+}

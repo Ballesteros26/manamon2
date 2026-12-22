@@ -1,0 +1,84 @@
+// includes/classes/domesticate_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class domesticate_object : ability {
+    stat_change_helper@[]@[] changes_list;
+    character@[] target_list;
+
+    domesticate_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 2;
+        this.add_runs(1);
+        this.add_runs(5);
+        this.add_runs(9);
+        this.add_runs(11);
+        this.add_runs(7);
+        this.add_runs(10);
+        this.add_runs(12);
+        local_3 = "Domesticate";
+        this.set_name(local_3);
+        this.description = "When a new opponent sees the manamon, they are filled with feelings of pacifism and peace. Their strength and magic attack are lowered by a stage.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        stat_change_helper@[]@ local_3;
+        stat_change_helper@ local_4;
+        stat_change_helper@[]@ local_5;
+        character@ local_6;
+        int local_7;
+        int local_8;
+        string local_13;
+        string local_9;
+        string local_14;
+        if (this.info.runs == 1) {
+            @local_3 = array<stat_change_helper@>();
+            @local_4 = create_stat_change(1, -1);
+            local_3.insert_last(local_4);
+            @local_4 = create_stat_change(3, -1);
+            local_3.insert_last(local_4);
+            @local_5 = local_3;
+            changes_list.insert_last(local_5);
+            @local_6 = arg2;
+            target_list.insert_last(local_6);
+            return;
+        }
+        local_7 = target_list.get_length();
+        for (local_8 = 0; local_8 < local_7; local_8++) {
+            local_13 = "%stats% by %change% %stage%";
+            local_9 = this.owner.display_name;
+            local_14 = (((get_possessive(local_9) + " ") + this.name) + " ability lowered %possessive_manamonname% %statphrase%");
+            @local_6 = target_list[local_8];
+            @local_5 = changes_list[local_8];
+            this.change_stat(local_5, local_6, true, local_14, local_13, false);
+        }
+        fight.process_stat_change_message_queue();
+        changes_list.resize(0);
+        target_list.resize(0);
+    }
+
+    void update_references(character@ arg0, character@ arg1)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        character@ local_5;
+        local_1 = target_list.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = target_list[local_3];
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                @target_list[local_3] = arg1;
+            }
+        }
+    }
+
+}

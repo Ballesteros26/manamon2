@@ -1,0 +1,29 @@
+// includes/classes/team_soak_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class team_soak_skill : skill {
+
+    team_soak_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect_element_boost@ local_10;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(214);
+        this.target_self = true;
+        this.add_element(2);
+        this.set_description("The user soaks its side of the battle field with water. Flame type damage is reduced for 10 turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Team Soak", local_3);
+        @local_10 = this.add_field_element_boost(1, 0.4, 2, 5, 5, "%possessive_user% team is soaking wet.", "Team Soak's effect wore off.");
+    }
+
+}

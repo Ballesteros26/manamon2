@@ -1,0 +1,30 @@
+// includes/classes/intimidating_stare_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class intimidating_stare_skill : skill {
+
+    intimidating_stare_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(239);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.add_stat_change(5, -2, 100, false);
+        this.add_element(11);
+        this.set_description("The user stares at the foe with hatred in its eyes. This scare tactic causes the foe to become unsure of themselves and their speed is lowered by 2 stages.");
+        local_6 = string("");
+        local_7 = "Intimidating Stare";
+        this.set_name(local_7, local_6);
+    }
+
+}

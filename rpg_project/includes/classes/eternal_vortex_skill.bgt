@@ -1,0 +1,32 @@
+// includes/classes/eternal_vortex_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eternal_vortex_skill : skill {
+
+    eternal_vortex_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        trap_damage@ local_9;
+        string local_4;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 35;
+        this.set_max_up(10);
+        this.set_type(143);
+        this.accuracy = 75;
+        this.set_special(true, true);
+        this.add_element(5);
+        this.set_description("The user creates a colorful, oddly glowing whirlwind. The attack traps the foe indefinitely and deals harsh trap damage.");
+        @local_9 = this.add_trap_damage(100, -1, -1, true, 11.75);
+        local_4 = string("");
+        local_10 = "Eternal Vortex";
+        this.set_name(local_10, local_4);
+    }
+
+}

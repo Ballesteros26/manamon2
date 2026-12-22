@@ -1,0 +1,1194 @@
+// includes/functions/part_17.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void alozza_calls_at_brytanburg_wilderness_front(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    local_5 = string("");
+    @local_10 = play_se("scene/cell_ring", true, 0.0, 0, local_5, false, 100.0);
+    local_9 = string("");
+    @local_10 = play_se("scene/cell_answer", true, 0.0, 0, local_9, false, 100.0);
+    local_9 = (("Alozza! I greeted the researcher warmly as I answered her call.[/]I've been wanting to call you, but I lost service.[/]I must have picked it up again on Route Roshaw.[/]Oh? She asked curiously.[/]Why such a hurry.[/]Her voice became lower and more cynical.[/]Another hyper form?[/]Well that's the thing Alozza, I'm not sure. I said.[/]It fought like a manamon, but unlike the Mondevol, it didn't resemble a Manamon in the slightest![/]Aha. She said.[/]Yes.[/]Your not the first to see one of those either.[/]What are they? I asked.[/]They're, they're. She stuttered and swallowed.[/]They are hyper forms, I think. She continued.[/]That's the only explanation.[/]Since we know so little about hyper forms, we can't say for sure, but its theoretically possible that such an extreme change is possible with in the hyper phenomenon.[/]Was it humanoid?[/]Yes. I answered quickly.[/]It looked like the ghost of a man.[/]Hmmmm. She said thoughtfully.[/]There are humanoid Manamon, there are even ghost humanoid Manamon.[/]Perhaps it was originally a Marlaunt?[/]Maybe. I said doubtfully.[/]You're doing great, both as a tamer, and a researcher! She said, a smile creeping into her voice.[/]I'm proud of you.[/]Aw, thanks Alozza! I said, grinning like a fool.[/]You'll keep me informed when, or if, you run into more hyper forms? She asked.[/]Definitely! I said, still grinning a little.[/]Oh, but one more thing before you go. Alozza said.[/]What's up? I asked.[/]I've been getting some reports of Manamon becoming very sick around mechamo city. She said.[/]Part of me thinks it could be related to the hyper forms, since I've received more calls about hyper forms from that city than any other.[/]I just wanted to let you know just in case.[/]Thanks Alozza, I appreciate it. I said.[/]You keep it up " + player.name()) + ", two stadium keys down already! She praised.[/]I will. I said, that silly grin on my face again.[/]Bye. She said.");
+    storyline_scroll(local_9, true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("scene/cell_end", true, 0.0, 0, local_5, false, 100.0);
+    arg0.add_mode(1);
+}
+
+void entering_the_wilderness(interact@ arg0)
+{
+    string local_6;
+    rest(1000);
+    local_6 = "After I entered this jungle-like area, my jaw dropped.[/]I stood there for a full minute, mouth agape.[/]I know I must have looked quite odd.[/]But the trees![/]The trees looked so, so, so...[/]The trees looked sick.[/]Large chunks of bark were missing from some of the trunks, the branches bore little to know leaves, and some of the trees seemed to be turning a sickly green as opposed to the healthy green that one expects.[/]There were still quite a significant number of leaves littering the ground, but the trees looked as if Kiarre were in the second month of winter, rather than the first month of summer.[/]The drought had obviously effected this area more than many of the other places I had visited so far.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void first_quartantula_web_handler(interact@ arg0)
+{
+    interact@ local_1;
+    @local_1 = arg0;
+    quartantula_web_handler(local_1);
+    if (!arg0.is_active()) {
+        global_interacts[quartantula_instruction_guy_slot].add_mode(1);
+    }
+}
+
+void quartantula_web_handler(interact@ arg0)
+{
+    string local_4;
+    string local_5;
+    interact@ local_7;
+    local_4 = string("");
+    local_5 = string("");
+    @local_7 = arg0;
+    if (common_web_handler(local_7, 222, local_5, local_4, -1)) {
+        arg0.set_inactive();
+    }
+}
+
+void hyper_symphonid_web_handler(interact@ arg0)
+{
+    string local_4;
+    string local_5;
+    interact@ local_7;
+    local_4 = string("");
+    local_5 = "Symphonid doesn't move, but growls at you instead.";
+    @local_7 = arg0;
+    if (common_web_handler(local_7, 100000004, local_5, local_4, 223)) {
+        arg0.add_mode(1);
+    }
+}
+
+bool common_web_handler(interact@ arg0, int arg1, string arg2 = "", string arg3 = "", int arg4 = - 1)
+{
+    int local_1;
+    character@ local_3;
+    musical_critic@ local_10;
+    int local_12;
+    local_1 = arg1;
+    if (arg4 >= 0) {
+        local_1 = arg4;
+    }
+    @local_3 = create_manamon(local_1);
+    if (arg2 == "") {
+        arg2 = "%manamonname% is pleased with your performance and runs off.";
+    }
+    if (arg3 == "") {
+        arg3 = "%manamonname% tries to cover its ears with its many legs.";
+    }
+    arg2 = string_replace(arg2, "%manamonname%", local_3.name, true);
+    arg3 = string_replace(arg3, "%manamonname%", local_3.name, true);
+    if (arg2 == "\x00") {
+        arg2 = "";
+    }
+    if (arg3 == "\x00") {
+        arg3 = "";
+    }
+    rest(900);
+    arg0.pause_on_act();
+    play_manamon_sfx(arg1, true, 0, 0);
+    @local_10 = cast<musical_critic@>(arg0);
+    local_12 = 0;
+    if (local_10.notes_match()) {
+        local_12 = 1;
+        speak(arg2, true, true, false);
+    } else {
+        speak(arg3, true, true, false);
+    }
+    arg0.resume_on_act();
+    local_3.destroy();
+    return local_12 != 0;
+}
+
+void wilderness_guy(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    inventory@ local_16;
+    collect@ local_17;
+    collect@ local_14;
+    storyline_scroll("Grrrr![/]I still can't find any.", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Oh, hi![/]What's up![/]I was just looking for some mystic honey.[/]Its a rare item some travelers find.[/]Its said to be able to lead someone to a state of enlightenment!", true, true, false);
+    if (has_item(90)) {
+        local_6 = string("");
+        @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+        storyline_scroll("What's that, you say you have some?", true, true, false);
+        if (multiple_choice("Can I have some? Please please please?", "Yes[nc]No", "question", false, true, true) == 2) {
+            storyline_scroll("Drat.[/]Well will you at least tell me where you found it?", true, true, false);
+            if (multiple_choice("Will you?", "Yes[nc]No", "question", false, true, true) == 2) {
+                storyline_scroll("You're just a mean spirited person, aren't you!", true, true, false);
+            } else {
+                storyline_scroll("I see.[/]But you say that was the only honey there?[/]Well that's just my luck!", true, true, false);
+            }
+            return;
+        }
+        storyline_scroll("Oh thank you![/]How can I thank you enough.[/]Well. I began.[/]Could you take me across the river?[/]Hmmmmmm. He pondered.[/]Sure, what the heck![/]You did something really nice for me, I can inconvenience myself a little bit![/]Just come back and tell me when you're ready.", true, true, false);
+        @local_16 = player.get_bag();
+        @local_17 = local_16.find_item(90, false);
+        @local_14 = local_17;
+        local_14.subtract_quantity(1);
+        arg0.add_mode(1);
+    }
+}
+
+void brytanburg_wilderness_forward(interact@ arg0)
+{
+    string local_6;
+    sound@ local_13;
+    map@ local_14;
+    location@ local_15;
+    storyline_scroll("Hey there, friend!", true, true, false);
+    if (multiple_choice("Ready to go across the river?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("No problem.[/]Just let me know when!", true, true, false);
+        return;
+    }
+    storyline_scroll("Alrighty!", true, true, false);
+    local_6 = string("");
+    @local_13 = play_se("scene/motorboat", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Here we are![/]I'll let you off now!", true, true, false);
+    local_6 = string("");
+    @local_14 = map_from_name("brytanburg_wilderness_2");
+    @local_15 = location_2d(6, 19, -2, -2);
+    teleport(local_15, local_14, local_6);
+}
+
+void brytanburg_wilderness_backward(interact@ arg0)
+{
+    string local_6;
+    sound@ local_13;
+    map@ local_14;
+    location@ local_15;
+    storyline_scroll("Hey there, friend!", true, true, false);
+    if (multiple_choice("I can take you back across the river if you want me to.", "Yes please![nc]No thanks.", "question", false, true, true) == 2) {
+        storyline_scroll("No problem.[/]Just let me know if you ever want to go back across!", true, true, false);
+        return;
+    }
+    storyline_scroll("Alrighty!", true, true, false);
+    local_6 = string("");
+    @local_13 = play_se("scene/motorboat", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Here we are![/]I'll let you off now!", true, true, false);
+    local_6 = string("");
+    @local_14 = map_from_name("brytanburg_wilderness");
+    @local_15 = location_2d(3, 26, -2, -2);
+    teleport(local_15, local_14, local_6);
+}
+
+void hyper_symphonid_battle(interact@ arg0)
+{
+    character@[]@ local_9;
+    character@ local_8;
+    battle@ local_11;
+    play_manamon_sfx(100000004, false, 0, 0);
+    change_music("tense", true);
+    rest(1300);
+    storyline_scroll("Though I had never seen the Manamon Symphonid before, it was apparent as it prepared to attack me that it wasn't a normal Symphonid.[/]It showed the same characteristic anger that Hyper Mondevol had shown.[/]It had the same hate filled glare, a glare that I had never seen a normal angry Manamon give.[/]I gulped and prepared myself.", true, true, false);
+    play_manamon_sfx(100000004, false, 0, 0);
+    rest(750);
+    @local_9 = enemy_party;
+    @local_8 = create_manamon(100000004, local_9, 25, false);
+    @local_11 = normal_battle(false);
+    local_8.intellect = 100;
+    local_8.assign_flat_variation(25);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The angry Symphonid slowly approaches, intent on eliminating this threat.";
+    local_11.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    local_11.make_whole_party_experience();
+    music.stop();
+    music.close();
+    local_11.start();
+    play_manamon_die_sfx(100000004, false, 0);
+    rest(2000);
+    change_music("brytanburg_wilderness", false);
+    rest(1500);
+    storyline_scroll("Gotcha, you stupid spider. I said with a lot more bravado than I thought I had in me.[/]I don't think its too much further until I reach Brytanburg City.[/]I really need a rest!", true, true, false);
+    arg0.set_inactive();
+}
+
+void eshcon_in_the_wilderness(interact@ arg0)
+{
+    string local_3;
+    sound@ local_10;
+    string local_12;
+    string local_16;
+    change_music("eshcon", true);
+    local_3 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    local_12 = (("As I continued walking forward, I saw Eshcon.[/]He was walking with several of his followers toward the exit of the wilderness.[/]One of the followers said something to him and he spun around to face me.[/]Oh, you. He said.[/]The " + get_gendered("boy", "girl", player.gender())) + " from Madam Boveel's.[/]Are you here to cause more pointless interruptions?[/]No. I said.[/]I'm just heading for Brytanburg for my third stadium key.[/]Hmmmmm. He said thoughtfully.[/]I don't think I caught your name. He said.[/]");
+    local_12 = ((local_12 + get_gendered("His", "Her", player.gender())) + " name is ");
+    local_12 = ((local_12 + player.name()) + ". A rather gruff voice said.[/]I saw'");
+    local_12 = ((local_12 + get_gendered("im", "er", player.gender())) + " on the television fighting for the second stadium key.[/]Thank you Forowale. He said, waving a hand at a rather old looking woman among his throng of followers.[/]Well if you aren't here to cause problems, we'll just be on our way then. He said smiling.[/]If your really such a great person, make it rain. I blurted.[/]He just looked at me for a second.[/]What? He asked finally.[/]Make it rain. I said, trying to muster the courage needed for this confrontation.[/]This wilderness is dying![/]You could fix it, if you wanted to, if you were the good person you say you are.[/]He thought about this for a moment, and I could have sworn a tear fell from his eye.[/]Deciding quickly it was a trick of the light, I continued staring him down.");
+    storyline_scroll(local_12, true, true, false);
+    rest(2000);
+    storyline_scroll("Alright kid, I will. He said finally, his cold voice reassuring me that the tear was just my mind playing tricks on me.", true, true, false);
+    rest(1500);
+    speak("1", true, true, false);
+    rest(500);
+    speak("2", true, true, false);
+    rest(1000);
+    speak("3", false, true, true);
+    rest(50);
+    current_map.change_weather(4);
+    rest(50);
+    local_16 = string("");
+    @local_10 = play_se("scene/flick", false, 0.0, 0, local_16, false, 100.0);
+    rest(50);
+    local_16 = string("");
+    @local_10 = play_se("scene/magic1", false, 0.0, 0, local_16, false, 100.0);
+    rest(2500);
+    storyline_scroll("Happy, kid? He asked smirking.[/]I was as happy as I was dumbfounded.[/]Who was this man.[/]To just summon water as easily as breathing![/]He might be using his power for his own gain, but isn't that what we all do?[/]We use our talents to earn money so we can make use of other people's talents.[/]Isn't that more or less what he had said at Madam Boveel's?[/]Oh yeah, Madam Boveel's.[/]I remembered how his followers had roughed up the people in the restaurant for no good reason, and I glared at Eshcon again.[/]He was a horrible man, and I had to remember that.[/]You do know this rainfall will make no difference to the wilderness. He said.[/]This wilderness would need a pretty significant weather pattern change to keep it alive and well, the way it used to be before the drought.\r\n[/]I know. I said quietly.[/]With no further comment, he turned and lead his followers back out of the wilderness and into Brytanburg City.", true, true, false);
+    current_map.play_map_music(false);
+    arg0.add_mode(1);
+}
+
+void buy_pie_from_madam_eastwig(interact@ arg0)
+{
+    string local_9;
+    madam_westwood_pie_shop@ local_11;
+    storyline_scroll("Hello, thanks for stopping by Madam Boveel's!", true, true, false);
+    local_9 = "How can I help you?";
+    if (multiple_choice(local_9, "I'd like a special meat pie.[nc]I just was in the area, so decided to drop in.", "question", false, true, true) == 2) {
+        storyline_scroll("Well I am so glad you did.[/]Drop by any time.", true, true, false);
+        return;
+    }
+    storyline_scroll("OK, you want one of the delicious meat pies, do you?", true, true, false);
+    @local_11 = madam_westwood_pie_shop();
+    if (player.get_gold() < local_11.items[0].cost) {
+        storyline_scroll("I'm very sorry, but I don't think you have enough money for one of the meat pies.", true, true, false);
+        return;
+    }
+    local_11.run();
+    if (local_11.purchase_count == 0) {
+        storyline_scroll("Don't worry about changing your mind, it doesn't bother me any.", true, true, false);
+        return;
+    }
+    storyline_scroll("Thanks very much![/]Drop by any time if you are hungry for another of these delicious treats!", true, true, false);
+}
+
+void getting_pocket_copter(interact@ arg0)
+{
+    sound@ local_10;
+    string local_5;
+    item@ local_12;
+    string local_9;
+    map@ local_14;
+    @local_10 = play_se("bump_interact", true, 0.0, 0, "sounds/interacts/", false, 100.0);
+    storyline_scroll("Oh, sorry! I said as I ran into someone.[/]Oh no, entirely my fault! She replied hurriedly.[/]She was a rather young red-headed woman of about 28.[/]I was just in a rush to get to the hospital. She continued.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Oh, I'm not injured. She quickly said when she saw my surprised look.[/]No, I work there.[/]Oh. I said, comprehension dawning.[/]My name's Mercilla, Mercilla Henderson. She continued.[/]Nice to meet you. I said, politely extending my hand for a handshake.\r\n[/]Your a tamer hear for a stadium battle I'd assume? She asked, grinning slightly.[/]Exactly. I said.[/]Well, I've actually got something I'd like you to have. She said.[/]Oh? I asked.[/]Yes, its called a Pocket Copter. She said, bringing the small device out of her bag.[/]It will let you quickly fly back to cities you've visited in the past.[/]I have a few and I've been giving my extra Pocket Copters to tamers passing through.[/]Its the least I could do for bumping into you like a moron.", true, true, false);
+    @local_12 = generate_item(33, 1);
+    get_item(local_12, false, "Mercilla gave %playername% the %justitemname%", true);
+    storyline_scroll("Thanks a ton! I said, looking forward to trying out this new device.[/]No problem. She said.[/]If you ever need me for anything, I'll be at the Brytanburg Hospital.", true, true, false);
+    global_interacts[mercilla_hospital_slot].set_active();
+    global_interacts[cave_of_fates_block_slot].set_inactive();
+    local_9 = string(0);
+    @local_14 = map_from_name("kiarre->cave_of_fates");
+    local_14.reactivate_interacts_in_group(local_9);
+    global_interacts[cave_of_fates_sullorb_monitor_slot].set_active();
+    arg0.add_mode(1);
+}
+
+void brytanburg_east_blocked(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_15;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_15 = (("Eshconite: Hey kid, we don't think we should let you pass.[/]Other eshconite: Why, Eshcon isn't in the east section?[/]Eshconite: I haven't forgiven " + get_gendered("him", "her", player.gender())) + " for beating us up on that stupid island, that's why.[/]Other Eshconite: It was a penin--");
+    storyline_scroll(local_15, true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("normaldamage", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("The first eshconite punches the second one.[/]Other Eshconite: There, was, no, need, for, that...", true, true, false);
+    player.restore_position();
+}
+
+void brytanburg_south_blocked(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Sorry, there's been an accident at the entrance to the southern section.[/]We can't let you in just now.";
+    storyline_scroll(local_6, true, true, false);
+    player.restore_position();
+}
+
+void he_got_all_the_gold(interact@ arg0)
+{
+    interact@[]@ local_2;
+    interact@[]@ local_1;
+    int local_3;
+    int local_5;
+    int local_6;
+    interact@ local_11;
+    interact@ local_12;
+    mode_container@ local_13;
+    string local_17;
+    string local_20;
+    battle@ local_21;
+    @local_2 = current_map.interacts;
+    @local_1 = local_2;
+    local_3 = local_1.get_length();
+    local_5 = 1;
+    local_6 = 0;
+    for (; local_6 < local_3; local_6++) {
+        if (local_1[local_6].type != 20) {
+            continue;
+        }
+        if (!local_1[local_6].has_hidden_item_of_type(-1, -1)) {
+            continue;
+        }
+        @local_11 = local_1[local_6];
+        @local_12 = arg0;
+        if (local_11 is local_12) {
+            continue;
+        }
+        if (!local_1[local_6].active) {
+            continue;
+        }
+        local_5 = 0;
+    }
+    @local_13 = arg0.get_current_mode();
+    local_13.complete_event();
+    arg0.set_inactive();
+    if (local_5 == 0) {
+        return;
+    }
+    local_17 = "he";
+    local_20 = (("Hey, " + get_gendered(local_17, "she", player.gender())) + " found all our gold![/]We're ruined!");
+    storyline_scroll(local_20, true, true, false);
+    @local_21 = battle_tamer(6, "cameron", 0, -1, true);
+    arg0.add_mode(1);
+}
+
+void lets_talk_about_plants(interact@ arg0)
+{
+    sound@ local_7;
+    sound@ local_11;
+    storyline_scroll("Hello![/]Welcome to the Brytanburg stadium![/]This stadium specializes in Plant type manamon.[/]The puzzle you'll have to solve in this stadium involves weeding our flower beds.[/]You'll have flowers that sound like this.", true, true, false);
+    @local_7 = play_looping_se("flower", 0.0, 0, "sounds/interacts/", false, 100.0);
+    rest(1000);
+    local_7.close();
+    storyline_scroll("And you'll have weeds that sound like this.", true, true, false);
+    @local_11 = play_looping_se("weed", 0.0, 0, "sounds/interacts/", false, 100.0);
+    @local_7 = local_11;
+    rest(1000);
+    local_7.close();
+    storyline_scroll("If you pick a flower, you'll be warped backwards and forced to start over![/]You'll need to pick every single weed in order to pass.[/]Often times the weeds and flowers will be really close together, and it will be hard to tell what is a flower or a weed, so you'll need to be very careful.[/]The more weeds you get rid of, the less cramped things will be, which means you'll have an easier time of it.", true, true, false);
+}
+
+int general_plant_handler(interact@ arg0, string arg1)
+{
+    string local_6;
+    sound@ local_10;
+    interact@[]@ local_14;
+    interact@[]@ local_12;
+    int local_15;
+    int local_16;
+    int local_17;
+    if (arg0.type == 62) {
+        local_6 = string("");
+        @local_10 = play_se("other/fail_flower_puzzle", true, 0.0, 0, local_6, false, 100.0);
+        arg0.typical_pause();
+        storyline_scroll("Oh know![/]You picked a flower!", true, true, false);
+        return -1;
+    }
+    @local_14 = current_map.get_interacts_in_group(arg1);
+    @local_12 = local_14;
+    local_15 = 1;
+    local_16 = local_12.get_length();
+    for (local_17 = 0; local_17 < local_16; local_17++) {
+        if ((local_12[local_17].type == 63) && local_12[local_17].active) {
+            local_15 = 0;
+            break;
+        }
+    }
+    if (local_15 != 0) {
+        current_map.add_mode_to_group(arg1);
+        return 1;
+    }
+    return 0;
+}
+
+void brytanburg_stadium_plant_handler(interact@ arg0)
+{
+    string local_1;
+    interact@ local_4;
+    int local_2;
+    map@ local_8;
+    field_tamer@ local_9;
+    string local_3;
+    location@ local_12;
+    local_1 = arg0.group_id;
+    @local_4 = arg0;
+    local_2 = general_plant_handler(local_4, arg0.group_id);
+    if (local_2 == 1) {
+        @local_8 = current_map;
+        @local_9 = get_field_tamer(local_8, 53, "felicity", 0);
+        local_9.add_mode(1);
+    }
+    if (local_2 == -1) {
+        local_3 = string("");
+        @local_8 = current_map;
+        @local_12 = location_2d(20, 5, -2, -2);
+        teleport(local_12, local_8, local_3);
+        current_map.reactivate_interacts_in_group(local_1);
+        arg0.typical_resume();
+    }
+}
+
+void brytanburg_stadium_plant_handler_2(interact@ arg0)
+{
+    string local_1;
+    interact@ local_4;
+    int local_2;
+    map@ local_8;
+    field_tamer@ local_9;
+    string local_3;
+    location@ local_12;
+    local_1 = arg0.group_id;
+    @local_4 = arg0;
+    local_2 = general_plant_handler(local_4, arg0.group_id);
+    if (local_2 == 1) {
+        @local_8 = current_map;
+        @local_9 = get_field_tamer(local_8, 53, "manda", 0);
+        local_9.add_mode(1);
+    }
+    if (local_2 == -1) {
+        local_3 = string("");
+        @local_8 = current_map;
+        @local_12 = location_2d(16, 39, -2, -2);
+        teleport(local_12, local_8, local_3);
+        current_map.reactivate_interacts_in_group(local_1);
+        arg0.typical_resume();
+    }
+}
+
+void brytanburg_stadium_plant_handler_3(interact@ arg0)
+{
+    string local_1;
+    interact@ local_4;
+    int local_2;
+    string local_3;
+    map@ local_13;
+    location@ local_10;
+    local_1 = arg0.group_id;
+    @local_4 = arg0;
+    local_2 = general_plant_handler(local_4, arg0.group_id);
+    if (local_2 == 1) {
+        global_interacts[brytanburg_stadium_leader_slot].add_mode(1);
+    }
+    if (local_2 == -1) {
+        local_3 = string("");
+        @local_13 = current_map;
+        @local_10 = location_2d(18, 69, -2, -2);
+        teleport(local_10, local_13, local_3);
+        current_map.reactivate_interacts_in_group(local_1);
+        arg0.typical_resume();
+    }
+}
+
+void brytanburg_stadium_leader(interact@ arg0)
+{
+    int local_1;
+    int local_3;
+    string local_6;
+    interact@[]@ local_8;
+    interact@[]@ local_4;
+    int local_9;
+    int local_10;
+    int local_11;
+    string local_14;
+    battle@ local_16;
+    item@ local_22;
+    equipment@ local_23;
+    map@ local_7;
+    local_1 = 0;
+    for (local_3 = 0; local_3 <= 2; local_3++) {
+        local_6 = string(local_3);
+        @local_8 = current_map.get_interacts_in_group(local_6);
+        @local_4 = local_8;
+        local_9 = local_4.get_length();
+        local_10 = 0;
+        for (local_11 = 0; local_11 < local_9; local_11++) {
+            if ((local_4[local_11].type == 62) && local_4[local_11].active) {
+                local_10 = 1;
+                break;
+            }
+        }
+        if (local_10 == 0) {
+            local_1++;
+        }
+    }
+    local_14 = "Hello![/]My name is Roseanne, and I am, what Brytanburg city citizens call, the best plant tamer the world has ever known.[/]";
+    if (local_1 == 1) {
+        local_14 += "Before we continue with the stadium proceedings, though, I'd like to point out that just because you won't be penalized for picking the flowers after weeding is finished, that doesn't mean you should pick them.[/]The mess you made will take some poor worker a while to clean up.";
+    }
+    if (local_1 == 2) {
+        local_14 += "Before we begin, I'd like to ask you why you thought tearing up so many of our flowers was a good idea?[/]What are you, five?[/]That was very mean spirited of you.";
+    }
+    if (local_1 == 3) {
+        local_14 += "Before we begin, though, I'd like to have a very important talk about property vandalism.[/]You have taken every single flower in the entire stadium and uprooted it![/]That is not cool, not cool at all, and personally, I think you should pay for it.[/]Unfortunately, that's not my call, but just know that what you have done will not be forgotten![/]You are a jerk, and I'll always remember that!";
+    }
+    if (local_1 == 0) {
+        local_14 += "I'd like to welcome you to the third Manamon Stadium in Kiarre.";
+    }
+    local_6 = (local_14 + "[/]And now that's out of the way, what would you say to a Manamon battle!");
+    storyline_scroll(local_6, true, true, false);
+    @local_16 = battle_tamer(11, "roseanne", 0, 1, false);
+    local_16.bgm = "stadium_battle";
+    local_16.add_bgs("stadium_battle");
+    local_16.stadium_battle = true;
+    local_16.set_big_victory_music();
+    local_16.start();
+    storyline_scroll("Well fought, well fought!", true, true, false);
+    if (local_1 >= 1) {
+        storyline_scroll("Well my first impression of you may not have been a good one, but you have earned my respect.", true, true, false);
+    } else {
+        local_6 = (("You have earned my respect " + player.name()) + ", and not every tamer who defeats me can also win my respect.");
+        storyline_scroll(local_6, true, true, false);
+    }
+    storyline_scroll("I will now respectfully award you the token of your victory.", true, true, false);
+    local_6 = string("");
+    @local_22 = generate_item(91, 1);
+    get_item(local_22, false, local_6, true);
+    storyline_scroll("The key will give you benefits in the future, and by that I mean access to the Master Stadium.[/]I would like to give you something, however, that will be more immediately useful.", true, true, false);
+    local_6 = string("");
+    @local_23 = create_equipment(74);
+    get_item(local_23, false, local_6, true);
+    storyline_scroll("Its a very useful piece of equipment you should definitely have a look at.[/]And, as I'm sure all stadium leaders wish to their conquerers, good luck, and never forget that you could never have gotten this far with out your Manamon!", true, true, false);
+    arg0.add_mode(1);
+    global_interacts[brytanburg_interviewers_slot].set_mode(1);
+    global_interacts[byron_in_brytanburg_slot].set_inactive();
+    global_interacts[spotting_byron_in_brytanburg_slot].set_inactive();
+    @local_7 = map_from_name("brytanburg_wilderness");
+    local_7.change_weather(5);
+}
+
+void brytanburg_interviewers(interact@ arg0)
+{
+    int local_15;
+    string local_3;
+    sound@ local_10;
+    string local_9;
+    character@[]@ local_17;
+    tamer@ local_18;
+    tamer@ local_19;
+    battle@ local_20;
+    location@ local_23;
+    location@ local_24;
+    move_scene@ local_22;
+    move_scene@ local_27;
+    change_music("encounter_reporter_extended", true);
+    local_3 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    local_9 = (("Hello, " + player.name()) + ", wait up a second! Two guys with cameras said, rushing at me.[/]Ah! I said, a little flustered.[/]You've just obtained your third stadium key, how does that make you feel? The man on the left said.");
+    storyline_scroll(local_9, true, true, false);
+    local_15 = multiple_choice("Well?", "Good I guess.[nc]Great![nc]I was let down by my performance.", "question", false, true, true);
+    if (local_15 == 1) {
+        storyline_scroll("So humble! The man on the right said.", true, true, false);
+    } else {
+        if (local_15 == 2) {
+            storyline_scroll("You are owning your victory! The man on the left said.", true, true, false);
+        } else {
+            storyline_scroll("We have ourselves an overachiever! The man on the right said.", true, true, false);
+        }
+    }
+    local_15 = multiple_choice("Please, you must battle us!", "OK[nc]No", "question", false, true, true);
+    if (local_15 == 2) {
+        storyline_scroll("Really, you wanna back down? The man on the left said sneering.[/]Noh noh noh.[/]You're too funny![/]Let's do this!", true, true, false);
+    } else {
+        if (local_15 == 1) {
+            storyline_scroll("Fantastic! The man on the right said clapping his hands.", true, true, false);
+        }
+    }
+    storyline_scroll("Well we'll heal you up so things will be fair.", true, true, false);
+    @local_17 = your_party;
+    heal_all(local_17);
+    local_9 = string("");
+    @local_10 = play_se("heal", true, 0.0, 0, local_9, false, 100.0);
+    @local_18 = get_tamer(55, "kent", 0, false);
+    local_18.set_partner(55, "brock", 0);
+    @local_19 = local_18;
+    @local_20 = battle_tamer(local_19, -1, true, -1);
+    storyline_scroll("Oh my gosh! Kent, the reporter on the left, said.[/]Did you see how we just got schooled by this tamer? Brock asked the other reporter.[/]I did, I did! Kent replied.[/]What a grand story!", true, true, false);
+    current_map.play_map_music(false);
+    @local_23 = location_2d_zeroed(10, 0, 0, 0);
+    @local_23 = player.get_modified_location(local_23);
+    @local_24 = player.get_location();
+    @local_22 = move_scene(local_24, local_23, 250, 10);
+    local_22.set_sound_values(1.5, 1.5);
+    local_22.start();
+    @local_23 = location_2d_zeroed(10, 0, 0, 0);
+    @local_23 = player.get_modified_location(local_23);
+    @local_24 = player.get_location();
+    @local_27 = move_scene(local_24, local_23, 300, 10);
+    local_27.set_sound_values(1.5, 1.5);
+    local_27.start();
+    while (true) {
+        if (!(!local_22.poll() && !local_27.poll())) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    arg0.add_mode(1);
+    global_interacts[sangora_at_the_cafe_slot].set_mode(1);
+    global_interacts[sangora_piano_outside_slot].set_active();
+}
+
+void sangora_at_the_cafe(interact@ arg0)
+{
+    sound@ local_5;
+    sound@ local_12;
+    soundsystem_object@ local_16;
+    location@ local_21;
+    location@ local_23;
+    move_scene@ local_20;
+    string local_14;
+    map@ local_29;
+    @local_5 = music;
+    fade(local_5, music.get_volume(), -60.0, 50.0, true);
+    rest(500);
+    @local_12 = play_scene("sangora1", false, false, -7.0);
+    rest(1000);
+    @local_5 = local_12;
+    @local_16 = audio.fade(local_5, local_12.get_volume(), (-7.0 - 10.0), 500);
+    rest(250);
+    speak("I think I'll sit here for a while and listen to the pianist. She's quite good.", true, true, true);
+    audio.let_all_conclude();
+    @local_5 = local_12;
+    @local_16 = audio.fade(local_5, local_12.get_volume(), -7.0, 500);
+    while (true) {
+        if (!local_12.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    speak("Oh dear, wonder what happened there? It didn't sound like she just missed a note.", true, true, false);
+    @local_5 = play_scene("sangora2", false, true, -7.0);
+    storyline_scroll("Sangora, your looking pretty pail. The pub manager said walking up and putting a hand on the pianist's shoulder.[/]No, I'm fine. The young woman said.[/]Its hot in here, and playing that piano probably takes a lot of energy. He added.[/]I'd feel better if you just took a few minutes to rest up, OK?[/]Alright then. She said eventually.", true, true, false);
+    play_bgm(-80.0);
+    @local_5 = music;
+    @local_16 = audio.fade(local_5, music.get_volume(), 9996.0, 1500);
+    @local_21 = location_2d_zeroed(-2, 1, 0, 0);
+    @local_21 = player.get_modified_location(local_21);
+    @local_23 = location_2d_zeroed(-10, 1, 0, 0);
+    @local_23 = player.get_modified_location(local_23);
+    @local_20 = move_scene(local_23, local_21, 350, 0);
+    local_20.set_sound_values(1.5, 1.5);
+    local_20.run();
+    local_14 = (("Hello. I greeted the young woman as she sat down beside me.[/]She was a blonde haired girl in her early twenties.[/]Hello. She said.[/]I'm " + player.name()) + ". I said.[/]I'm Sangora. She replied.[/]I work here at the Xila Cafe part time, enter--");
+    storyline_scroll(local_14, true, true, false);
+    rest(500);
+    storyline_scroll("She stopped for a second, taking several deep breaths.", true, true, false);
+    storyline_scroll("Entertaining the customers.[/]You play the piano very well. I said, grinning.[/]Thanks. She smiled.[/]Who taught you to play? I asked.[/]I'm mostly self-taught. She explained.[/]My mother got me interested--", true, true, false);
+    rest(1000);
+    storyline_scroll("She gulped and continued.[/]Interested in the piano, and I took it from there.[/]Part of me wanted to ask what had happened in the middle of her last piece, but I decided it would likely be rood to bring it up.[/]What brings you to the cafe, anyway? She asked.[/]I just got my third stadium key and felt like relaxing for a bit. I said.[/]I was walking by the cafe and heard you playing the piano, so I thought I'd duck in and listen.[/]Thanks, that means a lot to me, real.", true, true, false);
+    rest(1000);
+    local_14 = (("Really. She finished.[/]There it was again, the random pause in the middle of conversation.[/]Hey, uh, are you alright? I asked.[/]I'm fine, why? She asked, innocently.[/]Its just, you keep pausing. I explained, a little embarrassed.[/]Oh, sorry about that. Sangora blushed.[/]I've just got a mild concussion.[/]Should you really be out and about? I asked concernedly.[/]Well, money doesn't grow on trees. She said sadly.[/]Unfortunately life doesn't stop just because of a concussion.[/]I see. I said.[/]I could walk you home if you'd like? I offered, worried about her.[/]She looked so pail.[/]No, don't worry about it. She said gratefully.][/]A friend's coming to pick me up very soon, don't worry.[/]Oh. I said.[/]Well alright then, if your sure.[/]Its fine " + player.name()) + ". Sangora reassured.[/]I'm really not as bad off as it seems.[/]Alright, well I think I'll head off before it gets too late. I said soon after.[/]It was gray--");
+    storyline_scroll(local_14, true, true, false);
+    rest(1000);
+    local_14 = (("Great meeting you " + player.name()) + ". She said.[/]Thanks, it was great meeting you as well. I said.");
+    storyline_scroll(local_14, true, true, false);
+    arg0.add_mode(1);
+    local_14 = string("");
+    @local_29 = current_map;
+    @local_23 = location_2d(28, 6, -2, -2);
+    teleport(local_23, local_29, local_14);
+    global_interacts[brytanburg_south_blocked_slot].set_inactive();
+    global_interacts[crisselle_teaches_rhythm_slot].set_mode(1);
+    global_interacts[sangora_piano_outside_slot].set_inactive();
+}
+
+void isnt_that_byron(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Hey, isn't that Byron standing there?";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void byron_in_brytanburg(interact@ arg0)
+{
+    battle@ local_7;
+    location@ local_12;
+    location@ local_13;
+    move_scene@ local_11;
+    change_music("byron_encounter", false);
+    storyline_scroll("Oh, its the overenthusiastic circumstantial victor. Byron said, grinning at his perceived whit.[/]I'm glad you stopped by, because I have a theory as to how you were able to beat me in the past.[/]Let us fight now so I can validate my theory.", true, true, false);
+    @local_7 = battle_tamer(41, "byron", (your_starter + 6), 1, false);
+    local_7.bgm = "byron_battle";
+    local_7.set_tamer_victory_music();
+    local_7.start();
+    storyline_scroll("Byron looked perplexed.[/]I'm not understanding this at all. Byron said confused.[/]He said I was superior.[/]Sorry? I asked.[/]Nothing kid. He said.[/]I decided not to point out that he was obviously younger than me.", true, true, false);
+    @local_12 = location_2d_zeroed(2, 1, 0, 0);
+    @local_12 = arg0.get_modified_location(local_12);
+    @local_13 = arg0.get_location();
+    @local_11 = move_scene(local_13, local_12, 1100, 0);
+    local_11.set_sound_values(2.0, 2.0);
+    local_11.run();
+    current_map.play_map_music(false);
+    arg0.set_inactive();
+}
+
+void get_a_game_console(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    item@ local_12;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Hello![/]Welcome to the Y G C shop![/]I can tell by your face you have no idea what I'm talking about![/]The Y G C is a gaming console.[/]There are lots of game disks scattered around Kiarre, and if you find one, you can insert it into your game console.[/]Here, I'll give you my old used console.", true, true, false);
+    local_5 = string("");
+    @local_12 = generate_item(92, 1);
+    get_item(local_12, false, local_5, true);
+    storyline_scroll("It will be useless until you find a game disk to insert into it, so look around and see what you can find![/]There's just one more thing I should probably mention.[/]These games weren't made without a budget, so you'll need to buy tokens to play them using the gold you win from battling.[/]There's an upside, though.[/]For playing a game, you'll win credits which will be added to your account.[/]You can come here to spend your credits.", true, true, false);
+    activate_game_disks();
+    arg0.add_mode(1);
+}
+
+void brytanburg_shady_shop(interact@ arg0)
+{
+    string local_6;
+    shop@ local_14;
+    storyline_scroll("Oh hey, didn't know someone was here.[/]Maybe you'd like to check out my inventory?", true, true, false);
+    if (multiple_choice("Would you like to see what goods I can sell you?", "Yes[nc]No", "question", false, true, true) == 2) {
+        local_6 = (("Aw come on " + get_gendered("man", "girl", player.gender())) + ", do I creep you out or something, there's no need for you to be afraid of me kid.");
+        storyline_scroll(local_6, true, true, false);
+        return;
+    }
+    @local_14 = shop();
+    local_14.shopping_intro_text = "Well take a look, let me know what you want.";
+    local_14.continue_shopping_text = "Your gonna shop more, aren't you?";
+    local_14.add_equipment(61, 9500);
+    local_14.add_equipment(75, 9500);
+    local_14.add_equipment(13, -1);
+    local_14.add_equipment(56, 8500);
+    local_14.add_equipment(65, -1);
+    local_14.add_equipment(14, -1);
+    local_14.add_equipment(27, -1);
+    local_14.add_equipment(67, 11500);
+    local_14.add_equipment(77, -1);
+    if (!global_interacts[sansuran_battle_slot].active) {
+        local_14.add_equipment(145, -1);
+        local_14.add_equipment(146, -1);
+    }
+    local_14.run();
+    storyline_scroll("Come back and see me.[/]I'll still be here.", true, true, false);
+}
+
+void speaking_with_sansuran(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_15;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_15 = (("Oh hey, the name's Sansuran.[/]Not the name my father gave me but hey, this one's better.[/]Ya know, it describes what I do.[/]The yucky stuff you wouldn't want your mama to hear about, ya get me?[/]I work with what coppers likes to call the seedy underbelly of society, ya get my drift?[/]Black market stuff mostly, contraband, manamon auctioning, all that kinda stuff.[/]If ya ever need somethin', well, ya wouldn't be the first Manamon tamer to, erh, ya know, cheat the system.[/]I'm here for you, " + get_gendered("brother", "sister", player.gender())) + ".");
+    storyline_scroll(local_15, true, true, false);
+    player.restore_position();
+}
+
+void prepare_eshcons_fanclub(interact@ arg0)
+{
+    global_interacts[eshcons_fanclub_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void oghma_in_dyeur_hills(interact@ arg0)
+{
+    string local_3;
+    battle@ local_9;
+    ambience_container@ local_12;
+    sound@ local_13;
+    change_music("oggy", true);
+    local_3 = (player.name() + ". A man said as I left Brytanburg.[/]Oggy! I said, surprised to see the artist.[/]I trust you have many more keys since we battled in Solphoa? He asked.");
+    storyline_scroll(local_3, true, true, false);
+    if (keys_for_solphoa_oghma == 1) {
+        storyline_scroll("I showed him the two additional keys.", true, true, false);
+    } else {
+        storyline_scroll("No, not so much. I said, showing Oghma the single key I had obtained since our last meeting.", true, true, false);
+    }
+    storyline_scroll("He nodded with approval.[/]Yours is an artistic story.[/]Its clear at a glance your not as young as most tamers that take on Kiarre's Stadium Challenge, yet you don't let that bother you.[/]You're still giving it all you've got, and I admire you for that.[/]I think you're going to become the master some day, and I want to have our battles to look back on.[/]Are you saying you want another battle? I asked, fairly sure that's where Oghma was going.[/]I would like a battle, if your not too tired.", true, true, false);
+    @local_9 = battle_tamer(39, "oghma", 3, 1, false);
+    local_9.bgm = "oggy_battle";
+    local_9.set_tamer_victory_music();
+    @local_12 = @current_map.map_ambience;
+    local_9.set_ambience(local_12);
+    local_9.start();
+    storyline_scroll("I fooled myself into thinking I had a shot this time. Oghma said, grinning a little.[/]But you've proved yourself a better tamer yet again.[/]I should've known better.[/]But I will try again, hopefully before you're carrying around that Master's Trophy![/]He paused a minute.[/]These hills are not beautiful, are they?[/]I looked at the dying grass and the wilted flowers.[/]No Oggy. I said sadly.[/]I wish it were beautiful again. He said, sounding like a small child.[/]Don't we all. I said, remembering the war, the drought, and all the other calamities Kiarre had faced in just one decade.[/]We stood there together, just remembering days gone by.[/]I don't know how long we stood there, gazing at the sky, united in our singular wish for rain.", true, true, false);
+    rest(3000);
+    storyline_scroll("After an indeterminate amount of time, he smiled at me and we went our separate ways.", true, true, false);
+    @local_13 = music;
+    fade(local_13, music.get_volume(), -60.0, 870.0, true);
+    current_map.play_map_music(false);
+    arg0.add_mode(1);
+}
+
+void eshcons_fanclub(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    location@ local_13;
+    location@ local_15;
+    move_scene@ local_12;
+    string local_4;
+    string local_20;
+    string local_22;
+    character@[]@ local_23;
+    tamer@ local_24;
+    tamer@ local_25;
+    battle@ local_26;
+    move_scene[]@ local_28;
+    int local_29;
+    move_scene@ local_30;
+    int local_31;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Oh hey there tamer! A sharply dressed young man, maybe 3 years older than me, said.[/]Have you heard?[/]Somebody saw Eshcon coming![/]Eshcon![/]Please tell me you know who Eshcon is?[/]I frowned.[/]I do. I said, none too pleased.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Have you got some kind of a problem kid? He said, moving a little closer.[/]Eshcon's not the selfless hero you think he is. I said, trying not to let his close proximity bother me.[/]He sneered.[/]Hey, Blake, over hear! The young man shouted suddenly.", true, true, false);
+    @local_13 = location_2d_zeroed(1, 0, 0, 0);
+    @local_13 = player.get_modified_location(local_13);
+    @local_15 = location_2d_zeroed(10, 0, 0, 0);
+    @local_15 = player.get_modified_location(local_15);
+    @local_12 = move_scene(local_15, local_13, 125, 50);
+    local_12.set_sound_values(1.2999999523162842, 1.2999999523162842);
+    local_12.run();
+    local_4 = get_gendered("guy", "girl", player.gender());
+    local_20 = (("What's going on Chydon? Another rather ominous figure said as he ran up to us.[/]This " + local_4) + " wants us all to die in a drought. The first boy, who's name seemed to be Chydon, said glowering at me.[/]I didn't-- I started to say.[/]Shut up kid, nobody cares what you have to say. Blake, the second kid, said jabbing a finger at my face, nearly sticking it directly in my eye.[/]Where's domonne? Chydon asked.[/]Blake shrugged.");
+    storyline_scroll(local_20, true, true, false);
+    @local_13 = location_2d_zeroed(1, -1, 0, 0);
+    @local_13 = player.get_modified_location(local_13);
+    @local_15 = location_2d_zeroed(7, 4, 0, 0);
+    @local_15 = player.get_modified_location(local_15);
+    local_12.set_path(local_15, local_13, 160, 30);
+    local_12.set_sound_values(1.2999999523162842, 1.2999999523162842);
+    local_12.run();
+    local_4 = (("What's all the shouting about. A rather rough looking teenage girl said.[/]Get this domonne. Chydon said.[/]This little brat isn't so fond of Eshcon.[/]Oh isn't " + get_gendered("he", "she", player.gender())) + ". The girl said, balling her hands into fists.[/]Well I for one think we should, make ");
+    local_4 = ((local_4 + get_gendered("him", "her", player.gender())) + " reconsider ");
+    local_4 = ((local_4 + get_gendered("his", "her", player.gender())) + " viewpoints a little.[/]Just what I was thinking. Blake said, his voice sounding decidedly unpleasant.");
+    local_22 = local_4;
+    storyline_scroll(local_22, true, true, false);
+    @local_23 = your_party;
+    heal_all(local_23);
+    @local_24 = get_tamer(45, "chydon", 0, false);
+    local_24.set_partner(45, "blake", 0);
+    local_24.set_partner(45, "domonne", 0);
+    @local_25 = local_24;
+    @local_26 = battle_tamer(local_25, 1, false, -1);
+    local_26.start();
+    rest(1000);
+    storyline_scroll("I hope you three are proud of yourselves. I said angrily.[/]Three on one, now how is that fair?[/]You three are bullies, so I suppose its appropriate you call yourselves Eshconites!", true, true, false);
+    @local_13 = location_2d_zeroed(1, -1, 0, 0);
+    @local_13 = player.get_modified_location(local_13);
+    @local_15 = location_2d_zeroed(10, 0, 0, 0);
+    @local_15 = player.get_modified_location(local_15);
+    local_12.set_path(local_15, local_13, 250, 50);
+    local_12.set_sound_values(1.2999999523162842, 1.2999999523162842);
+    local_12.run();
+    storyline_scroll("Hey, Chydon, Blake, Domonne! A third similarly aged boy said running up to us.[/]Kev, if you only had been here a minute ago. Chydon groaned, looking at me with contempt.[/]Couldn't see, I was talking to a fellow who said that Eshcon's not in Mechamo, he's gone to Brytanburg! The newest boy said, looking as if he would like to jump up and down with joy.[/]Not in the mood Kev. The girl Domonne said.[/]We can get their quick, we can go see him in person! The boy they called Kev said, seemingly unable to understand why his friends weren't hopping up and running the many miles from Mechamo to Brytanburg.[/]Come on Blake, Domonne, let's go. Chydon said, his pride reduced to nothing.", true, true, false);
+    @local_28 = array<move_scene>();
+    for (local_29 = 1; local_29 <= 4; local_29++) {
+        @local_13 = location_2d_zeroed(10, 0, 0, 0);
+        @local_15 = player.get_modified_location(local_13);
+        @local_13 = player.get_location();
+        @local_30 = move_scene(local_13, local_15, 250, 60);
+        local_30.set_sound_values(1.5, 1.5);
+        local_30.start();
+    }
+    while (true) {
+        if (false) {
+            break;
+        }
+        local_29 = 1;
+        for (local_31 = 0; local_31 < local_28.get_length(); local_31++) {
+            if (!local_28[local_31].poll()) {
+                local_29 = 0;
+            }
+        }
+        if (local_29 != 0) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    storyline_scroll("I'm beginning to think Eshcon's followers are worse than he is. I said, sighing.", true, true, false);
+    @local_13 = location_2d_zeroed(1, 0, 0, 0);
+    @local_13 = player.get_modified_location(local_13);
+    @local_15 = location_2d_zeroed(6, 0, 0, 0);
+    @local_15 = player.get_modified_location(local_15);
+    local_12.set_path(local_15, local_13, 300, 10);
+    local_12.set_sound_values(2.0, 2.0);
+    local_12.run();
+    storyline_scroll("I tensed up as a forth boy, this time a bit closer to my own age, approached.[/]Hey. He said, out of breath.[/]Name's Dexter.[/]Saw you fighting with the self-proclaimed Eshconites.[/]I guess you don't like him too much either huh.[/]Not really, no. I said timidly.[/]I wanted too, but, things just don't seem right with him.[/]Damn right they're not. Dexter said.[/]And I've got proof.[/]Proof? I asked bewildered.[/]Well, he said, his face going red.[/]Not exactly proof really. He shuffled his feet.[/]I suppose the word theory, or maybe hunch might be more accurate.[/]Well I'll hear whatever you have to say. I said.", true, true, false);
+    @local_13 = location_2d_zeroed(-1, 0, 0, 0);
+    @local_15 = player.get_modified_location(local_13);
+    @local_13 = location_2d_zeroed(1, 0, 0, 0);
+    @local_13 = player.get_modified_location(local_13);
+    local_12.set_path(local_13, local_15, 450, 10);
+    local_12.set_sound_values(2.0, 2.0);
+    local_12.run();
+    storyline_scroll("Dexter held up a picture of Eshcon.[/]You see that ring on his index finger? Dexter asked.[/]Yeah. I said.[/]I hadn't really noticed this seemingly irrelevant feature before.[/]Well, my dad's an Archaeologist, and he reckons that's the Omilis Ruby in the ring. Dexter said, looking at me expectantly.[/]The what ruby? I asked, feeling I should know what he was talking about.[/]The Omilis Ruby. He said, enunciating each syllable.[/]Its a very old ruby that is said to contain special powers.[/]It would certainly explain how he just makes it rain like that.[/]Sure does, if what you're telling me is true. I said.[/]It is just a legend. He said apologetically.[/]But dad seems pretty certain.[/]He's a smart guy.", true, true, false);
+    local_20 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_20, false, 100.0);
+    storyline_scroll("Oh sorry, almost forgot! Dexter said, reaching into his backpack.[/]He held up another photograph.[/]It was a sketch of what looked like the stone in Eshcon's ring.[/]OK. I said, waiting for him to continue.[/]Its a sketch of the Omilis Ruby. He said.[/]I waited, expecting him to go on.[/]Copied from a painting on a wall that you can bet your strongest Manamon was drawn before Eshcon's grandparents even thought about conceiving his mother.[/]Well that is interesting then. I said, trying to get a better look at the picture.[/]I just wanted to let you know. Dexter said.[/]You beat three tamers coming at you at once![/]That's what I call admirable![/]I appreciate it. I said.[/]My Manamon are the admirable ones though.[/]He nodded.[/]Right, well I think I'm going to pocket copter back to Brytanburg and try and out this con-artist. I said.[/]Really? He asked, surprised.[/]Absolutely. I said.[/]Best of luck to you, then. He said, smiling.", true, true, false);
+    global_interacts[eshcon_in_brytanburg_madam_boveels_slot].set_mode(1);
+    global_interacts[mercilla_hospital_slot].set_inactive();
+    arg0.add_mode(1);
+}
+
+void eshcon_in_brytanburg_madam_boveels(interact@ arg0)
+{
+    string local_3;
+    sound@ local_11;
+    battle@ local_12;
+    string local_10;
+    change_music("eshcon", true);
+    rest(2500);
+    storyline_scroll("You'd save me and you a lot of trouble if you'd just be honest with me. Eshcon said to a rather flustered Madam Eastwig.[/]Even if I could tell you, I don't much think I would Mr. Eshcon. She said, contempt  evident in each and every word she said.[/]I would also say, give up![/]What right do you have to pester us all like this?[/]Eshcon was speechless.[/]He was incredibly angry, but he was trying to fight to control himself.[/]I wondered if now would be the time to confront Eshcon about the ring.[/]I can make it rain for you, I will do anything for you Madam Eastwig. Eshcon said.[/]The begging seemed very out of character.[/]Madam Eastwig must have felt the same way because she glared at him and turned her back.[/]", true, true, false);
+    change_music("tense", true);
+    storyline_scroll("Eshcon lunged for Madam Eastwig, and I lunged, trying to grab Eshcon and keep him from attacking her.", true, true, false);
+    local_3 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    storyline_scroll("Oh heck noh kid! An eshconite said, jumping in front of me.", true, true, false);
+    @local_12 = battle_tamer(45, "dmitry", 0, -1, true);
+    current_map.save_additional_info = true;
+    current_map.bgm = current_bgm;
+    global_interacts[madam_eastwig_slot].set_inactive();
+    local_10 = string(0);
+    current_map.reactivate_interacts_in_group(local_10);
+    arg0.add_mode(1);
+}
+
+void eshconite_handler_brytanburg_restaurant(interact@ arg0)
+{
+    arg0.set_inactive();
+    if (!current_map.all_tamers_are_inactive(45)) {
+        return;
+    }
+    global_interacts[eshcon_battle_in_brytanburg_slot].set_mode(1);
+}
+
+void eshcon_battle_in_brytanburg(interact@ arg0)
+{
+    battle@ local_7;
+    battle_event_callback@ local_10;
+    sound@ local_11;
+    string local_20;
+    string local_3;
+    string local_21;
+    item@ local_25;
+    change_music("eshcon", true);
+    storyline_scroll("Ah. Eshcon said, looking directly into my eyes.[/]Your beginning to get on my nerves kid.[/]What's going on is none of your business, and you should stay out of it.[/]I didn't say a word.[/]I just kept looking directly into his cold eyes.", true, true, false);
+    rest(2000);
+    storyline_scroll("Defiant, aren't you. He said, sounding angry, but then his voice broke.[/]It almost looked like he would cry, but he pulled himself together again.[/]What the hell was up with this cult leader?", true, true, false);
+    rest(1000);
+    storyline_scroll("I don't do this often, but I think a bit more force than my followers can exert is necessary. He said.[/]It's battle time kid!", true, true, false);
+    @local_7 = battle_tamer(45, "eshcon", 0, 1, false);
+    local_7.bgm = "eshcon_battle";
+    @local_10 = @eshcon_first_battle_callback;
+    local_7.add_battle_event_callback(local_10, 0);
+    local_7.start();
+    storyline_scroll("I can't believe this. He said weakly.[/]I just can't believe this.[/]I never thought this could happen again.[/]I never.[/]Eshcon! One of his followers said urgently.[/]We've got to go Eshcon, we've got to get out of here.", true, true, false);
+    @local_11 = music;
+    fade(local_11, music.get_volume(), -100.0, 1000.0, true);
+    current_map.bgm = "madam_boveels";
+    current_map.save_additional_info = false;
+    current_map.play_map_music(false);
+    storyline_scroll("Madam Eastwig's appreciation was just as overwhelming as Madam Westwood's had been back on the peninsula.[/]Thank you thank you thank you. She said, hugging me tightly and planting a firm kiss on my forehead.[/]I could feel the imprint of her lipstick as I pulled away.[/]No problem. I said reassuringly.[/]Is there anything I can do to show you my appreciation? She asked.", true, true, false);
+    local_20 = "I don't think so, thanks anyway![nc]Yeah, give me all the money in the damned register!";
+    if (multiple_choice("How do you want to respond?", local_20, "question", false, true, true) == 2) {
+        local_3 = (("Oh haha, so funny " + player.name()) + ", so funny! She grinned.");
+        storyline_scroll(local_3, true, true, false);
+    }
+    storyline_scroll("Well if you don't need anything, at least allow me to give you this.", true, true, false);
+    local_21 = string("");
+    @local_25 = generate_item(41, 1);
+    get_item(local_25, false, local_21, true);
+    storyline_scroll("I can never thank you enough, please, stay safe on your travels!", true, true, false);
+    global_interacts[madam_eastwig_slot].set_active();
+    global_interacts[sangora_stumbles_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void sangora_stumbles(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_9 = (("Hey, that's that girl from the pub, Sangora.[/]Hey, Sangora! I shouted.[/]She didn't hear me, but she tripped and her face turned red as she exerted the energy to keep herself from falling.[/]She continued tottering along, stumbling over the slightest fault in the pavement.[/]I ran up beside her.[/]Hey, Sangora. I said.[/]She turned and nearly tripped over a small rock.[/]Oh hi. She said.[/]Sorry, what's your name again?[/]I'm " + player.name()) + ". I said.[/]Oh yeah, from the pub. She said.[/]Yeah. I agreed.[/]I am.[/]Where are you heading off too in such a hurry?[/]I told you, life doesn't stop just because you've got a concussion. She said, her words interspersed with heavy breaths.[/]Look, you really should get home. I said worried.[/]Let me help you back home.[/]I reached for her arm but she feebly pushed me away.[/]No, this can't wait. She said.[/]I'd like to be al--");
+    storyline_scroll(local_9, true, true, false);
+    rest(500);
+    local_5 = (((("Alone now if that's fine with you.[/]When she paused she teetered on her legs alarmingly.[/]Your not at all well! I implored.[/]Just go home, take a little nap, then you can do whatever needs doing.[/]" + player.name()) + ", I'm sorry, but that's not your decision. She said, not unkindly, but rather desperately.[/]Look, just let me come with you then. I said pleadingly.[/]I'm sorry ") + player.name()) + ", but I'd rather be by my sel--");
+    storyline_scroll(local_5, true, true, false);
+    rest(500);
+    change_music("panic", false);
+    local_5 = (("Sangora! I shouted as she started to topple toward the ground.[/]Her hands did not reach out to catch herself, she was completely dead to the world, and white as a ghost.[/]I lunged to catch her before her head cracked into the unforgiving concrete.[/]The jolt of my body coming into contact with her falling body nearly caused us to both collapse, but I just managed to keep us both from falling.[/]Sangora, are you alright? I asked panicked.[/]Do I need to call the Emergency Services?[/]She stretched.[/]No " + player.name()) + ", I'm fine. She said.[/]I'm just finding it a little difficult to get around that's all.[/]Like hell you are. I said amazed.[/]If I hadn't been here, who knows what would have happened if your head had smashed into the ground like that.[/]It wouldn't have been pretty.[/]Look, I'm taking you home.[/]Either that, or I'll call the police.[/]Your going to hurt yourself if you keep on like this!");
+    storyline_scroll(local_5, true, true, false);
+    current_map.play_map_music(false);
+    local_9 = (("I'm fine " + player.name()) + ". The girl said, her voice cracking in a titanic effort to hold back tears.[/]Come on Sangora, where do you live. I coaxed gently.[/]Fine. She relented.[/]Its in the eastern section of Brytanburg.[/]You'll come to a house, there's two trees on either side of it, and a fountain in the grass to the right of it.[/]Cmon then, let's go. I said.");
+    storyline_scroll(local_9, true, true, false);
+    arg0.add_mode(1);
+    global_interacts[brytanburg_east_blocked_slot].set_mode(1);
+}
+
+void this_is_mercillas_house(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    int[]@ local_17;
+    string local_13;
+    string local_15;
+    battle@ local_21;
+    map@ local_23;
+    location@ local_24;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 5000);
+    rest(500);
+    storyline_scroll("This is the house, right Sangora?", true, true, false);
+    rest(1000);
+    @local_1 = play_se("entering_room1", false, 0.0, 0, "sounds/interacts/", false, 100.0);
+    rest(50);
+    ambience.stop();
+    ambience.close();
+    @local_17 = pause_audio(7, false);
+    rest(2000);
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    change_music("hospital", true);
+    local_13 = string("");
+    @local_1 = play_se("notice", true, 0.0, 0, local_13, false, 100.0);
+    storyline_scroll("There you are Sangora! a familiar woman said relieved.[/]I was worried sick, you really should tell me before you go off on your own.", true, true, false);
+    rest(1000);
+    local_15 = string("");
+    @local_1 = play_se("notice", true, 0.0, 0, local_15, false, 100.0);
+    rest(500);
+    local_15 = (((((player.name() + "? She asked surprised, only just seeing me framed in the doorway.[/]I suddenly remembered who the woman was.[/]Hey Mercilla! I said to the woman who had given me my Pocket Copter when I had first arrived in Brytanburg.[/]I proceeded to tell Mercilla how I had run into Sangora.[/]Oh my poor dear! Mercilla said, swooping down to check Sangora's heartbeat.[/]Get off me. She protested.[/]") + player.name()) + " is making it out to be much worse than it was.[/]Well you have me and ") + player.name()) + " very scared.[/]Hey, Sangora. I asked.[/]She looked at me.[/]Yeah? She asked.");
+    storyline_scroll(local_15, true, true, false);
+    change_music("sangora", true);
+    storyline_scroll("How did you come to be staying at Mercilla's place? I asked.[/]Well, my mother died in a car accident when I was sixteen. She explained.[/]That was about 6 years ago.[/]Shortly thereafter, my father became a heavy alcoholic, and began to show signs of physical aggression.[/]He killed a man in a bar fight and was sentenced to twenty years imprisonment.[/]He died at the age of 51 two years ago.[/]So I've been living with my grandmother since I was about sixteen.[/]When I, er, got this concussion, she had to help me out more of--", true, true, false);
+    rest(1000);
+    storyline_scroll("Often than she had had to before.[/]Well, unfortunately a few months ago her own health problems made it impossible for her to cont--", true, true, false);
+    rest(1500);
+    storyline_scroll("Continue living by her self.[/]She was moved permanantly to a home.[/]So, that's where Mercilla comes in.[/]Mercilla was visiting her grandmother who stayed in the same retirement home as mine.[/]I met her in the hallway, said hello, and then, erm, had one of my fits.[/]Like the one you saw a few minutes ago.[/]When I woke up, I was in the Brytanburg hospital, with Mercilla sitting in a rocking chair, nervously watching me sleep.[/]When I had recovered somewhat, she offered to let me stay at her place while I finished recove--", true, true, false);
+    rest(1000);
+    storyline_scroll("Recovering from my concussion.[/]Wow. I said, shocked at the life this poor girl had been through.[/]I was frightened by the idea which was starting to form in my mind that, perhaps, Sangora wasn't as well off as she would have me believe.[/]Its my professional opinion that you need to sit down. Mercilla said gently.[/]Alright. She said, and we helped her to her room.", true, true, false);
+    rest(1000);
+    @local_1 = play_se("entering_room1", true, 0.0, 0, "sounds/interacts/", false, 100.0);
+    rest(1000);
+    storyline_scroll("There you go, just sit down on the bed. Mercilla said sweetly.[/]What I'm still worried about is what the hell was so important that you put your life in danger to that extent. I said, trying to get her to address this issue.[/]How many times do I have to tell you. A slightly annoyed Sangora replied.[/]Life doesn't stop because you've got a small problem.[/]I have to work to pay MS. Mercilla for food, lodgings and the large amount of time she spends helping me.[/]Sangora, no, Sangora! Mercilla protested.[/]You don't owe me a single piece of gold![/]But... Sangora said, but was interrupted.[/]Look, I'm receiving a lot of money from the Brytanburg hospital to pay for all those things.[/]Sangora seemed somewhat placated.[/]Oh. She said softly.[/]I didn't realize.[/]I knew that Mercilla must be lying to Sangora.[/]That's just not how things work in Kiarre.[/]Well, as far as I knew, that's not how things worked anywhere.[/]I thought, though, Sangora would be much safer because of this fib.", true, true, false);
+    storyline_scroll("I did worry about Mercilla a bit.[/]She was obviously going far beyond the realm of decency to that of sainthood.[/]But would she be able to pay her own bills?[/]I decided it probably was none of my business, and pushed it to the back of my mind.[/]Listen Sangora. I said.[/]You should rest now.[/]Mercilla will take very good care of you.[/]I'll be back soon to check on you myself.[/]Wait. She said.[/]Before you go, please do me a favor.[/]What is it Sangora? I asked.[/]Please, please have a Manamon batt--", true, true, false);
+    rest(2000);
+    storyline_scroll("Manamon battle with me, please? She begged.[/]I'll battle you when your feeling better, OK? I told her.[/]Your not well enough to battle me, please rest.[/]Look. She said desperately.[/]If you don't battle me, I'll just go back out again.[/]Fine, if that's what it takes to keep you here. I said.[/]Let's do it!", true, true, false);
+    @local_21 = battle_tamer(1, "sangora", 0, 1, false);
+    local_21.set_tamer_victory_music();
+    local_21.start();
+    local_15 = (("Thanks " + player.name()) + ". she said in a sleepy voice.[/]That really meant something to me.[/]Yawn.[/]Good night.");
+    storyline_scroll(local_15, true, true, false);
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 15000);
+    rest(5000);
+    storyline_scroll("I stepped out of Sangora's room to speak with Mercilla.[/]How much do you know about her? She asked in a whisper.[/]Not much. I said.[/]Is it, can it really be a concussion though that she's suffering from?[/]Mercilla sighed, but said nothing.[/]For a moment, I thought I would ask Mercilla what is really wrong with Sangora, but decided not too.[/]Sangora would tell me if she wanted me to know.", true, true, false);
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    change_music("brytanburg", true);
+    storyline_scroll("I spoke to Mercilla for some time, getting to know this seemingly saint of a woman.[/]When the time came to leave, my eyes were once again focused on stadium key number four.", true, true, false);
+    local_13 = string("");
+    @local_23 = map_from_name("mercillas_house");
+    @local_24 = location_2d(11, 5, -2, -2);
+    teleport(local_24, local_23, local_13);
+    arg0.add_mode(1);
+}
+
+void brytanburg_superstore_temp_shopkeeper(interact@ arg0)
+{
+    string local_8;
+    item@ local_9;
+    local_8 = (player.name() + ": Actually, I was wondering if you've got a thermos or something.[/]I'm about to head across the Seult Desert, and need some way to keep hydrated.[/]Cashier: Yes, it just so happens we do.[/]Here, it's on the house.");
+    storyline_scroll(local_8, true, true, false);
+    @local_9 = generate_item(93, 1);
+    get_item(local_9, false, "The cashier gave %playername% the %justitemname%", true);
+    storyline_scroll("If there's anything else you need, just talk to me and I'll be happy to assist.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void you_need_a_thermos(interact@ arg0)
+{
+    string local_7;
+    sound@ local_13;
+    if (int(global_interacts[eshcon_battle_in_brytanburg_slot].mode) == 0) {
+        arg0.typical_pause();
+        storyline_scroll("This pathway leads to the Seult Desert.[/]You probably aught to have some means of carrying water around with you before you head in there.", true, true, false);
+        player.restore_position();
+        arg0.typical_resume();
+        return;
+    }
+    if (!has_item(93)) {
+        arg0.typical_pause();
+        storyline_scroll("Hey.[/]You can't go into the desert with out at least a thermos or something.", true, true, false);
+        local_7 = string("");
+        @local_13 = play_se("notice", true, 0.0, 0, local_7, false, 100.0);
+        storyline_scroll("I just remembered, you might be able to find one at the Brytanburg Superstore.[/]They've got everything there.", true, true, false);
+        global_interacts[brytanburg_superstore_temp_shopkeeper_slot].set_mode(1);
+        player.restore_position();
+        arg0.typical_resume();
+        return;
+    }
+    if (int(global_interacts[this_is_mercillas_house_slot].mode) == 0) {
+        arg0.typical_pause();
+        storyline_scroll("Is now really the time to go traipsing across the desert?", true, true, false);
+        player.restore_position();
+        arg0.typical_resume();
+        return;
+    }
+    arg0.add_mode(1);
+}
+
+void refill_thermos(interact@ arg0)
+{
+    inventory@ local_3;
+    collect@ local_6;
+    collect@ local_1;
+    thermos_item@ local_7;
+    interact@[]@ local_10;
+    interact@[]@ local_9;
+    int local_11;
+    int local_12;
+    desert_mechanics@ local_13;
+    string local_17;
+    @local_3 = player.get_bag();
+    @local_6 = local_3.find_item(93, false);
+    @local_1 = local_6;
+    @local_7 = cast<thermos_item@>(local_1);
+    local_7.refill();
+    @local_10 = current_map.interacts;
+    @local_9 = local_10;
+    local_11 = local_9.get_length();
+    for (local_12 = 0; local_12 < local_11; local_12++) {
+        if (local_9[local_12].type == 65) {
+            @local_13 = cast<desert_mechanics@>(local_9[local_12]);
+            local_13.set_thirst(0);
+        }
+    }
+    local_17 = "You drink deeply from the water and fill your thermos with the cool, refreshing water.";
+    storyline_scroll(local_17, true, true, false);
+}

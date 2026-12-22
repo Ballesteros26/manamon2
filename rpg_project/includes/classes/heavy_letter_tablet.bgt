@@ -1,0 +1,106 @@
+// includes/classes/heavy_letter_tablet.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class heavy_letter_tablet : letter_tablet {
+    bool selected;
+
+    heavy_letter_tablet() {
+        super();
+    }
+
+    void reset()
+    {
+        letter_tablet::reset();
+        this.type = 86;
+        selected = false;
+    }
+
+    void init()
+    {
+        if (selected) {
+            this.sound_file = "glowing_letter_tablet";
+        } else {
+            this.sound_file = "letter_tablet";
+        }
+        interact::init();
+    }
+
+    void act()
+    {
+        if (control_keys_down()) {
+            this.handle_info();
+            return;
+        }
+        if (!selected) {
+            this.set_selected(true);
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        interact::serialize(arg0, arg1);
+        arg0.set((arg1 + "selected"), selected);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        bool __nvgt_out_4_29;
+        interact::deserialize(arg0, arg1);
+        arg0.get((arg1 + "selected"), __nvgt_out_4_29);
+        selected = __nvgt_out_4_29;
+    }
+
+    void exit_area(map@ arg0)
+    {
+        selected = false;
+    }
+
+    string get_tablet_text()
+    {
+        return letter_tablet::get_tablet_text() + "[/]The stone is too heavy to move.";
+    }
+
+    void set_selected(bool arg0 = true)
+    {
+        string local_2;
+        interact@[]@ local_4;
+        interact@[]@ local_3;
+        int local_5;
+        int local_7;
+        interact@ local_10;
+        heavy_letter_tablet@ local_9;
+        heavy_letter_tablet@ local_11;
+        selected = arg0;
+        if (arg0) {
+            this.sound_file = "glowing_letter_tablet";
+        } else {
+            this.sound_file = "letter_tablet";
+        }
+        this.destroy_sound();
+        local_2 = string("");
+        this.make_noise(local_2);
+        if (arg0) {
+            @local_4 = current_map.interacts;
+            @local_3 = local_4;
+            local_5 = local_3.get_length();
+            local_7 = 0;
+            for (; local_7 < local_5; local_7++) {
+                if (local_3[local_7].type != this.type) {
+                    continue;
+                }
+                @local_10 = local_3[local_7];
+                @local_9 = this;
+                if (local_10 is local_9) {
+                    continue;
+                }
+                @local_11 = cast<heavy_letter_tablet@>(local_3[local_7]);
+                if (local_11.selected) {
+                    local_11.set_selected(false);
+                }
+            }
+        }
+    }
+
+}

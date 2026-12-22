@@ -1,0 +1,126 @@
+// includes/classes/capture_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class capture_item : item, collect {
+    double multiplier;
+    bool always_captures;
+    bool single_use;
+    int last_result;
+
+    capture_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        multiplier = 0.0;
+        this.target_self = false;
+        this.battle_item = true;
+        this.field_item = false;
+        this.item_classification = 0;
+        always_captures = false;
+        single_use = true;
+        last_result = 0;
+    }
+
+    bool use()
+    {
+        last_result = this.attempt_capture();
+        if (last_result < 0) {
+            return false;
+        }
+        return true;
+    }
+
+    void on_success()
+    {
+        if ((last_result == 0) && !single_use) {
+            return;
+        }
+        item::on_success();
+    }
+
+    int attempt_capture()
+    {
+        map@ local_6;
+        map@ local_7;
+        string local_5;
+        sound@ local_12;
+        capture_item@ local_14;
+        character@ local_15;
+        int local_13;
+        int local_16;
+        int local_17;
+        string local_11;
+        int __nvgt_out_2_438;
+        if (fight.disallow_capture) {
+            speak("That might not be such a good idea.", true, true, false);
+            return -1;
+        }
+        @local_6 = current_map;
+        @local_7 = null;
+        if ((local_6 !is local_7) && !current_map.can_catch_manamon()) {
+            speak("You are unable to capture Manamon right now.", true, true, false);
+            return -2;
+        }
+        if (fight.battle_type == 1) {
+            battle_message("You can't capture other tamer's Manamon, thief!", false, true);
+            return -3;
+        }
+        if (!can_obtain_manamon()) {
+            speak("Your party is full and there are no empty slots in the transportal.", true, true, false);
+            return -4;
+        }
+        local_5 = string("");
+        @local_12 = play_se("mananet", true, 0.0, 0, local_5, false, 100.0);
+        if (!always_captures) {
+            @local_14 = this;
+            @local_15 = this.user;
+            local_13 = calculate_capture(local_15, local_14);
+        } else {
+            local_13 = 5;
+        }
+        local_16 = 0;
+        for (local_17 = 1; local_17 <= local_13; local_17++) {
+            if (local_17 == 5) {
+                local_16 = 1;
+                break;
+            }
+            local_11 = string("");
+            local_5 = ("mananet_" + int64(local_17));
+            @local_12 = play_se(local_5, true, 0.0, 0, local_11, false, 100.0);
+            if (local_17 == local_13) {
+                break;
+            }
+        }
+        if (local_16 != 0) {
+            local_11 = string("");
+            @local_12 = play_se("mananet_caught", false, 0.0, 0, local_11, false, 100.0);
+            rest(1000);
+            @local_15 = this.user;
+            fight.remove_battler(local_15, __nvgt_out_2_438, true);
+            @local_15 = this.user;
+            fight.captured_manamon.insert_last(local_15);
+        }
+        if (local_16 == 0) {
+            local_11 = string("");
+            @local_12 = play_se("summon", false, 0.0, 0, local_11, false, 100.0);
+            rest(350);
+            this.user.say(0, true, 100.0);
+        }
+        if (local_16 == 0) {
+            return 0;
+        }
+        return 1;
+    }
+
+    double get_multiplier()
+    {
+        return multiplier;
+    }
+
+}

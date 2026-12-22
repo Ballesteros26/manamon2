@@ -1,0 +1,133 @@
+// includes/classes/secure_double.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class secure_double {
+    private double value;
+    private string hash;
+
+    secure_double() {
+        hash = string();
+        value = 0.0;
+    }
+
+    void verify()
+    {
+        string local_8;
+        if ((value == 0.0) && (hash == "")) {
+            return;
+        }
+        local_8 = string_hash(string(value), 2, true);
+        if (local_8 != hash) {
+            this.on_validation_error();
+        }
+    }
+
+    double set(double arg0)
+    {
+        string local_3;
+        string local_6;
+        this.verify();
+        value = arg0;
+        local_3 = string(value);
+        local_6 = string_hash(local_3, 2, true);
+        hash = local_6;
+        return value;
+    }
+
+    double get()
+    {
+        this.verify();
+        return value;
+    }
+
+    void opAssign(double arg0)
+    {
+        this.set(arg0);
+    }
+
+    double opImplConv()
+    {
+        return this.get();
+    }
+
+    double opAdd(double arg0)
+    {
+        return this.get() + arg0;
+    }
+
+    double opAddAssign(double arg0)
+    {
+        return this.set((this + arg0));
+    }
+
+    double opSub(double arg0)
+    {
+        return this.get() - arg0;
+    }
+
+    double opSubAssign(double arg0)
+    {
+        return this.set((this - arg0));
+    }
+
+    double opPreDec()
+    {
+        double local_4;
+        local_4 = (this - 1.0);
+        return this.set(local_4);
+    }
+
+    double opPostDec()
+    {
+        double local_4;
+        local_4 = this.get();
+        this.set((this - 1.0));
+        return local_4;
+    }
+
+    double opPreInc()
+    {
+        double local_4;
+        local_4 = (this + 1.0);
+        return this.set(local_4);
+    }
+
+    double opPostInc()
+    {
+        double local_4;
+        local_4 = this.get();
+        this.set((this + 1.0));
+        return local_4;
+    }
+
+    int opCmp(double arg0)
+    {
+        if (value < arg0) {
+            return -1;
+        }
+        if (value > arg0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    int opCmp(secure_double@ arg0)
+    {
+        if (value < arg0.value) {
+            return -1;
+        }
+        if (value > arg0.value) {
+            return 1;
+        }
+        return 0;
+    }
+
+    void on_validation_error()
+    {
+        cheaters_abort();
+        exit();
+    }
+
+}

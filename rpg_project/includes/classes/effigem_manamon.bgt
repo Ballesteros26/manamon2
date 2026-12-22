@@ -1,0 +1,46 @@
+// includes/classes/effigem_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class effigem_manamon : character {
+
+    effigem_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(131);
+        local_3 = string("");
+        this.set_name("Effigem", false, local_3);
+        this.set_initial_stats(70.0, 40.0, 80.0, 20.0, 75.0, 20.0, 0.0);
+        this.base_experience = 85.0;
+        this.base_gold = 8.0;
+        this.set_rareness(150);
+        this.set_height(1.0);
+        this.set_weight(90.0);
+        this.add_elements(19, -1);
+        local_4 = (((this.name + " is a small biped made entirely of solid stone. It has a large tail made of stone, and ") + this.name) + " has enough strength to wield the tail as any ordinary creature would. It has no distinctive facial features, its eyes being merely small abrasions in the surface of the face. It also has no apparent nose or mouth.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " is an odd creature in that its evolution seems to be nonsensical. It is able to climb trees and would be able to swing from branch to branch except for its weight. ") + this.name) + ", however, live in caves typically where its climbing abilities are virtually useless. It cannot climb cave walls. Evolutionary scientists' current proposal is that ") + this.name) + " lived in the jungle but migrated to an environment where cave living was the best method for survival. There, ") + this.name) + " grew a stone covering in order to protect itself from other cave dwellers.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(55, -1);
+        this.add_skill(126, 1);
+        this.add_skill(6, 1);
+        this.add_skill(345, 6);
+        this.add_skill(121, 9);
+        this.add_skill(15, 14);
+        this.add_skill(189, 18);
+        this.add_skill(221, 21);
+        this.add_skill(199, 25);
+        this.add_skill(383, 28);
+        this.add_skill(157, 30);
+        @local_24 = this.add_transformation(132, 0, 31, -1, -1);
+    }
+
+}

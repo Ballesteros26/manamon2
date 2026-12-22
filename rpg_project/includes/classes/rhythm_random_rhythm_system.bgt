@@ -1,0 +1,92 @@
+// includes/classes/rhythm_random_rhythm_system.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class random_rhythm_system : manamon_rhythm_system {
+
+        random_rhythm_system() {
+            super();
+            this.set_global_system();
+        }
+
+        random_rhythm_system(bool arg0) {
+            super();
+            this.debug_keys = !get_SCRIPT_COMPILED();
+            this.set_global_system();
+            if (arg0) {
+                this.start();
+            }
+        }
+
+        void save()
+        {
+        }
+
+        void load()
+        {
+        }
+
+        string get_audio_filename(string arg0)
+        {
+            if (string_left(arg0, 7) == "sounds/") {
+                return this.obfuscate_sound_file(arg0);
+            }
+            return manamon_rhythm_system::get_audio_filename(arg0);
+        }
+
+        parser@ get_parser(string arg0)
+        {
+            rhythm::parser@ local_1;
+            string local_7;
+            rhythm::parser@ local_8;
+            @local_1 = rhythm::parser();
+            if (string_left(arg0, 8) == "%random%") {
+                local_7 = this.get_random_level(int(string_to_number(string_trim_left(arg0, 8))));
+                local_1.read_from_string(local_7);
+                return local_1;
+            }
+            @local_8 = rhythm_system::get_parser(arg0);
+            return local_8;
+        }
+
+        string get_bgm_dir()
+        {
+            return "";
+        }
+
+        string get_random_level(int arg0)
+        {
+            string[]@ local_2;
+            string local_4;
+            double local_8;
+            string local_17;
+            string local_16;
+            if (arg0 == 0) {
+                arg0 = 50;
+            }
+            string[] __nvgt_list_3_32 = {"eshcon_battle", "barren_byron_battle"};
+            @local_2 = __nvgt_list_3_32;
+            local_4 = local_2[random(0, (local_2.get_length() - 1))];
+            if (local_4 == "eshcon_battle") {
+                local_8 = 143.0;
+            }
+            if (local_4 == "barren_byron_battle") {
+                local_8 = 100.0;
+            }
+            local_17 = ("song=sounds/music/" + local_4);
+            local_16 = (local_17 + ".wav\r\nbpm=");
+            local_17 = (local_16 + local_8);
+            local_16 = (local_17 + "\r\nfirstbeat=");
+            local_17 = (local_16 + 0.0);
+            local_16 = (local_17 + "\r\nvolume=");
+            local_17 = (local_16 + -10.0);
+            local_16 = (local_17 + "\r\nspecial_build_mode=60\r\nimport=swordplay_m.txt,*\r\nimport=kitchen_exhibition_m.txt,*\r\nimport=pistol_clear_m.txt,*\r\nimport=bigroller_m.txt,*\r\nimport=gizmos_gadgets_m.txt,*\r\nrandom=r1\r\nmacro_list=add_all\r\ndifficulty=");
+            local_17 = (local_16 + int64(arg0));
+            local_16 = (local_17 + "\r\nstart=8000\r\nend=song_end-8000\r\nevent=bar1metra\r\nposition=0\r\nplay=metranome_1.wav\r\nevent=bar1metra2\r\nposition=2000\r\nplay=metranome_1.wav\r\nevent=bar2metra\r\nposition=4000\r\nplay=metranome_1.wav\r\nevent=bar2metra2\r\nposition=5000\r\nplay=metranome_2.wav\r\nevent=bar2metra3\r\nposition=6000\r\nplay=metranome_2.wav\r\nevent=bar2metra3\r\nposition=6000\r\nplay=metranome_2.wav\r\nevent=bar2metra4\r\nposition=7000\r\nplay=metranome_2.wav\r\n\r\n");
+            return local_16;
+        }
+
+    }
+}

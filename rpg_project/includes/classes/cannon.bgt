@@ -1,0 +1,159 @@
+// includes/classes/cannon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cannon : interact {
+    cannon_direction[] directions;
+    int state;
+    int distance_traveled;
+    cannon_direction@ direction;
+
+    cannon() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 75;
+        this.pan_step = 6.0;
+        this.volume_step = 6.0;
+        this.sound_file = "cannon";
+        directions.resize(0);
+        state = 0;
+        @direction = null;
+    }
+
+    void act()
+    {
+        this.common_act();
+    }
+
+    void act_always()
+    {
+        this.common_act();
+    }
+
+    void exit_area(map@ arg0)
+    {
+        interact::exit_area(arg0);
+        if (state == 1) {
+            this.stop_traveling();
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_explicit(true, -9999999);
+    }
+
+    void common_act()
+    {
+        cannon_direction@ local_3;
+        cannon_direction@ local_4;
+        string local_6;
+        string local_10;
+        int[]@ local_12;
+        int[]@ local_14;
+        cannon@ local_16;
+        if (state == 1) {
+            this.handle_state_moving_player();
+            return;
+        }
+        @local_3 = this.get_direction();
+        @local_4 = null;
+        if (local_3 is local_4) {
+            local_6 = string("");
+            this.play_sound("cannon_nofire", false, -2.0, -2.0, 100.0, local_6, false);
+            return;
+        }
+        @direction = local_3;
+        local_10 = string("");
+        this.play_sound("cannon_launch", false, 3.0, 3.0, 100.0, local_10, false);
+        state = 1;
+        this.set_act_always_exclusive(true, -9999999);
+        int[] __nvgt_list_13_173 = {0, 1, 2, 3};
+        @local_12 = __nvgt_list_13_173;
+        @local_14 = local_12;
+        player.forbid_movement(local_14);
+        player.disable_game_keys = true;
+        @local_16 = this;
+        player.set_controlling_interact(local_16);
+        distance_traveled = 0;
+    }
+
+    void handle_state_moving_player()
+    {
+        this.move_player();
+        if (distance_traveled >= direction.distance) {
+            this.stop_traveling();
+            current_map.check_interacts(false, false, false);
+        }
+    }
+
+    void stop_traveling()
+    {
+        player.allow_movement();
+        state = 0;
+        this.set_act_explicit_exclusive(true, -9999999);
+        player.disable_game_keys = false;
+        player.unset_controlling_interact();
+    }
+
+    void move_player()
+    {
+        location@ local_6;
+        location@ local_8;
+        if (this.action_timer.get_elapsed() >= 50.0) {
+            this.action_timer.restart();
+            this.action_timer.pause();
+            @local_6 = make_unset_location(0, -2);
+            @local_8 = local_6;
+            @local_8 = local_6;
+            if (player.anticipate_new_position(direction.direction, local_8, true, false, true) && !current_map.out_of_bounds(local_8)) {
+                @local_8 = local_6;
+                player.set_new_position(local_8);
+                player.moved_to_tile(true, true, false, false);
+                distance_traveled += 1;
+            } else {
+                distance_traveled = direction.distance;
+            }
+            this.action_timer.restart();
+        }
+    }
+
+    cannon_direction@ get_direction()
+    {
+        int local_1;
+        cannon_direction@ local_3;
+        int local_5;
+        int local_6;
+        cannon_direction@ local_4;
+        local_1 = this.player_is_touching_side();
+        if (directions.is_empty()) {
+            @local_3 = cannon_direction();
+            local_3.direction = local_1;
+            local_3.distance = 10;
+            return local_3;
+        }
+        local_5 = directions.get_length();
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            if (directions[local_6].direction == local_1) {
+                @local_4 = @directions[local_6];
+                return local_4;
+            }
+        }
+        return null;
+    }
+
+    void add_direction(int arg0, int arg1)
+    {
+        cannon_direction@ local_1;
+        @local_1 = cannon_direction();
+        local_1.direction = arg0;
+        local_1.distance = arg1;
+        directions.insert_last(local_1);
+    }
+
+}

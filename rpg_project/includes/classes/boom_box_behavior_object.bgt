@@ -1,0 +1,85 @@
+// includes/classes/boom_box_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boom_box_behavior_object : ability {
+
+    boom_box_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000010;
+        this.add_runs(13);
+        local_3 = "Block Box Behavior";
+        this.set_name(local_3);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_9;
+        if (this.owner.is_dead()) {
+            if (this.owner.has_status(15000001)) {
+                this.damage_hathorilian();
+            } else {
+                arg2.hurt(300, null, false, 1.0);
+                local_9 = (("The explosion dealt some damage to " + arg2.display_name) + ".");
+                battle_message(local_9, false, true);
+            }
+            this.cleanup();
+        }
+    }
+
+    void cleanup()
+    {
+        character@ local_1;
+        character@[]@ local_5;
+        character@[]@ local_4;
+        int local_6;
+        boom_box_manamon@ local_8;
+        character@ local_9;
+        character@ local_2;
+        int __nvgt_out_7_115;
+        @local_1 = this.get_hathorilian();
+        local_1.remove_status(15000002);
+        @local_5 = this.owner.get_battle_party();
+        @local_4 = local_5;
+        for (local_6 = 0; local_6 < local_4.get_length(); local_6++) {
+            if ((local_4[local_6].type == 100000010) && local_4[local_6].is_living()) {
+                @local_8 = cast<boom_box_manamon@>(local_4[local_6]);
+                @local_9 = local_8.associated_with;
+                if (local_9 is local_1) {
+                    @local_2 = local_4[local_6];
+                    fight.remove_battler(local_2, __nvgt_out_7_115, true);
+                    local_6--;
+                }
+            }
+        }
+    }
+
+    void damage_hathorilian()
+    {
+        character@ local_1;
+        secure_int@ local_3;
+        string local_11;
+        @local_1 = this.get_hathorilian();
+        @local_3 = @local_1.level;
+        if (local_3.opCmp(60) == 0) {
+            local_1.hurt(5000, null, false, 1.0);
+        } else {
+            local_1.hurt(1000, null, false, 1.0);
+        }
+        local_11 = (("The explosion dealt massive damage to " + local_1.display_name) + ".");
+        battle_message(local_11, false, true);
+    }
+
+    character@ get_hathorilian()
+    {
+        return cast<boom_box_manamon@>(this.owner).associated_with;
+    }
+
+}

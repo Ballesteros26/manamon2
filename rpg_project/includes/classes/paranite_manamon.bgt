@@ -1,0 +1,52 @@
+// includes/classes/paranite_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class paranite_manamon : character {
+
+    paranite_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(282);
+        local_3 = string("");
+        this.set_name("Paranite", false, local_3);
+        this.set_initial_stats(50.0, 100.0, 50.0, 110.0, 50.0, 76.0, 0.0);
+        this.base_experience = 139.0;
+        this.base_gold = 22.0;
+        this.set_rareness(80);
+        this.set_height(1.25);
+        this.set_weight(1.95);
+        this.add_elements(3, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " is mostly a humanoid shape. Its lower body looks human, albeit a human with very thick hair covering its feet all the way up its legs. Its midle region looks like a tree trunk that has been compressed into generally human proportions, which is to say it is more flat than round. The vaguely monkey-like arms extending from this trunk torso are transparent, allowing dirt and stems inside of the body to be seen.");
+        this.set_description(local_4);
+        local_4 = (((((("Though its prior form can be found in all sorts of heavily wooded areas, " + this.name) + " tend to migrate to thicker jungles and rainforests, as to avoid the always curious and invasive human species. ") + this.name) + " are used by so called experts in the paranormal in order to get haunting spirits away from haunted buildings. This is because ") + this.name) + " can suck spirits and other supernatural beings into its body for long periods of time, before eventually expelling the ghosts far away from their place of residency.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(79, -1);
+        this.add_skill(107, 1);
+        this.add_skill(294, 1);
+        this.add_skill(264, 5);
+        this.add_skill(235, 9);
+        this.add_skill(276, 13);
+        this.add_skill(173, 16);
+        this.add_skill(98, 21);
+        this.add_skill(234, 25);
+        this.add_skill(87, 28);
+        this.add_skill(266, 30);
+        this.add_skill(174, 35);
+        this.add_skill(236, 38);
+        this.add_skill(184, 42);
+        this.add_skill(171, 45);
+        this.add_skill(295, 49);
+        @local_24 = this.add_transformation(283, 0, 49, -1, -1);
+    }
+
+}

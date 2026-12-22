@@ -1,0 +1,52 @@
+// includes/classes/chrono_core_ability_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chrono_core_ability_object : ability {
+
+    chrono_core_ability_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 10000001;
+        this.add_runs(4);
+        local_3 = "Chrono Core Ability";
+        this.set_name(local_3);
+        this.hidden = true;
+        this.run_if_battle_finished = true;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_1;
+        character@ local_2;
+        character@ local_4;
+        int local_5;
+        string local_10;
+        sound@ local_14;
+        string local_13;
+        @local_1 = this.info.attacker;
+        @local_2 = this.owner;
+        if (local_1 !is local_2) {
+            return;
+        }
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_4 = this.owner;
+        local_5 = heal(local_4, 50);
+        if (local_5 > 0) {
+            local_10 = string("");
+            @local_14 = play_se("equipment/chrono_core", false, 0.0, 0, local_10, false, 100.0);
+            rest(1000);
+            local_13 = (((this.owner.display_name + " regained ") + int64(local_5)) + " health.");
+            battle_message(local_13, false, true);
+        }
+    }
+
+}

@@ -1,0 +1,31 @@
+// includes/classes/restoration_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class restoration_skill : skill {
+
+    restoration_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 9;
+        this.set_max_up(20);
+        this.set_type(64);
+        this.stat_regulator = 1;
+        this.set_special(true, true);
+        this.target_self = true;
+        this.add_element(5);
+        this.set_description("A bright light fills the area. All negative stat changes are restored to normal.");
+        this.accuracy = 100;
+        local_4 = string("");
+        local_5 = "Restoration";
+        this.set_name(local_5, local_4);
+    }
+
+}

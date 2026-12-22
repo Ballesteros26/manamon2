@@ -1,0 +1,43 @@
+// includes/classes/granate_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class granate_manamon : character {
+
+    granate_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(57);
+        local_3 = string("");
+        this.set_name("Granate", false, local_3);
+        this.set_initial_stats(53.0, 65.0, 80.0, 30.0, 51.0, 35.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 9.0;
+        this.set_rareness(170);
+        this.set_height(0.7400000000000001);
+        this.set_weight(30.0);
+        this.add_elements(19, -1);
+        this.add_elements(15, -1);
+        local_3 = (((this.name + " is a small creature made of carved stone. It stands on three legs, two in back, one in front. It has a small pillar of rock at the front with two pebbles serving as eyes. A smooth round hole beneath the eyes is ") + get_possessive(this.name)) + " mouth. It can withdraw part of its upper and lower mouth, leaving sharp peaces of rock used as teeth. Its legs are brown with dirt.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " can withdraw its legs into its body. If it flips upside down and withdraws its legs, it could be mistaken for a rock, barring its unique coloration in some areas. ") + this.name) + " never seem to use this to capture unknowing prey. The hiding mechanism seems to be more of a defensive mechanism, rather than an offensive one.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(62, -1);
+        this.add_skill(6, 1);
+        this.add_skill(103, 7);
+        this.add_skill(232, 10);
+        this.add_skill(121, 13);
+        this.add_skill(199, 17);
+        this.add_skill(118, 21);
+        this.add_skill(15, 24);
+        @local_25 = this.add_transformation(58, 0, 27, -1, -1);
+    }
+
+}

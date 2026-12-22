@@ -1,0 +1,33 @@
+// includes/classes/knockout_venom_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class knockout_venom_skill : skill {
+
+    knockout_venom_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 10;
+        this.set_max_up(20);
+        this.set_type(79);
+        this.accuracy = 80;
+        this.critical_rate = 15;
+        this.add_element(16);
+        @local_6 = this.add_status(9, 60, false, -1, -1);
+        this.add_attribute(skill_biting);
+        this.set_description("The user digs its fangs into the opponent. Although this move does a minimal amount of damage, it has a sixty percent chance to make the foe fall asleep.");
+        local_9 = string("");
+        local_10 = "Knockout Venom";
+        this.set_name(local_10, local_9);
+    }
+
+}

@@ -1,0 +1,29 @@
+// includes/classes/stone_club_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_club_equipment : equipment, collect {
+
+    stone_club_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 100;
+        this.set_stat_boost(1, 10, -1.0);
+        this.set_stat_boost(3, -10, -1.0);
+        this.set_stat_boost(5, 0, 0.8);
+        this.add_element_modifier(19, 1.25, true);
+        this.add_required_element(19);
+        local_6 = "Stone Club";
+        this.set_name(local_6);
+        this.cost = 8000;
+        this.description = "This club has been designed from a large granite slab. It boosts the wielder's stone attacks by 25 percent and increases the strength stat. It lowers the magic attack stat a bit, and  lowers the speed stat by 20 percent.";
+    }
+
+}

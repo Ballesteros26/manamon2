@@ -1,0 +1,74 @@
+// includes/classes/criterion.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class criterion {
+    int type;
+    int value;
+    int value_2;
+    int value_3;
+
+    criterion() {
+    }
+
+    bool meets_requirements(character@ arg0)
+    {
+        criterion@[]@ local_1;
+        int local_4;
+        int local_5;
+        character@ local_7;
+        @local_1 = arg0.get_criteria(type);
+        local_4 = local_1.get_length();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            if (value == local_1[local_5].value) {
+                return true;
+            }
+        }
+        if (arg0.check_level_transformations && this.is_by_level_criterion()) {
+            @local_7 = arg0;
+            if (this.fulfills_level_requirements(local_7)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool is_by_level_criterion()
+    {
+        if ((((type == 0) || (type == 5)) || (type == 6)) || (type == 7)) {
+            return true;
+        }
+        return false;
+    }
+
+    bool fulfills_level_requirements(character@ arg0)
+    {
+        int local_1;
+        secure_int@ local_3;
+        calendar@ local_6;
+        local_1 = 1;
+        @local_3 = @arg0.level;
+        if (local_3.opCmp(value) < 0) {
+            local_1 = 0;
+        }
+        if (type == 5) {
+            if (!arg0.has_accessory(value_2)) {
+                local_1 = 0;
+            }
+        }
+        if (type == 6) {
+            @local_6 = get_current_time();
+            if ((local_6.get_hour() < value_2) || (local_6.get_hour() > value_3)) {
+                local_1 = 0;
+            }
+        }
+        if (type == 7) {
+            if (arg0.steps_taken < value_2) {
+                local_1 = 0;
+            }
+        }
+        return local_1 != 0;
+    }
+
+}

@@ -1,0 +1,25 @@
+// includes/classes/auto_item_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class auto_item_equipment : equipment, collect {
+
+    auto_item_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 144;
+        this.add_ability(85, false);
+        local_4 = "Auto Item";
+        this.set_name(local_4);
+        this.cost = 11000;
+        this.description = "This strange equipment looks similar to the item capsules that litter the world. It gives the wielder the ability auto consume.";
+    }
+
+}

@@ -1,0 +1,29 @@
+// includes/classes/stone_crash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_crash_skill : skill {
+
+    stone_crash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 120;
+        this.set_max_up(10);
+        this.set_type(368);
+        this.accuracy = 70;
+        this.add_element(19);
+        this.set_description("The user forms a large boulder and then seems to merge with it as it rolls into the foe, shattering.");
+        local_3 = string("");
+        local_4 = "Stone Crash";
+        this.set_name(local_4, local_3);
+    }
+
+}

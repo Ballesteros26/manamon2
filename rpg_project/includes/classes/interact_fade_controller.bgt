@@ -1,0 +1,32 @@
+// includes/classes/interact_fade_controller.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class interact_fade_controller {
+    int[] on_request_types;
+    int[] except_on_request_types;
+    int volume_change_by;
+    int fade_time;
+
+    interact_fade_controller() {
+        on_request_types.resize(0);
+        except_on_request_types.resize(0);
+        volume_change_by = 0;
+        fade_time = 0;
+    }
+
+    bool allowed_for_request(int arg0)
+    {
+        int local_1;
+        local_1 = ((on_request_types.find(arg0) > -1) ? 1 : 0);
+        if (local_1 != 0) {
+            return true;
+        }
+        if ((local_1 == 0) && on_request_types.is_empty()) {
+            return except_on_request_types.find(arg0) <= -1;
+        }
+        return false;
+    }
+
+}

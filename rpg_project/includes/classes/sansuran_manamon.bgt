@@ -1,0 +1,46 @@
+// includes/classes/sansuran_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sansuran_manamon : character {
+
+    sansuran_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(114);
+        local_3 = string("");
+        this.set_name("Sansuran", false, local_3);
+        this.set_initial_stats(70.0, 60.0, 70.0, 75.0, 90.0, 60.0, 0.0);
+        this.base_experience = 85.0;
+        this.base_gold = 9.0;
+        this.set_rareness(140);
+        this.set_height(0.47000000000000003);
+        this.set_weight(3.6);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " looks like a pile of purple sludge, forming an odd pyramid shape with a circular base. It has odd bulgy eyes, two looking vertically above and two looking to either side of it. It has several slot like openings on its body which it uses to collect mud and other sludge to reinforce its body.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " do not have a pleasant smell. In fact, their smell is so unpleasant, that most apartment complexes refuse to rent to tamers who own a ") + this.name) + ", even if it is never summoned. ") + this.name) + " choose their mates based off of the potential partner's stench, the more putrid and vile, the better. ") + this.name) + " can smother its foes by surrounding them with its body.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(5, -1);
+        this.add_skill(140, 1);
+        this.add_skill(29, 1);
+        this.add_skill(185, 9);
+        this.add_skill(270, 13);
+        this.add_skill(186, 16);
+        this.add_skill(323, 20);
+        this.add_skill(42, 23);
+        this.add_skill(221, 26);
+        this.add_skill(187, 29);
+        this.add_skill(334, 32);
+        @local_24 = this.add_transformation(115, 0, 35, -1, -1);
+    }
+
+}

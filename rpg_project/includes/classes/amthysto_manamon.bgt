@@ -1,0 +1,49 @@
+// includes/classes/amthysto_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class amthysto_manamon : character {
+
+    amthysto_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(291);
+        local_3 = string("");
+        this.set_name("Amthysto", false, local_3);
+        this.set_initial_stats(58.0, 95.0, 95.0, 67.0, 95.0, 40.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 11.0;
+        this.set_rareness(30);
+        this.set_height(3.5);
+        this.set_weight(175.0);
+        this.add_elements(6, -1);
+        this.add_elements(19, -1);
+        this.set_description("Its thick scaly hind legs have not changed in any visible way since its prior form Limewurm, unless they are perhaps a bit thicker. Its stone body is definitely thicker, and its front legs now sport sledgehammer-like fists with, on average, 20 retractable spiky claws.");
+        local_3 = (("It slams its pray with one of its massive sledgehammer fists, then lets it rest there for a moment, pinning the target to the ground. Then spikes protrude from the appendage and dissect the foe. Its a messy, but terribly efficient hunting method. " + this.name) + " never grow hungry. Though it prefers to indulge its carnivore appetite, it still remains capable of consuming just about anything as sustenance.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(62, -1);
+        this.add_skill(192, 1);
+        this.add_skill(22, 1);
+        this.add_skill(121, 7);
+        this.add_skill(36, 10);
+        this.add_skill(365, 15);
+        this.add_skill(255, 18);
+        this.add_skill(315, 20);
+        this.add_skill(239, 24);
+        this.add_skill(189, 27);
+        this.add_skill(122, 30);
+        this.add_skill(366, 34);
+        this.add_skill(200, 39);
+        this.add_skill(153, 44);
+        this.add_skill(256, 50);
+        @local_24 = this.add_transformation(292, 0, 58, -1, -1);
+    }
+
+}

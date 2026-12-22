@@ -1,0 +1,667 @@
+// includes/functions/part_4.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void play_cancel_noise()
+{
+    string local_7;
+    string local_11;
+    sound@ local_12;
+    if (all_menus_cancel) {
+        return;
+    }
+    local_7 = string("");
+    local_11 = menu_properties.get_cancel_noise();
+    @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+    rest(15);
+}
+
+void play_menu_move_noise()
+{
+    string local_7;
+    string local_11;
+    sound@ local_12;
+    local_7 = string("");
+    local_11 = menu_properties.get_move_noise();
+    @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+}
+
+void play_pocket_switch_noise()
+{
+    string local_5;
+    string local_9;
+    sound@ local_10;
+    local_5 = string("");
+    local_9 = "bagmove";
+    @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+}
+
+void play_menu_confirm_noise()
+{
+    string local_7;
+    string local_11;
+    sound@ local_12;
+    local_7 = string("");
+    local_11 = menu_properties.get_confirm_noise();
+    @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+}
+
+void play_battle_menu_noise()
+{
+    string local_5;
+    string local_9;
+    sound@ local_10;
+    local_5 = string("");
+    local_9 = "battlemenu";
+    @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+}
+
+void play_story_se(bool arg0 = true)
+{
+    string local_5;
+    string local_8;
+    sound@ local_9;
+    local_5 = string("");
+    local_8 = "story";
+    @local_9 = play_se(local_8, arg0, 0.0, 0, local_5, false, 100.0);
+}
+
+void play_manamon_sfx(int arg0, bool arg1 = false, int arg2 = 0, int arg3 = 0)
+{
+    character@ local_1;
+    character@ local_2;
+    string local_5;
+    string local_11;
+    sound@ local_12;
+    @local_1 = create_manamon(arg0);
+    @local_2 = null;
+    if (local_1 is local_2) {
+        error("play_manamon_sfx doesn't support fake voices yet.");
+    }
+    local_5 = (("sounds/voice/monster/" + local_1.internal_name) + "/");
+    local_11 = "intro1";
+    @local_12 = play_se(local_11, arg1, float(arg2), arg3, local_5, false, 100.0);
+    local_1.destroy();
+}
+
+void play_manamon_hurt_sfx(int arg0, bool arg1 = false, int arg2 = 0)
+{
+    character@ local_1;
+    string local_9;
+    string local_12;
+    sound@ local_13;
+    @local_1 = create_manamon(arg0);
+    local_9 = (("sounds/voice/monster/" + local_1.internal_name) + "/");
+    local_12 = "hurt1";
+    @local_13 = play_se(local_12, arg1, float(arg2), 0, local_9, false, 100.0);
+    local_1.destroy();
+}
+
+void play_manamon_die_sfx(int arg0, bool arg1 = false, int arg2 = 0)
+{
+    character@ local_1;
+    string local_9;
+    string local_12;
+    sound@ local_13;
+    @local_1 = create_manamon(arg0);
+    local_9 = (("sounds/voice/monster/" + local_1.internal_name) + "/");
+    local_12 = "die1";
+    @local_13 = play_se(local_12, arg1, float(arg2), 0, local_9, false, 100.0);
+    local_1.destroy();
+}
+
+sound@ play_move(string arg0, bool arg1 = false, int arg2 = 0, int arg3 = 0)
+{
+    string local_5;
+    string local_7;
+    sound@ local_8;
+    local_5 = "sounds/moves/";
+    local_7 = arg0;
+    @local_8 = play_se(local_7, arg1, float(arg2), arg3, local_5, false, 100.0);
+    return local_8;
+}
+
+sound@ play_move(int arg0, bool arg1 = false, int arg2 = 0, int arg3 = 0, string arg4 = "move")
+{
+    skill@ local_1;
+    string local_5;
+    sound@ local_6;
+    @local_1 = create_skill(arg0);
+    local_5 = ((local_1.internal_name + "/") + arg4);
+    @local_6 = play_move(local_5, arg1, arg2, arg3);
+    return local_6;
+}
+
+void pronounce(string arg0)
+{
+    string local_5;
+    string local_9;
+    sound@ local_10;
+    local_5 = "sounds/game_voice/";
+    local_9 = arg0;
+    @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+}
+
+void pronounce_manamon(character@ arg0)
+{
+    string local_4;
+    local_4 = ("manamon/" + arg0.get_pronunciation());
+    pronounce(local_4);
+}
+
+void error(string arg0)
+{
+    string local_6;
+    speak(arg0, false, true, true);
+    rest(750);
+    if (get_SCRIPT_COMPILED()) {
+        alert("Error", arg0);
+    } else {
+        if (question("Error", arg0, false) == 1) {
+            local_6 = get_call_stack();
+            clipboard_copy_text(local_6);
+        }
+    }
+    exit_game();
+}
+
+bool continue_story()
+{
+    if (interact_keys() || key_pressed(KEY_X)) {
+        return true;
+    }
+    return false;
+}
+
+int get_delta(int arg0, int arg1)
+{
+    int local_1;
+    local_1 = (arg0 - arg1);
+    if (local_1 < 0) {
+        local_1 *= -1;
+    }
+    return local_1;
+}
+
+void update(bool arg0 = true)
+{
+    if (arg0) {
+        find_tiles(sonars);
+    }
+    player.set_perspective(null);
+}
+
+map@ map_from_name(string arg0)
+{
+    string __nvgt_out_3_15;
+    region@ __nvgt_ret_15;
+    region@ local_5;
+    region@ local_2;
+    map@ local_6;
+    @__nvgt_ret_15 = parse_region(arg0, __nvgt_out_3_15);
+    @local_5 = __nvgt_ret_15;
+    @local_2 = local_5;
+    @local_6 = local_2.map_from_name(__nvgt_out_3_15);
+    return local_6;
+}
+
+void waiting(bool arg0 = true, bool arg1 = true, int arg2 = 5, bool arg3 = true)
+{
+    location@ local_10;
+    tile@ local_12;
+    string local_15;
+    string local_17;
+    int local_18;
+    wireless_manager@ local_21;
+    wireless_manager@ local_22;
+    battle@ local_23;
+    battle@ local_24;
+    if (bv_limit.get_elapsed() >= 250.0) {
+        bv.poll();
+        bv_limit.restart();
+    }
+    if (!get_SCRIPT_COMPILED() && key_pressed(KEY_F11)) {
+        @local_10 = player.get_location();
+        @local_12 = current_map.tile_at(local_10);
+        local_15 = ((local_12.name + " ") + int64(step_counter));
+        clipboard_copy_text(local_15);
+        alert("Clipboard", "Step data sent to clipboard.");
+    }
+    if (!get_SCRIPT_COMPILED()) {
+        if (alt_keys_down() && key_pressed(KEY_S)) {
+            alert("Stack", ("callstack:\n\n" + get_call_stack()));
+        }
+        if (alt_keys_down() && key_pressed(KEY_I)) {
+            for (local_18 = 0; local_18 < current_map.explicit_actors.get_length(); local_18++) {
+                local_17 += (int64(current_map.explicit_actors[local_18].get_importance(0)) + " ");
+            }
+            alert("dat", local_17);
+        }
+        if (alt_keys_down() && key_pressed(KEY_G)) {
+            alert("object count", ((int64(get_object_count_in_gc()) + "\n") + get_call_stack()));
+        }
+    }
+    if (silent_mode) {
+        if (silent_mode_wait_timer.get_elapsed() < 100.0) {
+            arg2 = 0;
+        } else {
+            silent_mode_wait_timer.restart();
+        }
+    }
+    garbage_collect(10);
+    @local_21 = online;
+    @local_22 = null;
+    if ((local_21 !is local_22) && arg1) {
+        online.request_event(true);
+    }
+    if (key_pressed(KEY_F10)) {
+        @local_23 = fight;
+        @local_24 = null;
+        if ((local_23 !is local_24) && fight.debug_battle) {
+            fight.output_debug_messages();
+            speak("Debug log exported.", true, true, false);
+        }
+    }
+    if (arg2 > 0) {
+        wait(arg2);
+    }
+    if (((allow_reset_game && arg3) && shift_keys_down()) && key_pressed(KEY_F12)) {
+        reset_game();
+    }
+    if ((((allow_reset_game && control_keys_down()) && shift_keys_down()) && key_down(KEY_Q)) && key_pressed(KEY_R)) {
+        reset_game();
+    }
+    handle_gametime();
+    if (key_down(KEY_LMENU) && key_pressed(KEY_F4)) {
+        exit_game();
+    }
+    end_skip_story_elements();
+    if (all_menus_cancel && !menu.running) {
+        all_menus_cancel = false;
+    }
+    if ((global_allow_volume_change && arg0) && audio.allow_volume_change()) {
+        manipulate_music_volume();
+    }
+    manipulate_master_volume();
+    audio.monitor();
+}
+
+void handle_gametime()
+{
+    manamon_bank@ local_6;
+    manamon_bank@ local_7;
+    if (sec.get_elapsed() >= 1000.0) {
+        gametime += 1;
+        @local_6 = bank;
+        @local_7 = null;
+        if ((local_6 !is local_7) && ((gametime % 60) == 0)) {
+            bank.monitor();
+        }
+        sec.restart();
+    }
+}
+
+void exit_game()
+{
+    wireless_manager@ local_2;
+    wireless_manager@ local_3;
+    if (debug) {
+        generate_profile("log_performance.txt");
+    }
+    if (sapi_logging) {
+        output_sapi_log();
+    }
+    if (debug_logging) {
+        output_debug_log();
+    }
+    @local_2 = online;
+    @local_3 = null;
+    if (local_2 !is local_3) {
+        online.shutdown();
+    }
+    save_options();
+    exit();
+}
+
+character@ character_with_lowest_health(character@[]@ arg0)
+{
+    int local_1;
+    int local_4;
+    int local_5;
+    character@ local_6;
+    character@ local_3;
+    secure_double@ local_11;
+    local_1 = -1;
+    local_4 = arg0.get_length();
+    local_5 = 0;
+    for (; local_5 < local_4; local_5++) {
+        if (arg0[local_5].is_dead()) {
+            continue;
+        }
+        @local_6 = null;
+        if (local_3 is local_6) {
+            @local_6 = arg0[local_5];
+            @local_3 = local_6;
+            local_1 = int(arg0[local_5].stat[0].current);
+        }
+        @local_11 = @arg0[local_5].stat[0].current;
+        if (local_11.opCmp(double(local_1)) >= 0) {
+            continue;
+        }
+        local_1 = int(arg0[local_5].stat[0].current);
+        @local_6 = arg0[local_5];
+        @local_3 = local_6;
+    }
+    return local_3;
+}
+
+bool is_member_of(character@ arg0, character@[]@ arg1)
+{
+    int local_1;
+    int local_3;
+    character@ local_4;
+    character@ local_5;
+    local_1 = arg1.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        @local_4 = arg0;
+        @local_5 = arg1[local_3];
+        if (local_4 is local_5) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void speak(string arg0, bool arg1 = true, bool arg2 = true, bool arg3 = true)
+{
+    if (debug_skip()) {
+        voice.stop();
+        return;
+    }
+    if (sapi_logging) {
+        write_sapi_log(arg0);
+    }
+    if (silent_mode) {
+        return;
+    }
+    if (arg2) {
+        voice.speak_interrupt(arg0);
+    } else {
+        voice.speak(arg0);
+    }
+    if (arg1) {
+        set_quick_network_speed(10000);
+    }
+    if (arg1 && screen_reader) {
+        while (true) {
+            if (interact_keys()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+    while (true) {
+        if (!(voice.speaking() && arg1)) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        if (arg3 && (interact_keys() || key_pressed(KEY_X))) {
+            voice.stop();
+        }
+    }
+    if (arg1) {
+        set_normal_network_speed();
+    }
+}
+
+void battle_message(string arg0, bool arg1 = false, bool arg2 = true)
+{
+    battle@ local_1;
+    battle@ local_2;
+    @local_1 = fight;
+    @local_2 = null;
+    if ((local_1 !is local_2) && fight.debug_battle) {
+        fight.debug_message(arg0);
+    }
+    speak(arg0, arg2, true, arg1);
+}
+
+void silent_battle_message(string arg0)
+{
+}
+
+bool all_are_dead(character@[]@ arg0)
+{
+    int local_1;
+    int local_3;
+    secure_double@ local_5;
+    local_1 = arg0.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        @local_5 = @arg0[local_3].stat[0].current;
+        if (local_5.opCmp(0.0) > 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool all_inactive_are_dead(character@[]@ arg0)
+{
+    int local_1;
+    int local_3;
+    character@ local_4;
+    secure_double@ local_7;
+    local_1 = arg0.get_length();
+    local_3 = 0;
+    for (; local_3 < local_1; local_3++) {
+        @local_4 = arg0[local_3];
+        if (fight.is_participating(local_4)) {
+            continue;
+        }
+        @local_7 = @arg0[local_3].stat[0].current;
+        if (local_7.opCmp(0.0) <= 0) {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
+int get_alive_members(character@[]@ arg0)
+{
+    int local_1;
+    int local_3;
+    int local_4;
+    secure_double@ local_6;
+    local_1 = 0;
+    local_3 = arg0.get_length();
+    for (local_4 = 0; local_4 < local_3; local_4++) {
+        @local_6 = @arg0[local_4].stat[0].current;
+        if (local_6.opCmp(0.0) > 0) {
+            local_1++;
+        }
+    }
+    return local_1;
+}
+
+void give_proper_names(character@[]@ arg0)
+{
+    character@[]@ local_1;
+    character@[]@ local_2;
+    int local_4;
+    int local_5;
+    int local_6;
+    int local_7;
+    string local_10;
+    @local_1 = arg0;
+    @local_2 = null;
+    if (local_1 is local_2) {
+        return;
+    }
+    local_4 = arg0.get_length();
+    for (local_5 = 0; local_5 < local_4; local_5++) {
+        local_6 = 1;
+        for (local_7 = 0; local_7 < local_5; local_7++) {
+            if (arg0[local_5].internal_name == arg0[local_7].internal_name) {
+                local_6++;
+            }
+        }
+        local_10 = arg0[local_5].display_name;
+        if ((local_6 >= 2) && (arg0[local_5].nickname == "")) {
+            local_10 += (" " + int64(local_6));
+        }
+        arg0[local_5].display_name = local_10;
+    }
+}
+
+int calculate_even_experience(character@[]@ arg0, double arg1)
+{
+    if (arg0.is_empty()) {
+        return 0;
+    }
+    return int(ceiling((arg1 / double(arg0.get_length()))));
+}
+
+void destroy_party(character@[]@ arg0)
+{
+    int local_1;
+    for (local_1 = 0; local_1 < arg0.get_length(); local_1++) {
+        arg0[local_1].reset();
+        arg0.remove_at(local_1);
+        local_1--;
+    }
+}
+
+character@[]@ strip_dead_characters(character@[] arg0)
+{
+    int local_1;
+    character@ local_3;
+    character@ local_4;
+    character@[]@ local_6;
+    for (local_1 = 0; local_1 < arg0.get_length(); local_1++) {
+        @local_3 = arg0[local_1];
+        @local_4 = null;
+        if ((local_3 !is local_4) && arg0[local_1].is_dead()) {
+            arg0.remove_at(local_1);
+            local_1--;
+        }
+    }
+    @local_6 = arg0;
+    return local_6;
+}
+
+void strip_forbidden_targets(character@[]@ arg0)
+{
+    int local_1;
+    character@ local_3;
+    character@ local_4;
+    for (local_1 = 0; local_1 < arg0.get_length(); local_1++) {
+        @local_3 = arg0[local_1];
+        @local_4 = null;
+        if ((local_3 !is local_4) && !arg0[local_1].is_valid_target()) {
+            arg0.remove_at(local_1);
+            local_1--;
+        }
+    }
+}
+
+int add_event(map@ arg0, location@ arg1, event@ arg2, int arg3 = 0, int arg4 = interact_event, bool arg5 = true)
+{
+    int local_1;
+    location@ local_3;
+    field_event@ local_5;
+    interact@ local_6;
+    event@ local_8;
+    local_1 = 0;
+    if (arg4 == 0) {
+        @local_3 = arg1;
+        local_1 = arg0.add_event(local_3);
+        @local_5 = cast<field_event@>(global_interacts[local_1]);
+        local_5.act_on_state_change = arg5;
+    } else {
+        if (arg4 == 8) {
+            @local_3 = arg1;
+            local_1 = arg0.add_timed_event(local_3);
+        } else {
+            if (arg4 == 84) {
+                @local_3 = arg1;
+                local_1 = arg0.add_event_monitor(local_3);
+            }
+        }
+    }
+    @local_6 = global_interacts[local_1];
+    @local_8 = arg2;
+    local_6.add_event(local_8, arg3, -1, -1);
+    return local_1;
+}
+
+int add_noninvasive_event(map@ arg0, location@ arg1, event@ arg2, int arg3 = 0, bool arg4 = false)
+{
+    event@ local_4;
+    location@ local_5;
+    map@ local_6;
+    int local_1;
+    interact@ local_8;
+    @local_4 = arg2;
+    @local_5 = arg1;
+    @local_6 = arg0;
+    local_1 = add_event(local_6, local_5, local_4, arg3, 0, true);
+    @local_8 = global_interacts[local_1];
+    local_8.make_noninvasive();
+    local_8.restore_active_on_exit = arg4;
+    return local_1;
+}
+
+int add_timed_event(map@ arg0, location@ arg1, event@ arg2, int arg3, int arg4)
+{
+    event@ local_4;
+    location@ local_5;
+    map@ local_6;
+    int local_1;
+    timed_event@ local_9;
+    @local_4 = arg2;
+    @local_5 = arg1;
+    @local_6 = arg0;
+    local_1 = add_event(local_6, local_5, local_4, arg3, 8, true);
+    @local_9 = cast<timed_event@>(global_interacts[local_1]);
+    local_9.ms_value = arg4;
+    return local_1;
+}
+
+int add_event_monitor(map@ arg0, location@ arg1, event@ arg2, int arg3 = 0, int arg4 = 0)
+{
+    event@ local_4;
+    location@ local_5;
+    map@ local_6;
+    int local_1;
+    event_monitor@ local_9;
+    @local_4 = arg2;
+    @local_5 = arg1;
+    @local_6 = arg0;
+    local_1 = add_event(local_6, local_5, local_4, arg3, 84, true);
+    @local_9 = cast<event_monitor@>(global_interacts[local_1]);
+    local_9.monitor_rate = arg4;
+    return local_1;
+}
+
+int add_manual_event(map@ arg0, location@ arg1, event@ arg2, int arg3 = 0)
+{
+    event@ local_4;
+    location@ local_5;
+    map@ local_6;
+    int local_1;
+    @local_4 = arg2;
+    @local_5 = arg1;
+    @local_6 = arg0;
+    local_1 = add_event(local_6, local_5, local_4, arg3, 0, true);
+    global_interacts[local_1].set_act_step(false, -9999999);
+    global_interacts[local_1].set_importance(0, 0);
+    global_interacts[local_1].set_act_explicit(true, 0);
+    return local_1;
+}
+
+bool play_wall_tone(location@ arg0)
+{
+    return false;
+}

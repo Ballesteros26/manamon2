@@ -1,0 +1,48 @@
+// includes/classes/thundercolt_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thundercolt_manamon : character {
+
+    thundercolt_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(267);
+        local_3 = string("");
+        this.set_name("Thundercolt", false, local_3);
+        this.set_initial_stats(70.0, 70.0, 55.0, 70.0, 55.0, 65.0, 0.0);
+        this.base_experience = 106.0;
+        this.base_gold = 19.0;
+        this.set_rareness(100);
+        this.set_height(1.43);
+        this.set_weight(55.2);
+        this.add_elements(4, -1);
+        this.add_elements(13, -1);
+        local_3 = (((("Resembling a blue and white unicorn, " + this.name) + " is a majestic creature. Its front quarters are a rich electric blue and its back end a pure white, divided by a lightning bolt line. ") + get_possessive(this.name)) + " long head horn and its hooves are both golden yellow in color, as is its flowing mane and tail.");
+        this.set_description(local_3);
+        local_4 = (((((this.name + " absorbs electricity from the atmosphere into its horn which it then stores in its body. This energy is so vast that ") + get_possessive(this.name)) + " body glows with an aura of light and its footfalls are accompanied with electrical sparks and the crackle of lightning. ") + this.name) + " is capable of releasing blinding flashes of light and its horn glows white hot when discharging electricity.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(58, -1);
+        this.add_skill(175, 1);
+        this.add_skill(76, 1);
+        this.add_skill(266, 7);
+        this.add_skill(285, 10);
+        this.add_skill(336, 14);
+        this.add_skill(90, 17);
+        this.add_skill(83, 21);
+        this.add_skill(343, 25);
+        this.add_skill(268, 29);
+        this.add_skill(233, 33);
+        this.add_skill(106, 37);
+        @local_25 = this.add_transformation(268, 0, 41, -1, -1);
+    }
+
+}

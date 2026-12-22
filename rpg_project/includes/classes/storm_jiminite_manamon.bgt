@@ -1,0 +1,53 @@
+// includes/classes/storm_jiminite_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class storm_jiminite_manamon : character {
+
+    storm_jiminite_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(50000006);
+        local_3 = string("");
+        this.set_name("Storm Jiminite", false, local_3);
+        this.set_initial_stats(73.0, 90.0, 50.0, 100.0, 50.0, 75.0, 0.0);
+        this.base_experience = 125.0;
+        this.base_gold = 30.0;
+        this.set_rareness(65);
+        this.set_height(0.91);
+        this.set_weight(61.68);
+        this.add_elements(4, -1);
+        this.add_elements(1, -1);
+        this.set_original_form(29, false);
+        local_4 = (this.name + " still strongly resembles Jiminite, with the major differences being coloration. Its red fur and orange ears are now also complemented by yellow eyes. A tiny flame also can be seen in the middle of its tail tip.");
+        this.set_description(local_4);
+        this.add_ability(57, -1);
+        this.add_alternate_ability(26, -1);
+        this.add_skill(16, 1);
+        this.add_skill(13, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(25, 21);
+        this.add_skill(305, 24);
+        this.add_skill(77, 27);
+        this.add_skill(327, 31);
+        this.add_skill(34, 34);
+        this.add_skill(196, 37);
+        this.add_skill(26, 39);
+        this.add_skill(372, 45);
+        this.add_skill(252, 48);
+        @local_24 = this.add_transformation(50000007, 1, 21, -1, -1);
+    }
+
+}

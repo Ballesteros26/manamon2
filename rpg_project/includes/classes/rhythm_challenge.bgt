@@ -1,0 +1,51 @@
+// includes/classes/rhythm_challenge.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class challenge {
+        int world;
+        int level;
+        int when;
+
+        challenge() {
+        }
+
+        void serialize(dictionary@ arg0, string arg1)
+        {
+            string local_1;
+            local_1 = (arg1 + "world");
+            arg0.set(local_1, int64(world));
+            local_1 = (arg1 + "level");
+            arg0.set(local_1, int64(level));
+            local_1 = (arg1 + "when");
+            arg0.set(local_1, int64(when));
+        }
+
+        void deserialize(dictionary@ arg0, string arg1)
+        {
+            string local_1;
+            int64 __nvgt_out_3_11;
+            int64 __nvgt_out_3_32;
+            int64 __nvgt_out_3_53;
+            local_1 = (arg1 + "world");
+            arg0.get(local_1, __nvgt_out_3_11);
+            world = int(__nvgt_out_3_11);
+            local_1 = (arg1 + "level");
+            arg0.get(local_1, __nvgt_out_3_32);
+            level = int(__nvgt_out_3_32);
+            local_1 = (arg1 + "when");
+            arg0.get(local_1, __nvgt_out_3_53);
+            when = int(__nvgt_out_3_53);
+        }
+
+        world_entry@ get_game()
+        {
+            rhythm::world_entry@ local_5;
+            @local_5 = rhythm::ui.worlds[world].entries[level];
+            return local_5;
+        }
+
+    }
+}

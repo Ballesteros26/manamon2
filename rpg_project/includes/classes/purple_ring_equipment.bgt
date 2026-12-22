@@ -1,0 +1,31 @@
+// includes/classes/purple_ring_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class purple_ring_equipment : equipment, collect {
+
+    purple_ring_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 45;
+        this.add_element_modifier(14, 1.5, true);
+        this.set_stat_boost(2, -5, -1.0);
+        this.set_stat_boost(4, -5, -1.0);
+        this.set_stat_boost(5, -5, -1.0);
+        this.set_stat_boost(1, -3, -1.0);
+        this.set_stat_boost(3, -3, -1.0);
+        this.add_forbidden_element(14);
+        local_6 = "Purple Ring";
+        this.set_name(local_6);
+        this.cost = 4500;
+        this.description = "This ugly purple ring increases the damage of standard type moves by 50 percent. It minimally lowers all stats. It cannot be warn by standard type Manamon.";
+    }
+
+}

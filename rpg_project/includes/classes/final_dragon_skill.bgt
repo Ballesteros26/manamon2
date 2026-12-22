@@ -1,0 +1,31 @@
+// includes/classes/final_dragon_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class final_dragon_skill : skill {
+
+    final_dragon_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 140;
+        this.set_max_up(5);
+        this.set_type(352);
+        this.add_element(6);
+        this.accuracy = 100;
+        this.add_stat_change(3, -2, 100, true);
+        this.set_special(true, true);
+        this.set_description("The earth shakes as a powerful and hot sulphur smelling wind whips the foe. It is followed by an explosion of brilliant reds, oranges, and yellows. This powerful dragon attack causes the user's magic attack to drop by 2 stages.");
+        local_6 = string("");
+        local_7 = "Final Dragon";
+        this.set_name(local_7, local_6);
+    }
+
+}

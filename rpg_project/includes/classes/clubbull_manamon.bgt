@@ -1,0 +1,48 @@
+// includes/classes/clubbull_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class clubbull_manamon : character {
+
+    clubbull_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(279);
+        local_3 = string("");
+        this.set_name("Clubbull", false, local_3);
+        this.set_initial_stats(50.0, 90.0, 92.0, 38.0, 70.0, 49.0, 0.0);
+        this.base_experience = 120.0;
+        this.base_gold = 13.0;
+        this.set_rareness(90);
+        this.set_height(1.52);
+        this.set_weight(74.8);
+        this.add_elements(15, -1);
+        local_4 = (((("Resembling a smaller version of the legendary minotaur, " + this.name) + " has brown fur covering its humanoid body and bull-like head. It has a white nose, white horns and black hooves. ") + this.name) + " carries around a hammer of its own design - a lump of hard gray stone wedged onto a wooden handle. It can also flourish the club from its prior form at will.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " has a magnetic sense which allows it to sniff out metal ore. It seeks out this metal-infused rock to forge its hammer-like weapon. This sense also allows ") + this.name) + " to always tell which way is true North, which aids in the navigation of its labyrinthine habitat.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(64, -1);
+        this.add_skill(1, 1);
+        this.add_skill(255, 5);
+        this.add_skill(264, 8);
+        this.add_skill(94, 14);
+        this.add_skill(108, 19);
+        this.add_skill(157, 23);
+        this.add_skill(336, 27);
+        this.add_skill(199, 31);
+        this.add_skill(168, 32);
+        this.add_skill(315, 37);
+        this.add_skill(291, 43);
+        this.add_skill(53, 50);
+        @local_24 = this.add_transformation(280, 0, 53, -1, -1);
+    }
+
+}

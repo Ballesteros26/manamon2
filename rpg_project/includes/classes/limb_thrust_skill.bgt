@@ -1,0 +1,31 @@
+// includes/classes/limb_thrust_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class limb_thrust_skill : skill {
+
+    limb_thrust_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 145;
+        this.set_max_up(5);
+        this.set_type(166);
+        this.accuracy = 90;
+        this.add_element(10);
+        this.add_stat_change(5, -1, 100, true);
+        this.set_description("The user casually rips one of its own limbs off and jabs it into the foe. The user will suffer backlash damage and a one stage speed decrease.");
+        this.percent_backlash = 33.33;
+        local_6 = string("");
+        local_9 = "Limb Thrust";
+        this.set_name(local_9, local_6);
+    }
+
+}

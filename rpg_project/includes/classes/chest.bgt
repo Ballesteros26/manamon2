@@ -1,0 +1,136 @@
+// includes/classes/chest.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chest : interact {
+    int gold;
+    bool disappear_if_empty;
+    bool locked;
+
+    chest() {
+        super();
+        gold = 0;
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 9;
+        this.pan_step = 4.0;
+        this.volume_step = 4.0;
+        gold = 0;
+        disappear_if_empty = false;
+        locked = false;
+    }
+
+    void init()
+    {
+        if (!this.chest_is_open()) {
+            this.sound_file = "chest";
+        } else {
+            this.sound_file = "empty_chest";
+        }
+        interact::init();
+    }
+
+    void act()
+    {
+        string local_6;
+        sound@ local_11;
+        inventory@ local_14;
+        collect@ local_15;
+        collect@ local_12;
+        item@ local_16;
+        this.set_examined();
+        this.typical_pause();
+        if (this.chest_is_open()) {
+            storyline_scroll("The chest is open and empty.", true, true, false);
+            this.typical_resume();
+            return;
+        }
+        if (locked) {
+            local_6 = string("");
+            @local_11 = play_se("chest_locked", true, 0.0, 0, local_6, false, 100.0);
+            storyline_scroll("The chest is tightly locked.", true, true, false);
+            @local_14 = player.get_bag();
+            @local_15 = local_14.find_item(74, false);
+            @local_12 = local_15;
+            @local_15 = null;
+            if (local_12 !is local_15) {
+                @local_16 = cast<item@>(local_12);
+                local_6 = string("");
+                if (multiple_choice("Use a Treasure Chest Key to unlock it?", "Yes[nc]No", local_6, false, true, true) == 1) {
+                    local_6 = string("");
+                    @local_11 = play_se("chest_unlock", true, 0.0, 0, local_6, false, 100.0);
+                    locked = false;
+                    local_12.subtract_quantity(1);
+                }
+            }
+        }
+        if (locked) {
+            this.typical_resume();
+            return;
+        }
+        this.play_open_chest();
+        this.open_chest();
+        if (this.chest_is_open()) {
+            if (!disappear_if_empty) {
+                this.sound_file = "empty_chest";
+                this.destroy_sound();
+                local_6 = string("");
+                this.make_noise(local_6);
+            } else {
+                this.set_inactive();
+            }
+        }
+        this.typical_resume();
+    }
+
+    void play_open_chest()
+    {
+        string local_5;
+        string local_9;
+        sound@ local_10;
+        local_5 = string("");
+        local_9 = "open_chest";
+        @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+        rest(600);
+    }
+
+    bool chest_is_open()
+    {
+        int local_1;
+        event@ local_6;
+        event@ local_7;
+        local_1 = 1;
+        if (this.has_hidden_item()) {
+            local_1 = 0;
+        }
+        @local_6 = this.modes[int(this.mode)].get_event();
+        @local_7 = null;
+        if ((this.modes.get_length() >= (int(this.mode) + 1)) && ((local_6 !is local_7) || (this.modes[int(this.mode)].get_speech() != ""))) {
+            local_1 = 0;
+        }
+        return local_1 != 0;
+    }
+
+    void get_treasure()
+    {
+        if (this.has_hidden_item()) {
+            this.check_hidden_items(this.hidden);
+        }
+    }
+
+    void open_chest()
+    {
+        if (this.get_check_event_time() == 0) {
+            this.run_events_and_texts();
+        }
+        this.get_treasure();
+        if (this.get_check_event_time() == 1) {
+            this.run_events_and_texts();
+        }
+    }
+
+}

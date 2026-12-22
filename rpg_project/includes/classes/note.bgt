@@ -1,0 +1,105 @@
+// includes/classes/note.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class note {
+    private string name;
+    private int voice_slot;
+    private note_state state;
+    private string filepath;
+    sound_pool@ music_pool;
+
+    note() {
+        name = string();
+        filepath = string();
+        voice_slot = -1;
+        this.reset();
+    }
+
+    void reset()
+    {
+        sound_pool@ local_3;
+        sound_pool@ local_4;
+        name = "";
+        @local_3 = music_pool;
+        @local_4 = null;
+        if ((voice_slot > -1) && (local_3 !is local_4)) {
+            music_pool.destroy_sound(voice_slot);
+            voice_slot = -1;
+        }
+        state = state_inactive;
+    }
+
+    bool set(string arg0)
+    {
+        name = arg0;
+        state = state_ready;
+        return true;
+    }
+
+    void play()
+    {
+        string local_6;
+        if (state != 1) {
+            return;
+        }
+        local_6 = (((("sounds/piano/" + filepath) + "/") + name) + ".wav");
+        voice_slot = music_pool.play_stationary(local_6, false, true);
+        state = state_playing;
+    }
+
+    void stop()
+    {
+        if (state != 2) {
+            return;
+        }
+        state = state_stopping;
+    }
+
+    void check()
+    {
+        if (state == 2) {
+            this.run_state_playing();
+        }
+        if (state == 3) {
+            this.run_state_stopping();
+        }
+    }
+
+    note_state get_state()
+    {
+        return state;
+    }
+
+    string get_name()
+    {
+        return name;
+    }
+
+    private void run_state_playing()
+    {
+        if (music_pool.sound_is_playing(voice_slot)) {
+            return;
+        }
+        this.reset();
+    }
+
+    private void run_state_stopping()
+    {
+        sound@ local_1;
+        @local_1 = music_pool.items[voice_slot].handle;
+        if (voice_slot > -1) {
+            local_1.set_volume((local_1.get_volume() - 0.5));
+        }
+        if (local_1.get_volume() < -60.0) {
+            this.reset();
+        }
+    }
+
+    void set_filepath(string arg0)
+    {
+        filepath = arg0;
+    }
+
+}

@@ -1,0 +1,41 @@
+// includes/classes/act_permission.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class act_permission {
+    int act_type;
+    int importance;
+
+    act_permission() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        importance = 5;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "act_type");
+        arg0.set(local_1, int64(act_type));
+        local_1 = (arg1 + "importance");
+        arg0.set(local_1, int64(importance));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        int64 __nvgt_out_3_32;
+        local_1 = (arg1 + "act_type");
+        arg0.get(local_1, __nvgt_out_3_11);
+        act_type = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "importance");
+        arg0.get(local_1, __nvgt_out_3_32);
+        importance = int(__nvgt_out_3_32);
+    }
+
+}

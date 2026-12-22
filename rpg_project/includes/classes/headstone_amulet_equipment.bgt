@@ -1,0 +1,27 @@
+// includes/classes/headstone_amulet_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class headstone_amulet_equipment : equipment, collect {
+
+    headstone_amulet_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 59;
+        this.add_element_modifier(13, 0.0, false);
+        this.add_required_element(10);
+        local_6 = "Headstone Amulet";
+        this.set_name(local_6);
+        this.cost = 9000;
+        this.add_element_modifier(10, 1.1, true);
+        this.description = "An amulet made from a tombstone. It can only be warn by undead Manamon. The wearer is immune to holy type attacks and gains a 10 percent boost to the damage dealt by its undead attacks.";
+    }
+
+}

@@ -1,0 +1,200 @@
+// includes/classes/clock.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class clock : interact {
+    int chime;
+    bool chiming;
+
+    clock() {
+        super();
+        chime = 0;
+    }
+
+    void reset()
+    {
+        interact::reset();
+        chime = 0;
+        this.sound_file = "clock";
+        this.type = 36;
+        this.solid = true;
+        this.pan_step = 4.0;
+        this.volume_step = 3.75;
+        chiming = false;
+    }
+
+    void act()
+    {
+        this.give_time();
+    }
+
+    void act_always()
+    {
+        this.check_chime();
+    }
+
+    bool has_something_to_do()
+    {
+        return true;
+    }
+
+    void make_chiming()
+    {
+        this.set_act_always(true, -9999999);
+        this.sound_file = "large_clock";
+    }
+
+    void give_time()
+    {
+        string local_1;
+        string local_7;
+        this.set_examined();
+        local_1 = this.get_time();
+        this.pause_on_act();
+        local_7 = local_1;
+        storyline_scroll(local_7, true, true, false);
+        this.resume_on_act();
+    }
+
+    void check_chime()
+    {
+        int local_2;
+        int local_3;
+        if (chiming) {
+            this.monitor_chime();
+            return;
+        }
+        local_2 = get_TIME_MINUTE();
+        local_3 = get_TIME_SECOND();
+        if (local_2 != 0) {
+            return;
+        }
+        if (local_3 != 0) {
+            return;
+        }
+        this.set_chime(get_TIME_HOUR());
+        this.start_chime();
+    }
+
+    void start_chime()
+    {
+        this.play_chime();
+        chime -= 1;
+        this.action_timer.restart();
+        chiming = true;
+    }
+
+    void monitor_chime()
+    {
+        if (chime > 0) {
+            this.next_chime();
+            return;
+        }
+        chiming = false;
+    }
+
+    void next_chime()
+    {
+        if (this.action_timer.get_elapsed() < 2000.0) {
+            return;
+        }
+        this.play_chime();
+        chime -= 1;
+        this.action_timer.restart();
+    }
+
+    string get_time()
+    {
+        string local_2;
+        string local_4;
+        string local_3;
+        local_2 = this.parse_time(false);
+        local_4 = ("The time is " + local_2);
+        local_3 = (local_4 + ".[/]The date is ");
+        local_2 = this.parse_date();
+        local_4 = (local_3 + local_2);
+        local_3 = (local_4 + ".");
+        return local_3;
+    }
+
+    string parse_time(bool arg0 = false)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        string local_5;
+        string local_8;
+        string local_11;
+        string local_10;
+        local_1 = get_TIME_HOUR();
+        local_3 = get_TIME_MINUTE();
+        local_4 = "AM";
+        if (local_1 >= 12) {
+            local_4 = "PM";
+        }
+        if (local_1 > 12) {
+            local_1 -= 12;
+        }
+        if (local_1 == 0) {
+            local_1 = 12;
+        }
+        local_5 = int64(local_1);
+        local_8 = int64(local_3);
+        if (arg0) {
+            if (local_5.length() < 2) {
+                local_11 = ("0" + int64(local_1));
+                local_5 = local_11;
+            }
+        }
+        if (local_8.length() < 2) {
+            local_10 = ("0" + int64(local_3));
+            local_8 = local_10;
+        }
+        local_11 = (local_5 + ":");
+        local_10 = (local_11 + local_8);
+        local_11 = (local_10 + " ");
+        local_10 = (local_11 + local_4);
+        return local_10;
+    }
+
+    string parse_date()
+    {
+        string local_3;
+        string local_4;
+        string local_7;
+        local_4 = get_DATE_MONTH_NAME();
+        local_3 = local_4;
+        local_4 = get_DATE_WEEKDAY_NAME();
+        local_4 += ", ";
+        local_7 = (local_4 + local_3);
+        local_4 = (local_7 + " ");
+        local_7 = (local_4 + int64(get_DATE_DAY()));
+        local_4 = (local_7 + ", ");
+        local_7 = (local_4 + int64(get_DATE_YEAR()));
+        return local_7;
+    }
+
+    void play_chime()
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = "chime";
+        this.play_sound(local_8, false, 1.0, 1.0, -2.0, local_3, false);
+    }
+
+    void set_chime(int arg0)
+    {
+        int local_1;
+        local_1 = arg0;
+        if (local_1 == 0) {
+            local_1 = 12;
+        }
+        if (local_1 > 12) {
+            local_1 -= 12;
+        }
+        chime = local_1;
+    }
+
+}

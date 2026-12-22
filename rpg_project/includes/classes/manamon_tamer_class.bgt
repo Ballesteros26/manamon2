@@ -1,0 +1,24 @@
+// includes/classes/manamon_tamer_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manamon_tamer_class : tamer_class {
+
+    manamon_tamer_class() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        tamer_class::reset();
+        this.id = 1;
+        local_3 = string("");
+        local_4 = "Manamon Tamer";
+        this.set_name(local_4, local_3);
+        this.intellect = 50;
+    }
+
+}

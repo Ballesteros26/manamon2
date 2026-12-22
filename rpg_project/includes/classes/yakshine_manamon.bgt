@@ -1,0 +1,41 @@
+// includes/classes/yakshine_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class yakshine_manamon : character {
+
+    yakshine_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(181);
+        local_3 = string("");
+        this.set_name("Yakshine", false, local_3);
+        this.set_initial_stats(50.0, 60.0, 45.0, 60.0, 45.0, 50.0, 0.0);
+        this.base_experience = 76.0;
+        this.base_gold = 13.0;
+        this.set_rareness(130);
+        this.set_height(0.07);
+        this.set_weight(0.020000000000000004);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a small fairy-like spirit. It looks like a minuscule girl with a dress woven from grass. It is more distinguishable for the projection of light around it, which resembles a small tree type structure.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " are believed to guard gold and other natural treasures found deep inside the earth. They often cluster beneath the earth in groups, usually containing somewhere between 10 and 60 ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(41, -1);
+        this.add_skill(22, 1);
+        this.add_skill(54, 1);
+        this.add_skill(9, 7);
+        this.add_skill(55, 16);
+        this.add_skill(155, 16);
+        @local_24 = this.add_transformation(182, 0, 17, -1, -1);
+    }
+
+}

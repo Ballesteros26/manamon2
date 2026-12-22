@@ -1,0 +1,49 @@
+// includes/classes/thundron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thundron_manamon : character {
+
+    thundron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(98);
+        local_3 = string("");
+        this.set_name("Thundron", false, local_3);
+        this.set_initial_stats(73.0, 88.0, 81.0, 82.0, 94.0, 45.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 24.0;
+        this.set_rareness(160);
+        this.set_height(1.6600000000000001);
+        this.set_weight(34.8);
+        this.add_elements(16, -1);
+        this.add_elements(4, -1);
+        this.set_description("Its skin is black and covered with yellow stripes. Its yellow stripes pulsate all the time and this causes its fangs to generate a large electrical charge. Its body can also flatten to make it aerodynamic and it has often been known to fling itself from tree tops to attack enemies.");
+        local_3 = (((("Its fangs contain a large amount of electricity and being bitten by " + this.name) + " would have similar effects as being hit by lightning. Since ") + this.name) + " has the ability to glide through the air and conduct a large electrical charge, it is often referred to as \x93dark lightning\x94.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(18, -1);
+        this.add_alternate_ability(99, -1);
+        this.add_skill(140, 1);
+        this.add_skill(2, 1);
+        this.add_skill(76, 7);
+        this.add_skill(163, 11);
+        this.add_skill(345, 15);
+        this.add_skill(79, 19);
+        this.add_skill(381, 22);
+        this.add_skill(24, 25);
+        this.add_skill(344, 28);
+        this.add_skill(144, 31);
+        this.add_skill(84, 36);
+        this.add_skill(168, 38);
+        this.add_skill(382, 43);
+        this.add_skill(157, 46);
+        this.add_skill(70, 52);
+    }
+
+}

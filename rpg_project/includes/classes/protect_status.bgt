@@ -1,0 +1,52 @@
+// includes/classes/protect_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class protect_status : status {
+
+    protect_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 35;
+        this.add_runs(5);
+        this.set_pseudo();
+        this.length = 0;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_5;
+        @local_1 = arg0.owner;
+        @local_2 = this.owner;
+        if (local_1 is local_2) {
+            return false;
+        }
+        local_5 = (this.owner.display_name + " protected itself.");
+        arg1 = local_5;
+        return true;
+    }
+
+}

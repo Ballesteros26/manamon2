@@ -1,0 +1,192 @@
+// includes/classes/rhythm_macro.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class macro {
+        string name;
+        rhythm::event[] events;
+        int usage_count;
+        int combine_count;
+        double bpm;
+        int injection_index;
+        rhythm::macro_addon@[] addons;
+        bool applying_addons;
+
+        macro() {
+            name = string();
+            this.reset();
+        }
+
+        void reset()
+        {
+            usage_count = 0;
+            combine_count = 0;
+            bpm = 0.0;
+            injection_index = 0;
+            addons.resize(0);
+            applying_addons = false;
+        }
+
+        void add_event(song@ arg0, event@[]@ arg1, int arg2, bool arg3 = false, string arg4 = "", double arg5 = - 1, bool arg6 = false)
+        {
+            rhythm::event@ local_1;
+            rhythm::event@ local_5;
+            rhythm::event@ local_4;
+            rhythm::song@ local_10;
+            rhythm::event_companion@[]@ local_12;
+            rhythm::event_companion@[]@ local_11;
+            int local_13;
+            int local_14;
+            rhythm::event@[]@ local_16;
+            int local_15;
+            string local_8;
+            @local_1 = arg1[arg2];
+            events.insert_last(local_1);
+            if (arg3) {
+                injection_index = (events.get_length() - 1);
+            }
+            @local_5 = @events[(events.get_length() - 1)];
+            @local_4 = local_5;
+            if (arg5 >= 0.0) {
+                local_4.set_position(arg5);
+            }
+            if (arg4 != "") {
+                local_4.change_id(arg4);
+                @local_10 = arg0;
+                local_4.update_references(local_10, null, 0, true, arg4);
+            }
+            if (!arg6) {
+                @local_12 = local_4.companions;
+                @local_11 = local_12;
+                local_13 = local_11.get_length();
+                for (local_14 = 0; local_14 < local_13; local_14++) {
+                    @local_16 = arg1;
+                    local_15 = rhythm::find_event(local_16, local_11[local_14].id);
+                    if (local_15 < 0) {
+                        local_8 = (("Unable to find companion event " + local_11[local_14].id) + ".");
+                        rhythm::global_parser.syntax_error(local_8);
+                    }
+                    local_8 = string("");
+                    @local_16 = arg1;
+                    @local_10 = arg0;
+                    this.add_event(local_10, local_16, local_15, false, local_8, -1.0, false);
+                }
+            }
+        }
+
+        macro@ make_copy(song@ arg0)
+        {
+            rhythm::macro@ local_1;
+            int local_2;
+            int local_4;
+            string local_5;
+            rhythm::event@ local_6;
+            @local_1 = rhythm::macro();
+            local_1 = this;
+            local_2 = events.get_length();
+            for (local_4 = 0; local_4 < local_2; local_4++) {
+                local_5 = events[local_4].id;
+                @local_6 = arg0.get_event_by_id(local_5);
+                local_1.events[local_4] = local_6;
+            }
+            return local_1;
+        }
+
+        void change_bpm(macro@ arg0, double arg1)
+        {
+            double local_7;
+            rhythm::event@ local_9;
+            rhythm::event@ local_8;
+            int local_10;
+            if (events.is_empty()) {
+                return;
+            }
+            local_7 = (arg0.bpm / arg1);
+            @local_9 = @events[0];
+            @local_8 = local_9;
+            for (local_10 = 1; local_10 < events.get_length(); local_10++) {
+                events[local_10].pseudo_position *= local_7;
+            }
+            local_8.pseudo_position *= local_7;
+            bpm = arg1;
+        }
+
+        int get_event_index_by_id(string arg0)
+        {
+            int local_3;
+            int local_4;
+            string local_6;
+            string local_5;
+            string local_7;
+            local_3 = events.get_length();
+            for (local_4 = 0; local_4 < local_3; local_4++) {
+                if (events[local_4].id == arg0) {
+                    return local_4;
+                }
+            }
+            local_6 = ("Unable to find id " + arg0);
+            local_5 = (local_6 + "\n\n");
+            local_6 = get_call_stack();
+            local_7 = (local_5 + local_6);
+            alert("Nullzers", local_7);
+            return -1;
+        }
+
+        event@ get_event_by_id(string arg0)
+        {
+            string local_1;
+            rhythm::event@ local_3;
+            local_1 = arg0;
+            @local_3 = @events[this.get_event_index_by_id(local_1)];
+            return local_3;
+        }
+
+        event@ last_event()
+        {
+            rhythm::event@ local_3;
+            @local_3 = @events[(events.get_length() - 1)];
+            return local_3;
+        }
+
+        event@[]@ get_events_as_handles()
+        {
+            int local_1;
+            rhythm::event@[]@ local_3;
+            int local_4;
+            rhythm::event@ local_5;
+            local_1 = events.get_length();
+            @local_3 = array<rhythm::event@>(local_1);
+            for (local_4 = 0; local_4 < local_1; local_4++) {
+                @local_5 = @events[local_4];
+                @local_3[local_4] = local_5;
+            }
+            return local_3;
+        }
+
+        double get_duration()
+        {
+            int local_4;
+            int local_5;
+            int local_6;
+            int local_7;
+            if (events.is_empty()) {
+                return 0.0;
+            }
+            local_4 = 0;
+            local_5 = 0;
+            local_6 = events.get_length();
+            for (local_7 = 0; local_7 < local_6; local_7++) {
+                if (events[local_7].pseudo_position < events[local_4].pseudo_position) {
+                    local_4 = local_7;
+                }
+                if ((events[local_7].points > 0) && (events[local_7].pseudo_position > events[local_5].pseudo_position)) {
+                    local_5 = local_7;
+                }
+            }
+            return events[local_5].pseudo_position - events[local_4].pseudo_position;
+        }
+
+    }
+}

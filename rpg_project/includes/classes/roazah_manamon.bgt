@@ -1,0 +1,46 @@
+// includes/classes/roazah_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class roazah_manamon : character {
+
+    roazah_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(127);
+        local_3 = string("");
+        this.set_name("Roazah", false, local_3);
+        this.set_initial_stats(60.0, 50.0, 60.0, 70.0, 60.0, 55.0, 0.0);
+        this.base_experience = 88.0;
+        this.base_gold = 11.0;
+        this.set_rareness(145);
+        this.set_height(0.8200000000000001);
+        this.set_weight(3.4);
+        this.add_elements(3, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a rose-like plant with thorny cactus-like spines covering its lower body. Its leaves are bright blue and its flower pedals are vibrant red. It has three tubular leaves on the front of its body which collect water efficiently during rain.");
+        this.set_description(local_4);
+        local_4 = (this.name + " releases poisonous spores periodically in case of unseen enemies. Its briers can be harmlessly harvested and were used in hand-to-hand combat weapons in years past. The poisonous spores it releases are instrumental in the formula for the Antidote item.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(10, -1);
+        this.add_skill(97, 1);
+        this.add_skill(47, 5);
+        this.add_skill(50, 10);
+        this.add_skill(302, 14);
+        this.add_skill(185, 17);
+        this.add_skill(170, 21);
+        this.add_skill(169, 24);
+        this.add_skill(289, 27);
+        this.add_skill(107, 32);
+        @local_24 = this.add_transformation(128, 0, 32, -1, -1);
+    }
+
+}

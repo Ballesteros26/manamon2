@@ -1,0 +1,211 @@
+// includes/classes/manamem.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manamem : minigame {
+    string machine;
+    string human;
+    timer round_time;
+
+    manamem() {
+        machine = string();
+        human = string();
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Manamem.";
+        this.info = "The machine will present you with a manamon.[/]Your job is to remember that manamon, along with all previous manamon.[/]The more manamon you can remember, the more credits you receive.[/]Each Manamon has a number assigned to it.[/]To learn which number corresponds to which Manamon, there is a learn Manamon option from the game menu.[/]You are also timed, so make sure to think fast![/]The more Manamon you have to guess, the longer the round will last!";
+        this.token_cost = 5;
+    }
+
+    uint play()
+    {
+        string local_2;
+        int local_4;
+        this.path = "sounds/minigame/manamem/";
+        machine = "";
+        human = "";
+        local_2 = "start";
+        this.play_wait(local_2);
+        this.add_number();
+        while (true) {
+            if (false) {
+                break;
+            }
+            for (local_4 = 0; local_4 <= 9; local_4++) {
+                if (number_key_pressed(local_4)) {
+                    this.add_number(local_4);
+                }
+            }
+            waiting(true, true, 5, true);
+            if (this.handle_exit()) {
+                return 0;
+            }
+            if (!this.check_sequence()) {
+                return this.wrong();
+            }
+            if (human != machine) {
+                continue;
+            }
+            human = "";
+            this.add_number();
+        }
+        return 0;
+    }
+
+    int game_menu()
+    {
+        string local_5;
+        int local_2;
+        while (true) {
+            local_5 = (this.play_game_option() + "[nc]More Info[nc]Learn Manamon[nc]Cancel");
+            local_2 = this.game_menu_options(local_5);
+            if (local_2 == 4) {
+                return -1;
+            }
+            if (local_2 == 1) {
+                this.play_game();
+            }
+            if (local_2 == 2) {
+                this.show_info();
+                continue;
+            }
+            if (local_2 == 3) {
+                this.learn();
+                continue;
+            }
+            break;
+        }
+        return 0;
+    }
+
+    int get_round_time()
+    {
+        return (machine.length() + 1) * 1000;
+    }
+
+    void learn()
+    {
+        string local_2;
+        int local_4;
+        this.path = "sounds/minigame/manamem/";
+        machine = "";
+        human = "";
+        local_2 = "start";
+        this.play_wait(local_2);
+        while (true) {
+            if (false) {
+                break;
+            }
+            for (local_4 = 0; local_4 <= 9; local_4++) {
+                if (number_key_pressed(local_4)) {
+                    play_manamon_sfx(this.get_manamon_id(local_4), false, 0, 0);
+                }
+            }
+            if (key_pressed(KEY_ESCAPE)) {
+                return;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    bool check_sequence()
+    {
+        string local_7;
+        string local_6;
+        if (round_time.get_elapsed() >= double(this.get_round_time())) {
+            return false;
+        }
+        local_7 = human;
+        local_6 = string_left(machine, human.length());
+        if (local_7 == local_6) {
+            return true;
+        }
+        return false;
+    }
+
+    int wrong()
+    {
+        string local_2;
+        local_2 = "incorrect";
+        this.play_wait(local_2);
+        return int(power(double((machine.length() - 1)), 2.25));
+    }
+
+    void add_number()
+    {
+        int local_6;
+        if (machine.length() > 0) {
+            if ((machine.length() % 10) == 0) {
+                this.play_wait("correct2");
+            } else {
+                this.play_wait("correct1");
+            }
+        }
+        local_6 = random(0, 9);
+        machine += int64(local_6);
+        play_manamon_sfx(this.get_manamon_id(local_6), true, 0, 0);
+        round_time.restart();
+    }
+
+    void add_number(int arg0)
+    {
+        int local_4;
+        string local_6;
+        string local_7;
+        human += int64(arg0);
+        local_4 = 0;
+        if (human.length() == machine.length()) {
+            local_4 = 1;
+        }
+        local_6 = human[(human.length() - 1)];
+        local_7 = machine[(machine.length() - 1)];
+        if (local_6 != local_7) {
+            local_4 = 0;
+        }
+        if (local_4 != 0) {
+            round_time.pause();
+        }
+        play_manamon_sfx(this.get_manamon_id(arg0), (local_4 != 0), 0, 0);
+    }
+
+    int get_manamon_id(int arg0)
+    {
+        if (arg0 == 1) {
+            return 159;
+        }
+        if (arg0 == 2) {
+            return 162;
+        }
+        if (arg0 == 3) {
+            return 165;
+        }
+        if (arg0 == 4) {
+            return 10;
+        }
+        if (arg0 == 5) {
+            return 12;
+        }
+        if (arg0 == 6) {
+            return 175;
+        }
+        if (arg0 == 7) {
+            return 179;
+        }
+        if (arg0 == 8) {
+            return 192;
+        }
+        if (arg0 == 9) {
+            return 28;
+        }
+        if (arg0 == 0) {
+            return 195;
+        }
+        return 0;
+    }
+
+}

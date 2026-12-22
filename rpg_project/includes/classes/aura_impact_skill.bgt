@@ -1,0 +1,30 @@
+// includes/classes/aura_impact_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class aura_impact_skill : skill {
+
+    aura_impact_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 90;
+        this.set_max_up(10);
+        this.set_type(322);
+        this.accuracy = 100;
+        this.add_element(5);
+        this.add_stat_change(2, -1, 10, false);
+        this.set_description("The user focuses its aura into a powerful energy that deals physical damage. It may lower the foe's defense.");
+        local_6 = string("");
+        local_7 = "Aura Impact";
+        this.set_name(local_7, local_6);
+    }
+
+}

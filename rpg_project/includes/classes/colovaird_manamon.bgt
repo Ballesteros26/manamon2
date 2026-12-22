@@ -1,0 +1,47 @@
+// includes/classes/colovaird_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class colovaird_manamon : character {
+
+    colovaird_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(174);
+        local_3 = string("");
+        this.set_name("Colovaird", false, local_3);
+        this.set_initial_stats(66.0, 90.0, 64.0, 56.0, 56.0, 119.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 16.0;
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a cross between a dove and a lovebird. It has heart shapes around its eyes. Its tail is long and tapered. It has two feet, three toes at the front of the foot and one in back. Its beak is rather short and appears dark when contrasted with the bright coloring of the face. It is larger than its prior form, and it also now has more heart shapes formed by stripes on its body.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " only transform from Doving as feral creatures if they feel a deep connection with their partner. Usually the transformation of a doving to a ") + this.name) + " will take place simultaneously with the partner's transformation. When tamed, transformation is more dependent on training and friendship. It has been remarked that there is no better example of selfless love in the entire world of Manamon and normal animals than that of the ") + this.name) + " family. Though, in the interest of objectivity, this has been said about a few Manamon.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(240);
+        this.set_height(0.6000000000000001);
+        this.set_weight(13.16);
+        this.add_ability(42, -1);
+        this.add_alternate_ability(98, -1);
+        this.add_skill(6, 1);
+        this.add_skill(20, 1);
+        this.add_skill(85, 8);
+        this.add_skill(190, 12);
+        this.add_skill(194, 17);
+        this.add_skill(237, 21);
+        this.add_skill(238, 27);
+        this.add_skill(192, 32);
+        this.add_skill(239, 36);
+        this.add_skill(240, 41);
+        this.add_skill(221, 48);
+        this.add_skill(88, 54);
+    }
+
+}

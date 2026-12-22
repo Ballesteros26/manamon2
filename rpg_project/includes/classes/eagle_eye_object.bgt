@@ -1,0 +1,33 @@
+// includes/classes/eagle_eye_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eagle_eye_object : ability {
+
+    eagle_eye_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 103;
+        local_3 = "Eagle Eye";
+        this.set_name(local_3);
+        this.description = "The user's accuracy and evasion are slightly increased.";
+    }
+
+    int get_stat_boost(int arg0)
+    {
+        if (arg0 == 8) {
+            return 5;
+        }
+        if (arg0 == 7) {
+            return 5;
+        }
+        return 0;
+    }
+
+}

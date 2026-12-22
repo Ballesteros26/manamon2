@@ -1,0 +1,102 @@
+// includes/classes/pocket.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pocket {
+    collect@[] items;
+    int item_cursor;
+
+    pocket() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        items.resize(0);
+        item_cursor = 0;
+    }
+
+    bool store_item(collect@ arg0)
+    {
+        if (arg0 is null) {
+            return false;
+        }
+        items.insert_last(arg0);
+        return true;
+    }
+
+    void item_up()
+    {
+        item_cursor -= 1;
+        if (item_cursor < 0) {
+            item_cursor = 0;
+        }
+    }
+
+    void item_down()
+    {
+        int local_2;
+        item_cursor += 1;
+        local_2 = item_cursor;
+        if (local_2 > items.get_length()) {
+            item_cursor = items.get_length();
+        }
+    }
+
+    void jump_to_first()
+    {
+        item_cursor = 0;
+    }
+
+    void jump_to_last()
+    {
+        item_cursor = items.get_length();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        collect@[]@ local_1;
+        string local_3;
+        dictionary@ local_4;
+        @local_1 = items;
+        local_3 = (arg1 + "items");
+        @local_4 = arg0;
+        serialize_items(local_4, local_3, local_1);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        collect@[]@ local_1;
+        string local_3;
+        dictionary@ local_4;
+        @local_1 = items;
+        local_3 = (arg1 + "items");
+        @local_4 = arg0;
+        deserialize_items(local_4, local_3, local_1);
+    }
+
+    bool is_focused_valid()
+    {
+        if ((item_cursor < 0) || (item_cursor >= items.get_length())) {
+            return false;
+        }
+        return true;
+    }
+
+    void cleanup()
+    {
+        cleanup_items(items);
+    }
+
+    collect@ get_focused_item()
+    {
+        collect@ local_2;
+        if (this.is_focused_valid()) {
+            @local_2 = items[item_cursor];
+            return local_2;
+        }
+        return null;
+    }
+
+}

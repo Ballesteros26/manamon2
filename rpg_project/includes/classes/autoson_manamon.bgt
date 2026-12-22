@@ -1,0 +1,48 @@
+// includes/classes/autoson_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class autoson_manamon : character {
+
+    autoson_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(60);
+        local_3 = string("");
+        this.set_name("Autoson", false, local_3);
+        this.set_initial_stats(85.0, 40.0, 70.0, 45.0, 70.0, 50.0, 0.0);
+        this.base_experience = 85.0;
+        this.base_gold = 10.0;
+        this.set_rareness(140);
+        this.set_height(1.7700000000000002);
+        this.set_weight(181.6);
+        this.add_elements(20, -1);
+        this.add_elements(4, -1);
+        this.set_male_rate(-1);
+        local_4 = (this.name + " is the shape and size of a large man. Its head is completely round and has motion, sound, and heat sensors built in. Its body is made of titanium and its hands have grip strength of 4,000 pounds per square inch.");
+        this.set_description(local_4);
+        local_4 = (this.name + " was built by humans in hopes of creating their own Manamon. It was given a low AI to make it easy to control. It is usually used to protect buildings or serving as bodyguards.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(8, -1);
+        this.add_skill(6, 1);
+        this.add_skill(127, 1);
+        this.add_skill(16, 7);
+        this.add_skill(128, 12);
+        this.add_skill(82, 17);
+        this.add_skill(343, 20);
+        this.add_skill(86, 24);
+        this.add_skill(76, 28);
+        this.add_skill(123, 32);
+        this.add_skill(21, 34);
+        @local_24 = this.add_transformation(61, 0, 36, -1, -1);
+    }
+
+}

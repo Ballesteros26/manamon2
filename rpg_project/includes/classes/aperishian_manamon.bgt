@@ -1,0 +1,52 @@
+// includes/classes/aperishian_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class aperishian_manamon : character {
+
+    aperishian_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(104);
+        local_3 = string("");
+        this.set_name("Aperishian", false, local_3);
+        this.set_initial_stats(60.0, 67.0, 75.0, 77.0, 77.0, 70.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 29.0;
+        this.set_rareness(70);
+        this.set_height(0.92);
+        this.set_weight(0.25);
+        this.add_elements(9, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " looks like a transparent skeleton. It is the only species in its family which does not wear a mask. Its face is oddly lifelike in contrast to the rest of its body. Its eye sockets are filled with a dark fog. It has a small amount of hair on the top of its head. The hair resembles spiderwebs, and feel similar to the touch.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " can take complete control of any human or Manamon which holds its gaze for a significant period of time. The time required ranges from thirty seconds to 6 and a half minutes, depending on how strong the other Manamon's mind is. Scientists have discovered that ") + this.name) + " is transfixed by death, even if the death is merely being portrayed in a painting or in the lyrics of a song.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(16, -1);
+        this.add_skill(173, 1);
+        this.add_skill(137, 1);
+        this.add_skill(276, 8);
+        this.add_skill(28, 11);
+        this.add_skill(32, 15);
+        this.add_skill(67, 19);
+        this.add_skill(284, 22);
+        this.add_skill(179, 25);
+        this.add_skill(227, 28);
+        this.add_skill(178, 32);
+        this.add_skill(295, 37);
+        this.add_skill(320, 41);
+        this.add_skill(174, 44);
+        this.add_skill(133, 48);
+        this.add_skill(101, 51);
+        @local_24 = this.add_transformation(105, 2, -1, -1, -1);
+    }
+
+}

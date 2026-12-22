@@ -1,0 +1,49 @@
+// includes/classes/slothegor_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slothegor_manamon : character {
+
+    slothegor_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(249);
+        local_3 = string("");
+        this.set_name("Slothegor", false, local_3);
+        this.set_initial_stats(100.0, 110.0, 105.0, 110.0, 105.0, 70.0, 0.0);
+        this.base_experience = 181.0;
+        this.base_gold = 36.0;
+        this.set_rareness(30);
+        this.set_height(1.99);
+        this.set_weight(91.16999999999999);
+        this.add_elements(3, -1);
+        this.set_description("The final transformation of this chain is much more broad and muscular. Its legs are stumpy yet sturdy. It has a broad chest. Its chest and stomach are now the same brown dirt color as its face. Its arms are also very large. It has the same grass coat as Folimoss. Its claws are now even longer and sharper. It now leans on its stick all the time and typically has its eyes closed.");
+        local_3 = (((this.name + " finally takes on the personality of a sloth. It barely moves at all and is found sleeping most of the time. The stick that was used as a weapon in its previous form is now mainly used to prop ") + this.name) + " up; this way it can sleep while standing. However, if an opponent awakes this Manamon it will feel its wrath.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(49, -1);
+        this.add_skill(68, 1);
+        this.add_skill(6, 1);
+        this.add_skill(47, 1);
+        this.add_skill(207, 1);
+        this.add_skill(205, 9);
+        this.add_skill(170, 13);
+        this.add_skill(234, 17);
+        this.add_skill(172, 20);
+        this.add_skill(122, 23);
+        this.add_skill(171, 26);
+        this.add_skill(43, 32);
+        this.add_skill(325, 37);
+        this.add_skill(120, 41);
+        this.add_skill(206, 45);
+        this.add_skill(178, 50);
+        this.add_skill(148, 54);
+        this.add_skill(290, 61);
+    }
+
+}

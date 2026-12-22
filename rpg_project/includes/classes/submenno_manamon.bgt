@@ -1,0 +1,53 @@
+// includes/classes/submenno_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class submenno_manamon : character {
+
+    submenno_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(87);
+        local_3 = string("");
+        this.set_name("Submenno", false, local_3);
+        this.set_initial_stats(76.0, 115.0, 68.0, 60.0, 70.0, 89.0, 0.0);
+        this.base_experience = 127.0;
+        this.base_gold = 23.0;
+        this.add_elements(2, -1);
+        this.add_elements(12, -1);
+        local_4 = (("The skin of a " + this.name) + " can typically range from blue to light green with a white or light-yellow underbelly. Its tail is made of ice crystals that are translucent in the water. The ice tail is as sharp as the deadly fangs in its mouth.");
+        this.set_description(local_4);
+        local_4 = (("Its tail has the ability to drop to -80 degrees Celsius and freeze everything in its path. Local legends believe " + this.name) + " is responsible for many of the icebergs that sink fishing ships.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(60);
+        this.set_height(2.6);
+        this.set_weight(38.4);
+        this.add_ability(17, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(2, 7);
+        this.add_skill(96, 11);
+        this.add_skill(381, 15);
+        this.add_skill(62, 18);
+        this.add_skill(239, 21);
+        this.add_skill(162, 26);
+        this.add_skill(111, 31);
+        this.add_skill(279, 35);
+        this.add_skill(158, 36);
+        this.add_skill(382, 39);
+        this.add_skill(119, 42);
+        this.add_skill(153, 45);
+        this.add_skill(159, 48);
+        this.add_skill(224, 52);
+        this.add_skill(212, 55);
+        this.add_skill(362, 60);
+    }
+
+}

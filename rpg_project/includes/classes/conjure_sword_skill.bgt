@@ -1,0 +1,30 @@
+// includes/classes/conjure_sword_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class conjure_sword_skill : skill {
+
+    conjure_sword_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 85;
+        this.set_max_up(15);
+        this.set_type(316);
+        this.accuracy = 90;
+        this.add_element(20);
+        this.add_element(5);
+        this.set_description("The user looks into something that looks a bit like a crystal ball. A sword flies down, the manamon jumps to catch it, and with the same motion, thrusts the magical blade into the foe.");
+        local_3 = string("");
+        local_4 = "Conjure Sword";
+        this.set_name(local_4, local_3);
+    }
+
+}

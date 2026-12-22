@@ -1,0 +1,40 @@
+// includes/classes/key_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class key_item : item, collect {
+    string unlock_sound;
+
+    key_item() {
+        unlock_sound = string();
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.item_classification = 3;
+        this.cost = -1;
+        this.field_item = false;
+        this.can_be_held = false;
+        this.static_quantity = true;
+        unlock_sound = "";
+    }
+
+    bool is_key_item()
+    {
+        return true;
+    }
+
+    string get_quantity_adjective()
+    {
+        return "the";
+    }
+
+    string get_item_me()
+    {
+        return "obtain_key_item";
+    }
+
+}

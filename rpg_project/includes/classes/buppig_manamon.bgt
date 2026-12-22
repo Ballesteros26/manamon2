@@ -1,0 +1,41 @@
+// includes/classes/buppig_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class buppig_manamon : character {
+
+    buppig_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(233);
+        local_3 = string("");
+        this.set_name("Buppig", false, local_3);
+        this.set_initial_stats(55.0, 75.0, 95.0, 26.0, 40.0, 25.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 9.0;
+        this.set_rareness(165);
+        this.add_elements(15, -1);
+        this.set_description("You see spots of light pink on this creature, but those are only the spots of skin not covered in mud. Most of this creature is colored in a gooey, dark brown mud. It has so much mud falling off of its body that you can't even see its feet. Most of its facial shape is similar to a pig; it has the same oval shaped snout and floppy ears as a pig. Its tail is thin and points straight in the air.");
+        this.set_manapedia_entry("This creature is seldom ever found outside of mud. They're known to overheat easily so they enjoy the cool feeling of the squelchy earth. Sometimes this creature will even store mud in its cheeks to have an extra supply of it in case it leaves its muddy environment.");
+        this.set_height(0.6700000000000002);
+        this.set_weight(16.77);
+        this.add_ability(75, -1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(42, 4);
+        this.add_skill(15, 8);
+        this.add_skill(272, 12);
+        this.add_skill(201, 16);
+        this.add_skill(118, 19);
+        this.add_skill(255, 23);
+        @local_23 = this.add_transformation(234, 0, 25, -1, -1);
+    }
+
+}

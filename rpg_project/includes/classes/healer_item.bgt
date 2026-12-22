@@ -1,0 +1,86 @@
+// includes/classes/healer_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class healer_item : item, collect {
+    int healing_amount;
+    int healing_percent;
+
+    healer_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        healing_amount = 0;
+        healing_percent = 0;
+        this.battle_item = true;
+        this.item_classification = 1;
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_5;
+        int local_11;
+        secure_double@ local_21;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        if (this.will_fail()) {
+            local_5 = "It won't have any effect";
+            this.item_speak(local_5);
+            return false;
+        }
+        local_11 = healing_amount;
+        if (healing_percent > 0) {
+            local_11 = int((double(local_11) + round(percentage(this.user.stat[0].base, double(healing_percent)), 0)));
+        }
+        @local_1 = this.user;
+        heal(local_1, local_11);
+        this.play_item_sfx();
+        @local_21 = @this.user.stat[0].current;
+        this.speak_heal_message(int((local_21 - double(int(this.user.stat[0].current)))));
+        this.use_linked_items();
+        return true;
+    }
+
+    bool is_healer_item()
+    {
+        return true;
+    }
+
+    void play_item_sfx()
+    {
+        this.play_item_se("crunch", false);
+        this.item_wait(250);
+        this.play_item_se("heal", true);
+    }
+
+    void speak_heal_message(int arg0)
+    {
+        string local_6;
+        local_6 = (((((this.user.display_name + " swallowed the ") + this.name) + ", healing ") + int64(arg0)) + " health.");
+        this.item_speak(local_6);
+    }
+
+    bool will_fail()
+    {
+        secure_double@ local_4;
+        secure_double@ local_5;
+        @local_4 = @this.user.stat[0].current;
+        @local_5 = @this.user.stat[0].base;
+        @local_5 = @this.user.stat[0].current;
+        if ((local_4.opCmp(local_5) >= 0) || (local_5.opCmp(0.0) <= 0)) {
+            return true;
+        }
+        return false;
+    }
+
+}

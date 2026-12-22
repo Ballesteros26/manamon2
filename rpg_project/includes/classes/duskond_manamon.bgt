@@ -1,0 +1,44 @@
+// includes/classes/duskond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class duskond_manamon : character {
+
+    duskond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(126);
+        local_3 = string("");
+        this.set_name("Duskond", false, local_3);
+        this.set_initial_stats(77.0, 100.0, 75.0, 105.0, 78.0, 70.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 20.0;
+        this.add_elements(11, -1);
+        local_4 = (this.name + " is a quadruped fox-like creature. It has a dark brown muzzle and darker brown fur on the rest of its body. The fur on the underside of the creature is pitch black, becoming progressively lighter from the lower stomach to the muzzle. Its teeth are very pronounced and some have described them as vampiric.");
+        this.set_description(local_4);
+        local_4 = (this.name + " seem to live by the rule, \"Survival of the Fittest\", at least whilst they are feral. Although it is a generally unfriendly and territorial creature, it is surprisingly easy to tame.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(1.3900000000000001);
+        this.set_weight(36.0);
+        this.add_ability(67, -1);
+        this.add_skill(1, 1);
+        this.add_skill(2, 1);
+        this.add_skill(4, 7);
+        this.add_skill(198, 12);
+        this.add_skill(20, 18);
+        this.add_skill(62, 24);
+        this.add_skill(33, 30);
+        this.add_skill(246, 36);
+        this.add_skill(178, 43);
+        this.add_skill(28, 49);
+    }
+
+}

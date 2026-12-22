@@ -1,0 +1,52 @@
+// includes/classes/foefumb_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class foefumb_manamon : character {
+
+    foefumb_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(107);
+        local_3 = string("");
+        this.set_name("Foefumb", false, local_3);
+        this.set_initial_stats(70.0, 94.0, 63.0, 35.0, 59.0, 25.0, 0.0);
+        this.base_experience = 127.0;
+        this.base_gold = 24.0;
+        this.set_rareness(60);
+        this.set_height(4.0);
+        this.set_weight(484.0);
+        this.add_elements(18, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a fully grown giant. It is bald and has one bright blue eye. It is covered in tattoo markings and has tribal studs in its ears and lips. It carries two large clubs and wears a cloth robe below its waist.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is a fully grown giant. What it lacks in quickness, it gains in pure strength. It creates a mini-earthquake when it stomps its foot and could crush solid steel with its grip. It does have a hard time focusing on things as it lacks depth perception due to its one eye.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(64, -1);
+        this.add_skill(115, 1);
+        this.add_skill(13, 4);
+        this.add_skill(264, 8);
+        this.add_skill(249, 11);
+        this.add_skill(36, 14);
+        this.add_skill(195, 17);
+        this.add_skill(72, 21);
+        this.add_skill(179, 24);
+        this.add_skill(156, 28);
+        this.add_skill(368, 31);
+        this.add_skill(176, 35);
+        this.add_skill(53, 39);
+        this.add_skill(80, 43);
+        this.add_skill(306, 47);
+        this.add_skill(117, 52);
+        @local_24 = this.add_transformation(108, 1, 21, -1, -1);
+    }
+
+}

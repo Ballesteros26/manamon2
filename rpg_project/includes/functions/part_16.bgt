@@ -1,0 +1,1100 @@
+// includes/functions/part_16.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void end_of_thieves(interact@ arg0)
+{
+    map@[]@ local_1;
+    int local_4;
+    int local_5;
+    int local_6;
+    battle@ local_14;
+    string local_12;
+    tamer@ local_17;
+    @local_1 = list_maps_with_id(2);
+    local_4 = 1;
+    local_5 = local_1.get_length();
+    for (local_6 = 0; local_6 < local_5; local_6++) {
+        if (!local_1[local_6].all_tamers_are_inactive(-1)) {
+            local_4 = 0;
+        }
+    }
+    if (local_4 == 0) {
+        arg0.set_inactive();
+        return;
+    }
+    arg0.typical_pause();
+    arg0.wait_before_event_trigger();
+    storyline_scroll("Yikes, I think I'm the only guy left![/]Oh, h-hello.[/]I'm just a patron.[/]He's lying. Oggy said, sounding a little bitter.[/]N-no I'm not. The man said unconvincingly.[/]What are you holding behind your back? Oggy asked.[/]I ain't holding anything behind my back, nothing. The man said.[/]Honest.[/]Oggy lunged for the man and a collection of paintings flew from the man's hands and slammed into the wall.[/]No, no, no, no. Oggy said, biting his lip so hard that it began to bleed ever so slightly.[/]You can't just destroy art, its murder! Oggy said, his voice cracking a little.[/]Relax, they're not destroyed. The man said.", true, true, false);
+    music.stop();
+    @local_14 = battle_tamer(40, "bartholomew", 0, -1, true);
+    for (local_6 = 0; local_6 < local_5; local_6++) {
+        local_1[local_6].bgm = "konduan";
+    }
+    global_interacts[scared_guy_slot].set_inactive();
+    global_interacts[oggy_rejoins_slot].set_mode(2);
+    global_interacts[oggy_leaves_you_slot].set_mode(2);
+    global_interacts[museum_receptionist_slot].add_mode(1);
+    current_map.play_map_music(false);
+    storyline_scroll("I think that's all the thieves. Oggy said.[/]He picked up the paintings from the floor and turned to me.[/]These are priceless originals. He said.[/]Look.[/]They were torn and wrinkled.[/]The things people do for money.[/]Money, vile money![/]I'm going to take these downstairs.[/]I guess you can go on about your business.", true, true, false);
+    global_interacts[oghma_in_house_slot].set_active();
+    local_12 = string("");
+    set_connection_lock(konduan_stadium_slot, false, local_12, -1, false);
+    @local_17 = player.tamer.partners[0];
+    deregister_partner(local_17, false);
+    arg0.add_mode(1);
+    arg0.typical_resume();
+}
+
+void leader_skeeter(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    item@ local_10;
+    equipment@ local_11;
+    storyline_scroll("A challenger! The man said.[/]The stadium leader had a long beard, a short haircut, and wore ragged clothes.[/]Yull be the first tamer I've battled today.[/]Ain't no probum o, me and my Manamon battle just as well at the beginnin' uh the day as we does at the enda one.[/]So yous better be preparin' for a tough fite.[/]We ain't gonna go easy on ya now.[/]Witness the power of my buggies!", true, true, false);
+    @local_7 = battle_tamer(11, "skeeter", 0, 1, false);
+    local_7.bgm = "stadium_battle";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.start();
+    storyline_scroll("Yer not bad fer a beginner.[/]Ya took on my Daggeetle ferlessly, and that skill deserves a reward if ya ask me.[/]Have the pest key, the first of tha 7 stadium keys used to open tha master stadium!", true, true, false);
+    local_6 = string("");
+    @local_10 = generate_item(75, 1);
+    get_item(local_10, false, local_6, true);
+    storyline_scroll("When ya beat leaders like me, yull get more then just a little key.[/]We'll also give ya a little somethin' to hopefully help ya on yer journey.[/]In my case, ", true, true, false);
+    local_6 = string("");
+    @local_11 = create_equipment(62);
+    get_item(local_11, false, local_6, true);
+    storyline_scroll("Insect Manamon are great, they really are.[/]Now, yous can catch a couple and decide which one ya want to give this hard shell to.[/]It can only be equipped to insects.[/]Right, wipper snapper, may the strength of insects go with ya!", true, true, false);
+    arg0.add_mode(1);
+}
+
+void wudrest_off_limits(interact@ arg0)
+{
+    string local_6;
+    item@ local_7;
+    if (has_item(75)) {
+        storyline_scroll("Hey kid, you've beaten the first stadium![/]I'd like to personally give you my congratulations![/]Who am I?[/]I am a representative from Tangeria, assisting Kiarre's endeavors to repair its wireless network.[/]In fact, I just finished.[/]I'm heading to Solphoa Peninsula where I'll catch a ferry back home.[/]You should check out the new and improved wireless communications system at any Mana Hotel.[/]Just talk to the woman in the upper right hand corner of the hotel.[/]Oh, and that's not all you can do.[/]You can also access Unknown Gifts.[/]You can do this anywhere, just by opening your menu and selecting it.[/]Unknown Gifts are promotional, usually one of a kind, handouts from the V G Storm website.[/]Oh, one final thing, then I promise I'll go away.[/]You need a Combat Recorder.", true, true, false);
+        local_6 = string("");
+        @local_7 = generate_item(72, 1);
+        get_item(local_7, false, local_6, true);
+        storyline_scroll("This allows you to save online battles to your hard drive and rewatch them any time you like![/]OK, OK, I promised.[/]I'll get out of your way now.", true, true, false);
+        current_map.encounter_frequency = 25;
+        current_map.set_next_encounter();
+        player.unlocked_online_play = true;
+        arg0.add_mode(1);
+        return;
+    }
+    storyline_scroll("If you don't have your first key, you probably won't be able to handle the ferals and tamers out here; I suggest you go back into town.", true, true, false);
+    player.restore_position();
+}
+
+bool turrubble_fight(int arg0, int arg1 = - 1)
+{
+    string local_2;
+    string local_8;
+    battle@ local_9;
+    if (arg1 < arg0) {
+        arg1 = arg0;
+    }
+    local_2 = "manamon";
+    if (has_seen_species(187)) {
+        local_2 = "Turrubble";
+    }
+    local_8 = (("That's no rock, its a " + local_2) + "!");
+    storyline_scroll(local_8, true, true, false);
+    create_enemy(187, random(arg0, arg1), 1);
+    @local_9 = normal_battle(false);
+    local_9.can_flee = true;
+    local_9.start();
+    if ((local_9.outcome == 3) || (local_9.outcome == 4)) {
+        return false;
+    }
+    return true;
+}
+
+void turrubble1(interact@ arg0)
+{
+    if (turrubble_fight(10, -1)) {
+        arg0.set_inactive();
+    }
+}
+
+void eshcons_miracles(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("I think I hear someone shouting. I thought to myself.[/]I moved closer to hear what the commotion was about.", true, true, false);
+    @local_10 = music;
+    fade(local_10, music.get_volume(), -60.0, 900.0, true);
+    change_music("eshcon", false);
+    rest(1000);
+    storyline_scroll("So lend me your hearts, your ears. A rather sweaty looking man said to a crowd of spectators.[/]You think I am telling you fictions, but I'm not.[/]I am moved by your troubles, and so, if you believe in me, I can make it rain.[/]But I am not asking you to believe me on faith, I want you to believe because it is true, and I shall show to you all that it is indeed true![/]When I snap my fingers, it shall pour rain from the heavens!", true, true, false);
+    rest(1500);
+    speak("1", true, true, false);
+    rest(500);
+    speak("2", true, true, false);
+    rest(1000);
+    speak("3", false, true, true);
+    rest(50);
+    current_map.change_weather(4);
+    rest(50);
+    local_5 = string("");
+    @local_10 = play_se("scene/flick", false, 0.0, 0, local_5, false, 100.0);
+    rest(50);
+    local_5 = string("");
+    @local_10 = play_se("scene/magic1", false, 0.0, 0, local_5, false, 100.0);
+    rest(2500);
+    storyline_scroll("There was a collective gasp from the audience.[/]He's not kidding. A middle aged woman said.[/]Who is he daddy? A little boy asked.[/]I, I don't know son. The astonished and scared-looking father replied.[/]If you want the rain fall to continue, let me see your city's mayor. Eshcon said, the charisma now gone from his voice.[/]He had accomplished what he had come here to do.[/]A man in a wrinkled, and now sopping wet, suit came over to Eshcon and escorted him away.", true, true, false);
+    @local_10 = music;
+    fade(local_10, music.get_volume(), -60.0, 3500.0, true);
+    current_map.play_map_music(false);
+    storyline_scroll("He made it rain just like that. I said bewildered, my mind returning to my mother, Criselle, Ms. Davidson, and all the other people I knew had been severely effected by the drought.[/]He made it rain just like that.[/]How on earth did he manage that?[/]I wanted to begin crying, as I thought this man could solve the problems I had no hope but to endure these past 5 years.[/]But yet, despite the spark of hope in my heart, a spark so strong that it almost completely extinguished the doubt, something made me very uneasy about Eshcon.[/]He was using his power for some selfish purpose.[/]In this case, to see the mayor of Vermechaw City.[/]I'll admit I had no idea why he wanted to see the Mayor of Vermechaw, nor why he hadn't merely made an appointment, but the way his demeanor had changed was at very least unsettling.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void dont_push_past(interact@ arg0)
+{
+    string local_6;
+    sound@ local_10;
+    if (!arg0.keys_were_down) {
+        local_6 = string("");
+        @local_10 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+        storyline_scroll("Hey, watch it![/]We're all trying to get out of town, wait your turn!", true, true, false);
+        player.restore_position();
+        return;
+    }
+    storyline_scroll("Listen, I don't want to be rood, but I'm tired.[/]I just want to get home, please go bother someone else.", true, true, false);
+}
+
+void prepare_power_outage(interact@ arg0)
+{
+    arg0.add_mode(1);
+    global_interacts[power_outage_slot].set_mode(1);
+}
+
+void power_outage(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    int local_12;
+    string local_9;
+    local_5 = string("");
+    @local_10 = play_se("scene/power_outage", false, 0.0, 0, local_5, false, 100.0);
+    change_music("panic", false);
+    rest(1500);
+    storyline_scroll("Yikes! I shouted.[/]What was that.[/]Don't worry, its just a power outage! Someone shouted back at me.[/]I walked toward them.", true, true, false);
+    for (local_12 = 1; local_12 < 6; local_12++) {
+        player.force_walk(1);
+        rest(random(200, 400));
+    }
+    storyline_scroll("Don't worry kiddo, just a power outage. The man reiterated.[/]Its hard tellin' xactly what went wrong but I'm sure we'll figure it out.", true, true, false);
+    @local_10 = music;
+    fade(local_10, music.get_volume(), -60.0, 1000.0, true);
+    current_map.play_map_music(false);
+    local_9 = string(0);
+    current_map.deactivate_interacts_in_group(local_9);
+    local_9 = string("");
+    set_connection_lock(powerplant_entrance_slot, false, local_9, -1, false);
+    arg0.add_mode(1);
+}
+
+void entering_powerplant(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Interesting.[/]The power is still obviously on inside of the powerplant.[/]Its such a big place, I'm going to go a bit further in, I think.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void powerplant_switch_1(interact@ arg0)
+{
+    interact@[]@ local_4;
+    interact@[]@ local_1;
+    int local_5;
+    int local_6;
+    int local_7;
+    field_switch@ local_8;
+    string local_12;
+    @local_4 = current_map.get_interacts_on_map_of_type(47);
+    @local_1 = local_4;
+    local_5 = 0;
+    local_6 = local_1.get_length();
+    for (local_7 = 0; local_7 < local_6; local_7++) {
+        @local_8 = cast<field_switch@>(local_1[local_7]);
+        if (!local_8.on) {
+            local_5 = 1;
+            break;
+        }
+    }
+    if (local_5 != 0) {
+        set_connection_lock(powerplant_door_1_slot, true, "The door is locked", -1, false);
+        return;
+    }
+    local_12 = string("");
+    set_connection_lock(powerplant_door_1_slot, false, local_12, -1, false);
+}
+
+void watch_out_for_electricity(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Yikes![/]It seems that parts of the floor are electrified.[/]If I touch the electrified floor, I'll suffer a ton of damage, so I'll try to stay away from those sections.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void powerplant_switch_2(interact@ arg0)
+{
+    field_switch@ local_1;
+    field_switch@ local_5;
+    interact@ local_6;
+    string local_12;
+    sound@ local_15;
+    @local_1 = cast<field_switch@>(global_interacts[vermechaw_powerplant_2_switch_1_slot]);
+    @local_5 = cast<field_switch@>(global_interacts[vermechaw_powerplant_2_switch_2_slot]);
+    @local_6 = global_interacts[powerplant_forcefield_1_slot];
+    if (!local_5.on && local_1.on) {
+        if (local_6.active) {
+            local_6.set_inactive();
+            local_12 = string("");
+            @local_15 = play_se("barrier_down", true, 0.0, 0, local_12, false, 100.0);
+            speak("The forcefield in the first room has been lowered.", true, true, true);
+        }
+        return;
+    }
+    if (!local_6.active) {
+        local_6.set_active();
+        local_12 = string("");
+        @local_15 = play_se("barrier_up", true, 0.0, 0, local_12, false, 100.0);
+        speak("The forcefield in the first room has been reactivated, so you can't proceed.", true, true, true);
+    }
+}
+
+void powerplant_switch_3(interact@ arg0)
+{
+    map@[]@ local_1;
+    int local_4;
+    int local_5;
+    int local_6;
+    interact@[]@ local_8;
+    interact@[]@ local_7;
+    int local_9;
+    int local_10;
+    field_switch@ local_12;
+    interact@ local_13;
+    string local_18;
+    sound@ local_22;
+    string local_21;
+    @local_1 = list_maps_with_id(3);
+    local_4 = 1;
+    local_5 = local_1.get_length();
+    local_6 = 0;
+    while (local_6 < local_5) {
+        @local_8 = local_1[local_6].interacts;
+        @local_7 = local_8;
+        local_9 = local_7.get_length();
+        local_10 = 0;
+        for (; local_10 < local_9; local_10++) {
+            if (local_7[local_10].type != 47) {
+                continue;
+            }
+            @local_12 = cast<field_switch@>(local_7[local_10]);
+            if (local_12.on) {
+                continue;
+            }
+            local_4 = 0;
+        }
+        local_6++;
+    }
+    @local_13 = global_interacts[powerplant_forcefield_2_slot];
+    if (local_4 != 0) {
+        if (local_13.active) {
+            local_13.set_inactive();
+            local_18 = string("");
+            @local_22 = play_se("barrier_down", false, 0.0, 0, local_18, false, 100.0);
+        }
+        return;
+    }
+    if (!local_13.active) {
+        local_13.set_active();
+        local_21 = string("");
+        @local_22 = play_se("barrier_up", false, 0.0, 0, local_21, false, 100.0);
+    }
+}
+
+void hyper_mondevol_battle(interact@ arg0)
+{
+    character@[]@ local_9;
+    character@ local_8;
+    battle@ local_11;
+    int local_13;
+    sound@ local_17;
+    string local_6;
+    map@ local_18;
+    location@ local_25;
+    string local_16;
+    play_manamon_sfx(100000002, false, 0, 0);
+    change_music("tense", true);
+    rest(1000);
+    storyline_scroll("Whoa! I said.[/]I was looking at a robotic Manamon with an odd disk spinning on its head.[/]I recognized it as a Manamon called Mondevol.[/]Alozza had shown me footage of this creature long before my journey began, but this Mondevol was different.[/]It was larger than any Mondevol I had ever seen, for one thing, but what was really unsettling about this creature was the look of agony in its twisted robotic face.[/]It came rushing at me, and I flinched.", true, true, false);
+    play_manamon_sfx(100000002, false, 0, 0);
+    rest(750);
+    @local_9 = enemy_party;
+    @local_8 = create_manamon(100000002, local_9, 12, false);
+    @local_11 = normal_battle(false);
+    local_8.intellect = 100;
+    local_8.assign_flat_variation(20);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The giant Mondevol approaches slowly with obvious malice.";
+    local_11.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    current_bgm = "";
+    music.stop();
+    music.close();
+    local_11.make_whole_party_experience();
+    local_11.start();
+    rest(1000);
+    for (local_13 = 1; local_13 <= 3; local_13++) {
+        @local_17 = play_se("climbing_metal_stairs", false, 0.0, 0, "sounds/interacts/", false, 100.0);
+        rest(300);
+    }
+    rest(1500);
+    storyline_scroll("Hey kid, you don't work here, do you? One of the men who had run up the stairs said.", true, true, false);
+    local_6 = string("");
+    @local_17 = play_se("scene/restored", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Hey, the power's back on! Another man said.[/]Did you do this?", true, true, false);
+    @local_18 = map_from_name("vermechaw_city");
+    local_18.change_weather(5);
+    ambience.fade(9999.0, -60.0, 500.0, false, false);
+    @local_25 = location_2d(14, 34, -2, -2);
+    local_18.move_player_to_map(local_25, false, null);
+    local_18.play_map_ambience(-60.0, true);
+    ambience.fade(9999.0, 9998.0, 4500.0, false, false);
+    local_18.play_map_music(false);
+    rest(1000);
+    storyline_scroll("dot dot dot", true, true, false);
+    rest(1000);
+    local_6 = string("");
+    @local_17 = play_se("scene/cell_ring", true, 0.0, 0, local_6, false, 100.0);
+    local_6 = string("");
+    @local_17 = play_se("scene/cell_answer", true, 0.0, 0, local_6, false, 100.0);
+    local_6 = (("Hello? I answered.[/]Hello, " + player.name()) + ", is that you? Alozza asked.[/]Yep, its me. I said.[/]Is everything going well? She asked.[/]Well, I guess so. I said.[/]Something really unusual happened today though.[/]I was just passing through Vermechaw city on my way to the second stadium, and all of a sudden the whole city lost power.[/]So I decided to check out the Powerplant.[/]Often times there are a lot of neat feral electric types in powerplants because they're drawn to the electricity.[/]Well, I was exploring for a bit, and all of the sudden I found a Mondevol![/]A Mondevol? Alozza's astonished voice replied.[/]They are extraordinarily difficult to find in the wild.[/]Well that's not all. I said.[/]There was something, something odd about it.[/]Odd, how do you mean? She asked.");
+    storyline_scroll(local_6, true, true, false);
+    change_music("cave_of_fates", true);
+    storyline_scroll("I described the creature to her, and there was a long, long silence from the phone.", true, true, false);
+    rest(3000);
+    storyline_scroll("Hello? I asked.", true, true, false);
+    rest(1000);
+    local_6 = (("I'm here. She eventually replied.[/]What's up? I asked.[/]I think I know what you saw. She said.[/]I've been doing a lot of research on Hyper forms.[/]Hyper forms? I asked.[/]Exactly. She affirmed.[/]It is a type of super Manamon, if you will.[/]A Manamon many times more powerful than its normal counterpart.[/]We don't exactly know how hyper forms come into existence, but we have a few hypothesis involving botched transformation.[/]Until recently there have only been a few sightings of hyper forms every century.[/]The most notable Hyper form of this century was only seen a few years ago, in Tangeria.[/]At least, I think it was a Hyper form.[/]It was an Irroadium, but you'll know all about that.[/]A few months ago, though, all of that changed.[/]A few months ago, my phone began ringing off the hook![/]Ten different hyper form sightings in a single day![/]Since then, I've been getting more and more reports.[/]Something, we don't know what, but something has happened that has either caused\r\nthem to come out into the open or caused the anomaly to occur at an increased rate.[/]This will not be the last hyper form you see, I promise you that.[/]Be careful though, we don't know much more than what I've already told you about hyper forms.[/]Every time you encounter a hyper form, your delving head first into the unknown.[/]As I understand it, hyper forms are immune to a great number of attacks that work on almost all other Manamon.[/]Many of these monsters can use attacks no other Manamon can use, so that's another thing to watch out for.[/]Some of the tamers I've spoken to report that some of these Manamon are extremely difficult to deal damage to.[/]Every hyper form is different, but if you see another one, expect a hell of a fight, regardless.[/]Please " + player.name()) + ", stay safe.[/]You will keep me posted, won't you?[/]Will do. I said.");
+    storyline_scroll(local_6, true, true, false);
+    local_16 = string("");
+    @local_17 = play_se("scene/cell_end", false, 0.0, 0, local_16, false, 100.0);
+    local_18.play_map_music(false);
+    local_18.finalize_transition(true, true);
+    local_16 = string("");
+    set_connection_lock(arduryx_hill_gate_slot, false, local_16, -1, false);
+    arg0.add_mode(1);
+}
+
+void vermechaw_trade(interact@ arg0)
+{
+    character@ local_11;
+    character@ local_12;
+    trade_criteria@ local_15;
+    int local_14;
+    storyline_scroll("Gabriel: I've been looking everywhere for a Gargarram.", true, true, false);
+    if (multiple_choice("You wouldn't consider trading me a Gargarram for my palador, would you?", "Yes[nc]No", "question", false, true, true) == 1) {
+        @local_11 = create_manamon(88);
+        local_11.learn_attack(231, true, false, -1);
+        @local_12 = local_11;
+        @local_15 = create_criteria(188, -1, -1);
+        local_14 = setup_trade(local_15, local_12, "Gabriel", true);
+        if (local_14 == 0) {
+            storyline_scroll("I'll miss Palador, make sure he gets to do a lot of fighting.", true, true, false);
+            arg0.add_mode(1);
+            return;
+        }
+        if (local_14 == 2) {
+            storyline_scroll("That doesn't look like any Gargarram I've ever seen.[/]I don't think I wanna trade for that.", true, true, false);
+            return;
+        }
+    }
+    storyline_scroll("Let me know if you change your mind.", true, true, false);
+}
+
+void lost_my_coins(interact@ arg0)
+{
+    string local_6;
+    int local_14;
+    int local_15;
+    field_item@ local_17;
+    storyline_scroll("Oh no![/]I've just discovered that I left my purse unzipped all day![/]I've lost my eight special coins![/]Sob sob sob.", true, true, false);
+    if (multiple_choice("How do you want to respond", "Walk away[nc]Offer to help", "question", false, true, true) == 1) {
+        return;
+    }
+    local_6 = (("Hey, maybe I could help you find the coins? I offered.[/]She jerked her head up.[/]You'd do that for me?[/]Wow, thanks " + get_gendered("mister", "miss", player.gender())) + "![/]I've been playing all over Vermechaw City today.[/]There's just not a place I've not been today.[/]My eight coins are scattered across the town.[/]If you do help me, I'll try to pay you back!");
+    storyline_scroll(local_6, true, true, false);
+    local_14 = global_interacts.get_length();
+    local_15 = 0;
+    for (; local_15 < local_14; local_15++) {
+        if (global_interacts[local_15].type != 20) {
+            continue;
+        }
+        @local_17 = cast<field_item@>(global_interacts[local_15]);
+        if (!global_interacts[local_15].has_hidden_item_of_type(78, -1)) {
+            continue;
+        }
+        global_interacts[local_15].set_active();
+    }
+    arg0.add_mode(1);
+}
+
+void byrons_second_battle(interact@ arg0)
+{
+    string local_3;
+    sound@ local_11;
+    string local_15;
+    interact@ local_4;
+    change_music("byron_encounter", false);
+    if (arg0.keys_were_down) {
+        storyline_scroll("Ehk, what do you want? Byron said with obvious disgust.[/]Oh, hold on, I remember you, your the loser.", true, true, false);
+    } else {
+        local_3 = string("");
+        @local_11 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+        local_15 = (("Hey, wait just a second " + get_gendered("man", "lady", player.gender())) + ". Byron said, putting a hand roughly on my shoulder.[/]Oh yeah, your that loser I found hanging out near the Art Museum in Konduan City.");
+        storyline_scroll(local_15, true, true, false);
+    }
+    storyline_scroll("Loser? I asked in mock bewilderment.[/]Sorry, I seem to recall winning our battle back there.[/]You seemed pretty happy about it, too. He said snidely.[/]I take it winning isn't something your very accustomed to.[/]I don't remember the team you had, you likely had a lucky type advantage.[/]These things happen.[/]Nobody can win 100 percent of battles 100 percent of the time.[/]And you probably are lucky to win 15 percent.[/]I beat the Konduan Stadium. I said defensively.[/]Oh, congratulations, you beat the easiest stadium in Kiarre, wupty du![/]Just as I thought, a young arrogant tamer, far old enough to know better.[/]I felt strongly that this Byron kid was rather the pot calling the kettle black, but I decided not to sink to his level any further.[/]Well if you are going to have such an immature attitude about your prior meager success, I feel a moral obligation to put you in your place.", true, true, false);
+    @local_4 = arg0;
+    battling_byron_2(local_4);
+}
+
+void battling_byron_2(interact@ arg0)
+{
+    string local_3;
+    sound@ local_10;
+    string local_15;
+    battle@ local_18;
+    location@ local_22;
+    location@ local_23;
+    move_scene@ local_21;
+    change_music("byron_encounter", false);
+    if (int(arg0.mode) > 0) {
+        if (!arg0.keys_were_down) {
+            local_3 = string("");
+            @local_10 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+            local_15 = (("Don't try and sneak past me " + get_gendered("man", "lady", player.gender())) + ". Byron said, holding out a hand to stop me.");
+            storyline_scroll(local_15, true, true, false);
+        }
+    }
+    if (int(arg0.mode) == 0) {
+        arg0.add_mode(1);
+    }
+    storyline_scroll("You will accept my rematch request?[/]Of course you will.[/]Only a coward wouldn't.", true, true, false);
+    if (multiple_choice("Well? I don't have all day.", "OK, let's do it.[nc]Well I should really rest up a bit first.", "question", false, true, true) == 2) {
+        storyline_scroll("Oh, I see. He said smirking.[/]You have no right to gloat about any prior accomplishment if you just scamper away at the first opportunity for the other tamer to set the record straight![/]You're just a scared little Murkit!", true, true, false);
+        current_map.play_map_music(false);
+        player.restore_position();
+        return;
+    }
+    storyline_scroll("Let's do this, then. He said.", true, true, false);
+    @local_18 = battle_tamer(41, "byron", (your_starter + 3), 1, false);
+    local_18.bgm = "byron_battle";
+    local_18.set_tamer_victory_music();
+    local_18.start();
+    storyline_scroll("Something seems to be weighed in your favor due to the species we happen to use.[/]That's nothing to be proud of, so knock that smile off your face.[/]I'm happy for my Manamon. I said.[/]They fought real well.[/]Uhuh. He grunted condescendingly.[/]I'll be off then.[/]And I wouldn't stop taming if I were you.[/]Your still not strong enough for the Solphoa Stadium.", true, true, false);
+    @local_22 = location_2d_zeroed(-1, -4, 0, 0);
+    @local_22 = arg0.get_modified_location(local_22);
+    @local_23 = arg0.get_location();
+    @local_21 = move_scene(local_23, local_22, 1100, 0);
+    local_21.set_sound_values(2.0, 2.0);
+    local_21.run();
+    current_map.play_map_music(false);
+    global_interacts[dont_interrupt_our_battle_slot].set_mode(1);
+    arg0.set_inactive();
+}
+
+void dont_interrupt_our_battle(interact@ arg0)
+{
+    sound@ local_7;
+    string local_3;
+    string local_10;
+    change_music("tamer_battle", false);
+    rest(800);
+    @local_7 = play_move(0, true, 0, 0, "move");
+    local_3 = string("");
+    @local_7 = play_se("normaldamage", false, 0.0, 0, local_3, false, 100.0);
+    play_manamon_hurt_sfx(198, true, 10);
+    rest(500);
+    speak("Nice one Jenny, but my Hilimer's defenses are much better than you might think. Let's use Geowack Hilimer.", true, true, false);
+    rest(500);
+    @local_7 = play_move(271, true, 0, 0, "move");
+    local_10 = string("");
+    @local_7 = play_se("normaldamage", false, 0.0, 0, local_10, false, 100.0);
+    play_manamon_hurt_sfx(175, true, 10);
+    rest(500);
+    speak("Ouch! But Frolop's--", true, true, false);
+    local_3 = string("");
+    @local_7 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    storyline_scroll("Hey kid, I don't like being watched.[/]Can't you see we're fighting here?[/]Go away.", true, true, false);
+    current_map.play_map_music(false);
+    player.restore_position();
+    player.push_position(2, 2);
+}
+
+void eshcon_in_madam_boveels(interact@ arg0)
+{
+    sound@ local_1;
+    @local_1 = music;
+    fade(local_1, music.get_volume(), -60.0, 1500.0, true);
+    change_music("eshcon", false);
+    storyline_scroll("Sorry, she does not work here. A woman said to Eshcon, the man who miraculously started a downpour in Vermechaw city.[/]I see. Eshcon said.[/]I do not believe, if I am to be honest with you, that you are being fully truthful with me. Eshcon said in a somewhat intimidating voice.[/]Ehuh, I'm sorry Mister Eshcon, if I could help you I would, we really need the rain. The woman replied.[/]You must not want it enough. He said, sighing.[/]Well your not just hurting yourself madam Westwood, you are also hurting all of the villagers who would benefit from my little magic tricks.[/]I swear, if I-- She said, but Eshcon jabbed a finger at her.[/]Shut up. He said, his voice completely transformed.[/]I am a powerful man, I do not need you to help me willingly![/]Rosiette, Laurensin, Pauxei and Danebba, search the place![/]Right sir, no problem. A strong looking woman said, darting in front of eshcon's other companions.", true, true, false);
+    change_music("tense", true);
+    storyline_scroll("Alright everyone, stay right where you are![/]Don't move![/]Oh know! I said.[/]My heart was sinking, as I realized that Eshcon was not the good guy I had hoped he would be.[/]He was using his ability to bring happiness and prosperity as a weapon to get his way.[/]Stop it! I shouted at his minions as they roughly grabbed one of the diners.", true, true, false);
+    current_map.save_additional_info = true;
+    current_map.bgm = "tense";
+    arg0.add_mode(1);
+}
+
+void eshconite_solphoa(interact@ arg0)
+{
+    string local_13;
+    sound@ local_14;
+    string local_6;
+    soundsystem_object@ local_22;
+    location@ local_24;
+    location@ local_25;
+    move_scene@ local_23;
+    arg0.set_inactive();
+    if (!current_map.all_tamers_are_inactive(45)) {
+        return;
+    }
+    change_music("eshcon", false);
+    local_13 = (("Stop this nonsense! Eshcon shouted.[/]You, " + get_gendered("Boy", "Girl", player.gender())) + "! He said, pointing at me.[/]What the heck are you doing?[/]Who, me? I asked, knowing full well I was the target of his question.[/]Yes, you. He said, shuffling his feet impatiently.[/]Why are you attacking my followers?[/]Well, err, because this perfectly fits the definition of a hold up. I said.[/]Your followers are intimidating the customers, and as I found out, any attempt to talk with them results in a battle.[/]But why does that bother you? He asked.[/]I wouldn't hurt anyone, parish the thought.[/]But you see, a few years ago, I lost something that was very precious to me.[/]More precious than anything else has ever been.[/]And I'd do anything to get it back.[/]Surely you could sympathize with that?[/]What if, for example, your grandfather died when you were very young, and he only left you one possession to remember him by.[/]Well, that's not my story, but what I have lost is even more important than what was lost in my little tale.[/]\r\nI think I understand. I said.[/]But there's a right way and a wrong way to go about things.[/]Oh I agree kid, I agree. He said.[/]But if you knew the whole story, well, you'd understand.[/]What are you missing? I asked.[/]Maybe I've seen it.[/]Its not here. He said simply.[/]We've checked the whole restaurant, its not here.[/]The mayor must have meant a different restaurant.[/]I was going to ask what he meant by the mayor, but then I remembered that he had visited with the mayor of Vermechaw after he caused it to rain.");
+    storyline_scroll(local_13, true, true, false);
+    rest(1000);
+    local_13 = (("How, h-- I started.[/]How do you make it rain.[/]Aha, astute question my " + get_gendered("boy", "dear", player.gender())) + ". He said chuckling softly.[/]I am, well, a very special man.[/]What? I asked.[/]I was born with special powers. He said.[/]I'm not bragging, but I am indeed special. He said, frowning slightly.[/]Some of my followers call me a chosen one, or a god, or a good person who is gifted with the weather.[/]I don't know exactly what I am.[/]But I was born with special powers, so...[/]Its all in how you look at it.[/]When I met you in Vermechaw, I wanted to believe that you were going to save our country from the five year long drought. I said slowly.[/]But something doesn't sit right with me Eshcon.[/]It just doesn't.[/]You don't have the future of Kiarre in mind at all.[/]Your using your gift as a bargaining tool.[/]But we all do that. He said, laughing as if what he said was obvious and I was a bit dim.[/]A farmer, skilled at raising non-magical creatures and vegetables, uses this skill in order to earn money so that he can afford food to keep him alive.[/]We all exchange our gifts for other people's gifts, its called society.[/]Yes, but... I said.[/]This is different.[/]How? He asked.[/]I don't know, it just is. I said, unable to think on the spot.[/]OK. He said dismissively.[/]Well I hope you come to your senses and don't bother us if you see us again.");
+    storyline_scroll(local_13, true, true, false);
+    @local_14 = music;
+    fade(local_14, music.get_volume(), -60.0, 2000.0, true);
+    storyline_scroll("That Eshcon guy really makes me nervous. I thought allowed.[/]What on earth is he up to?", true, true, false);
+    rest(1000);
+    local_6 = string("");
+    @local_14 = play_se("notice", false, 0.0, 0, local_6, false, 100.0);
+    rest(100);
+    change_music("byron_encounter", false);
+    rest(200);
+    storyline_scroll("Hey, loser. A familiar voice said.[/]I whirled around.", true, true, false);
+    rest(300);
+    local_13 = string("");
+    @local_14 = play_se("notice", true, 0.0, 0, local_13, false, 100.0);
+    storyline_scroll("Byron? I said rather surprised.[/]Yeah, it's me, whatever. He said.[/]Listen, did you see that guy who just left this restaurant?[/]Eshcon? I asked.[/]Is that his name. Byron said softly.[/]Eshcon.[/]Right.[/]Thanks a lot, maybe your good for something.", true, true, false);
+    @local_14 = music;
+    @local_22 = audio.fade(local_14, music.get_volume(), -60.0, 3000);
+    @local_24 = player.get_location();
+    @local_25 = location_2d(local_24.x, 1, -2, -2);
+    @local_24 = player.get_location();
+    @local_23 = move_scene(local_24, local_25, 145, 0);
+    local_23.set_sound_values(2.0, 2.0);
+    local_23.start();
+    while (true) {
+        if (!(!local_23.poll() && (local_23.get_number_of_steps_taken() <= 20))) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    audio.let_all_conclude();
+    storyline_scroll("What is up with everybody!", true, true, false);
+    rest(1000);
+    global_interacts[madam_westwood_slot].add_mode(1);
+    current_map.bgm = "madam_boveels";
+    current_map.save_additional_info = false;
+    current_map.play_map_music(false);
+}
+
+void buy_pie_from_madam_westwood(interact@ arg0)
+{
+    string local_9;
+    string local_12;
+    madam_westwood_pie_shop@ local_14;
+    string local_11;
+    local_9 = (("So good to see you " + player.name()) + "!");
+    storyline_scroll(local_9, true, true, false);
+    local_12 = "How can I help you?";
+    if (multiple_choice(local_12, "I'd like another special meat pie.[nc]I just was in the area, so decided to drop in.", "question", false, true, true) == 2) {
+        storyline_scroll("Well I am so glad you did.[/]Drop by any time.", true, true, false);
+        return;
+    }
+    storyline_scroll("OK, you want one of the delicious meat pies, do you?", true, true, false);
+    @local_14 = madam_westwood_pie_shop();
+    if (player.get_gold() < local_14.items[0].cost) {
+        local_11 = (("I'm very sorry " + player.name()) + ", but I don't think you have enough money for one of the meat pies.");
+        storyline_scroll(local_11, true, true, false);
+        return;
+    }
+    local_14.run();
+    if (local_14.purchase_count == 0) {
+        storyline_scroll("Don't worry about changing your mind, it doesn't bother me any.", true, true, false);
+        return;
+    }
+    storyline_scroll("Thanks very much![/]Drop by any time if you are hungry for another of these delicious treats!", true, true, false);
+}
+
+void oghma_in_solphoa(interact@ arg0)
+{
+    string local_3;
+    sound@ local_10;
+    string local_9;
+    interact@ local_14;
+    change_music("oggy", true);
+    rest(1500);
+    local_3 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    rest(1500);
+    local_9 = (("Hello " + player.name()) + ". Oghma said looking up at me slowly.[/]Heya Oggy. I said cheerily.[/]What's up?[/]Just looking at the ocean. He said softly.");
+    storyline_scroll(local_9, true, true, false);
+    rest(3000);
+    storyline_scroll("The sound of the waves, the visual beauty of it.[/]It is a masterpiece![/]I guess its nice. I said.[/]Hmmmmmmm. Oghma said running his fingers through his hair.", true, true, false);
+    rest(1500);
+    storyline_scroll("I'm waiting to sail to Ittanill City.[/]Why are you heading there? I asked.[/]Inspiration! He said, raising his arms above his head and letting them fall back into his lap.[/]Among other things. He added.", true, true, false);
+    rest(2000);
+    arg0.add_mode(1);
+    @local_14 = arg0;
+    oghma_solphoa_battle(local_14);
+}
+
+void oghma_solphoa_battle(interact@ arg0)
+{
+    battle@ local_12;
+    ambience_container@ local_14;
+    sound@ local_23;
+    storyline_scroll("You know what this sea breeze does to me?[/]What's that? I asked.[/]It makes me want to battle! He said, grinning.", true, true, false);
+    if (multiple_choice("Will you indulge me?", "Sure![nc]In a little bit, I can't battle right this minute.", "question", false, true, true) == 2) {
+        storyline_scroll("Oh, OK then. Oghma said.[/]I'll wait here.", true, true, false);
+        current_map.play_map_music(false);
+        return;
+    }
+    storyline_scroll("Fantastic! He said triumphantly.[/]Battling with such an oceanic backdrop, so beautiful![/]Let's go, I can hardly wait!", true, true, false);
+    @local_12 = battle_tamer(39, "oghma", 2, 1, false);
+    local_12.bgm = "oggy_battle";
+    @local_14 = @current_map.map_ambience;
+    local_12.set_ambience(local_14);
+    local_12.set_tamer_victory_music();
+    ambience.fade(9999.0, double(-7), 1500.0, true, false);
+    local_12.start();
+    ambience.fade(9999.0, 9998.0, 1500.0, true, false);
+    global_interacts[oghma_in_house_slot].set_inactive();
+    change_music("oggy", false);
+    storyline_scroll("What a battle that was! Oghma said, his voice going a bit high.[/]Thank you for creating that artistic expression with me.[/]I'm going to see if I can find someone to take me to Ittanill City now, good luck where ever you end up.", true, true, false);
+    rest(2000);
+    @local_23 = music;
+    fade(local_23, music.get_volume(), -60.0, 870.0, true);
+    current_map.play_map_music(false);
+    if (has_item(86)) {
+        keys_for_solphoa_oghma = 2;
+    } else {
+        keys_for_solphoa_oghma = 1;
+    }
+    arg0.set_inactive();
+}
+
+void solphoa_stadium_switch_1(interact@ arg0)
+{
+    field_switch@ local_1;
+    interact@ local_3;
+    string local_9;
+    sound@ local_14;
+    string local_13;
+    @local_1 = cast<field_switch@>(arg0);
+    @local_3 = global_interacts[solphoa_stadium_forcefield_1_slot];
+    if (local_1.on) {
+        if (local_3.active) {
+            local_3.set_inactive();
+            local_9 = string("");
+            @local_14 = play_se("barrier_down", false, 0.0, 0, local_9, false, 100.0);
+        }
+        return;
+    }
+    if (!local_3.active) {
+        local_3.set_active();
+        local_13 = string("");
+        @local_14 = play_se("barrier_up", false, 0.0, 0, local_13, false, 100.0);
+    }
+}
+
+void solphoa_stadium_switch_2(interact@ arg0)
+{
+    field_switch@ local_1;
+    interact@ local_3;
+    string local_9;
+    sound@ local_14;
+    @local_1 = cast<field_switch@>(arg0);
+    @local_3 = global_interacts[solphoa_stadium_boat_3_slot];
+    local_9 = string("");
+    @local_14 = play_se("item_storage", false, 0.0, 0, local_9, false, 100.0);
+    rest(250);
+    if (local_1.on) {
+        local_3.set_active();
+        speak("Boat 3 has been lowered into the water.", true, true, false);
+        return;
+    }
+    local_3.set_inactive();
+    speak("Boat 3 has been raised out of the water.", true, true, false);
+}
+
+void leader_brooklynne(interact@ arg0)
+{
+    int local_10;
+    int local_1;
+    string local_3;
+    string local_9;
+    battle@ local_14;
+    string local_12;
+    item@ local_16;
+    equipment@ local_17;
+    local_1 = get_TIME_HOUR();
+    local_3 = "";
+    if (local_1 < 6) {
+        local_3 = "very early morning";
+    } else {
+        if (local_1 <= 11) {
+            local_3 = "morning";
+        } else {
+            if (local_1 <= 17) {
+                local_3 = "afternoon";
+            } else {
+                local_3 = "evening";
+            }
+        }
+    }
+    local_9 = (("Good " + local_3) + "! A girl in full stadium leader uniform greeted.");
+    storyline_scroll(local_9, true, true, false);
+    local_10 = multiple_choice("Did you have fun riding my boats?", "Yes, I did![nc]No, they were annoying.", "question", false, true, true);
+    if (local_10 == 1) {
+        storyline_scroll("That's the spirit.[/]I wish more challengers embraced the challenge as readily as you.", true, true, false);
+    } else {
+        if (local_10 == 2) {
+            storyline_scroll("Oh, I see.[/]Well at least they served their purpose.", true, true, false);
+        }
+    }
+    storyline_scroll("I'm very proud of this stadium.[/]My sister used to be the stadium leader, but she quit to become a police officer in another town.[/]I was more than happy to take her place.[/]Oh, I might have forgotten to introduce myself.[/]I am Brooklynne, and I hold the aqua blue Tide Key.", true, true, false);
+    if (multiple_choice("Are you ready to fight me?", "Yes[nc]No", "question", false, true, true) == 1) {
+        storyline_scroll("Than let's go!", true, true, false);
+    } else {
+        storyline_scroll("Well sorry, there's no backing out now.[/]Let's go!", true, true, false);
+    }
+    @local_14 = battle_tamer(11, "brooklynne", 0, 1, false);
+    local_14.bgm = "stadium_battle";
+    local_14.add_bgs("stadium_battle");
+    local_14.stadium_battle = true;
+    local_14.set_big_victory_music();
+    local_14.start();
+    rest(1000);
+    storyline_scroll("Your skill is noticeably developed for only your second stadium battle.", true, true, false);
+    local_10 = multiple_choice("How do you think you performed?", "Perfectly![nc]I did pretty well.[nc]My Manamon did most of the work, I just told them what to do.[nc]No, I didn't do so good honestly.", "question", false, true, true);
+    if (local_10 == 1) {
+        storyline_scroll("Well when you own something, you own it![/]I like it!", true, true, false);
+    }
+    if (local_10 == 2) {
+        storyline_scroll("I would agree!", true, true, false);
+    }
+    if (local_10 == 3) {
+        storyline_scroll("That's an important thing to remember.[/]I think we all forget that sometimes, but that's a disservice to our Manamon.[/]We're basically coaching a sports team.[/]The players are the ones who we should really congratulate.", true, true, false);
+    }
+    if (local_10 == 4) {
+        storyline_scroll("Ah, come on.[/]Modest to a fault, you are, heheheh.", true, true, false);
+    }
+    storyline_scroll("It is true, you work well with your Manamon partners.[/]So, as a symbol of this accomplishment, I present you with the Tide Key.", true, true, false);
+    local_12 = string("");
+    @local_16 = generate_item(86, 1);
+    get_item(local_16, false, local_12, true);
+    storyline_scroll("But as all Stadium Leaders do, I not only give you a token of the past, I give you a symbol of the future.[/]Something you can actually use against my comrades in other stadiums.", true, true, false);
+    local_9 = string("");
+    @local_17 = create_equipment(71);
+    get_item(local_17, false, local_9, true);
+    storyline_scroll("This rare garment will protect one of your Flame, Water, or Plant type Manamon from most of the common status ailments, like Sleep, Scorch, Paralysis, Poison, Death Plague, Confusion, you name it![/]You can view its description with the N key in your inventory in order to learn more about it.[/]And now, I will watch your retreating back and wonder to myself, 'Have I just fought the next Stadium Master?'[/]Good luck, where ever your journey takes you!", true, true, false);
+    global_interacts[mayors_son_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void captain_astrid(interact@ arg0)
+{
+    map@ local_12;
+    location@ local_14;
+    sound@ local_16;
+    soundsystem_object@ local_22;
+    string local_8;
+    if ((has_item(86) && (int(global_interacts[madam_westwood_slot].mode) >= 1)) && !global_interacts[oghma_solphoa_slot].active) {
+        storyline_scroll("Astrid: Hello![/]I am about to sail for Shadow Canyon.", true, true, false);
+        if (multiple_choice("Would you like to ride with me to Shadow Canyon?", "Yes[nc]No", "question", false, true, true) == 2) {
+            storyline_scroll("No problem, but you're going to need to go sometime if your trying to get all 7 stadium keys.", true, true, false);
+            return;
+        }
+        storyline_scroll("Than come on, let's go!", true, true, false);
+        @local_12 = map_from_name("shadow_canyon");
+        @local_14 = location_2d(47, 67, -2, -2);
+        local_12.move_player_to_map(local_14, false, null);
+        @local_16 = music;
+        @local_22 = audio.fade(local_16, music.get_volume(), -60.0, 6500);
+        ambience.fade(9999.0, -60.0, 5800.0, true, false);
+        rest(1500);
+        local_8 = string("");
+        @local_16 = play_se("scene/shadow_canyon_ship", true, 0.0, 0, local_8, false, 100.0);
+        audio.let_all_conclude();
+        local_12.play_map_music(false);
+        local_12.play_map_ambience(-60.0, true);
+        ambience.fade(9999.0, 9998.0, 1500.0, false, false);
+        rest(2000);
+        local_8 = (("This is Shadow Canyon. Astrid said.[/]This place always gives me the creeps, so I'm sorry, but I won't be sticking around.[/]I've endured many many trials on sea, but I'm not prepared to be picked apart by ghosts and skeletons on land.[/]It's, it's. I started.[/]A ghost town? She asked.[/]Well, yeah. I said nervously.[/]Not just a ghost town though.[/]The ruins over there, look, they look more like the ruins of a castle.[/]Well of course they look like the ruins of a castle, they're ruins of a castle. Astrid said, rather amused.[/]Like I said, I've really got to be going " + player.name()) + ", but I certainly wish you the best of luck!");
+        storyline_scroll(local_8, true, true, false);
+        local_12.finalize_transition(true, true);
+        return;
+    }
+    storyline_scroll("Astrid: Ahar![/]Your a Manamon Tamer![/]At some point, then, you'll be riding with me across the ocean![/]Ar, but I just got back from a long trip, so yar gonna wait until I've had a bit of a nap.[/]Come back and see me later.", true, true, false);
+}
+
+void introducing_the_shadow_canyon_shop(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Its a vending machine type object.[/]Its purpose appears to be to replace shop workers.[/]It can still be used, even though this city has been abandoned for who knows how long.[/]What impressive technology.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+    arg0.manage_events();
+}
+
+void meeting_master_dyaz(interact@ arg0)
+{
+    string local_3;
+    location@ local_5;
+    int local_4;
+    sound@ local_15;
+    sound@ local_16;
+    soundsystem_object@ local_20;
+    change_music("ghost_dyaz", true);
+    local_3 = string("");
+    @local_5 = location_entire_map();
+    local_4 = current_map.add_ambience(local_5, "ghost", -4.0, 100, -2.0, -2.0, local_3);
+    global_interacts[local_4].init();
+    global_interacts[local_4].make_temporary();
+    rest(500);
+    storyline_scroll("Is someone there?", true, true, false);
+    rest(1000);
+    storyline_scroll("Hello?[/]Oh crap![/]The ghost of a man flickered into existence, and just as quickly disappeared again.[/]Hello?[/]Who are you?[/]The ghost flickered into existence closer to me, and disappeared again.[/]OK, I'm really freaked out. I said allowed.", true, true, false);
+    @local_15 = get_interact_sound(local_4);
+    @local_16 = local_15;
+    @local_20 = audio.fade(local_16, local_15.get_volume(), -60.0, 500);
+    @local_16 = music;
+    @local_20 = audio.fade(local_16, music.get_volume(), -60.0, 900);
+    audio.let_all_conclude();
+    current_map.play_map_music(false);
+    current_map.play_map_ambience(0.0, true);
+    storyline_scroll("Its funny how quickly I doubt I even saw that ghostly figure.[/]I did see a ghost, right?[/]An older man, in a suit.[/]A bit of a beard, short-ish hair.[/]I didn't just imagine it, I'm sure.", true, true, false);
+    arg0.add_mode(1);
+    completely_destroy_interact(local_4);
+}
+
+void ratsal_in_the_bed(interact@ arg0)
+{
+    battle@ local_8;
+    storyline_scroll("Ah!", true, true, false);
+    play_manamon_sfx(46, false, 0, 0);
+    storyline_scroll("A ratsal sleeps in the bed now, it seems!", true, true, false);
+    create_enemy(46, 18, 1);
+    @local_8 = normal_battle(false);
+    local_8.can_flee = false;
+    local_8.start();
+    arg0.add_mode(1);
+}
+
+void dyaz_pandourbit(interact@ arg0)
+{
+    battle@ local_4;
+    create_enemy(39, 35, 1);
+    @local_4 = normal_battle(true);
+    arg0.set_inactive();
+}
+
+void ghost_lonar_attack(interact@ arg0)
+{
+    battle@ local_8;
+    battle_event_callback@ local_10;
+    string local_7;
+    location@ local_12;
+    int local_11;
+    sound@ local_18;
+    sound@ local_19;
+    soundsystem_object@ local_23;
+    play_manamon_sfx(50000001, false, 0, 0);
+    rest(300);
+    play_manamon_sfx(50000001, true, 0, 0);
+    storyline_scroll("Yikes![/]Two Lion Manamon.[/]They don't look very happy!", true, true, false);
+    create_enemy(50000001, 20, 2);
+    @local_8 = normal_battle(false);
+    local_8.disallow_capture = true;
+    @local_10 = @alternate_description_text;
+    local_8.add_battle_event_callback(local_10, 0);
+    local_8.start();
+    storyline_scroll("Puff puff.[/]That was close.[/]Hmmmm.[/]hmmmm.[/]I think I understand.[/]The pleasure chamber is setup to allow the people who used to live here to watch other people get torn apart by Lonar.[/]How barbaric![/]But that sort of thing hasn't been common for thousands of years, and this castle is not even close to that old, is it?[/]dot dot dot.", true, true, false);
+    arg0.add_mode(1);
+    change_music("ghost_dyaz", true);
+    local_7 = string("");
+    @local_12 = location_entire_map();
+    local_11 = current_map.add_ambience(local_12, "ghost", -4.0, 100, -2.0, -2.0, local_7);
+    global_interacts[local_11].init();
+    global_interacts[local_11].make_temporary();
+    rest(500);
+    storyline_scroll("I froze", true, true, false);
+    rest(1000);
+    storyline_scroll("Hello? I whispered tentatively as I saw the ghost again, the ghost I had seen upon entering the castle originally.[/]I didn't just imagine it, I knew I saw a ghost.[/]But not a ghost Manamon?[/]At least, it doesn't look like any ghost Manamon I've ever seen.[/]It looks like a human.[/]The ghost of a man.", true, true, false);
+    @local_18 = get_interact_sound(local_11);
+    @local_19 = local_18;
+    @local_23 = audio.fade(local_19, local_18.get_volume(), -60.0, 500);
+    @local_19 = music;
+    @local_23 = audio.fade(local_19, music.get_volume(), -60.0, 900);
+    audio.let_all_conclude();
+    current_map.play_map_music(false);
+    current_map.play_map_ambience(0.0, true);
+    storyline_scroll("I tried to creep closer, but before I could get very far, the ghost vanished.", true, true, false);
+    rest(1000);
+    storyline_scroll("The hole's too deep to climb out of.[/]Looks like I won't be able to get back to the Pleasure Chamber, but there has to be another way out.", true, true, false);
+    arg0.add_mode(1);
+    completely_destroy_interact(local_11);
+}
+
+void lonar_pit_wall_destroy(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("scene/lock_crack", true, 0.0, 0, local_5, false, 100.0);
+    current_map.set_new_filename("dyaz_lonar_pit_edit");
+}
+
+void alternate_description_text(battle@ arg0, battle_event_manager@ arg1, int arg2, object_info@ arg3)
+{
+    string local_5;
+    sound@ local_10;
+    if (arg2 != 0) {
+        return;
+    }
+    wait_for_voice(false);
+    local_5 = string("");
+    @local_10 = play_se("protip", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("You are battling two Ghost Lonar.[/]Lonar is a Manamon.[/]Its the transformation of another Manamon called Leonra.[/]These, however, are not normal Lonar, they are alternate forms of Lonar, similar to how Hyper Mondevol was an alternate version of the manamon Mondevol.[/]These Ghost Lonar have alternative physical descriptions to Lonar, which you can hear by pressing N when focused on one of them.[/]But since you likely don't know what normal Lonar look like, you can press shift plus N to hear Lonar's normal physical description.[/]Good luck!", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("protip_end", true, 0.0, 0, local_5, false, 100.0);
+}
+
+void unlock_bedchamber_door(interact@ arg0)
+{
+    string local_4;
+    local_4 = string("");
+    set_connection_lock(dyaz_bedchamber_door_slot, false, local_4, -1, false);
+    arg0.add_mode(1);
+}
+
+void fighting_dyaz(interact@ arg0)
+{
+    string local_4;
+    location@ local_2;
+    int local_1;
+    sound@ local_15;
+    sound@ local_16;
+    soundsystem_object@ local_20;
+    character@[]@ local_22;
+    character@ local_21;
+    battle@ local_24;
+    gameover_callback@ local_27;
+    local_4 = string("");
+    @local_2 = location_entire_map();
+    local_1 = current_map.add_ambience(local_2, "ghost", -4.0, 2500, -2.0, -2.0, local_4);
+    global_interacts[local_1].init();
+    global_interacts[local_1].make_temporary();
+    @local_15 = get_interact_sound(local_1);
+    @local_16 = music;
+    @local_20 = audio.fade(local_16, music.get_volume(), -60.0, 2000);
+    rest(1000);
+    play_manamon_sfx(100000003, true, 0, 0);
+    rest(500);
+    audio.let_all_conclude();
+    change_music("ghost_dyaz", true);
+    storyline_scroll("The ghost I had seen twice before this time appeared directly in front of me.[/]A shiver ran down my spine as I opened my mouth to speak.[/]I don't know where I am! The ghost said before I could get the words out of my mouth.[/]Please, young one, where am I.[/]Eerie balls of light fell from his face.[/]Was he crying?[/]No, that didn't quite seem right.[/]Where am I! The ghost demanded, becoming more and more unsettled.[/]Is, is this not your Manner? I asked.[/]It is. He said.[/]But its, its, its all not right![/]Its mine, but not mine, it isn't yet it is![/]What on earth are you talking about. I said.[/]My fear or apprehension, which ever you prefer to call it, was very quickly ebbing away.[/]It was replaced with curiosity, and even a little frustration.[/]Your in Dyaz Manner, which is located in Shadow Canyon, which is a small ghost town of an area next to a river which connects directly to the ocean.[/]In a broader sense, your in the country Kiarre.[/]Dyaz Manner I know, for I am Master Dyaz, but these other places. He said, scrunching up his face in pain or concentration, I couldn't tell which.[/]I don't, I don't belong here.[/]I don't know, kiarre.[/]You don't know about Kiarre? I asked, slowly.[/]Stop playing games with me! The ghost raged.[/]Take me home![/]Take me home!", true, true, false);
+    @local_22 = enemy_party;
+    @local_21 = create_manamon(100000003, local_22, 21, false);
+    @local_24 = normal_battle(false);
+    local_21.intellect = 100;
+    local_21.assign_flat_variation(20);
+    local_24.disallow_capture = true;
+    local_24.feral_text_override = "The tormented ghost advances, glaring meaningfully at you.";
+    local_24.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_24.set_big_victory_music();
+    local_24.set_big_gameover_music();
+    local_15.stop();
+    local_24.make_whole_party_experience();
+    @local_27 = @gameover_destroy_temporary_ambience;
+    add_gameover_callback(local_27);
+    local_24.start();
+    rest(1000);
+    @local_16 = local_15;
+    @local_20 = audio.fade(local_16, local_15.get_volume(), -60.0, 500);
+    storyline_scroll("The ghost turned to vapor and began to rise into the air.[/]It shot suddenly, like a bullet through the ceiling, leaving me alone in the musty smelling room.", true, true, false);
+    rest(500);
+    storyline_scroll("What was it?[/]It fought like a Manamon, could it be a hyper form?[/]Up until this point, I had thought hyper forms were just transformed Manamon, but Dyaz was not like a Manamon at all.[/]If I had been able to get a signal, I would have called Alozza immediately, but instead I pondered entering the room the ghost had been blocking.", true, true, false);
+    @local_16 = music;
+    @local_20 = audio.fade(local_16, music.get_volume(), -60.0, 900);
+    audio.let_all_conclude();
+    current_map.play_map_music(false);
+    current_map.play_map_ambience(0.0, true);
+    completely_destroy_interact(local_1);
+    arg0.add_mode(1);
+}
+
+void spider_attack(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    int local_12;
+    battle@ local_13;
+    local_5 = string("");
+    @local_10 = play_se("scene/falling_short", true, 0.0, 0, local_5, false, 100.0);
+    local_9 = string("");
+    @local_10 = play_se("scene/splat", true, 0.0, 0, local_9, false, 100.0);
+    storyline_scroll("What in the world?", true, true, false);
+    for (local_12 = 0; local_12 < 3; local_12++) {
+        local_5 = string("");
+        @local_10 = play_se("scene/falling_short", false, 0.0, 0, local_5, false, 100.0);
+        rest(250);
+    }
+    rest(250);
+    for (local_12 = 0; local_12 < 3; local_12++) {
+        local_5 = string("");
+        @local_10 = play_se("scene/splat", false, 0.0, 0, local_5, false, 100.0);
+        rest(250);
+    }
+    storyline_scroll("Yikes![/]Spiders!", true, true, false);
+    create_enemy(221, 20, 5);
+    @local_13 = normal_battle(false);
+    local_13.disallow_capture = true;
+    local_13.start();
+    storyline_scroll("I've got a bad feeling about this.[/]Something tells me I need to be prepared for anything when I explore this room.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void found_old_hammer(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("I can use this old hammer to break some rocks.[/]There's a rock back outside of the manner in Shadow Canyon that I can use the Old Hammer on.", true, true, false);
+    arg0.set_inactive();
+}

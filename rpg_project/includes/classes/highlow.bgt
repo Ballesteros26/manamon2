@@ -1,0 +1,194 @@
+// includes/classes/highlow.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class highlow : minigame {
+    int number;
+    int prev;
+
+    highlow() {
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to the High-Low game.";
+        this.info = "You will be presented with a number.[/]You must then decide whether the next number will be higher or lower.[/]The more times you are correct, the more credits you win.[/]Beware though, one wrong guess and you will lose all your accumulated credits.";
+        this.token_cost = 7;
+    }
+
+    uint play()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        int local_7;
+        int local_8;
+        string local_14;
+        string local_18;
+        string local_17;
+        local_1 = 0;
+        local_3 = 0;
+        local_4 = 0;
+        this.path = "sounds/minigame/highlow/";
+        number = random(0, 9);
+        prev = -1;
+        local_7 = 1;
+        local_8 = 1;
+        while (true) {
+            if (local_8 == -2) {
+                break;
+            }
+            if (local_3 == 0) {
+                local_14 = (("Initial number is " + int64(number)) + ".");
+                speak(local_14, true, true, true);
+            } else {
+                local_14 = (("Next number is " + int64(number)) + ".");
+                speak(local_14, true, true, true);
+            }
+            local_18 = (("Will the next number be higher or lower than a " + int64(number)) + "?");
+            local_8 = this.play_round(multiple_choice(local_18, "Higher[nc]Lower[nc]Back down", "question", false, true, true));
+            if (local_8 == 0) {
+                if (local_4 == 0) {
+                    speak("Uh, right. So what was the point of you playing then?", true, true, true);
+                }
+                if ((local_4 > 0) && (local_4 < 2)) {
+                    speak("You coward! Oh well, at least you get to keep your credits!", true, true, true);
+                }
+                if ((local_4 >= 2) && (local_4 < 5)) {
+                    speak("You made the right decision! One wrong guess and you would have lost big!", true, true, true);
+                }
+                if (local_4 >= 5) {
+                    speak("You are one very lucky person!", true, true, true);
+                }
+                local_14 = (("The next number was " + int64(number)) + ".");
+                speak(local_14, true, true, true);
+                local_14 = (("You made " + int64(local_3)) + " guesses.");
+                speak(local_14, true, true, true);
+                return this.calculate_earned_credits(local_1, local_4);
+            }
+            if (local_8 == -2) {
+                this.play_sound("incorrect", false);
+                if (local_4 < 2) {
+                    speak("I'm afraid that's incorrect! Never mind. What you never had, you can't miss.", true, true, true);
+                }
+                if ((local_4 >= 2) && (local_4 < 5)) {
+                    speak("Ouch! That was painful! I'm afraid you've slipped back to bad old 0.", true, true, true);
+                }
+                if (local_4 >= 5) {
+                    speak("I can't believe you just did that! You've lost, and therefore plummeted your score back down to the depths of hell!", true, true, true);
+                }
+                local_14 = (("The next number was " + int64(number)) + ".");
+                speak(local_14, true, true, true);
+                local_17 = (("You made " + int64((local_3 + 1))) + " guesses.");
+                speak(local_17, true, true, true);
+                return 0;
+            }
+            if (local_8 == -1) {
+                local_17 = (("Wow, another " + int64(number)) + "! That was a tie.");
+                speak(local_17, true, true, true);
+            } else {
+                this.play_sound("correct", false);
+                speak("Correct! Good going!", true, true, true);
+                local_4++;
+            }
+            local_3++;
+            if (local_1 < 1) {
+                local_1 = 1;
+                continue;
+            }
+            local_1 += local_7;
+            local_7++;
+            if ((local_7 % 2) == 1) {
+                local_7++;
+            }
+        }
+        return 0;
+    }
+
+    int calculate_earned_credits(int arg0, int arg1)
+    {
+        int local_1;
+        double local_12;
+        int local_4;
+        if (arg1 <= 7) {
+            if (arg1 >= 0) {
+                switch (arg1) {
+                    case 0:
+                        local_1 = 0;
+                        break;
+                    case 1:
+                        local_1 = 5;
+                        break;
+                    case 2:
+                        local_1 = 13;
+                        break;
+                    case 3:
+                        local_1 = 25;
+                        break;
+                    case 4:
+                        local_1 = 40;
+                        break;
+                    case 5:
+                        local_1 = 60;
+                        break;
+                    case 6:
+                        local_1 = 75;
+                        break;
+                    case 7:
+                        local_1 = 90;
+                        break;
+                    default:
+                        local_1 = ((arg1 * 3) + 100);
+                }
+            } else {
+            }
+        } else {
+        }
+        if (local_1 > 0) {
+            local_1 += 10;
+        }
+        local_12 = double(local_1);
+        local_4 = int((local_12 + power(double(arg1), 2.0)));
+        if (arg1 >= 8) {
+            local_4 += 50;
+        }
+        if (arg1 >= 10) {
+            local_4 += 25;
+        }
+        if (arg1 >= 15) {
+            local_4 += 100;
+        }
+        if (arg1 >= 20) {
+            local_4 += 100;
+        }
+        return local_4;
+    }
+
+    int play_round(int arg0)
+    {
+        prev = number;
+        number = random(0, 9);
+        if ((arg0 < 1) || (arg0 > 2)) {
+            return 0;
+        }
+        return this.check_guess(arg0);
+    }
+
+    int check_guess(int arg0)
+    {
+        if ((arg0 == 1) && (number > prev)) {
+            return 1;
+        }
+        if ((arg0 == 2) && (number < prev)) {
+            return 1;
+        }
+        if (prev == number) {
+            return -1;
+        }
+        return -2;
+    }
+
+}

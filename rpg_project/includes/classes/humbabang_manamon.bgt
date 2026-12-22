@@ -1,0 +1,51 @@
+// includes/classes/humbabang_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class humbabang_manamon : character {
+
+    humbabang_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(242);
+        local_3 = string("");
+        this.set_name("humbabang", false, local_3);
+        this.set_initial_stats(80.0, 61.0, 95.0, 90.0, 60.0, 74.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 27.0;
+        this.set_rareness(50);
+        this.add_elements(17, -1);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " resembles a lion with an eagle's head and wings. It retains its previous form's golden-brown coloration and white feathers but its wings have increased considerably in proportion to its body and it has also grown a pair of sharp claws.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " make excellent guardians. In ancient times, powerful kings would use ") + this.name) + " to protect their greatest treasures. While they are most confident on land, they are capable of flight and will soar through the sky for extended periods of time before landing to rest or hunt. Their roar has significant force, being known to reduce boulders to rubble.");
+        this.set_manapedia_entry(local_4);
+        this.set_height(1.42);
+        this.set_weight(78.2);
+        this.add_ability(76, -1);
+        this.add_alternate_ability(105, -1);
+        this.add_skill(89, 1);
+        this.add_skill(190, 1);
+        this.add_skill(94, 6);
+        this.add_skill(136, 10);
+        this.add_skill(90, 14);
+        this.add_skill(319, 18);
+        this.add_skill(197, 22);
+        this.add_skill(211, 26);
+        this.add_skill(320, 31);
+        this.add_skill(65, 35);
+        this.add_skill(135, 38);
+        this.add_skill(321, 41);
+        this.add_skill(322, 46);
+        @local_24 = this.add_transformation(243, 0, 48, -1, -1);
+    }
+
+}

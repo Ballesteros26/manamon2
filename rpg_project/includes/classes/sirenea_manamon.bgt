@@ -1,0 +1,49 @@
+// includes/classes/sirenea_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sirenea_manamon : character {
+
+    sirenea_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(251);
+        local_3 = string("");
+        this.set_name("Sirenea", false, local_3);
+        this.set_initial_stats(94.0, 66.0, 67.0, 100.0, 95.0, 100.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 25.0;
+        this.add_elements(2, -1);
+        this.add_elements(11, -1);
+        this.set_description("This creature looks less frightening than its previous form. It has the same black, scaled tail with maroon fins at the bottom, but the rest of this creature looks much more like a human woman. Its torso has smooth skin instead of scales. It has long black hair that seems to not get wet when it touches water. Its teeth are jagged with two rows and are very similar to shark teeth.");
+        local_3 = (((((this.name + " is a tricky Manamon that cares greatly about where its next meal will come from. In its pre-form it mainly focused on eating aquatic Manamon, but ") + this.name) + " has acquired a taste for a much larger meal. This creature has been known to lure sea travelers to come near it, then when the traveler gets too close, ") + this.name) + " will sink those jagged teeth into the unsuspecting prey.");
+        this.set_manapedia_entry(local_3);
+        this.set_male_rate(0);
+        this.set_rareness(35);
+        this.set_height(1.6600000000000001);
+        this.set_weight(39.660000000000004);
+        this.add_ability(50, -1);
+        this.add_skill(1, 1);
+        this.add_skill(209, 1);
+        this.add_skill(210, 7);
+        this.add_skill(14, 10);
+        this.add_skill(285, 13);
+        this.add_skill(320, 18);
+        this.add_skill(99, 23);
+        this.add_skill(87, 26);
+        this.add_skill(280, 31);
+        this.add_skill(62, 34);
+        this.add_skill(246, 37);
+        this.add_skill(326, 40);
+        this.add_skill(223, 45);
+        this.add_skill(174, 48);
+        this.add_skill(46, 53);
+    }
+
+}

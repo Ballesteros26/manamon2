@@ -1,0 +1,29 @@
+// includes/classes/torch_hammer_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class torch_hammer_equipment : equipment, collect {
+
+    torch_hammer_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 17;
+        this.add_element_modifier(1, 1.25, true);
+        this.add_element_modifier(2, 1.1500000000000001, false);
+        this.set_stat_boost(1, 10, -1.0);
+        this.set_stat_boost(3, -10, -1.0);
+        this.add_required_element(1);
+        local_6 = "Torch Hammer";
+        this.set_name(local_6);
+        this.cost = 4500;
+        this.description = "This heavy, white-hot hammer increases the power of flame type attacks by 25 percent, but makes the user 15 percent more susceptible to water attacks. It also gives a strength boost and penalizes magic attack. It can only be held by flame type Manamon.";
+    }
+
+}

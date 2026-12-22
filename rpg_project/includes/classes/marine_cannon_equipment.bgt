@@ -1,0 +1,29 @@
+// includes/classes/marine_cannon_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class marine_cannon_equipment : equipment, collect {
+
+    marine_cannon_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 18;
+        this.add_element_modifier(2, 1.25, true);
+        this.add_element_modifier(3, 1.1500000000000001, false);
+        this.set_stat_boost(1, -10, -1.0);
+        this.set_stat_boost(3, 10, -1.0);
+        this.add_required_element(2);
+        local_6 = "Marine Cannon";
+        this.set_name(local_6);
+        this.cost = 4500;
+        this.description = "This heavy aqua-blue device increases the power of water type attacks by 25 percent, but makes the user 15 percent more susceptible to plant attacks. It also gives a magic attack boost and penalizes strength. It can only be held by water type Manamon.";
+    }
+
+}

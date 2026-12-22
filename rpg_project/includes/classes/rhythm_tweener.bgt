@@ -1,0 +1,85 @@
+// includes/classes/rhythm_tweener.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class tweener {
+        private double value;
+        private double starting_value;
+        private double final_value;
+        private double end_position;
+        private sound@ audio;
+        private bool is_descending;
+        private bool clamp;
+
+        tweener() {
+            this.reset();
+        }
+
+        void reset()
+        {
+            value = 0.0;
+            starting_value = 0.0;
+            final_value = 0.0;
+            end_position = 0.0;
+            is_descending = false;
+            clamp = true;
+        }
+
+        bool concluded()
+        {
+            if (value == final_value) {
+                return true;
+            }
+            return false;
+        }
+
+        double get_value(double arg0)
+        {
+            if (starting_value == final_value) {
+                return final_value;
+            }
+            value = this.get_floating_percent_of_range(starting_value, final_value, ((audio.get_position() - arg0) / (end_position - arg0)), is_descending);
+            if (clamp) {
+                if (is_descending && (value < final_value)) {
+                    value = final_value;
+                } else {
+                    if (!is_descending && (value > final_value)) {
+                        value = final_value;
+                    }
+                }
+            }
+            return value;
+        }
+
+        void start(double arg0, double arg1, double arg2, bool arg3 = true)
+        {
+            double local_5;
+            value = arg0;
+            starting_value = arg0;
+            final_value = arg1;
+            end_position = arg2;
+            if (audio.get_position() == arg2) {
+                value = final_value;
+            }
+            local_5 = starting_value;
+            is_descending = (final_value < local_5);
+            clamp = arg3;
+        }
+
+        void set_audio(sound@ arg0)
+        {
+            @audio = arg0;
+        }
+
+        private double get_floating_percent_of_range(double arg0, double arg1, double arg2, bool arg3)
+        {
+            if (arg3) {
+                return arg0 - ((arg0 - arg1) * arg2);
+            }
+            return arg0 + ((arg1 - arg0) * arg2);
+        }
+
+    }
+}

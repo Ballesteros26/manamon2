@@ -1,0 +1,26 @@
+// includes/classes/long_dagger_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class long_dagger_equipment : equipment, collect {
+
+    long_dagger_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 61;
+        this.set_stat_boost(1, 15, -1.0);
+        this.set_stat_boost(3, -15, -1.0);
+        local_6 = "Long Dagger";
+        this.set_name(local_6);
+        this.cost = 8500;
+        this.description = "A long, sharp bladed, and smooth handled dagger made from Daggeetle daggers.";
+    }
+
+}

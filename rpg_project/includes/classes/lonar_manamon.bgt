@@ -1,0 +1,45 @@
+// includes/classes/lonar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lonar_manamon : character {
+
+    lonar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(55);
+        local_3 = string("");
+        this.set_name("Lonar", false, local_3);
+        this.set_initial_stats(52.0, 72.0, 50.0, 35.0, 57.0, 70.0, 0.0);
+        this.base_experience = 100.0;
+        this.base_gold = 13.0;
+        this.set_rareness(155);
+        this.set_height(2.67);
+        this.set_weight(148.5);
+        this.add_elements(14, -1);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " is the size of a large jungle cat. It has a muscular build and large claws stemming from its paws. Its fur is light brown and has a mane that offers additional camouflage against the background of its natural environment.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("Its roar causes foes to freeze in fear. While its roar may be used for defensive purposes, its claws are known to leave marks in the toughest of surfaces and it often uses them to scar trees to mark its territory.");
+        this.add_ability(56, -1);
+        this.add_alternate_ability(94, -1);
+        this.add_skill(0, 1);
+        this.add_skill(73, 1);
+        this.add_skill(22, 7);
+        this.add_skill(5, 12);
+        this.add_skill(315, 15);
+        this.add_skill(118, 20);
+        this.add_skill(94, 24);
+        this.add_skill(119, 29);
+        @local_24 = this.add_transformation(56, 0, 33, -1, -1);
+    }
+
+}

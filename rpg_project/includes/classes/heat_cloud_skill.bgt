@@ -1,0 +1,29 @@
+// includes/classes/heat_cloud_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class heat_cloud_skill : skill {
+
+    heat_cloud_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect_element_boost@ local_10;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(327);
+        this.target_self = true;
+        this.add_element(1);
+        this.set_description("The user creates a cloud of steam around it and its companions. This cloud causes water attacks to partially evaporate, reducing the damage dealt by water type moves for 10 turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Heat Cloud", local_3);
+        @local_10 = this.add_field_element_boost(2, 0.4, 2, 10, 10, "Steam shrowds the user.", "Heat Cloud's effect wore off.");
+    }
+
+}

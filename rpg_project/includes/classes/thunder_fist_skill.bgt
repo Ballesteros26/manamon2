@@ -1,0 +1,32 @@
+// includes/classes/thunder_fist_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thunder_fist_skill : skill {
+
+    thunder_fist_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 55;
+        this.set_max_up(20);
+        this.set_type(263);
+        this.accuracy = 90;
+        this.critical_rate = 15;
+        this.add_element(4);
+        this.add_element(18);
+        this.add_attribute(skill_punching);
+        this.set_description("The user's electrified fist impacts the foe.");
+        local_4 = string("");
+        local_5 = "Thunder Fist";
+        this.set_name(local_5, local_4);
+    }
+
+}

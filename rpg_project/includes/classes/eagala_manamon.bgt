@@ -1,0 +1,42 @@
+// includes/classes/eagala_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eagala_manamon : character {
+
+    eagala_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(15);
+        local_3 = string("");
+        this.set_name("Eagala", false, local_3);
+        this.set_initial_stats(50.0, 60.0, 45.0, 35.0, 35.0, 60.0, 0.0);
+        this.base_experience = 68.0;
+        this.base_gold = 6.0;
+        this.set_rareness(200);
+        this.set_height(0.43000000000000005);
+        this.set_weight(3.3499999999999996);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a small to medium sized eagle. Its beak is red, its chest is black, and its feathers are brown.");
+        this.set_description(local_4);
+        local_4 = (("Its food is greatly varied depending on location, but " + this.name) + " have been known to capture baby Murkit from their mother for food. They are also not perturbed at the prospect of eating their own kind, and they will go so far as to eat their family members if given the opportunity.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(43, -1);
+        this.add_alternate_ability(103, -1);
+        this.add_skill(8, 1);
+        this.add_skill(5, 1);
+        this.add_skill(20, 7);
+        this.add_skill(62, 13);
+        this.add_skill(304, 17);
+        @local_24 = this.add_transformation(16, 0, 19, -1, -1);
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/refloron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class refloron_manamon : character {
+
+    refloron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(209);
+        local_3 = string("");
+        this.set_name("Refloron", false, local_3);
+        this.set_initial_stats(96.0, 87.0, 70.0, 92.0, 71.0, 75.0, 0.0);
+        this.base_experience = 133.0;
+        this.base_gold = 20.0;
+        this.set_rareness(85);
+        this.set_height(0.5900000000000001);
+        this.set_weight(9.5);
+        this.add_elements(5, -1);
+        local_4 = (((((this.name + " is a cube shaped magic Manamon with a sphere shape on top, like a dome. Its surface is glass-like and an odd white ball seems to be floating inside of its body. It has the ability to make its entire body into a mirror, making it somewhat invisible, though it isn't hard to tell when a ") + this.name) + " is around if you know what to look for. In addition to the dome on its top, other ways of telling ") + this.name) + " apart from its prior form Mirron include the larger white ball and the slightly smaller main body.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is very good at mimicry. It can even mimic human speech, though it is only slightly more adept at using it than a parrot. In addition to an arsenal of its own attacks, ") + this.name) + " is also quite good at mimicking its opponent's attacks.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(46, -1);
+        this.add_skill(237, 1);
+        this.add_skill(100, 1);
+        this.add_skill(62, 6);
+        this.add_skill(31, 10);
+        this.add_skill(276, 13);
+        this.add_skill(197, 17);
+        this.add_skill(266, 20);
+        this.add_skill(231, 24);
+        this.add_skill(281, 27);
+        this.add_skill(102, 31);
+        this.add_skill(396, 34);
+        this.add_skill(188, 37);
+        this.add_skill(283, 41);
+        this.add_skill(282, 47);
+    }
+
+}

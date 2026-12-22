@@ -1,0 +1,32 @@
+// includes/classes/eternity_angel_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eternity_angel_manamon : character {
+
+    eternity_angel_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000012);
+        local_3 = string("");
+        this.set_name("Eternity Angel", false, local_3);
+        this.set_initial_stats(700.0, 100.0, 50.0, 100.0, 50.0, 1.0, 0.0);
+        this.base_experience = 1600.0;
+        this.base_gold = 1000.0;
+        this.set_description("A menacing metal figure. Definitely an automaton.");
+        this.set_rareness(0);
+        this.set_height(2.25);
+        this.set_weight(1440.54);
+        this.add_primary_boss_abilities();
+        this.add_ability(100000012, -1);
+        this.add_skill(262, 1);
+        this.add_skill(356, 1);
+    }
+
+}

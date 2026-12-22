@@ -1,0 +1,50 @@
+// includes/classes/craggallem_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class craggallem_manamon : character {
+
+    craggallem_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(59);
+        local_3 = string("");
+        this.set_name("Craggallem", false, local_3);
+        this.set_initial_stats(77.0, 100.0, 117.0, 58.0, 84.0, 53.0, 0.0);
+        this.base_experience = 200.0;
+        this.base_gold = 32.0;
+        this.set_rareness(10);
+        this.set_height(2.19);
+        this.set_weight(813.1);
+        this.add_elements(19, -1);
+        this.add_elements(15, -1);
+        local_4 = (((this.name + " is a large animated stone creature. It is vaguely humanoid. A strip of hard rock combines two legs, forcing ") + this.name) + " to move them simultaneously. A belt of small pebbles surrounds its waist. It has two vacant stone eyes and a stone mouth full of jagged stone teeth. Its body is oozing with thick mud.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " is sometimes called \"The Golem\" because of its vaguely humanoid shape and the fact it is essentially a walking mound of earth. ") + this.name) + " have been mistaken for piles of dirt and rock after a bad earthquake or landslide. ") + this.name) + " live underground. It is less likely to make a mountainous area its home than its prior forms.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(62, -1);
+        this.add_skill(6, 1);
+        this.add_skill(103, 7);
+        this.add_skill(232, 10);
+        this.add_skill(121, 13);
+        this.add_skill(199, 17);
+        this.add_skill(118, 21);
+        this.add_skill(15, 24);
+        this.add_skill(123, 27);
+        this.add_skill(254, 30);
+        this.add_skill(124, 35);
+        this.add_skill(272, 39);
+        this.add_skill(256, 43);
+        this.add_skill(125, 44);
+        this.add_skill(126, 54);
+        this.add_skill(368, 60);
+    }
+
+}

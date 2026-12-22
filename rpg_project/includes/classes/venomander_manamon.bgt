@@ -1,0 +1,48 @@
+// includes/classes/venomander_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class venomander_manamon : character {
+
+    venomander_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(259);
+        local_3 = string("");
+        this.set_name("Venomander", false, local_3);
+        this.set_initial_stats(70.0, 80.0, 77.0, 80.0, 73.0, 68.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 23.0;
+        this.set_rareness(140);
+        this.set_height(0.8400000000000001);
+        this.set_weight(16.71);
+        this.add_elements(16, -1);
+        local_4 = (("The body shape of this creature is very similar to its previous form, but now it has gotten bigger. Its skin is now dark blue instead of light, but it still has the same purple splotches running along its back. " + this.name) + " also has two purple circles on its cheek where it stores a poisonous venom.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("Like its previous form, you will most often find this Manamon in a humid environment. This creature still likes to explore nearly any space, but now is very sneaky about it. Particularly, they love to hide under things. So look for them in the bottom of hollowed trees, logs, or even under your front door step.");
+        this.add_ability(25, -1);
+        this.add_skill(185, 1);
+        this.add_skill(232, 1);
+        this.add_skill(24, 4);
+        this.add_skill(235, 7);
+        this.add_skill(271, 12);
+        this.add_skill(289, 17);
+        this.add_skill(323, 19);
+        this.add_skill(95, 24);
+        this.add_skill(333, 27);
+        this.add_skill(165, 31);
+        this.add_skill(225, 34);
+        this.add_skill(243, 39);
+        this.add_skill(284, 46);
+        @local_24 = this.add_transformation(260, 2, -1, -1, -1);
+    }
+
+}

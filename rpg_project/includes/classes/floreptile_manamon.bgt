@@ -1,0 +1,45 @@
+// includes/classes/floreptile_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class floreptile_manamon : character {
+
+    floreptile_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(269);
+        local_3 = string("");
+        this.set_name("Floreptile", false, local_3);
+        this.set_initial_stats(56.0, 51.0, 56.0, 66.0, 63.0, 59.0, 0.0);
+        this.base_experience = 93.0;
+        this.base_gold = 12.0;
+        this.set_rareness(100);
+        this.set_height(0.09000000000000002);
+        this.set_weight(4.4);
+        this.add_elements(4, -1);
+        this.set_description("This small reptilian Manamon is similar to a salamander except it is a fluorescent light blue in color. Seemingly random patterns of neon green and yellow cover this lizard-like Manamon's body. These appear in circles, spirals and many other shapes that shift and change frequently.");
+        local_3 = (this.name + " is quite a mesmerizing sight and change the pattern of its markings and the brightness of their glow at will. When threatened, it will produce a flashing light show with its scale, inducing a nauseating effect in the onlooker.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(8, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(305, 6);
+        this.add_skill(76, 9);
+        this.add_skill(220, 12);
+        this.add_skill(318, 14);
+        this.add_skill(346, 17);
+        this.add_skill(195, 20);
+        this.add_skill(103, 24);
+        this.add_skill(347, 27);
+        this.add_skill(344, 31);
+        @local_24 = this.add_transformation(270, 0, 33, -1, -1);
+    }
+
+}

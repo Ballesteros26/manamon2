@@ -1,0 +1,30 @@
+// includes/classes/leaf_leverage_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class leaf_leverage_skill : skill {
+
+    leaf_leverage_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_boost@ local_10;
+        string local_3;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.target_self = true;
+        this.set_type(234);
+        this.add_element(3);
+        this.set_description("The user engorges its leaves, flowers, buds or flowers in order to power up plant type attacks for 5 turns.");
+        @local_10 = this.add_element_boost(100, 3, 1.27, true, 5, 5);
+        local_3 = string("");
+        local_11 = "Leaf Leverage";
+        this.set_name(local_11, local_3);
+    }
+
+}

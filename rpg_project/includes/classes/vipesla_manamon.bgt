@@ -1,0 +1,46 @@
+// includes/classes/vipesla_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vipesla_manamon : character {
+
+    vipesla_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(189);
+        local_3 = string("");
+        this.set_name("Vipesla", false, local_3);
+        this.set_initial_stats(50.0, 69.0, 70.0, 70.0, 71.0, 50.0, 0.0);
+        this.base_experience = 88.0;
+        this.base_gold = 9.0;
+        this.set_rareness(130);
+        this.set_height(0.45);
+        this.set_weight(12.239999999999998);
+        this.add_elements(20, -1);
+        this.add_elements(4, -1);
+        this.set_description("Its body shape is exactly like a snake. The majority of its body is a shiny light weight metal. The stripes down its back and its head are vibrant yellow. It has two metal fangs that always stick out of its mouth. The silver part of its body is scaly and the yellow areas of its body are sleek looking. It usually floats a few inches above the ground, flexing its coils.");
+        local_3 = (("When a " + this.name) + " wants to attack it will straighten out its body, turning it into something similar to a lightning rod, then it will bite down on its opponent with its metal teeth making the energy flow directly through them. This creature can be fairly dangerous to encounter in the wild. It typically strikes first and thinks later. It is believed to have evolved from the same Manamon as Pythor.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(25, -1);
+        this.add_skill(140, 1);
+        this.add_skill(128, 1);
+        this.add_skill(76, 7);
+        this.add_skill(163, 11);
+        this.add_skill(83, 15);
+        this.add_skill(261, 19);
+        this.add_skill(22, 22);
+        this.add_skill(24, 25);
+        this.add_skill(346, 28);
+        this.add_skill(144, 31);
+        this.add_skill(262, 36);
+        @local_24 = this.add_transformation(190, 0, 38, -1, -1);
+    }
+
+}

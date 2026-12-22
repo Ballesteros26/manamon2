@@ -1,0 +1,30 @@
+// includes/classes/aura_master_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class aura_master_skill : skill {
+
+    aura_master_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(20);
+        this.set_type(19);
+        this.accuracy = 100;
+        this.always_hits = true;
+        this.add_element(5);
+        this.set_description("The user focuses their aura into a physical force and hurls the force at the opponent. This move cannot miss.");
+        local_3 = string("");
+        local_4 = "Aura Master";
+        this.set_name(local_4, local_3);
+    }
+
+}

@@ -1,0 +1,38 @@
+// includes/classes/ice_pelt_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ice_pelt_skill : skill {
+
+    ice_pelt_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_3;
+        status@ local_7;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 50;
+        this.set_max_up(23);
+        this.set_type(339);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(12);
+        @local_3 = this.add_status(26, 30, false, -1, -1);
+        local_3.set_infect_identifier(0);
+        @local_7 = this.add_status(15, 5, false, -1, -1);
+        @local_3 = local_7;
+        local_3.set_infect_identifier(0);
+        this.set_description("The user blasts the foe with a cold gust of wind, followed by a relentless shower of small icicles. The foe has a 30% chance to recoil and a 5% chance to become frozen, however only one can occur on a given turn.");
+        this.set_delay(1000);
+        local_9 = string("");
+        local_10 = "Ice Pelt";
+        this.set_name(local_10, local_9);
+    }
+
+}

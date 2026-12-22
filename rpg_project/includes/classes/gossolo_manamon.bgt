@@ -1,0 +1,42 @@
+// includes/classes/gossolo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gossolo_manamon : character {
+
+    gossolo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(221);
+        local_3 = string("");
+        this.set_name("Gossolo", false, local_3);
+        this.set_initial_stats(60.0, 58.0, 65.0, 67.0, 50.0, 65.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 7.0;
+        this.set_rareness(160);
+        this.set_height(0.26);
+        this.set_weight(11.3);
+        this.add_elements(8, -1);
+        this.add_elements(17, -1);
+        local_3 = (((this.name + " is an eight-legged Manamon similar to a spider. On the back of its large white abdomen is a red marking resembling a single musical note. At the back of its abdomen are two tiny silk-spinning appendages that also stand out in red against ") + get_possessive(this.name)) + " otherwise white body, as does the creatures single red eye.");
+        this.set_description(local_3);
+        local_3 = (((("This Manamon is able to spin gossamer wire but not for the purpose of building webs. Instead, the activity appears to be purely recreational. " + this.name) + " will spin silk strings of varying thickness and tensions in order to produce different sounds. However, ") + this.name) + " is only able to maintain one string at a time. It spends much of its time experimenting with different strings and sounds.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(6, -1);
+        this.add_skill(10, 1);
+        this.add_skill(211, 3);
+        this.add_skill(39, 6);
+        this.add_skill(140, 12);
+        this.add_skill(299, 16);
+        this.add_skill(298, 19);
+        @local_25 = this.add_transformation(222, 0, 24, -1, -1);
+    }
+
+}

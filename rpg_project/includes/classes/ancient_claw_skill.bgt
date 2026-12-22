@@ -1,0 +1,30 @@
+// includes/classes/ancient_claw_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ancient_claw_skill : skill {
+
+    ancient_claw_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 50;
+        this.set_max_up(20);
+        this.set_type(286);
+        this.accuracy = 100;
+        this.add_element(10);
+        this.add_stat_change(1, 1, 10, true);
+        this.set_description("A bony claw slashes the foe. It may raise the user's strength.");
+        local_6 = string("");
+        local_7 = "Ancient Claw";
+        this.set_name(local_7, local_6);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/inner_healing_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class inner_healing_skill : skill {
+
+    inner_healing_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 1;
+        this.set_max_up(10);
+        this.set_type(130);
+        this.add_element(13);
+        this.set_description("A glowing aura surrounds the user and some of their health is restored.");
+        this.accuracy = 100;
+        this.target_self = true;
+        this.percent_to_heal = 35;
+        local_3 = string("");
+        local_4 = "Inner Healing";
+        this.set_name(local_4, local_3);
+    }
+
+}

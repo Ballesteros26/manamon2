@@ -1,0 +1,51 @@
+// includes/classes/sullorb_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sullorb_manamon : character {
+
+    sullorb_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(117);
+        local_3 = string("");
+        this.set_name("Sullorb", false, local_3);
+        this.set_initial_stats(95.0, 73.0, 85.0, 70.0, 90.0, 75.0, 0.0);
+        this.base_experience = 130.0;
+        this.base_gold = 22.0;
+        this.set_rareness(120);
+        this.set_height(3.0);
+        this.set_weight(350.0);
+        this.add_elements(5, -1);
+        this.add_elements(19, -1);
+        local_4 = (this.name + " looks like a large slab of gray stone. It is 3M high and 0.5M thick. It has a small translucent orb directly in the center of its body. Its orb changes colors depending on what it is doing. It glows orange when moving, red when fighting, and light blue when communicating.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is able to move around by using levitation magic. It was used by ancient civilizations to guard sacred relics/tombs, as it has the ability to go unnoticed quite easily in a stone building. Its magic generates from an orb located directly on the middle of its body.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(25, -1);
+        this.add_skill(141, 1);
+        this.add_skill(75, 1);
+        this.add_skill(121, 7);
+        this.add_skill(281, 11);
+        this.add_skill(126, 15);
+        this.add_skill(315, 18);
+        this.add_skill(189, 22);
+        this.add_skill(374, 24);
+        this.add_skill(161, 27);
+        this.add_skill(76, 32);
+        this.add_skill(322, 36);
+        this.add_skill(100, 39);
+        this.add_skill(384, 42);
+        this.add_skill(143, 44);
+        this.add_skill(256, 49);
+        this.add_skill(218, 55);
+    }
+
+}

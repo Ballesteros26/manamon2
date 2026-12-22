@@ -1,0 +1,47 @@
+// includes/classes/remullion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class remullion_manamon : character {
+
+    remullion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(143);
+        local_3 = string("");
+        this.set_name("Remullion", false, local_3);
+        this.set_initial_stats(80.0, 80.0, 80.0, 80.0, 80.0, 90.0, 0.0);
+        this.base_experience = 140.0;
+        this.base_gold = 25.0;
+        this.set_rareness(65);
+        this.set_height(1.42);
+        this.set_weight(130.6);
+        this.add_elements(20, -1);
+        this.add_elements(18, -1);
+        local_4 = (this.name + " is a mule with a strong muscular body with gray steel skin. It has a steel tail. It has a black-gray stripe of fur which loops around from its lower back to its underbelly.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is the result of breeding compatibility between Redonkeus and Steellion. It is an outcast by both parent species, but it retains strength characteristics from its Redonkeus parent and defensive traits from its Steellion parent. ") + this.name) + " live very lonely lives as feral creatures, and are always looking for either a fellow outcast or an understanding friend.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(21, -1);
+        this.add_alternate_ability(20, -1);
+        this.add_skill(73, 1);
+        this.add_skill(1, 10);
+        this.add_skill(309, 13);
+        this.add_skill(204, 16);
+        this.add_skill(395, 20);
+        this.add_skill(128, 24);
+        this.add_skill(36, 30);
+        this.add_skill(18, 35);
+        this.add_skill(17, 42);
+        this.add_skill(72, 50);
+        this.add_skill(177, 61);
+    }
+
+}

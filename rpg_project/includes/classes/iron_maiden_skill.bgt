@@ -1,0 +1,30 @@
+// includes/classes/iron_maiden_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class iron_maiden_skill : skill {
+
+    iron_maiden_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(262);
+        this.accuracy = 100;
+        this.add_stat_change(2, 1, 30, false);
+        this.add_element(20);
+        this.set_description("The user produces two large spiked steel sheets from thin air. They rush at the foe, pinning the foe between them. Although its a powerful move, the opponent has a good chance to gain a stage of defense afterward.");
+        local_6 = string("");
+        local_7 = "Iron Maiden";
+        this.set_name(local_7, local_6);
+    }
+
+}

@@ -1,0 +1,26 @@
+// includes/classes/perfect_glasses_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class perfect_glasses_equipment : equipment, collect {
+
+    perfect_glasses_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 98;
+        this.add_ability(46, false);
+        local_4 = "Perfect Glasses";
+        this.set_name(local_4);
+        this.cost = 7000;
+        this.description = "These amazing glasses give the wearer the ability Reflection, which insures its accuracy will never be lowered.";
+        this.include_a = false;
+    }
+
+}

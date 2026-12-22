@@ -1,0 +1,49 @@
+// includes/classes/ursinearator_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ursinearator_manamon : character {
+
+    ursinearator_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(232);
+        local_3 = string("");
+        this.set_name("Ursinearator", false, local_3);
+        this.set_initial_stats(59.0, 115.0, 55.0, 120.0, 59.0, 86.0, 0.0);
+        this.base_experience = 137.0;
+        this.base_gold = 20.0;
+        this.add_elements(1, -1);
+        this.add_elements(16, -1);
+        local_3 = (((this.name + " is a fearsome beast to behold. Its fur is an angry crimson (the parts not obscured by soot, at least). Vicious black claws top a pair of powerful arms. These mighty limbs are longer than its comparatively short legs. One will usually find ") + get_possessive(this.name)) + " pouch overflowing with coal.");
+        this.set_description(local_3);
+        local_3 = (this.name + " are fiercely territorial and will scarf down huge handfuls of coal at the first sight of an intruder, preparing themselves for a fiery battle if necessary. However, these Manamon are usually only aggressive when provoked. When burning fuel, they spew a thick cloud of poisonous smog. This serves to both deter other creatures and to hinder them in a fight.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(50);
+        this.set_height(1.94);
+        this.set_weight(81.2);
+        this.add_ability(5, -1);
+        this.add_alternate_ability(15, -1);
+        this.add_skill(93, 1);
+        this.add_skill(26, 6);
+        this.add_skill(34, 10);
+        this.add_skill(312, 15);
+        this.add_skill(20, 21);
+        this.add_skill(270, 22);
+        this.add_skill(247, 25);
+        this.add_skill(252, 29);
+        this.add_skill(306, 34);
+        this.add_skill(70, 37);
+        this.add_skill(110, 40);
+        this.add_skill(78, 44);
+        this.add_skill(187, 47);
+        this.add_skill(38, 58);
+    }
+
+}

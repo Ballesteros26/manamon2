@@ -1,0 +1,53 @@
+// includes/classes/adrenaline_penalty.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class adrenaline_penalty : status {
+    bool first_run;
+    int percent;
+
+    adrenaline_penalty() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 18;
+        local_3 = "Adrenaline Penalty";
+        this.set_name(local_3);
+        this.add_runs(7);
+        first_run = true;
+        percent = 30;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_2;
+        string local_16;
+        if (first_run) {
+            first_run = false;
+            return false;
+        }
+        local_2 = int(percentage(this.owner.stat[0].base, double(percent)));
+        if (local_2 < 1) {
+            local_2 = 1;
+        }
+        this.owner.hurt(local_2, null, false, 1.0);
+        local_16 = (((this.owner.display_name + " suffered ") + int64(local_2)) + " damage from acute exhaustion.");
+        battle_message(local_16, false, true);
+        percent += 5;
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is fired up with adrenaline!");
+        battle_message(local_5, false, true);
+        first_run = true;
+    }
+
+}

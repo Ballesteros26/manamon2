@@ -1,0 +1,119 @@
+// includes/classes/carrier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class carrier : interact {
+    bool player_inside;
+
+    carrier() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 52;
+        this.pan_step = 1.9950000047683716;
+        this.volume_step = 3.5;
+        this.solid = false;
+        this.restore_location_on_exit = true;
+        this.save_local_position = true;
+        player_inside = false;
+    }
+
+    void act_step(location@ arg0 = null)
+    {
+        this.handle_player_board();
+    }
+
+    void act_always()
+    {
+        this.object_move();
+    }
+
+    void enter_area()
+    {
+        interact::enter_area();
+        this.handle_player_board();
+    }
+
+    void exit_area(map@ arg0)
+    {
+        interact::exit_area(arg0);
+        if (player_inside) {
+            this.player_deboard();
+        }
+    }
+
+    void object_move()
+    {
+        int local_3;
+        int local_4;
+        location@ local_7;
+        location@ local_5;
+        location@ local_8;
+        int local_9;
+        if (!this.ready_to_move()) {
+            return;
+        }
+        if (!this.has_path()) {
+            this.handle_path();
+        }
+        local_3 = -2;
+        local_4 = -2;
+        @local_7 = player.get_location();
+        @local_5 = local_7;
+        this.handle_player_board();
+        if (player_inside) {
+            local_3 = (local_5.x - this.position.x);
+            local_4 = (this.position.y - local_5.y);
+        }
+        @local_8 = this.get_next_step_in_path();
+        local_9 = 0;
+        if ((this.position.x != local_8.x) || (this.position.y != local_8.y)) {
+            if (player_inside) {
+                @local_7 = location_2d((local_8.x + local_3), (local_8.y - local_4), -2, -2);
+                player.set_new_position(local_7);
+                local_9 = 1;
+            }
+        }
+        this.step();
+        this.handle_player_board();
+        if (local_9 != 0) {
+            update(true);
+            current_map.check_interacts(false, false, false);
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, 10);
+        this.set_act_step(true, 10);
+    }
+
+    void handle_player_board()
+    {
+        location@ local_3;
+        @local_3 = player.get_location();
+        if (!player_inside && this.is_inside(local_3)) {
+            this.player_board();
+            return;
+        }
+        @local_3 = player.get_location();
+        if (player_inside && !this.is_inside(local_3)) {
+            this.player_deboard();
+        }
+    }
+
+    void player_board()
+    {
+        player_inside = true;
+    }
+
+    void player_deboard()
+    {
+        player_inside = false;
+    }
+
+}

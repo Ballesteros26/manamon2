@@ -1,0 +1,50 @@
+// includes/classes/mutmo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mutmo_manamon : character {
+
+    mutmo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(123);
+        local_3 = string("");
+        this.set_name("Mutmo", false, local_3);
+        this.set_initial_stats(70.0, 55.0, 55.0, 45.0, 60.0, 60.0, 0.0);
+        this.base_experience = 82.0;
+        this.base_gold = 5.0;
+        this.add_elements(14, -1);
+        local_4 = (this.name + " is a quadruped dog-like creature. It has a light brown muzzle and darker brown fur on the rest of its body. The fur is longer around the legs and neck, but shorter from its lower back and stomach up to the chest area. Its muzzle is not pointy like a foxes, but it does have a bushy fox-like tail.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " is known as the mutation Manamon due to its ability to transform into a variety of different creatures. It has strong pads on its paws, allowing it to be able to run for long distances, even on thorny or rocky terrain. ") + this.name) + " are believed to be very intelligent. A ") + this.name) + " bonds with its tamer very quickly and will typically do anything to prolong their tamer's life.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.28);
+        this.set_weight(5.54);
+        this.add_ability(27, -1);
+        this.add_skill(1, 1);
+        this.add_skill(132, 1);
+        this.add_skill(4, 7);
+        this.add_skill(22, 12);
+        this.add_skill(20, 18);
+        this.add_skill(26, 24);
+        this.add_skill(122, 30);
+        this.add_skill(133, 36);
+        this.add_skill(119, 49);
+        @local_24 = this.add_transformation(124, 1, 21, -1, -1);
+        @local_24 = this.add_transformation(125, 1, 13, -1, -1);
+        @local_24 = this.add_transformation(126, 1, 32, -1, -1);
+        @local_24 = this.add_transformation(301, 5, 0, 101, -1);
+        @local_24 = this.add_transformation(302, 7, 0, 20000, -1);
+        @local_24 = this.add_transformation(303, 4, -1, -1, -1);
+    }
+
+}

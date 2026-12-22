@@ -1,0 +1,77 @@
+// includes/classes/sleep.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sleep : status {
+
+    sleep() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 9;
+        local_3 = "Sleep";
+        this.set_name(local_3);
+        this.add_runs(8);
+        this.significant_status = true;
+        this.pseudo_status = false;
+        this.persistent = true;
+        this.priority = 7;
+        this.run_if_cannot_attack = false;
+        this.status_message = "asleep";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_2;
+        string local_7;
+        string local_11;
+        sound@ local_12;
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        local_2 = (this.owner.display_name + " is sleeping.");
+        speak(local_2, false, true, true);
+        silent_battle_message(local_2);
+        local_7 = string("");
+        local_11 = "sleep";
+        @local_12 = play_se(local_11, true, float(this.owner.voice_pan), 0, local_7, false, 100.0);
+        wait_for_voice(false);
+        fight.move.action = 1;
+        this.owner.upon_abort_attack();
+        return false;
+    }
+
+    bool infect()
+    {
+        if (this.length <= 0) {
+            this.length = random(1, 4);
+        }
+        status::infect();
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has fallen asleep!");
+        battle_message(local_5, false, true);
+    }
+
+    void uninfect()
+    {
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " woke up.");
+        battle_message(local_5, false, true);
+    }
+
+}

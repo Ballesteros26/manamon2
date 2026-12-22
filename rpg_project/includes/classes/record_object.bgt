@@ -1,0 +1,87 @@
+// includes/classes/record_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class record_object : ability {
+    dictionary moves;
+
+    record_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 54;
+        this.add_runs(12);
+        local_3 = "Record";
+        this.set_name(local_3);
+        this.run_if_battle_finished = true;
+        this.description = "The Manamon remembers every sound type attack it has been near, and as a result, a qualified person may be able to help this Manamon learn any of those attacks.";
+        moves.delete_all();
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        turn@ local_1;
+        turn@ local_2;
+        skill@ local_4;
+        skill@ local_5;
+        skill@ local_6;
+        @local_1 = this.info.move;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = this.info.move.the_skill;
+        @local_5 = null;
+        if (local_4 is local_5) {
+            return;
+        }
+        @local_6 = this.info.move.the_skill;
+        @local_4 = null;
+        if (local_6 is local_4) {
+            return;
+        }
+        if (!local_6.has_element(17)) {
+            return;
+        }
+        this.add_move(local_6.type);
+    }
+
+    void on_transform(character@ arg0)
+    {
+        int local_1;
+        record_object@ local_5;
+        local_1 = arg0.get_ability_index(54);
+        if (local_1 < 0) {
+            return;
+        }
+        @local_5 = cast<record_object@>(arg0.abilities[local_1]);
+        local_5.moves = moves;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        ability::serialize(arg0, arg1);
+        arg0.set((arg1 + "moves"), ::serialize(moves));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string __nvgt_out_5_35;
+        ability::deserialize(arg0, arg1);
+        arg0.get((arg1 + "moves"), __nvgt_out_5_35);
+        moves = ::deserialize(__nvgt_out_5_35);
+    }
+
+    void add_move(int arg0)
+    {
+        string local_4;
+        local_4 = string(arg0);
+        moves.set(local_4, int64(arg0));
+    }
+
+}

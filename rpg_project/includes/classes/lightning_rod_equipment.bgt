@@ -1,0 +1,25 @@
+// includes/classes/lightning_rod_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lightning_rod_equipment : equipment, collect {
+
+    lightning_rod_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 24;
+        this.add_immunity_negation(15, 1.0);
+        local_5 = "Lightning Rod";
+        this.set_name(local_5);
+        this.cost = 5500;
+        this.description = "A long metal stick. It allows electric type attacks to hit earth type Manamon.";
+    }
+
+}

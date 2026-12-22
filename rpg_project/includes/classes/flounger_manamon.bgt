@@ -1,0 +1,49 @@
+// includes/classes/flounger_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flounger_manamon : character {
+
+    flounger_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(274);
+        local_3 = string("");
+        this.set_name("Flounger", false, local_3);
+        this.set_initial_stats(58.0, 54.0, 68.0, 85.0, 66.0, 56.0, 0.0);
+        this.base_experience = 88.0;
+        this.base_gold = 21.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " is a small yellow and blue striped fish with two wide, flat fins projecting from its sides. Its tail fins are solid blue and also flare out horizontally, allowing it to softly paddle itself along the water. Atop its head is a short antenna which glows yellow at the end.");
+        this.set_description(local_4);
+        local_4 = (this.name + " spends its days floating lazily down the river, half submerged with its lower jaw below the surface. This allows it to swallow the algae it feeds on without much effort as it floats along. Its luminescent antenna ensures it is easily avoidable when it inevitably falls asleep along the river.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(160);
+        this.set_height(0.19000000000000003);
+        this.set_weight(1.8);
+        this.add_ability(52, -1);
+        this.add_alternate_ability(60, -1);
+        this.add_skill(167, 1);
+        this.add_skill(105, 1);
+        this.add_skill(214, 8);
+        this.add_skill(223, 11);
+        this.add_skill(279, 14);
+        this.add_skill(41, 17);
+        this.add_skill(27, 22);
+        this.add_skill(353, 25);
+        this.add_skill(331, 29);
+        this.add_skill(42, 33);
+        this.add_skill(280, 36);
+        this.add_skill(335, 40);
+        @local_24 = this.add_transformation(275, 0, 40, -1, -1);
+    }
+
+}

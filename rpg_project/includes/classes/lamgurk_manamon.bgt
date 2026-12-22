@@ -1,0 +1,48 @@
+// includes/classes/lamgurk_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lamgurk_manamon : character {
+
+    lamgurk_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(135);
+        local_3 = string("");
+        this.set_name("Lamgurk", false, local_3);
+        this.set_initial_stats(115.0, 115.0, 78.0, 57.0, 62.0, 70.0, 0.0);
+        this.base_experience = 169.0;
+        this.base_gold = 25.0;
+        this.set_rareness(80);
+        this.set_height(1.3);
+        this.set_weight(113.0);
+        this.add_elements(15, -1);
+        this.set_description("It largely resembles a large sheep. It has dirt-brown legs. It has smooth spotty silver wool on all of its body except legs and underbelly. Its legs are rough and muscular, and it has grown a hard earthy covering over its underbelly. It has short horns that are mostly for show.");
+        local_4 = (((this.name + " have an explosive temper. They are very violent in the wild, and take a while to warm up to new tamers. In order to express themselves, they will often disobey their tamers and even aggressively charge at their tamers on rare occasions. ") + get_possessive(this.name)) + " wool is highly valued.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(27, -1);
+        this.add_skill(1, 1);
+        this.add_skill(20, 1);
+        this.add_skill(384, 7);
+        this.add_skill(124, 11);
+        this.add_skill(5, 16);
+        this.add_skill(277, 19);
+        this.add_skill(176, 23);
+        this.add_skill(315, 26);
+        this.add_skill(201, 29);
+        this.add_skill(272, 32);
+        this.add_skill(135, 35);
+        this.add_skill(191, 41);
+        this.add_skill(125, 46);
+        this.add_skill(368, 50);
+        this.add_skill(273, 57);
+    }
+
+}

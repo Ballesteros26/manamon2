@@ -1,0 +1,30 @@
+// includes/classes/photosynthesis_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class photosynthesis_skill : skill {
+
+    photosynthesis_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 1;
+        this.set_max_up(10);
+        this.set_type(52);
+        this.add_element(3);
+        this.set_description("The user focuses the sun's energies to heal itself.");
+        this.accuracy = 100;
+        this.target_self = true;
+        this.percent_to_heal = 35;
+        local_3 = string("");
+        local_4 = "Photosynthesis";
+        this.set_name(local_4, local_3);
+    }
+
+}

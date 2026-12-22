@@ -1,0 +1,31 @@
+// includes/classes/suffocate_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class suffocate_skill : skill {
+
+    suffocate_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        trap_damage@ local_9;
+        string local_3;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 20;
+        this.set_max_up(20);
+        this.set_type(140);
+        this.accuracy = 85;
+        this.add_element(14);
+        this.set_description("The user traps the target with its body. The foe will be trapped for 2 to 5 turns.");
+        @local_9 = this.add_trap_damage(100, 2, 5, true, 6.25);
+        local_3 = string("");
+        local_10 = "Suffocate";
+        this.set_name(local_10, local_3);
+    }
+
+}

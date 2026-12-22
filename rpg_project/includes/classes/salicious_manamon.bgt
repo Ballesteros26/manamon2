@@ -1,0 +1,39 @@
+// includes/classes/salicious_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class salicious_manamon : character {
+
+    salicious_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(258);
+        local_3 = string("");
+        this.set_name("Salicious", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 61.0, 60.0, 59.0, 58.0, 0.0);
+        this.base_experience = 85.0;
+        this.base_gold = 6.0;
+        this.set_rareness(180);
+        this.set_height(0.5900000000000001);
+        this.set_weight(11.219999999999999);
+        this.add_elements(16, -1);
+        this.set_description("This creature's body is just a long, oval shape. In general, this creature looks most closely like a salamander. Its tail permanently sticks straight up into the air. Its skin is slimy. Its body is a light blue color with purple splotches running in lines down both of its sides. Its head seems to be larger than what should be on its body.");
+        this.set_manapedia_entry("There's nowhere that this little Manamon will not go. Since its body is sticky it can waddle virtually anywhere. They love moist environments, so if your house is feeling humid, there would be no surprise in seeing this cute creature hanging from your ceiling. Sometimes the appropriate services must be called to take care of these guys, especially in the summer.");
+        this.add_ability(25, -1);
+        this.add_skill(185, 1);
+        this.add_skill(232, 1);
+        this.add_skill(24, 4);
+        this.add_skill(235, 7);
+        this.add_skill(271, 12);
+        this.add_skill(289, 17);
+        @local_23 = this.add_transformation(259, 0, 19, -1, -1);
+    }
+
+}

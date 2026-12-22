@@ -1,0 +1,72 @@
+// includes/classes/allowed_characters.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class allowed_characters {
+    bool all_lower_case_letters;
+    bool all_upper_case_letters;
+    bool all_numbers;
+    dictionary allowed_chars;
+
+    allowed_characters() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        all_upper_case_letters = true;
+        all_lower_case_letters = true;
+        all_numbers = true;
+        allowed_chars.delete_all();
+    }
+
+    int to_ascii(string arg0)
+    {
+        int local_4;
+        local_4 = int(character_to_ascii(arg0));
+        return local_4;
+    }
+
+    bool check(string arg0)
+    {
+        int local_1;
+        local_1 = this.to_ascii(arg0);
+        if ((all_lower_case_letters && (local_1 >= this.to_ascii("a"))) && (local_1 <= this.to_ascii("z"))) {
+            return true;
+        }
+        if ((all_upper_case_letters && (local_1 >= this.to_ascii("A"))) && (local_1 <= this.to_ascii("Z"))) {
+            return true;
+        }
+        if ((all_numbers && (local_1 >= this.to_ascii("0"))) && (local_1 <= this.to_ascii("9"))) {
+            return true;
+        }
+        if (allowed_chars.is_empty()) {
+            return true;
+        }
+        if (allowed_chars.exists(arg0)) {
+            return true;
+        }
+        return false;
+    }
+
+    void set_allow_category(bool arg0, bool arg1, bool arg2)
+    {
+        all_lower_case_letters = arg1;
+        all_upper_case_letters = arg0;
+        all_numbers = arg2;
+    }
+
+    void set_allowed_characters(string arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = arg0.length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = arg0[local_3];
+            allowed_chars.set(local_4, 0);
+        }
+    }
+
+}

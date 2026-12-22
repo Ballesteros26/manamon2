@@ -1,0 +1,51 @@
+// includes/classes/jiminite_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class jiminite_manamon : character {
+
+    jiminite_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(29);
+        local_3 = string("");
+        this.set_name("Jiminite", false, local_3);
+        this.set_initial_stats(63.0, 80.0, 42.0, 90.0, 45.0, 100.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 20.0;
+        this.set_rareness(85);
+        this.set_height(0.91);
+        this.set_weight(45.68);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " is a large cat with a proportionately small metal box on its back. Its fur is bright yellow. Its eyes are a gold color. Its tail has a branched ending with a sharp point sticking out between the forked ending.");
+        this.set_description(local_4);
+        local_4 = (((("The amount of power in its generator is so great that a single " + this.name) + " can power an entire building without losing the ability to defend itself. If too much power is sapped from its generator however ") + this.name) + " will become very sickly.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(57, -1);
+        this.add_skill(16, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(58, 21);
+        this.add_skill(305, 24);
+        this.add_skill(77, 27);
+        this.add_skill(155, 31);
+        this.add_skill(82, 34);
+        this.add_skill(335, 37);
+        this.add_skill(26, 39);
+        this.add_skill(372, 45);
+        this.add_skill(83, 48);
+        @local_24 = this.add_transformation(30, 1, 14, -1, -1);
+    }
+
+}

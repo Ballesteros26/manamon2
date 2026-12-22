@@ -1,0 +1,44 @@
+// includes/classes/leafowl_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class leafowl_manamon : character {
+
+    leafowl_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(224);
+        local_3 = string("");
+        this.set_name("Leafowl", false, local_3);
+        this.set_initial_stats(45.0, 68.0, 55.0, 50.0, 65.0, 65.0, 0.0);
+        this.base_experience = 76.0;
+        this.base_gold = 7.0;
+        this.set_rareness(165);
+        this.set_height(0.28);
+        this.set_weight(0.06000000000000001);
+        this.add_elements(3, -1);
+        this.add_elements(7, -1);
+        local_3 = (((this.name + " is a small tropical bird type creature, similar to a hummingbird. Its feathers are mostly green with some blues and yellows peppered here and there. ") + get_possessive(this.name)) + " tail feathers, however, are actually waxy leaves. Its wings are relatively short, but its orange beak is long for a bird of its size.");
+        this.set_description(local_3);
+        local_3 = (((("By beating its wings rapidly, " + this.name) + " can maintain hovering flight above the undergrowth and move swiftly in and out between the trees of its jungle habitat. Those who manage to catch a glimpse of the illusive avian report that it is quite beautiful and in fact proves most distracting. ") + this.name) + " will burrow their beaks into native trees to extract the sweet sap beneath the bark which, besides nutrition, also provides their foliage-feathers with their glossy shine.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(73, -1);
+        this.add_skill(6, 1);
+        this.add_skill(190, 1);
+        this.add_skill(302, 6);
+        this.add_skill(11, 10);
+        this.add_skill(192, 14);
+        this.add_skill(303, 18);
+        this.add_skill(107, 23);
+        this.add_skill(68, 26);
+        @local_25 = this.add_transformation(225, 0, 30, -1, -1);
+    }
+
+}

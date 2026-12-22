@@ -1,0 +1,31 @@
+// includes/classes/roar_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class roar_skill : skill {
+
+    roar_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(94);
+        this.accuracy = 100;
+        this.target_self = true;
+        this.add_stat_change(1, 1, 100, false);
+        this.add_element(17);
+        this.play_intro_at_pitch = 110;
+        this.set_description("The user lets lose a ferocious roar. The sound of its roar gives it extra confidence, thereby increasing its strength by a stage.");
+        local_6 = string("");
+        local_7 = "Roar";
+        this.set_name(local_7, local_6);
+    }
+
+}

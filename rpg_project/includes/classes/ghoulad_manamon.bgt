@@ -1,0 +1,42 @@
+// includes/classes/ghoulad_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ghoulad_manamon : character {
+
+    ghoulad_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(70);
+        local_3 = string("");
+        this.set_name("Ghoulad", false, local_3);
+        this.set_initial_stats(55.0, 35.0, 65.0, 35.0, 60.0, 40.0, 0.0);
+        this.base_experience = 78.0;
+        this.base_gold = 6.0;
+        this.add_elements(10, -1);
+        local_3 = (((this.name + " is a hairless creature of the night. It has flat feet with extremely long nails. Its sharp fangs and yellow eyes are the most prominent features on ") + get_possessive(this.name)) + " face. It has two small inward pointing horns on its head and a thorny spine running down its back.");
+        this.set_description(local_3);
+        local_3 = (this.name + " uses the claws on its hands and feet for self-defense. It feeds and grows stronger by eating dead plants. Its cave usually has a stockpile of torn branches and leaves for food storage.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(185);
+        this.set_height(0.81);
+        this.set_weight(51.39);
+        this.add_ability(31, -1);
+        this.add_alternate_ability(104, -1);
+        this.add_skill(146, 1);
+        this.add_skill(134, 6);
+        this.add_skill(395, 10);
+        this.add_skill(137, 13);
+        this.add_skill(48, 18);
+        this.add_skill(147, 23);
+        @local_25 = this.add_transformation(71, 0, 26, -1, -1);
+    }
+
+}

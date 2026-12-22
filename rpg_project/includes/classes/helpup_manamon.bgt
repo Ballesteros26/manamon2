@@ -1,0 +1,44 @@
+// includes/classes/helpup_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class helpup_manamon : character {
+
+    helpup_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(295);
+        local_3 = string("");
+        this.set_name("Helpup", false, local_3);
+        this.set_initial_stats(15.0, 30.0, 120.0, 35.0, 120.0, 60.0, 0.0);
+        this.base_experience = 92.0;
+        this.base_gold = 11.0;
+        this.add_elements(12, -1);
+        local_4 = (this.name + " looks similar to a Saint Bernard puppy, which is to say it is a small dog with thick fur, flopping ears and a friendly face. Its coat is a deep sky blue and its belly and paws are white. The fur around its neck is very dense, raising up in a ridged white mane, breaking up the blue fur of its head and back.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " are very fond of humans. They make excellent companions for children and will rarely leave their young owner's side. Their sense of smell is unparalleled, able to track a scent for miles and miles. ") + this.name) + " is also an accomplished digger, being able to tunnel through several meters of snow without tiring.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(145);
+        this.set_height(0.6000000000000001);
+        this.set_weight(11.1);
+        this.add_ability(81, -1);
+        this.add_skill(1, 1);
+        this.add_skill(5, 1);
+        this.add_skill(158, 9);
+        this.add_skill(360, 12);
+        this.add_skill(370, 18);
+        this.add_skill(132, 23);
+        this.add_skill(364, 25);
+        this.add_skill(73, 29);
+        @local_24 = this.add_transformation(296, 0, 30, -1, -1);
+    }
+
+}

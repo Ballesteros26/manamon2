@@ -1,0 +1,48 @@
+// includes/classes/sprucel_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sprucel_manamon : character {
+
+    sprucel_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(44);
+        local_3 = string("");
+        this.set_name("Sprucel", false, local_3);
+        this.set_initial_stats(87.0, 74.0, 63.0, 58.0, 70.0, 38.0, 0.0);
+        this.base_experience = 140.0;
+        this.base_gold = 19.0;
+        this.set_rareness(131);
+        this.set_height(4.57);
+        this.set_weight(273.8);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is a large tree monster that has a thick trunk, many branches, and hundreds of leaves. Its roots and bark are brown and its leaves are different shades of green. Its eyes and mouth are located near the middle of the tree and it has a large beard made of tree fungus.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is able to temporarily control trees in the close vicinity. It is also able to move around quite quickly with its strong roots. Its branches can be used as arms and weapons when dealing with enemies.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(59, -1);
+        this.add_skill(11, 1);
+        this.add_skill(107, 1);
+        this.add_skill(45, 7);
+        this.add_skill(234, 11);
+        this.add_skill(98, 13);
+        this.add_skill(247, 16);
+        this.add_skill(47, 19);
+        this.add_skill(331, 23);
+        this.add_skill(68, 27);
+        this.add_skill(389, 30);
+        this.add_skill(108, 34);
+        this.add_skill(48, 39);
+        @local_24 = this.add_transformation(45, 0, 42, -1, -1);
+    }
+
+}

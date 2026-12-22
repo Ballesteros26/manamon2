@@ -1,0 +1,29 @@
+// includes/classes/no_statuses_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class no_statuses_object : ability {
+
+    no_statuses_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000016;
+        local_3 = "No Statuses";
+        this.set_name(local_3);
+    }
+
+    bool prevents_status(int arg0)
+    {
+        if (arg0 == 15000001) {
+            return false;
+        }
+        return true;
+    }
+
+}

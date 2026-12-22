@@ -1,0 +1,30 @@
+// includes/classes/magic_panel.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magic_panel : interact_collision {
+
+    magic_panel() {
+        super();
+    }
+
+    void reset()
+    {
+        interact_collision::reset();
+        this.type = 25;
+        this.sound_file = "magic_panel";
+    }
+
+    void impact(interact@ arg0)
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = "vanish";
+        this.play_sound(local_8, false, 1.75, 1.75, -2.0, local_3, false);
+        rest(50);
+        arg0.set_inactive();
+    }
+
+}

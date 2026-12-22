@@ -1,0 +1,103 @@
+// includes/classes/floating_sullorb.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class floating_sullorb : field_manamon {
+    int level;
+
+    floating_sullorb() {
+        super();
+    }
+
+    void reset()
+    {
+        field_manamon::reset();
+        this.type = 83;
+        this.pan_step = 3.950000047683716;
+        this.volume_step = 4.199999809265137;
+        this.restore_active_on_exit = true;
+        this.name = "sullorb";
+        level = 20;
+    }
+
+    void init()
+    {
+        this.verify_movement_object();
+        this.set_movement_speed(100);
+        field_manamon::init();
+    }
+
+    void act_always()
+    {
+        int local_2;
+        location@ local_5;
+        if (!this.ready_to_move()) {
+            return;
+        }
+        this.movement.move_timer.restart();
+        local_2 = random(0, 3);
+        if (!this.can_float_in_direction(local_2)) {
+            return;
+        }
+        @local_5 = this.get_resulting_position(local_2);
+        this.move(local_5);
+    }
+
+    void impact_with_player()
+    {
+        character@ local_3;
+        if (this.manage_events()) {
+            return;
+        }
+        @local_3 = create_manamon(117);
+        @this.battler = local_3;
+        this.battler.set_level(level, true, true, false);
+        this.battler.set_stats(true, false);
+        this.act();
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+    location@ get_resulting_position(int arg0)
+    {
+        int local_1;
+        int local_3;
+        location@ local_5;
+        local_1 = this.position.x;
+        local_3 = this.position.y;
+        if (arg0 == 3) {
+            local_1++;
+        }
+        if (arg0 == 2) {
+            local_1--;
+        }
+        if (arg0 == 0) {
+            local_3++;
+        }
+        if (arg0 == 1) {
+            local_3--;
+        }
+        @local_5 = location_2d(local_1, local_3, -2, -2);
+        return local_5;
+    }
+
+    bool can_float_in_direction(int arg0)
+    {
+        location@ local_1;
+        location@ local_2;
+        location@ local_8;
+        @local_1 = this.get_resulting_position(arg0);
+        @local_2 = local_1;
+        if (player.is_inside(local_2)) {
+            return false;
+        }
+        @local_2 = location_2d(-1, -1, -2, -2);
+        @local_8 = local_1;
+        return current_map.is_allowed_here(local_8, false, true, false, local_2);
+    }
+
+}

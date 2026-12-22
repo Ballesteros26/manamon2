@@ -1,0 +1,32 @@
+// includes/classes/plant_apocalypse_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class plant_apocalypse_skill : skill {
+
+    plant_apocalypse_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(0);
+        this.set_type(412);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.critical_rate = -1;
+        this.add_element(3);
+        this.set_ranges(100, 100);
+        this.always_hits = true;
+        local_4 = string("");
+        local_5 = "Plant Apocalypse";
+        this.set_name(local_5, local_4);
+    }
+
+}

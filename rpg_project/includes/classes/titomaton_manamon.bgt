@@ -1,0 +1,50 @@
+// includes/classes/titomaton_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class titomaton_manamon : character {
+
+    titomaton_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(61);
+        local_3 = string("");
+        this.set_name("Titomaton", false, local_3);
+        this.set_initial_stats(110.0, 51.0, 90.0, 67.0, 100.0, 70.0, 0.0);
+        this.base_experience = 171.0;
+        this.base_gold = 28.0;
+        this.set_rareness(60);
+        this.set_height(1.98);
+        this.set_weight(240.0);
+        this.add_elements(20, -1);
+        this.add_elements(4, -1);
+        this.set_male_rate(-1);
+        local_4 = (this.name + " is a robot that resembles a large man. Its body is encased with a large battery that constantly emits a powerful shock through its hands and feet. It's made of titanium and has diamond spikes protruding from its shoulders.");
+        this.set_description(local_4);
+        local_3 = (((((((((this.name + " is an upgraded version of Autoson. ") + this.name) + " is not the result of an upgrade, but rather a result of genetic mutation and natural evolution. Evolution also caused the previously low AI to become more complex, causing ") + this.name) + " to begin having complex thoughts. Many scientists no longer call ") + get_possessive(this.name)) + " thoughts artificial. Some ") + this.name) + " are angry because they want to have organic life rather than a mechanical existence.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(8, -1);
+        this.add_skill(6, 1);
+        this.add_skill(127, 1);
+        this.add_skill(16, 7);
+        this.add_skill(128, 12);
+        this.add_skill(82, 17);
+        this.add_skill(343, 20);
+        this.add_skill(86, 24);
+        this.add_skill(76, 28);
+        this.add_skill(123, 32);
+        this.add_skill(21, 34);
+        this.add_skill(261, 37);
+        this.add_skill(77, 39);
+        this.add_skill(34, 43);
+        this.add_skill(129, 49);
+    }
+
+}

@@ -1,0 +1,47 @@
+// includes/classes/daggeetle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class daggeetle_manamon : character {
+
+    daggeetle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(184);
+        local_3 = string("");
+        this.set_name("Daggeetle", false, local_3);
+        this.set_initial_stats(70.0, 80.0, 75.0, 55.0, 100.0, 73.0, 0.0);
+        this.base_experience = 129.0;
+        this.base_gold = 18.0;
+        this.set_rareness(100);
+        this.set_height(0.24000000000000002);
+        this.set_weight(16.779999999999998);
+        this.add_elements(8, -1);
+        this.add_elements(13, -1);
+        local_4 = (("This manamon's entire exoskeleton is a thick layer of pure gold. Its entire body is so glossy that you can nearly see your reflection in it. Like all beetles, " + this.name) + " has six legs. It's back two sets of legs are very traditional, but the front set of legs have four sharp golden daggers sticking out of the side. The only thing on this beetle that isn't gold are two rubies, one ornamenting each wing.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is fantastic at hiding itself. Seldom do humans ever see this creature because it is so good at staying out of their sight. They are rare creatures that some consider sacred. Most people believe that if you see a ") + this.name) + ", one wish of your choice will come true.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(33, -1);
+        this.add_skill(10, 1);
+        this.add_skill(219, 1);
+        this.add_skill(222, 5);
+        this.add_skill(56, 12);
+        this.add_skill(26, 16);
+        this.add_skill(220, 20);
+        this.add_skill(243, 24);
+        this.add_skill(128, 27);
+        this.add_skill(126, 31);
+        this.add_skill(242, 36);
+        this.add_skill(79, 42);
+        this.add_skill(57, 46);
+    }
+
+}

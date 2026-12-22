@@ -1,0 +1,24 @@
+// includes/classes/nameless_tamer_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class nameless_tamer_class : tamer_class {
+
+    nameless_tamer_class() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        tamer_class::reset();
+        this.id = 41;
+        local_3 = "nameless";
+        local_4 = string("");
+        this.set_name(local_4, local_3);
+        this.intellect = 50;
+    }
+
+}

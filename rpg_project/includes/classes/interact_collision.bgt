@@ -1,0 +1,30 @@
+// includes/classes/interact_collision.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class interact_collision : interact {
+
+    interact_collision() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.solid = false;
+        this.pan_step = 3.0;
+        this.volume_step = 3.0;
+        this.set_importance(0, 0);
+    }
+
+    bool can_collide(interact@ arg0)
+    {
+        return false;
+    }
+
+    void impact(interact@ arg0)
+    {
+    }
+
+}

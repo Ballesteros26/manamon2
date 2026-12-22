@@ -1,0 +1,51 @@
+// includes/classes/snowmonno_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snowmonno_manamon : character {
+
+    snowmonno_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(141);
+        local_3 = string("");
+        this.set_name("Snowmonno", false, local_3);
+        this.set_initial_stats(120.0, 110.0, 36.0, 110.0, 33.0, 93.0, 0.0);
+        this.base_experience = 149.0;
+        this.base_gold = 26.0;
+        this.add_elements(12, -1);
+        this.add_elements(9, -1);
+        local_4 = (((this.name + " is a ghost snowman. It has blackened eyes, a crushed looking orange nose, and large holes in its chest and upper stomach area. ") + this.name) + " can have slightly different appearances because every time it melts due to a powerful flame attack, it must reassemble itself, which it can do in the blink of an eye. It wears an ice crystal around its neck, but the ice crystal very much resembles a bone.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " projects an icy wind over its body to prevent it from melting in high temperatures. ") + this.name) + " can even exist in hotter temperatures than the human body. When it reassembles itself, the ice crystal around its neck glows brightly. The ice crystal seems to be unmeltable.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(65);
+        this.set_height(1.51);
+        this.set_weight(5.35);
+        this.add_ability(9, -1);
+        this.add_skill(173, 1);
+        this.add_skill(87, 1);
+        this.add_skill(28, 9);
+        this.add_skill(363, 13);
+        this.add_skill(202, 16);
+        this.add_skill(142, 20);
+        this.add_skill(101, 24);
+        this.add_skill(183, 29);
+        this.add_skill(40, 34);
+        this.add_skill(159, 37);
+        this.add_skill(76, 41);
+        this.add_skill(161, 45);
+        this.add_skill(19, 50);
+        this.add_skill(341, 55);
+        this.add_skill(258, 59);
+        this.add_skill(160, 63);
+    }
+
+}

@@ -1,0 +1,47 @@
+// includes/classes/polosses_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class polosses_manamon : character {
+
+    polosses_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(154);
+        local_3 = string("");
+        this.set_name("Polosses", false, local_3);
+        this.set_initial_stats(100.0, 105.0, 90.0, 115.0, 80.0, 95.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 50.0;
+        this.set_rareness(10);
+        this.set_height(2.0);
+        this.set_weight(140.0);
+        this.add_elements(12, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is a large four legged beast with white long hair. Its legs are covered in long gray fur. Icicles are constantly forming and melting around its legs. It has one long sharp claw on each of its feet. It has a thick mane like that of a horse.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is one of a trio of sacred Manamon of Tangeria. It can comfortably survive in temperatures well below -500 Celsius, or -868 Fahrenheit. It leaves behind a trail of ice or snow depending on whether it is frightened or happy.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(12, -1);
+        this.add_skill(150, 1);
+        this.add_skill(3, 1);
+        this.add_skill(192, 1);
+        this.add_skill(22, 1);
+        this.add_skill(21, 10);
+        this.add_skill(213, 20);
+        this.add_skill(158, 30);
+        this.add_skill(214, 40);
+        this.add_skill(364, 45);
+        this.add_skill(64, 50);
+        this.add_skill(159, 60);
+        this.add_skill(160, 70);
+    }
+
+}

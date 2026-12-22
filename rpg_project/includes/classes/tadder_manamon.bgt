@@ -1,0 +1,40 @@
+// includes/classes/tadder_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tadder_manamon : character {
+
+    tadder_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(40);
+        local_3 = string("");
+        this.set_name("Tadder", false, local_3);
+        this.set_initial_stats(48.0, 40.0, 55.0, 55.0, 55.0, 55.0, 0.0);
+        this.base_experience = 59.0;
+        this.base_gold = 6.0;
+        this.set_rareness(225);
+        this.set_height(0.7200000000000001);
+        this.set_weight(10.5);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " resembles a large tadpole. Unlike most tadpoles, it has a single foot which it can use in combination with its large tail to swim. It has two stubs where its arms will grow.");
+        this.set_description(local_4);
+        local_4 = (this.name + " can use its single foot to assist with swimming. When on land, it can also use the leg to jump very high into the air. Jumping is one of the first things its parent or parents will teach it when it is born.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(60, -1);
+        this.add_skill(104, 1);
+        this.add_skill(4, 1);
+        this.add_skill(96, 5);
+        this.add_skill(103, 11);
+        @local_24 = this.add_transformation(41, 0, 16, -1, -1);
+    }
+
+}

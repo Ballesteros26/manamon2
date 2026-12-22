@@ -1,0 +1,4362 @@
+// includes/functions/part_0.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void main()
+{
+    set_garbage_collector_panic_threshhold(50000);
+    launch_manamon();
+}
+
+void create_requiem_world()
+{
+    int local_8;
+    map@ local_1;
+    region@ local_2;
+    string local_4;
+    region@ local_7;
+    event@ local_12;
+    location@ local_9;
+    map@ local_13;
+    string local_5;
+    location@ local_22;
+    string local_23;
+    item@ local_25;
+    equipment@ local_26;
+    monster_party@ local_28;
+    int[]@ local_29;
+    int local_31;
+    int __nvgt_out_11_13290;
+    int __nvgt_out_20_13290;
+    int __nvgt_out_21_13290;
+    int[]@ local_32;
+    string[]@ local_34;
+    int local_36;
+    item_event@ local_37;
+    @local_1 = map();
+    @local_2 = region();
+    local_4 = string("");
+    local_2.set_name("Requiem", local_4);
+    local_2.allow_manamon_capture = false;
+    local_2.battle_type = 1;
+    @local_7 = local_2;
+    add_region(local_7);
+    local_1.reset();
+    local_1.set_name("Unavailable", "requiem_of_always");
+    local_1.set_bgm("musicbox_epic");
+    @local_12 = @requiem_of_always;
+    @local_9 = location_entire_map();
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_12 = @requiem_first_scene;
+    @local_9 = location_entire_map();
+    @local_13 = local_1;
+    local_8 = add_timed_event(local_13, local_9, local_12, 0, 4500);
+    @local_12 = @requiem_second_scene;
+    add_interact_event(local_8, local_12, 1, -1, -1);
+    requiem_of_always_timer_slot = local_8;
+    @local_12 = @player_in_requiem_of_always_1;
+    @local_9 = location_entire_map();
+    @local_13 = local_1;
+    final_requiem_timer_slot = add_timed_event(local_13, local_9, local_12, 0, 4500);
+    @local_12 = @player_in_requiem_of_always_2;
+    add_interact_event(final_requiem_timer_slot, local_12, 1, -1, -1);
+    global_interacts[final_requiem_timer_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Requia", local_5);
+    local_1.set_bgm("requia");
+    local_1.add_bgs("country4", -15.0, true);
+    @local_12 = @panic_with_no_cause;
+    @local_9 = location_2d(11, 20, 18, 20);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_9 = location_2d(7, 1, -2, -2);
+    @local_22 = location_2d(5, 14, -2, -2);
+    local_1.add_connection(13, local_22, local_9, "builders_quarters", 0, "house6", true);
+    @local_22 = location_2d(9, 1, -2, -2);
+    @local_9 = location_2d(40, 16, -2, -2);
+    local_1.add_connection(13, local_9, local_22, "ondermores_house", 0, "house6", true);
+    @local_9 = location_2d(13, 1, -2, -2);
+    @local_22 = location_2d(42, 40, -2, -2);
+    local_1.add_connection(13, local_22, local_9, "recveem_inn", 0, "house6", true);
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_2d(42, 39, -2, -2);
+    local_1.add_fly_point(local_22, local_5, local_4);
+    local_4 = string("");
+    @local_22 = location_2d(11, 1, -2, -2);
+    @local_9 = location_2d(41, 50, 46, 50);
+    requiem_castle_construction_site_slot = local_1.add_connection(12, local_9, local_22, "construction_sight", -2, local_4, true);
+    local_4 = string("");
+    @local_9 = location_2d(52, 16, -2, -2);
+    @local_22 = location_2d(12, 44, 17, -2);
+    requia_exit_slot = local_1.add_connection(12, local_22, local_9, "chinkon_hill", -2, local_4, true);
+    global_interacts[requia_exit_slot].set_inactive();
+    local_4 = string("");
+    @local_22 = location_2d(11, 1, -2, -2);
+    @local_9 = location_2d(41, 50, 46, 50);
+    requiem_castle_entrance_slot = local_1.add_connection(39, local_9, local_22, "requiem_castle_entryway", -2, local_4, true);
+    global_interacts[requiem_castle_entrance_slot].set_inactive();
+    local_4 = string("");
+    @local_9 = location_2d(10, 3, -2, -2);
+    @local_22 = location_2d(0, 2, 1, 1);
+    hathorilian_return_hole_slot = local_1.add_hole(local_22, local_9, "edge_of_the_world_6", false, false, local_4);
+    global_interacts[hathorilian_return_hole_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Builder's Quarters", local_4);
+    local_1.set_bgm("requia");
+    @local_22 = location_2d(5, 13, -2, -2);
+    @local_9 = location_2d(7, 0, -2, -2);
+    local_1.add_connection(13, local_9, local_22, "requia", 1, "house6", true);
+    @local_9 = location_2d(3, 7, -2, -2);
+    local_1.add_person(local_9, "We're working on building your kingdom Princess.[nm]I think we did a pretty good job.[/]You see that castle over there?[/]That's our handiwork, it is!");
+    @local_9 = location_2d(0, 29, 3, 26);
+    local_1.add_bed(local_9);
+    @local_9 = location_2d(6, 29, 9, 26);
+    local_1.add_bed(local_9);
+    @local_9 = location_2d(11, 29, 14, 26);
+    local_1.add_bed(local_9);
+    @local_9 = location_2d(18, 29, 21, 26);
+    local_1.add_bed(local_9);
+    local_4 = string("");
+    @local_9 = location_2d(27, 24, 31, 21);
+    local_1.add_landmark(local_9, "table", "The table is set for several people, though no food is served yet.", local_4, -2.0, -2.0);
+    @local_22 = location_2d(31, 8, -2, -2);
+    local_1.add_person(local_22, "I twisted my ankle or I'd be out at the construction sight like the other builders.[nm]I hurt my ankle a while ago while building the castle.[/]I'm feeling much better now.");
+    @local_22 = location_2d(27, 5, -2, -2);
+    local_1.add_person(local_22, "Oh Princess your castle will look so beautiful when we're done building it.[nm]Full disclosure, these builders here, super hot![/]Just sayin'");
+    @local_22 = location_2d(19, 20, -2, -2);
+    local_1.add_person(local_22, "The accommodations are cozy, the food is fantastic, and the pay is decent.[/]But truly, I would be honored to construct your palace with no expectation of such luxuries.[nm]It would be cool to move into the castle and work as one of Princess Andromeda's servants.");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Ondermore's House", local_4);
+    local_1.set_bgm("requia");
+    @local_22 = location_2d(40, 15, -2, -2);
+    @local_9 = location_2d(9, 0, -2, -2);
+    local_1.add_connection(13, local_9, local_22, "requia", 1, "house6", true);
+    local_4 = string("");
+    @local_9 = location_2d(3, 5, 3, 1);
+    local_1.add_landmark(local_9, local_4, "A hearth protects you from accidentally stepping in the fire and burning yourself.", "bump_stone", -2.0, -2.0);
+    @local_22 = location_2d(0, 5, 2, 1);
+    local_8 = local_1.add_fire(local_22);
+    global_interacts[local_1.add_fire(local_22)].volume = -5.0;
+    global_interacts[local_8].set_sound_values(1.0, 0.5);
+    @local_12 = @meeting_ondermore;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_9 = location_2d(0, 25, 4, 21);
+    global_interacts[local_1.add_bed(local_9)].speech = "The bed is situated next to the fire, how cozy![/]This is Ondermore's bed, but you feel certain he would give it to you if you were to ask.";
+    @local_22 = location_2d(11, 29, 15, 25);
+    @local_12 = @princess_ready_for_sleep;
+    add_interact_event(local_1.add_bed(local_22), local_12, 0, -1, -1);
+    local_23 = string("");
+    @local_22 = location_2d(20, 15, 26, 8);
+    local_1.add_landmark(local_22, "table", "This table is big enough for many people to sit at, but you get the impression it is large for the purposes of being stacked high with fine foods rather than to seat a crowd.", local_23, -2.0, -2.0);
+    @local_9 = location_2d(17, 18, -2, -2);
+    local_1.add_person(local_9, "Gorchaeli: I'm Ridimond's elder sister.[/]Princess: If I'm taking the only other bed besides Ondermore's, where will you and Ridimond sleep?[/]Gorchaeli: I and ridimond will either sleep on the floor or we will sleep at the inn.[/]Since we're helping you out, the innkeeper won't mind helping us out a little.[nm]Gorchaeli: The father often asks us to go with him on a mission to the outside world.[/]The adventures they have are fantastic, beyond our wildest dreams, and I will get to go on the next one!");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Recveem Inn", local_23);
+    local_1.set_bgm("requia");
+    @local_9 = location_2d(13, 4, -2, -2);
+    local_1.set_return_on_death(local_9);
+    @local_9 = location_2d(42, 39, -2, -2);
+    @local_22 = location_2d(13, 0, -2, -2);
+    local_1.add_connection(13, local_22, local_9, "requia", 1, "house6", true);
+    @local_22 = location_2d(3, 11, 7, 7);
+    local_1.add_bed(local_22);
+    @local_22 = location_2d(3, 11, 7, 7);
+    local_1.add_bed(local_22);
+    @local_22 = location_2d(10, 11, 14, 7);
+    local_1.add_bed(local_22);
+    @local_22 = location_2d(8, 6, -2, -2);
+    local_1.add_person(local_22, "Hello Princess![/]I'm so humbled you would visit our quaint inn.[nm]If you're a freeloader, just get out.");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Construction Sight", local_4);
+    local_1.add_bgs("world04", -15.0, true);
+    local_4 = string("");
+    @local_22 = location_2d(41, 49, -2, -2);
+    @local_9 = location_2d(11, 0, 16, -2);
+    local_1.add_connection(12, local_9, local_22, "requia", -2, local_4, true);
+    @local_9 = location_2d(10, 19, -2, -2);
+    local_1.add_person(local_9, "Your castle will look better than this when it is finished.");
+    @local_9 = location_2d(8, 17, -2, -2);
+    local_1.add_person(local_9, "What you see is only the foundation of your palace.");
+    @local_12 = @this_is_my_castle;
+    @local_9 = location_2d(7, 21, 13, 15);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Greater Catacombs", local_4);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    @local_22 = location_2d(288, 11, -2, -2);
+    local_1.add_item(local_22, null, 500, false);
+    @local_9 = location_2d(283, 4, -2, -2);
+    local_1.add_item(local_9, null, 500, false);
+    @local_25 = generate_item(29, 1);
+    @local_9 = location_2d(271, 19, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(49, 1);
+    @local_9 = location_2d(253, 18, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_26 = create_equipment(2);
+    @local_22 = location_2d(252, 0, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_26 = create_equipment(3);
+    @local_22 = location_2d(217, 18, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_9 = location_2d(183, 4, -2, -2);
+    local_1.add_chest(local_9, null, 1000, false, false);
+    @local_26 = create_equipment(99);
+    @local_9 = location_2d(89, 19, -2, -2);
+    local_1.add_item(local_9, local_26, 0, false);
+    local_4 = string("");
+    @local_9 = location_2d(41, 58, -2, -2);
+    @local_22 = location_2d(0, 19, -2, 0);
+    local_1.add_connection(39, local_22, local_9, "chinkon_hill", 1, local_4, true);
+    local_4 = string("");
+    @local_22 = location_2d(14, 1, -2, -2);
+    @local_9 = location_2d(11, 19, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "catacomb_antechamber", 4, local_4, true);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(305, 19, 309, 16);
+    requiem_portal_slot = local_1.add_landmark(local_9, "requiem_portal", local_23, local_4, -2.0, -2.0);
+    @local_12 = @warping_away_from_requiem;
+    add_interact_event(requiem_portal_slot, local_12, 0, -1, -1);
+    @local_12 = @time_travel_back_to_kiarre;
+    add_interact_event(requiem_portal_slot, local_12, 1, -1, -1);
+    @local_12 = @ms_drive_new_features;
+    @local_22 = location_2d(283, 14, -2, 0);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    local_1.set_full_version();
+    local_23 = string("");
+    @local_9 = location_2d(22, 10, -2, -2);
+    @local_22 = location_2d(297, 15, -2, -2);
+    catacombs_port_1_slot = local_1.add_teleporter(local_22, local_9, local_23, false, "warp");
+    global_interacts[catacombs_port_1_slot].set_inactive();
+    local_5 = string("");
+    @local_9 = location_2d(295, 14, -2, -2);
+    @local_22 = location_2d(21, 8, -2, -2);
+    catacombs_port_2_slot = local_1.add_teleporter(local_22, local_9, local_5, false, "warp");
+    global_interacts[catacombs_port_2_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Catacomb Antechamber", local_4);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_4 = string("");
+    @local_9 = location_2d(11, 18, -2, -2);
+    @local_22 = location_2d(14, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "greater_catacombs", 4, local_4, true);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(14, 14, 15, -2);
+    local_8 = local_1.add_movable_object(local_22, "boulder", local_23, 1, local_4, -2.0, -2.0);
+    global_interacts[local_1.add_movable_object(local_22, "boulder", local_23, 1, local_4, -2.0, -2.0)].save_additional_info = true;
+    global_interacts[local_8].restore_location_on_exit = false;
+    local_4 = string("");
+    @local_9 = location_2d(4, 31, -2, -2);
+    @local_22 = location_2d(26, 24, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "catacombs_dungeon_entrance", 4, local_4, true);
+    local_4 = string("");
+    @local_22 = location_2d(12, 1, -2, -2);
+    @local_9 = location_2d(7, 69, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "lower_catacombs", 4, local_4, true);
+    @local_12 = @catacombs_for_later;
+    @local_9 = location_2d(7, 68, -2, -2);
+    @local_13 = local_1;
+    catacombs_for_later_slot = add_event(local_13, local_9, local_12, 0, 0, true);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Catacombs Dungeon Entrance", local_4);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_4 = string("");
+    @local_22 = location_2d(26, 23, -2, -2);
+    @local_9 = location_2d(4, 30, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "catacomb_antechamber", 4, local_4, true);
+    local_4 = string("");
+    @local_9 = location_2d(8, 45, -2, -2);
+    eternity_angel_rematch_slot = local_1.add_field_manamon(local_9, 100000012, local_4, -2.0, -2.0);
+    global_interacts[eternity_angel_rematch_slot].set_inactive();
+    @local_12 = @eternity_angel_rematch;
+    add_interact_event(eternity_angel_rematch_slot, local_12, 0, -1, -1);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Lower Catacombs", local_4);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.encounter_frequency = 50;
+    @local_13 = local_1;
+    set_catacomb_encounters(local_13, 0);
+    local_5 = string("");
+    @local_9 = location_2d(7, 68, -2, -2);
+    @local_22 = location_2d(12, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "catacomb_antechamber", 4, local_5, true);
+    local_23 = string("");
+    @local_22 = location_2d(37, 1, -2, -2);
+    @local_9 = location_2d(113, 149, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "lower_catacombs_f2", -2, local_23, true);
+    @local_25 = generate_item(81, 1);
+    @local_9 = location_2d(39, 36, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_9 = location_2d(10, 42, -2, -2);
+    local_1.add_item(local_9, null, 250, false);
+    @local_9 = location_2d(14, 65, -2, -2);
+    local_1.add_item(local_9, null, 250, false);
+    @local_9 = location_2d(40, 85, -2, -2);
+    local_1.add_item(local_9, null, 250, false);
+    @local_25 = generate_item(19, 1);
+    @local_9 = location_2d(56, 92, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(76, 1);
+    @local_9 = location_2d(74, 118, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_9 = location_2d(106, 53, -2, -2);
+    local_1.add_item(local_9, null, 300, false);
+    @local_25 = generate_item(40, 1);
+    @local_9 = location_2d(99, 77, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_9 = location_2d(58, 1, -2, -2);
+    local_1.add_game_disk(local_9, 4, "Monseye");
+    @local_9 = location_2d(119, 148, -2, -2);
+    local_1.add_item(local_9, null, 500, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Lower Catacombs F2", local_23);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.encounter_frequency = 20;
+    @local_13 = local_1;
+    set_catacomb_encounters(local_13, 1);
+    local_23 = string("");
+    @local_9 = location_2d(113, 148, -2, -2);
+    @local_22 = location_2d(37, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "lower_catacombs", 4, local_23, true);
+    local_23 = string("");
+    @local_22 = location_2d(0, 164, -2, -2);
+    @local_9 = location_2d(11, 49, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "lower_catacombs_f3", -2, local_23, true);
+    @local_25 = generate_item(34, 1);
+    @local_9 = location_2d(19, 5, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(0, 5);
+    @local_9 = location_2d(51, 57, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_9 = location_2d(58, 17, -2, -2);
+    local_1.add_item(local_9, null, 750, false);
+    @local_26 = create_equipment(116);
+    @local_9 = location_2d(1, 36, -2, -2);
+    local_23 = string("");
+    @local_25 = generate_item(99, 1);
+    global_interacts[local_1.add_chest(local_9, local_26, 0, false, true)].add_hidden_item(local_25, 0, local_23);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_22 = location_2d(1, 40, -2, -2);
+    local_1.add_game_disk(local_22, 1, "Manaflex");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Lower Catacombs F3", local_23);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.encounter_frequency = 50;
+    @local_13 = local_1;
+    set_catacomb_encounters(local_13, 2);
+    local_5 = string("");
+    @local_22 = location_2d(11, 50, -2, -2);
+    @local_9 = location_2d(0, 165, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "lower_catacombs_f2", -2, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(68, 1, -2, -2);
+    @local_22 = location_2d(165, 5, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "lower_catacombs_f4", -2, local_5, true);
+    @local_22 = location_2d(52, 140, -2, -2);
+    local_1.add_item(local_22, null, 100, false);
+    @local_25 = generate_item(45, 1);
+    @local_22 = location_2d(37, 116, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(35, 1);
+    @local_9 = location_2d(1, 99, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_22 = location_2d(32, 62, -2, -2);
+    local_1.add_item(local_22, null, 250, false);
+    @local_25 = generate_item(77, 2);
+    @local_22 = location_2d(35, 29, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(22, 1);
+    @local_22 = location_2d(32, 1, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(105, 1);
+    @local_22 = location_2d(120, 18, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_26 = create_equipment(2);
+    @local_22 = location_2d(164, 35, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_22 = location_2d(136, 80, -2, -2);
+    local_1.add_item(local_22, null, 400, false);
+    @local_25 = generate_item(98, 1);
+    @local_22 = location_2d(138, 102, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(98, 1);
+    @local_22 = location_2d(147, 117, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_26 = create_equipment(139);
+    @local_22 = location_2d(57, 58, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_22 = location_2d(164, 63, -2, -2);
+    local_1.add_game_disk(local_22, 2, "Coin Collector");
+    @local_22 = location_2d(90, 60, -2, -2);
+    local_1.add_game_disk(local_22, 3, "Manamem");
+    @local_22 = location_2d(10, 101, -2, -2);
+    local_1.add_game_disk(local_22, 6, "Spacemon");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Lower Catacombs F4", local_5);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.encounter_frequency = 50;
+    @local_13 = local_1;
+    set_catacomb_encounters(local_13, 3);
+    local_5 = string("");
+    @local_22 = location_2d(165, 4, -2, -2);
+    @local_9 = location_2d(68, 0, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "lower_catacombs_f3", -2, local_5, true);
+    local_23 = string("");
+    @local_9 = location_2d(1, 130, -2, -2);
+    @local_22 = location_2d(287, 289, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "lower_catacombs_f5", 4, local_23, true);
+    @local_25 = generate_item(99, 1);
+    @local_22 = location_2d(1, 51, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(94, 1);
+    @local_22 = location_2d(19, 85, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(22, 1);
+    @local_22 = location_2d(62, 100, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_22 = location_2d(119, 110, -2, -2);
+    local_1.add_item(local_22, null, 250, false);
+    @local_25 = generate_item(29, 5);
+    @local_22 = location_2d(139, 93, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_22 = location_2d(168, 110, -2, -2);
+    local_1.add_item(local_22, null, 100, false);
+    @local_22 = location_2d(171, 110, -2, -2);
+    local_1.add_item(local_22, null, 100, false);
+    @local_25 = generate_item(19, 1);
+    @local_22 = location_2d(200, 155, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(41, 1);
+    @local_22 = location_2d(232, 125, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_26 = create_equipment(101);
+    @local_22 = location_2d(226, 61, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_22 = location_2d(282, 14, -2, -2);
+    local_1.add_item(local_22, null, 1000, false);
+    @local_26 = create_equipment(58);
+    @local_22 = location_2d(230, 298, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_22 = location_2d(77, 15, -2, -2);
+    local_1.add_item(local_22, null, 1500, false);
+    @local_26 = create_equipment(128);
+    @local_22 = location_2d(120, 9, -2, -2);
+    local_1.add_chest(local_22, local_26, 500, false, true);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_9 = location_2d(225, 106, -2, -2);
+    local_1.add_game_disk(local_9, 5, "High Low");
+    @local_9 = location_2d(202, 180, -2, -2);
+    local_1.add_game_disk(local_9, 7, "Mathmon");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Lower Catacombs F5", local_23);
+    local_1.set_bgm("catacombs");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.encounter_frequency = 50;
+    @local_13 = local_1;
+    set_catacomb_encounters(local_13, 4);
+    local_23 = string("");
+    @local_9 = location_2d(286, 289, -2, -2);
+    @local_22 = location_2d(0, 130, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "lower_catacombs_f4", 4, local_23, true);
+    @local_25 = generate_item(41, 1);
+    @local_22 = location_2d(2, 98, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(95, 1);
+    @local_22 = location_2d(146, 71, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    local_23 = string("");
+    @local_22 = location_2d(46, 1, -2, -2);
+    @local_9 = location_2d(146, 159, 149, -2);
+    local_1.add_connection(39, local_9, local_22, "qikini_ruins", 0, local_23, true);
+    local_23 = string("");
+    @local_9 = location_2d(31, 1, -2, -2);
+    @local_22 = location_2d(131, 159, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "qikini_bridge", -2, local_23, true);
+    local_23 = string("");
+    @local_22 = location_2d(19, 1, -2, -2);
+    @local_9 = location_2d(91, 159, 94, -2);
+    local_1.add_connection(39, local_9, local_22, "desert_dragon_lair", 0, local_23, true);
+    @local_26 = create_equipment(127);
+    @local_9 = location_2d(45, 18, -2, -2);
+    local_23 = string("");
+    @local_26 = create_equipment(106);
+    global_interacts[local_1.add_chest(local_9, local_26, 0, false, true)].add_hidden_item(local_26, 0, local_23);
+    local_1.add_id(4);
+    local_1.set_dungeon(true);
+    @local_22 = location_2d(22, 10, -2, -2);
+    local_1.add_game_disk(local_22, 0, "Slot Machine");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_dungeon");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("interact/drips3", -15.0, true);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_royal_hall");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("neocastle", -15.0, true);
+    @local_12 = @go_into_the_throne_room;
+    @local_22 = location_2d(28, 47, 32, -2);
+    @local_13 = local_1;
+    go_into_the_throne_room_slot_1 = add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @go_into_the_throne_room;
+    @local_9 = location_2d(28, 50, 28, 47);
+    @local_13 = local_1;
+    go_into_the_throne_room_slot_2 = add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_12 = @go_into_the_throne_room;
+    @local_22 = location_2d(32, 50, 32, 47);
+    @local_13 = local_1;
+    go_into_the_throne_room_slot_3 = add_event(local_13, local_22, local_12, 0, 0, true);
+    local_5 = string("");
+    @local_9 = location_2d(24, 1, -2, -2);
+    @local_22 = location_2d(30, 51, -2, -2);
+    local_1.add_connection(39, local_22, local_9, "requiem_castle_throne_room", 0, local_5, true);
+    local_5 = string("");
+    @local_22 = location_2d(24, 31, -2, -2);
+    @local_9 = location_2d(28, 0, 32, -2);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_courtyard", 1, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(12, 24, -2, -2);
+    @local_22 = location_2d(12, 0, 15, -2);
+    local_1.add_connection(39, local_22, local_9, "requiem_castle_general_public_lavatory", -2, local_5, true);
+    local_5 = string("");
+    @local_22 = location_2d(45, 17, -2, -2);
+    @local_9 = location_2d(0, 17, -2, 12);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_library", 0, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(41, 20, -2, -2);
+    @local_22 = location_2d(40, 20, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "requiem_castle_tower", -2, local_5, true);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_throne_room");
+    local_1.add_bgs("neocastle", -8.0, true);
+    local_5 = string("");
+    @local_22 = location_2d(30, 50, -2, -2);
+    @local_9 = location_2d(24, 0, -2, -2);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_royal_hall", 0, local_5, true);
+    @local_9 = location_2d(24, 44, -2, -2);
+    princess_andromeda_slot = local_1.add_person(local_9, "You shouldn't be here, go![/]What are you thinking?");
+    @local_12 = @princess_andromeda;
+    @local_9 = location_2d(14, 15, 34, -2);
+    @local_13 = local_1;
+    approaching_andromeda_event_slot = add_noninvasive_event(local_13, local_9, local_12, 0, false);
+    @local_9 = location_2d(16, 16, -2, -2);
+    local_1.add_person(local_9, "Our princess' beauty is beyond compare.");
+    @local_9 = location_2d(20, 20, -2, -2);
+    local_1.add_person(local_9, "If you are an enemy of the princess we would gladly rip you to shreds, but the princess has quite the compassionate heart.");
+    @local_9 = location_2d(23, 25, -2, -2);
+    local_1.add_person(local_9, "I do not understand the Princess' bottomless selflessness and charity.");
+    @local_9 = location_2d(15, 27, -2, -2);
+    local_1.add_person(local_9, "Show proper respect for our Princess!");
+    @local_9 = location_2d(28, 30, -2, -2);
+    local_1.add_person(local_9, "You aren't supposed to be here, right?");
+    @local_9 = location_2d(32, 34, -2, -2);
+    local_1.add_person(local_9, "You look strange, you are not from her Princess' kingdoms.");
+    @local_9 = location_2d(36, 39, -2, -2);
+    @local_12 = @care_for_a_wager;
+    add_interact_event(local_1.add_person(local_9, " [nm]I can't get caught goofing off again."), local_12, 0, -1, -1);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_entryway");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("neocastle", -15.0, true);
+    local_4 = string("");
+    @local_9 = location_2d(41, 49, -2, -2);
+    @local_22 = location_2d(11, 0, 16, -2);
+    local_1.add_connection(39, local_22, local_9, "requia", -2, local_4, true);
+    local_5 = string("");
+    @local_22 = location_2d(25, 1, -2, -2);
+    @local_9 = location_2d(15, 14, 18, -2);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_courtyard", 0, local_5, true);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_courtyard");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("castle_courtyard", -15.0, true);
+    local_4 = string("");
+    @local_9 = location_2d(15, 13, -2, -2);
+    @local_22 = location_2d(25, 0, 28, -2);
+    local_1.add_connection(39, local_22, local_9, "requiem_castle_entryway", 1, local_4, true);
+    @local_22 = location_2d(18, 13, -2, -2);
+    local_1.add_tamer(local_22, 61, "roven", 0, -1, 0);
+    @local_9 = location_2d(13, 22, -2, -2);
+    local_1.add_tamer(local_9, 61, "tunnafetz", 0, -1, 0);
+    @local_22 = location_2d(32, 27, -2, -2);
+    local_1.add_tamer(local_22, 61, "muni", 0, -1, 0);
+    @local_25 = generate_item(25, 2);
+    @local_9 = location_2d(21, 25, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    @local_22 = location_2d(35, 25, -2, -2);
+    local_1.add_chest(local_22, null, 500, false, false);
+    @local_9 = location_2d(23, 1, -2, -2);
+    local_1.add_landmark(local_9, "statue", "The statue depicts Oghma holding a paint brush with a caption reading, \"The father, may he always guide our world.\"", "bump_stone", -2.0, -2.0);
+    local_23 = string("");
+    @local_22 = location_2d(32, 4, 35, 1);
+    local_1.add_landmark(local_22, "table", "It's a picnic table.", local_23, -2.0, -2.0);
+    @local_9 = location_2d(26, 19, -2, -2);
+    local_1.add_person(local_9, "Some day there will be more branching passageways leading from this courtyard.[/]There is still much that needs constructed.");
+    @local_9 = location_2d(12, 29, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    @local_9 = location_2d(12, 22, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    @local_9 = location_2d(12, 12, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    @local_9 = location_2d(12, 1, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    @local_9 = location_2d(31, 18, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    @local_9 = location_2d(31, 23, -2, -2);
+    local_1.add_tree(local_9, "The tree was planted here to provide some additional decoration to the courtyard.", 5.900000095367432, 6.800000190734863);
+    local_23 = string("");
+    @local_9 = location_2d(28, 1, -2, -2);
+    @local_22 = location_2d(24, 32, 28, -2);
+    local_1.add_connection(39, local_22, local_9, "requiem_castle_royal_hall", 0, local_23, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_general_public_lavatory");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("neocastle", -15.0, true);
+    local_23 = string("");
+    @local_22 = location_2d(12, 1, -2, -2);
+    @local_9 = location_2d(12, 25, 15, -2);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_royal_hall", -2, local_23, true);
+    @local_9 = location_2d(0, 1, 1, 0);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(0, 7, 1, 6);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(0, 11, 1, 10);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(0, 16, 1, 15);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(0, 22, 1, 21);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(23, 18, 25, 16);
+    local_1.add_toilet(local_9);
+    @local_9 = location_2d(23, 3, 25, 1);
+    local_1.add_toilet(local_9);
+    @local_25 = generate_item(19, 1);
+    @local_9 = location_2d(0, 19, -2, -2);
+    local_1.add_item(local_9, local_25, 100, true);
+    @local_22 = location_2d(0, 17, -2, -2);
+    local_1.add_item(local_22, null, 250, false);
+    @local_25 = generate_item(19, 1);
+    @local_22 = location_2d(0, 2, -2, -2);
+    local_1.add_item(local_22, local_25, 0, true);
+    @local_25 = generate_item(19, 1);
+    @local_22 = location_2d(25, 0, -2, -2);
+    local_1.add_item(local_22, local_25, 0, true);
+    local_5 = string("");
+    @local_22 = location_2d(6, 2, 9, 0);
+    local_1.add_landmark(local_22, "kitchen_sink", "It is a sink.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_9 = location_2d(15, 2, 18, 0);
+    local_8 = local_1.add_landmark(local_9, "kitchen_sink", "It is a sink.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_25 = generate_item(74, 1);
+    global_interacts[local_8].add_hidden_item(local_25, 0, local_5);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_library");
+    local_1.set_bgm("requiem_castle");
+    local_1.add_bgs("neocastle", -15.0, true);
+    local_1.add_bgs("neocastle_library", -15.0, true);
+    local_5 = string("");
+    @local_22 = location_2d(1, 17, -2, -2);
+    @local_9 = location_2d(46, 17, -2, 12);
+    local_1.add_connection(39, local_9, local_22, "requiem_castle_royal_hall", 1, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(36, 9, 45, 7);
+    local_1.add_landmark(local_9, "bookshelf", "This bookshelf is full of fairy tales, nursery rhymes, and other children's stories.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_22 = location_2d(28, 9, 34, 7);
+    local_1.add_landmark(local_22, "bookshelf", "This shelf is full of young adult and coming of age fiction.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_9 = location_2d(17, 9, 26, 7);
+    local_1.add_landmark(local_9, "bookshelf", "This bookshelf contains suspense, mystery, romance, and other miscellaneous fictions.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_22 = location_2d(8, 9, 15, 7);
+    local_1.add_landmark(local_22, "bookshelf", "This bookcase contains fantasy, sci-fi, horror, and other fiction.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_9 = location_2d(0, 15, 5, 5);
+    local_1.add_landmark(local_9, "bookshelf", "This shelf contains biographies, histories, and mythology.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_22 = location_2d(0, 27, 5, 20);
+    local_1.add_landmark(local_22, "bookshelf", "This shelf contains self-help, do-it-yourself, cookbooks, and one oddly out of place computer manual.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_9 = location_2d(9, 27, 14, 23);
+    local_1.add_landmark(local_9, "bookshelf", "This bookcase contains academic textbooks, journals, encyclopedias and dictionaries.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_22 = location_2d(16, 27, 22, 23);
+    local_1.add_landmark(local_22, "bookshelf", "This bookshelf is dedicated to mostly nonfiction legal books and case transcripts, but some law-based fictions have been placed on this shelf as well, seeming a little out of place.", local_5, -2.0, -2.0);
+    local_5 = string("");
+    @local_9 = location_2d(25, 27, 31, 23);
+    local_23 = string("");
+    @local_25 = generate_item(24, 1);
+    global_interacts[local_1.add_landmark(local_9, "bookshelf", "The books on display here are much more worn than others in the library, and they are all about Manamon handling, battling, and much much more.", local_5, -2.0, -2.0)].add_hidden_item(local_25, 0, local_23);
+    local_5 = string("");
+    @local_22 = location_2d(34, 27, 39, 23);
+    local_1.add_landmark(local_22, "bookshelf", "This shelf contains maps, atlases, old newspapers, new newspapers, and many other books seemingly detailing geographies and histories of the real world.", local_5, -2.0, -2.0);
+    @local_9 = location_2d(35, 16, -2, -2);
+    local_1.add_person(local_9, "If there is a cause the princess is more passionate about than another it would definitely be books.");
+    @local_9 = location_2d(45, 27, -2, -2);
+    local_1.add_tamer(local_9, 61, "nuventia", 0, -1, 0);
+    @local_25 = generate_item(17, 1);
+    @local_22 = location_2d(15, 27, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(36, 1);
+    @local_9 = location_2d(3, 17, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(49, 1);
+    @local_9 = location_2d(16, 7, -2, -2);
+    local_1.add_item(local_9, local_25, 0, true);
+    @local_22 = location_2d(29, 15, -2, -2);
+    local_1.add_tamer(local_22, 61, "ovilivia", 0, -1, 0);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Requiem Castle", "requiem_castle_tower");
+    local_1.set_bgm("eternal_requiem");
+    local_1.add_bgs("neocastle", -15.0, true);
+    local_23 = string("");
+    @local_9 = location_2d(39, 20, -2, -2);
+    @local_22 = location_2d(40, 20, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "requiem_castle_royal_hall", -2, local_23, true);
+    local_4 = string("");
+    @local_22 = location_2d(20, 17, -2, 11);
+    local_1.add_landmark(local_22, local_4, "The fireplace sends waves of relaxing heat through the area.", "bump_stone", -2.0, -2.0);
+    @local_9 = location_2d(17, 17, 19, 11);
+    local_1.add_fire(local_9);
+    local_23 = string("");
+    @local_9 = location_2d(22, 11, -2, -2);
+    local_1.add_landmark(local_9, "sofa", "A soft armchair by the fire.[/]", local_23, -2.0, -2.0);
+    @local_22 = location_2d(28, 29, -2, -2);
+    local_1.add_field_manamon(local_22, 181, "A plush Yakshine.[/]It sits alone in a corner.", -2.0, -2.0);
+    @local_9 = location_2d(5, 15, 9, 11);
+    local_1.add_bed(local_9);
+    local_23 = string("");
+    @local_9 = location_2d(9, 13, -2, -2);
+    global_interacts[local_1.add_landmark(local_9, "book", "It is a book entitled \"An Ethereal Affection, a supernatural romance.\"[/]It is open to page 300.", local_23, -2.0, -2.0)].set_importance(11, 0);
+    local_4 = string("");
+    @local_22 = location_2d(5, 17, 7, -2);
+    local_1.add_landmark(local_22, "mirror", "An ornate Mirror hangs on the wall.", local_4, -2.0, -2.0);
+    local_4 = string("");
+    @local_9 = location_2d(16, 31, 21, -2);
+    local_1.add_landmark(local_9, "mirror", "A large window looks out over Andromeda's mighty kingdom, the world all her own.", local_4, -2.0, -2.0);
+    @local_22 = location_2d(27, 15, -2, -2);
+    andromeda_in_her_tower_slot = local_1.add_person(local_22, " [nm]You are the greatest person I've ever met.[/]I just want you to know that now.");
+    global_interacts[andromeda_in_her_tower_slot].set_inactive();
+    @local_12 = @andromeda_in_her_tower;
+    add_interact_event(andromeda_in_her_tower_slot, local_12, 0, -1, -1);
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Chinkon Hill", local_4);
+    local_1.set_bgm("requiem_world");
+    local_1.add_bgs("country4", -15.0, true);
+    local_1.encounter_frequency = 30;
+    @local_28 = local_1.add_feral(52, 100, 42, -1, true);
+    @local_28 = local_1.add_feral(50000002, 50, 40, 41, true);
+    @local_28 = local_1.add_feral(50000003, 50, 41, 42, true);
+    @local_28 = local_1.add_feral(273, 50, 41, 42, true);
+    @local_28 = local_1.add_feral(223, 35, 40, 42, true);
+    @local_28 = local_1.add_feral(69, 10, 43, -1, true);
+    local_5 = string("");
+    @local_22 = location_2d(1, 19, -2, -2);
+    @local_9 = location_2d(42, 58, -2, 39);
+    local_1.add_connection(39, local_9, local_22, "greater_catacombs", 1, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(48, 73, 59, 63);
+    local_8 = local_1.add_landmark(local_9, "stream/waterfall", "The picturesque waterfall seems almost too perfect.", local_5, -2.0, -2.0);
+    global_interacts[local_1.add_landmark(local_9, "stream/waterfall", "The picturesque waterfall seems almost too perfect.", local_5, -2.0, -2.0)].stream_sound = true;
+    global_interacts[local_8].set_sound_values(1.0, 1.0);
+    @local_26 = create_equipment(100);
+    @local_22 = location_2d(60, 63, -2, -2);
+    local_1.add_item(local_22, local_26, 0, false);
+    @local_12 = @requiem_palace_patrol;
+    @local_9 = location_2d(21, 32, 28, -2);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    local_5 = string("");
+    @local_22 = location_2d(12, 43, -2, -2);
+    @local_9 = location_2d(52, 15, 57, -2);
+    local_1.add_connection(12, local_9, local_22, "requia", -2, local_5, true);
+    @local_9 = location_2d(21, 63, -2, -2);
+    @local_12 = @blocking_some_of_chinkon_hill;
+    add_interact_event(local_1.add_person(local_9, " [nm]Go and leave as you please, obviously you're like, best pals with the Princess or some crap."), local_12, 0, -1, -1);
+    @local_12 = @princess_implores_you;
+    @local_9 = location_2d(17, 63, -2, -2);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    local_5 = string("");
+    @local_22 = location_2d(11, 1, -2, -2);
+    @local_9 = location_2d(91, 99, 94, -2);
+    local_1.add_connection(12, local_9, local_22, "dyaz_royaum_ruins", -2, local_5, true);
+    local_5 = string("");
+    @local_9 = location_2d(7, 1, -2, -2);
+    @local_22 = location_2d(7, 99, 12, -2);
+    local_1.add_connection(12, local_22, local_9, "drumineshire_hamlet", -2, local_5, true);
+    local_5 = string("");
+    @local_22 = location_2d(32, 20, -2, -2);
+    @local_12 = @chinkon_merchant;
+    add_interact_event(local_1.add_person(local_22, local_5), local_12, 0, -1, -1);
+    local_1.set_full_version();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Dyaz Royaum Ruins", local_5);
+    local_1.set_bgm("ghost_castle");
+    local_1.encounter_frequency = 28;
+    @local_28 = local_1.add_feral(217, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(27, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(188, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(50000002, 50, 40, 42, true);
+    @local_28 = local_1.add_feral(100000013, 30, 40, 42, true);
+    local_4 = string("");
+    @local_22 = location_2d(91, 98, -2, -2);
+    @local_9 = location_2d(11, 0, 14, -2);
+    local_1.add_connection(12, local_9, local_22, "chinkon_hill", -2, local_4, true);
+    @local_26 = create_equipment(97);
+    @local_9 = location_2d(38, 84, -2, -2);
+    royaum_exploding_chest_1_slot = local_1.add_chest(local_9, local_26, 0, false, true);
+    @local_26 = create_equipment(90);
+    @local_9 = location_2d(24, 91, -2, -2);
+    royaum_exploding_chest_2_slot = local_1.add_chest(local_9, local_26, 0, false, true);
+    @local_26 = create_equipment(102);
+    @local_9 = location_2d(11, 81, -2, -2);
+    royaum_exploding_chest_3_slot = local_1.add_chest(local_9, local_26, 0, false, true);
+    int[] __nvgt_list_30_12198 = {royaum_exploding_chest_1_slot, royaum_exploding_chest_2_slot, royaum_exploding_chest_3_slot};
+    @local_29 = __nvgt_list_30_12198;
+    for (local_31 = 0; local_31 < local_29.get_length(); local_31++) {
+        @local_12 = @all_royaum_chests_explode;
+        global_interacts[local_29[local_31]].add_event(local_12, 0, -1, 1);
+    }
+    local_4 = string("");
+    @local_22 = location_2d(6, 9, -2, -2);
+    @local_9 = location_2d(66, 69, 72, 63);
+    royaum_hole_slot = local_1.add_hole(local_9, local_22, "dyaz_royaum_ruins_underground", false, false, local_4);
+    global_interacts[royaum_hole_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Dyaz Royaum Ruins", "dyaz_royaum_ruins_underground");
+    local_1.set_bgm("ghost_castle");
+    local_1.add_bgs("cave", -15.0, true);
+    local_1.encounter_frequency = 28;
+    @local_28 = local_1.add_feral(217, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(27, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(188, 100, 42, 45, true);
+    @local_28 = local_1.add_feral(50000002, 50, 40, 42, true);
+    @local_28 = local_1.add_feral(100000013, 30, 40, 42, true);
+    local_23 = default_string;
+    local_5 = default_string;
+    @local_9 = location_2d(65, 63, -2, -2);
+    @local_22 = location_2d(5, 3, -2, -2);
+    local_1.add_climbable(70, local_22, local_9, "dyaz_royaum_ruins", local_5, local_23);
+    @local_25 = generate_item(41, 1);
+    @local_9 = location_2d(0, 2, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    local_5 = string("");
+    @local_22 = location_2d(19, 19, -2, -2);
+    @local_12 = @obtain_ghost_lonar;
+    add_interact_event(local_1.add_field_manamon(local_22, 50000001, local_5, -2.0, -2.0), local_12, 0, -1, -1);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Drumineshire Hamlet", local_5);
+    local_1.set_bgm("dead_hamlet");
+    local_1.add_bgs("desolate_wind", -19.0, true);
+    local_4 = string("");
+    @local_9 = location_2d(7, 98, -2, -2);
+    @local_22 = location_2d(7, 0, 12, -2);
+    local_1.add_connection(12, local_22, local_9, "chinkon_hill", -2, local_4, true);
+    @local_22 = location_2d(10, 1, -2, -2);
+    @local_9 = location_2d(3, 28, -2, -2);
+    local_1.add_connection(13, local_9, local_22, "drumineshire_hotel", 0, "old_door", true);
+    local_4 = string("");
+    local_5 = string("");
+    @local_9 = location_2d(3, 27, -2, -2);
+    local_1.add_fly_point(local_9, local_5, local_4);
+    @local_9 = location_2d(24, 8, -2, -2);
+    local_1.add_person(local_9, "The Barren Underground is home to a mighty beast.[/]Or at least it was.[/]As of late, we have not suffered an unfortunate visit from this monster.[/]Lately, though, there have been some eerie moans coming from the underground, a sure sign a visit from the monster will occur sooner, rather than later.");
+    @local_9 = location_2d(18, 25, -2, -2);
+    local_1.add_person(local_9, "I try to love the father, I really do.[/]But this town is the result of one of his sick artistic experiments.[/]Essentially, he made us, a small gathering of poor workers, and gave us this wonderful little settlement.[/]But then, just as we were beginning to enjoy this quaint existence, the father created a monster to live in the Barren Underground.[/]The Barren Beast would come out every evening and ravage our town, leaving the desolate ruin you see before you.[/]You can see why I find the Father hard to love.");
+    @local_25 = generate_item(95, 2);
+    @local_9 = location_2d(0, 1, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_22 = location_2d(2, 7, -2, -2);
+    local_1.add_person(local_22, "The father loves creating art.[/]He knows no boundaries, no limits.[/]I'm sorry![/]But here is the only place where we may speak the truth![/]The truth everyone else just thinks, but never vocalizes![/]No, they don't do they.[/]Because they are happy![/]They are happy because they got everything![/]The father is good to them![/]They have no perspective![/]They can't see what it is like for us![/]Oghma![/]That's right, I said his name![/]Oghma![/]Twisted monster that you are![/][addmode][nm]I know what you think of me, you love the father, you love Oghma.[/]Just think about me sometime, when your alone.[/]Think of me here, a decimated corpse, stricken by loss and lacerations to my person.[/]I am a terrifying visage, am I not?[/]I hope I haunt your nightmares.[/][addmode][nm]You keep coming back to me, could you perhaps understand my agony?");
+    local_4 = string("");
+    @local_22 = location_2d(37, 91, -2, -2);
+    @local_9 = location_2d(9, 32, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "barren_underground", 4, local_4, true);
+    local_1.set_full_version();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Drumineshire Hotel", "drumineshire_hotel");
+    local_1.set_bgm("dead_hamlet");
+    local_1.add_bgs("desolate_wind", -19.0, true);
+    @local_9 = location_2d(3, 27, -2, -2);
+    @local_22 = location_2d(10, 0, -2, -2);
+    local_1.add_connection(13, local_22, local_9, "drumineshire_hamlet", 1, "old_door", true);
+    @local_13 = local_1;
+    make_standard_hotel(local_13, __nvgt_out_11_13290, __nvgt_out_20_13290, __nvgt_out_21_13290);
+    local_1.filename = "drumineshire_hotel";
+    local_1.set_indoor();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Barren Underground", local_4);
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_4 = string("");
+    @local_22 = location_2d(9, 31, -2, -2);
+    @local_9 = location_2d(37, 90, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "drumineshire_hamlet", 4, local_4, true);
+    local_23 = string("");
+    local_4 = string("");
+    @local_9 = location_2d(7, 76, 8, -2);
+    local_1.add_movable_object(local_9, "boulder", local_4, 1, local_23, -2.0, -2.0);
+    @local_12 = @barren_underground_switch_1;
+    @local_22 = location_2d(22, 76, -2, -2);
+    local_1.add_impact_switch(local_22, local_12, 0, null);
+    local_23 = string("");
+    @local_22 = location_2d(13, 60, 19, 60);
+    barren_underground_forcefield_1_slot = local_1.add_landmark(local_22, "forcefield", "The forcefield is harmless to the touch, but is not passable.", local_23, -2.0, -2.0);
+    @local_9 = range_2d(13, 17, 53, 53);
+    @local_22 = location_2d(13, 53, -2, -2);
+    local_1.add_moving_fire(local_22, local_9, 150, -2, -2.0);
+    @local_9 = range_2d(13, 17, 46, 46);
+    @local_22 = location_2d(13, 46, -2, -2);
+    local_1.add_moving_fire(local_22, local_9, 150, -2, -2.0);
+    @local_9 = range_2d(13, 16, 37, 37);
+    @local_22 = location_2d(13, 37, -2, -2);
+    local_1.add_moving_fire(local_22, local_9, 150, -2, -2.0);
+    @local_9 = location_2d(20, 27, 27, 26);
+    local_1.add_fire_trap(local_9, -2.0);
+    @local_25 = generate_item(45, 1);
+    @local_22 = location_2d(23, 21, -2, -2);
+    local_1.add_chest(local_22, local_25, 0, false, false);
+    local_23 = string("");
+    @local_9 = location_2d(10, 4, -2, -2);
+    @local_22 = location_2d(60, 5, 62, -2);
+    local_1.add_connection(39, local_22, local_9, "barren_underground_2", 0, local_23, true);
+    local_23 = string("");
+    @local_22 = location_2d(120, 1, -2, -2);
+    @local_9 = location_2d(48, 27, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "barren_underground_f2_2", 4, local_23, true);
+    local_23 = string("");
+    @local_9 = location_2d(10, 0, -2, -2);
+    @local_22 = location_2d(37, 0, -2, -2);
+    local_1.add_connection(48, local_22, local_9, "barren_underground_f2_4", 4, local_23, true);
+    @local_26 = create_equipment(105);
+    @local_22 = location_2d(147, 91, -2, -2);
+    local_1.add_chest(local_22, local_26, 0, false, false);
+    local_23 = string("");
+    @local_9 = location_2d(0, 1, -2, -2);
+    @local_22 = location_2d(100, 95, 110, -2);
+    local_1.add_connection(39, local_22, local_9, "barren_heart", 0, local_23, true);
+    @local_25 = generate_item(19, 1);
+    @local_22 = location_2d(29, 91, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground", "barren_underground_2");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_23 = string("");
+    @local_22 = location_2d(60, 6, -2, -2);
+    @local_9 = location_2d(10, 5, 12, -2);
+    local_1.add_connection(39, local_9, local_22, "barren_underground", 1, local_23, true);
+    local_23 = string("");
+    local_5 = string("");
+    @local_9 = location_2d(16, 1, -2, 0);
+    local_1.add_movable_object(local_9, "boulder", local_5, 1, local_23, -2.0, -2.0);
+    local_23 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(16, 3, -2, 2);
+    local_1.add_movable_object(local_22, "boulder", local_4, 2, local_23, -2.0, -2.0);
+    local_23 = string("");
+    local_4 = string("");
+    @local_9 = location_2d(16, 5, -2, 4);
+    local_1.add_movable_object(local_9, "boulder", local_4, 3, local_23, -2.0, -2.0);
+    local_23 = string("");
+    @local_22 = location_2d(1, 4, -2, -2);
+    @local_9 = location_2d(19, 2, -2, -2);
+    local_1.add_ladder(local_9, local_22, "barren_underground_f2", local_23);
+    @local_22 = location_2d(6, 0, -2, -2);
+    local_1.add_person(local_22, "The boulders have different sounds to better help you know where one ends and the other begins.");
+    @local_12 = @barren_underground_restore_statue_puzzle;
+    @local_9 = location_entire_map();
+    @local_13 = local_1;
+    global_interacts[add_noninvasive_event(local_13, local_9, local_12, 0, false)].restore_active_on_exit = true;
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Barren Underground F2", local_23);
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_4 = string("");
+    @local_22 = location_2d(18, 2, -2, -2);
+    @local_9 = location_2d(0, 4, -2, -2);
+    local_1.add_ladder(local_9, local_22, "barren_underground_2", local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(4, 15, 8, 12);
+    barren_underground_statue_slot = local_1.add_movable_object(local_22, "statue", local_23, 1, local_4, -2.0, -2.0);
+    local_4 = string("");
+    @local_9 = location_2d(2, 15, 3, 14);
+    local_1.add_landmark(local_9, "table", "It is a small round table.[/]There are streaks of blood across the surface.[/]Somehow you doubt this table is used for eating.", local_4, -2.0, -2.0);
+    local_4 = string("");
+    @local_22 = location_2d(9, 15, -2, -2);
+    local_1.add_landmark(local_22, "skeleton", "It is a mangled skeleton.[/]If those fractures were sustained before death, that would be one of the most unpleasant ways to die.", local_4, -2.0, -2.0);
+    local_4 = string("");
+    @local_9 = location_2d(9, 12, -2, -2);
+    local_1.add_landmark(local_9, "skeleton", "It is the torso of a Skeleton.[/]Most of its body has been viciously, urr, removed.", local_4, -2.0, -2.0);
+    local_4 = string("");
+    @local_22 = location_2d(6, 11, -2, -2);
+    @local_12 = @barren_underground_get_out;
+    add_interact_event(local_1.add_person(local_22, local_4), local_12, 0, -1, -1);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(4, 16, -2, -2);
+    local_1.add_movable_object(local_22, "boulder", local_23, 1, local_4, -2.0, -2.0);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(6, 16, -2, -2);
+    local_1.add_movable_object(local_9, "boulder", local_23, 2, local_4, -2.0, -2.0);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(8, 16, -2, -2);
+    local_1.add_movable_object(local_22, "boulder", local_23, 3, local_4, -2.0, -2.0);
+    @local_32 = make_int_array(barren_underground_statue_slot, -1, -1);
+    @local_12 = @barren_underground_switch_2;
+    @local_9 = location_2d(5, 19, -2, -2);
+    barren_underground_statue_impact_slot = local_1.add_impact_switch(local_9, local_12, 0, local_32);
+    local_23 = string("");
+    @local_9 = location_2d(50, 15, -2, -2);
+    @local_22 = location_2d(4, 15, 8, 12);
+    barren_underground_hole_1_slot = local_1.add_hole(local_22, local_9, "barren_underground_3", false, false, local_23);
+    global_interacts[barren_underground_hole_1_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground", "barren_underground_3");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    @local_12 = @stuck_in_barren_underground_3;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    stuck_in_barren_underground_3_slot = add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_9 = location_2d(38, 59, 44, 29);
+    local_1.add_conveyor_belt(local_9, 0, 400);
+    @local_22 = location_2d(38, 64, 69, 60);
+    local_1.add_conveyor_belt(local_22, 3, 150);
+    @local_22 = range_2d(51, 51, 64, 60);
+    @local_9 = location_2d(51, 64, -2, -2);
+    global_interacts[local_1.add_moving_electricity(local_9, local_22, 150, 10, 51.0)].set_inactive();
+    @local_22 = range_2d(59, 59, 64, 60);
+    @local_9 = location_2d(59, 64, -2, -2);
+    global_interacts[local_1.add_moving_electricity(local_9, local_22, 140, 10, 51.0)].set_inactive();
+    @local_22 = range_2d(69, 69, 64, 60);
+    @local_9 = location_2d(69, 64, -2, -2);
+    global_interacts[local_1.add_moving_electricity(local_9, local_22, 120, 10, 51.0)].set_inactive();
+    @local_22 = range_2d(38, 44, 29, 29);
+    @local_9 = location_2d(38, 29, -2, -2);
+    local_1.add_moving_fire(local_9, local_22, 130, -2, -2.0);
+    @local_22 = range_2d(38, 44, 39, 39);
+    @local_9 = location_2d(38, 39, -2, -2);
+    global_interacts[local_1.add_moving_fire(local_9, local_22, 140, -2, -2.0)].set_inactive();
+    @local_22 = range_2d(38, 44, 49, 49);
+    @local_9 = location_2d(38, 49, -2, -2);
+    global_interacts[local_1.add_moving_fire(local_9, local_22, 120, -2, -2.0)].set_inactive();
+    @local_22 = location_2d(41, 58, 44, 55);
+    local_1.add_electric_trap(local_22, 51.0);
+    @local_25 = generate_item(107, 1);
+    @local_9 = location_2d(74, 64, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    local_5 = string("");
+    @local_22 = location_2d(42, 16, -2, -2);
+    @local_9 = location_2d(70, 59, 72, 57);
+    local_1.add_hole(local_9, local_22, "barren_underground", false, false, local_5);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F2", "barren_underground_f2_2");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_23 = string("");
+    @local_9 = location_2d(48, 26, -2, -2);
+    @local_22 = location_2d(120, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "barren_underground", 4, local_23, true);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_22 = location_2d(123, 3, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_9 = location_2d(122, 9, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_22 = location_2d(112, 10, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_9 = location_2d(106, 22, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_22 = location_2d(106, 14, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_9 = location_2d(90, 36, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_22 = location_2d(90, 34, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback;
+    local_23 = string("");
+    @local_9 = location_2d(90, 32, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_25 = generate_item(49, 1);
+    @local_22 = location_2d(127, 11, -2, -2);
+    local_1.add_chest(local_22, local_25, 0, false, false);
+    @local_9 = location_2d(73, 47, -2, -2);
+    local_1.add_item(local_9, null, 450, false);
+    @local_25 = generate_item(44, 2);
+    @local_22 = location_2d(80, 25, -2, -2);
+    local_1.add_chest(local_22, local_25, 0, false, false);
+    @local_9 = range_2d(68, 68, 47, 17);
+    @local_22 = location_2d(68, 47, -2, -2);
+    local_1.add_moving_electricity(local_22, local_9, 80, 10, 51.0);
+    @local_9 = location_2d(30, 0, -2, -2);
+    local_1.add_item(local_9, null, 500, false);
+    @local_25 = generate_item(81, 1);
+    @local_9 = location_2d(0, 0, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    local_23 = string("");
+    @local_22 = location_2d(17, 2, -2, -2);
+    @local_9 = location_2d(67, 32, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "barren_underground_f3", 4, local_23, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Barren Underground F3", local_23);
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_23 = string("");
+    @local_9 = location_2d(68, 32, -2, -2);
+    @local_22 = location_2d(18, 2, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "barren_underground_f2_2", 4, local_23, true);
+    @local_25 = generate_item(43, 1);
+    @local_22 = location_2d(1, 0, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    local_4 = string("");
+    @local_22 = location_2d(44, 60, -2, -2);
+    @local_9 = location_2d(34, 0, 37, 0);
+    local_1.add_connection(39, local_9, local_22, "barren_underground_f3_2", 0, local_4, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F3", "barren_underground_f3_2");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_1.encounter_frequency *= 3;
+    local_4 = string("");
+    @local_9 = location_2d(34, 1, -2, -2);
+    @local_22 = location_2d(44, 61, 47, -2);
+    local_1.add_connection(39, local_22, local_9, "barren_underground_f3", 1, local_4, true);
+    @local_22 = location_2d(44, 59, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(47, 59, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_12 = @those_spikes_look_dangerous;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_9 = location_2d(35, 35, -2, -2);
+    local_1.add_spike(local_9, 75.0);
+    @local_22 = location_2d(35, 38, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(35, 41, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(29, 36, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(29, 39, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(29, 42, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(23, 35, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(29, 37, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(29, 40, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(18, 35, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(18, 38, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(18, 41, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(13, 36, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(13, 39, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(13, 42, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 35, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 37, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 40, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(40, 42, -2, -2);
+    local_8 = local_1.add_speed_booster(local_22, 150, 0, 0, -99, true);
+    @local_22 = location_2d(-2, 35, -2, -2);
+    global_interacts[local_1.add_speed_booster(local_22, 150, 0, 0, -99, true)].set_extended_position(local_22);
+    global_interacts[local_8].restore_active_on_exit = true;
+    @local_22 = location_2d(0, 31, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(2, 31, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(4, 31, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 31, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(1, 27, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(4, 27, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(3, 20, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(5, 20, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(0, 12, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(2, 12, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(4, 12, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 12, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(1, 7, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(3, 6, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(6, 5, -2, -2);
+    local_1.add_spike(local_22, 75.0);
+    @local_22 = location_2d(7, 1, 57, 0);
+    local_1.add_conveyor_belt(local_22, 3, 100);
+    local_5 = string("");
+    @local_22 = location_2d(1, 1, -2, -2);
+    @local_9 = location_2d(69, 6, -2, -2);
+    local_1.add_hole(local_9, local_22, "barren_underground_f2_3", true, false, local_5);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F2", "barren_underground_f2_3");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    @local_9 = location_2d(13, 1, -2, -2);
+    local_1.add_tamer(local_9, 30, "unknown", 0, -1, 0);
+    @local_25 = generate_item(95, 1);
+    @local_22 = location_2d(1, 0, -2, -2);
+    local_1.add_item(local_22, local_25, 0, false);
+    @local_25 = generate_item(18, 1);
+    @local_9 = location_2d(6, 0, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_22 = location_2d(30, 7, -2, -2);
+    local_1.add_tamer(local_22, 30, "unknown", 1, -1, 0);
+    @local_9 = location_2d(9, 23, -2, -2);
+    local_1.add_tamer(local_9, 30, "unknown", 2, -1, 0);
+    local_4 = string("");
+    @local_22 = location_2d(42, 16, -2, -2);
+    @local_9 = location_2d(4, 25, 7, 23);
+    local_1.add_hole(local_9, local_22, "barren_underground", false, false, local_4);
+    @local_25 = generate_item(108, 1);
+    @local_22 = location_2d(4, 21, -2, -2);
+    local_1.add_chest(local_22, local_25, 0, false, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F2", "barren_underground_f2_4");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_4 = string("");
+    @local_9 = location_2d(36, 0, -2, -2);
+    @local_22 = location_2d(9, 0, -2, -2);
+    local_1.add_connection(48, local_22, local_9, "barren_underground", 4, local_4, true);
+    @local_26 = create_equipment(103);
+    @local_22 = location_2d(0, 0, -2, -2);
+    local_1.add_chest(local_22, local_26, 0, false, false);
+    local_4 = string("");
+    @local_9 = location_2d(7, 1, -2, -2);
+    @local_22 = location_2d(37, 49, 40, -2);
+    local_1.add_connection(39, local_22, local_9, "barren_underground_f2_5", 0, local_4, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F2", "barren_underground_f2_5");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_4 = string("");
+    @local_22 = location_2d(37, 48, -2, -2);
+    @local_9 = location_2d(7, 0, 10, -2);
+    local_1.add_connection(39, local_9, local_22, "barren_underground_f2_4", 1, local_4, true);
+    @local_9 = location_2d(3, 33, 5, 11);
+    local_1.add_conveyor_belt(local_9, 0, 175);
+    @local_9 = location_2d(11, 33, 13, 11);
+    local_1.add_conveyor_belt(local_9, 1, 120);
+    string[] __nvgt_list_35_18521 = {"c4", "e4", "f4", "g4", "a4"};
+    @local_34 = __nvgt_list_35_18521;
+    @local_9 = location_2d(6, 39, 9, 37);
+    local_8 = local_1.add_musical_critic(local_9, "quartantula/intro1", "c4:150,e4:150,a4:500,a4:200,e4:200,c4:300");
+    @local_12 = @quartantula_web_handler;
+    add_interact_event(local_1.add_musical_critic(local_9, "quartantula/intro1", "c4:150,e4:150,a4:500,a4:200,e4:200,c4:300"), local_12, 0, -1, -1);
+    local_31 = 0;
+    for (local_36 = 14; local_36 <= 30; local_36 += 4) {
+        local_5 = local_34[local_31];
+        @local_9 = location_2d(3, local_36, 5, (local_36 - 1));
+        local_1.add_musical_web(local_9, local_5, local_8);
+        local_31++;
+    }
+    @local_9 = location_2d(16, 55, -2, -2);
+    local_1.add_cannon(local_9, 0, 0, 0, 0);
+    @local_9 = location_2d(14, 43, -2, -2);
+    local_1.add_cannon(local_9, 5, 0, 0, 0);
+    @local_25 = generate_item(44, 5);
+    @local_9 = location_2d(20, 42, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_9 = location_2d(17, 66, -2, -2);
+    local_1.add_cannon(local_9, 0, 0, 10, 0);
+    local_5 = string("");
+    @local_9 = location_2d(32, 56, -2, -2);
+    @local_22 = location_2d(24, 28, -2, -2);
+    local_1.add_connection(48, local_22, local_9, "barren_underground_f3_3", 4, local_5, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Underground F3", "barren_underground_f3_3");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_5 = string("");
+    @local_22 = location_2d(24, 29, -2, -2);
+    @local_9 = location_2d(32, 57, -2, -2);
+    local_1.add_connection(48, local_9, local_22, "barren_underground_f2_5", 4, local_5, true);
+    local_4 = string("");
+    @local_9 = location_2d(31, 53, 33, 51);
+    @local_12 = @barren_battle_bulderdash;
+    add_interact_event(local_1.add_field_manamon(local_9, 299, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    @local_22 = location_2d(13, 41, 16, 39);
+    @local_12 = @barren_battle_volanteral;
+    add_interact_event(local_1.add_field_manamon(local_22, 292, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    @local_9 = location_2d(13, 28, 16, 27);
+    @local_12 = @barren_battle_mightauras;
+    add_interact_event(local_1.add_field_manamon(local_9, 280, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    @local_22 = location_2d(42, 16, -2, -2);
+    @local_9 = location_2d(14, 22, 17, 20);
+    local_1.add_hole(local_9, local_22, "barren_underground", false, false, local_4);
+    @local_25 = generate_item(109, 1);
+    @local_22 = location_2d(12, 15, -2, -2);
+    local_1.add_chest(local_22, local_25, 0, false, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Barren Heart", local_4);
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_1.encounter_frequency = 0;
+    local_23 = string("");
+    @local_9 = location_2d(100, 94, -2, -2);
+    @local_22 = location_2d(0, 0, 10, -2);
+    local_1.add_connection(39, local_22, local_9, "barren_underground", 1, local_23, true);
+    @local_22 = location_entire_map();
+    local_1.add_spike_generator(local_22);
+    local_23 = string("");
+    @local_22 = location_2d(15, 1, -2, -2);
+    @local_9 = location_2d(30, 57, 32, -2);
+    set_connection_lock(local_1.add_connection(15, local_9, local_22, "barren_heart_2", 0, local_23, true), true, "The foreboding black door is cealed.", 107, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Heart", "barren_heart_2");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_1.encounter_frequency = 0;
+    local_5 = string("");
+    @local_9 = location_2d(30, 56, -2, -2);
+    @local_22 = location_2d(15, 0, 17, -2);
+    local_1.add_connection(15, local_22, local_9, "barren_heart", 1, local_5, true);
+    @local_22 = location_entire_map();
+    local_1.add_spike_generator(local_22);
+    local_5 = string("");
+    @local_22 = location_2d(90, 1, -2, -2);
+    @local_9 = location_2d(64, 69, 66, -2);
+    set_connection_lock(local_1.add_connection(15, local_9, local_22, "barren_heart_3", 0, local_5, true), true, "The foreboding black door is cealed.", 108, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Heart", "barren_heart_3");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_1.encounter_frequency = 0;
+    local_23 = string("");
+    @local_9 = location_2d(64, 68, -2, -2);
+    @local_22 = location_2d(90, 0, 92, -2);
+    local_1.add_connection(15, local_22, local_9, "barren_heart_2", 1, local_23, true);
+    @local_22 = location_entire_map();
+    local_1.add_spike_generator(local_22);
+    @local_26 = create_equipment(106);
+    @local_22 = location_2d(97, 23, -2, -2);
+    local_1.add_chest(local_22, local_26, 0, false, false);
+    @local_25 = generate_item(2, 5);
+    @local_9 = location_2d(63, 10, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    local_23 = string("");
+    @local_22 = location_2d(15, 1, -2, -2);
+    @local_9 = location_2d(0, 29, 5, -2);
+    local_8 = local_1.add_connection(15, local_9, local_22, "barren_heart_4", 0, local_23, true);
+    set_connection_lock(local_1.add_connection(15, local_9, local_22, "barren_heart_4", 0, local_23, true), true, "The foreboding black door is cealed.", 109, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Barren Heart", "barren_heart_4");
+    @local_13 = local_1;
+    make_barren_underground(local_13);
+    local_1.encounter_frequency = 0;
+    local_4 = string("");
+    @local_9 = location_2d(0, 28, -2, -2);
+    @local_22 = location_2d(15, 0, 20, -2);
+    local_1.add_connection(15, local_22, local_9, "barren_heart_3", 1, local_4, true);
+    set_connection_lock(local_8, true, "The foreboding black door is cealed.", 109, false);
+    @local_12 = @the_truth_about_byron;
+    @local_22 = location_2d(15, 9, 22, -2);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    local_4 = string("");
+    @local_9 = location_2d(50, 1, -2, -2);
+    @local_22 = location_2d(5, 23, 10, -2);
+    local_1.add_connection(39, local_22, local_9, "frozen_hinterland", 1, local_4, true);
+    local_4 = string("");
+    @local_22 = location_2d(12, 19, -2, -2);
+    barren_byron_rematch_slot = local_1.add_field_manamon(local_22, 100000014, local_4, -2.0, -2.0);
+    global_interacts[barren_byron_rematch_slot].set_inactive();
+    @local_12 = @barren_byron_rematch;
+    add_interact_event(barren_byron_rematch_slot, local_12, 0, -1, -1);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Frozen Hinterland", local_4);
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind", -15.0, true);
+    local_1.encounter_frequency = 29;
+    @local_28 = local_1.add_feral(140, 100, 45, 47, true);
+    @local_28 = local_1.add_feral(297, 90, 45, 47, true);
+    @local_28 = local_1.add_feral(85, 60, 45, 47, true);
+    @local_28 = local_1.add_feral(287, 45, 45, 47, true);
+    local_23 = string("");
+    @local_22 = location_2d(5, 22, -2, -2);
+    @local_9 = location_2d(50, 0, 55, -2);
+    local_1.add_connection(39, local_9, local_22, "barren_heart_4", 0, local_23, true);
+    @local_9 = location_2d(54, 8, -2, -2);
+    @local_25 = generate_item(111, 1);
+    global_interacts[local_1.add_person(local_9, "This desolate area has quite a bit of ice covering the ground.[/]If you step on the ice, you will slide until you hit a wall or an object, at which point, you can change direction by pressing any of the keys that wouldn't cause you to once again collide with the object.[/]If your way is unimpeded, you will slide in a straight line until you are no longer on the ice.[/]But, of course, you'll be wanting a pair of these to help you.[/][getitem][/][addmode][nm]Remember, if you step on the ice, you will slide until you hit a wall or an object, at which point, you can change direction by pressing any of the keys that wouldn't cause you to once again collide with the object.[/]If your way is unimpeded, you will slide in a straight line until you are no longer on the ice.")].add_hidden_item(local_25, 0, "%playername% received %itemname% from the explorer.");
+    local_23 = string("");
+    @local_9 = location_2d(1, 12, -2, -2);
+    @local_22 = location_2d(62, 17, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "hinterland_shelter", 4, local_23, true);
+    @local_22 = location_2d(2, 12, 3, -2);
+    local_1.add_landmark(local_22, "statue", "What a place for a statue.[/]It is in the shape of a snowman.[/]I wonder if it could be used for something.", "bump_stone", -2.0, -2.0);
+    @local_26 = create_equipment(29);
+    @local_9 = location_2d(10, 43, -2, -2);
+    local_1.add_chest(local_9, local_26, 0, false, false);
+    @local_25 = generate_item(81, 1);
+    @local_9 = location_2d(29, 62, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    @local_25 = generate_item(98, 1);
+    @local_9 = location_2d(9, 59, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    @local_25 = generate_item(24, 5);
+    @local_9 = location_2d(51, 99, -2, -2);
+    local_1.add_item(local_9, local_25, 100, true);
+    @local_22 = location_2d(52, 92, -2, -2);
+    local_1.add_tamer(local_22, 22, "andre", 0, -1, 0);
+    @local_9 = location_2d(62, 92, -2, -2);
+    local_1.add_tamer(local_9, 3, "nora", 0, -1, 0);
+    @local_22 = location_2d(86, 97, -2, -2);
+    local_1.add_tamer(local_22, 54, "elinor", 0, -1, 0);
+    local_4 = string("");
+    @local_9 = location_2d(36, 1, -2, -2);
+    @local_22 = location_2d(96, 99, 99, -2);
+    local_1.add_connection(12, local_22, local_9, "frozen_hinterland_2", -2, local_4, true);
+    @local_22 = location_2d(58, 22, -2, -2);
+    local_1.add_person(local_22, "Brrrr.[/]So cold.[/]If I just keep walking right though, I'll find the shelter.");
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Hinterland Shelter", local_4);
+    local_1.set_bgm("shadow_canyon");
+    local_1.add_bgs("cold_wind_outside", -15.0, true);
+    @local_22 = location_2d(3, 11, -2, -2);
+    local_1.set_return_on_death(local_22);
+    local_5 = string("");
+    @local_22 = location_2d(61, 17, -2, -2);
+    @local_9 = location_2d(0, 12, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "frozen_hinterland", 4, local_5, true);
+    local_1.set_indoor();
+    local_5 = string("");
+    @local_9 = location_2d(61, 17, -2, -2);
+    local_1.add_fly_point(local_9, "frozen_hinterland", local_5);
+    @local_9 = location_2d(3, 16, 6, 13);
+    local_1.add_bed(local_9);
+    @local_9 = location_2d(14, 16, -2, -2);
+    local_1.add_transportal(local_9);
+    @local_9 = location_2d(17, 9, -2, -2);
+    local_1.add_person(local_9, "Thank the father for thinking to create such a forgiving shelter from the unforgiving elements.");
+    @local_25 = generate_item(67, 1);
+    @local_9 = location_2d(13, 1, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    local_5 = string("");
+    @local_22 = location_2d(5, 7, -2, -2);
+    @local_12 = @hinterland_merchant;
+    add_interact_event(local_1.add_person(local_22, local_5), local_12, 0, -1, -1);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Frozen Hinterland", "frozen_hinterland_2");
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind", -15.0, true);
+    local_1.encounter_frequency = 29;
+    @local_28 = local_1.add_feral(140, 100, 45, 47, true);
+    @local_28 = local_1.add_feral(297, 90, 45, 47, true);
+    @local_28 = local_1.add_feral(85, 60, 45, 47, true);
+    @local_28 = local_1.add_feral(287, 45, 45, 47, true);
+    local_4 = string("");
+    @local_22 = location_2d(96, 98, -2, -2);
+    @local_9 = location_2d(36, 0, 39, -2);
+    local_1.add_connection(12, local_9, local_22, "frozen_hinterland", -2, local_4, true);
+    @local_9 = location_2d(38, 61, -2, -2);
+    local_1.add_tamer(local_9, 44, "donna", 0, -1, 0);
+    local_4 = string("");
+    @local_22 = location_2d(13, 1, -2, -2);
+    @local_9 = location_2d(33, 150, 38, -2);
+    local_1.add_connection(12, local_9, local_22, "frozen_hinterland_3", -2, local_4, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Frozen Hinterland", "frozen_hinterland_3");
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind", -15.0, true);
+    local_1.encounter_frequency = 29;
+    @local_28 = local_1.add_feral(140, 100, 45, 47, true);
+    @local_28 = local_1.add_feral(297, 90, 45, 47, true);
+    @local_28 = local_1.add_feral(85, 60, 45, 47, true);
+    @local_28 = local_1.add_feral(287, 45, 45, 47, true);
+    local_23 = string("");
+    @local_22 = location_2d(33, 149, -2, -2);
+    @local_9 = location_2d(13, 0, 18, -2);
+    local_1.add_connection(12, local_9, local_22, "frozen_hinterland_2", -2, local_23, true);
+    @local_9 = location_2d(15, 28, -2, -2);
+    local_1.add_tamer(local_9, 47, "freddie", 0, -1, 0);
+    @local_22 = location_2d(0, 39, -2, -2);
+    @local_12 = @hinterland_pandourbit;
+    add_interact_event(local_1.add_chest(local_22, null, 5000, false, false), local_12, 0, -1, -1);
+    local_5 = string("");
+    @local_9 = location_2d(40, 39, -2, -2);
+    @local_12 = @hinterland_turrubble;
+    add_interact_event(local_1.add_landmark(local_9, "boulder", local_5, "bump_stone", -2.0, -2.0), local_12, 0, -1, -1);
+    local_5 = string("");
+    @local_22 = location_2d(13, 1, -2, -2);
+    @local_9 = location_2d(43, 45, 46, -2);
+    local_1.add_connection(12, local_9, local_22, "frozen_hinterland_4", -2, local_5, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Frozen Hinterland", "frozen_hinterland_4");
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind", -15.0, true);
+    local_1.encounter_frequency = 29;
+    @local_28 = local_1.add_feral(140, 100, 45, 47, true);
+    @local_28 = local_1.add_feral(297, 90, 45, 47, true);
+    @local_28 = local_1.add_feral(85, 60, 45, 47, true);
+    @local_28 = local_1.add_feral(287, 45, 45, 47, true);
+    local_5 = string("");
+    @local_22 = location_2d(43, 44, -2, -2);
+    @local_9 = location_2d(13, 0, 16, -2);
+    local_1.add_connection(12, local_9, local_22, "frozen_hinterland_3", -2, local_5, true);
+    @local_26 = create_equipment(107);
+    @local_9 = location_2d(51, 60, -2, -2);
+    local_1.add_chest(local_9, local_26, 0, false, false);
+    local_5 = string("");
+    @local_22 = location_2d(10, 1, -2, -2);
+    @local_9 = location_2d(176, 145, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "frozen_hinterland_5", -2, local_5, true);
+    @local_26 = create_equipment(108);
+    @local_9 = location_2d(177, 195, -2, -2);
+    local_1.add_chest(local_9, local_26, 0, false, false);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Frozen Hinterland", "frozen_hinterland_5");
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind_outside", -15.0, true);
+    local_5 = string("");
+    @local_22 = location_2d(176, 144, -2, -2);
+    @local_9 = location_2d(10, 0, -2, -2);
+    local_1.add_connection(27, local_9, local_22, "frozen_hinterland_4", -2, local_5, true);
+    @local_25 = generate_item(2, 5);
+    @local_9 = location_2d(7, 9, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(16, 4);
+    @local_9 = location_2d(10, 14, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(37, 3);
+    @local_9 = location_2d(5, 19, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(43, 2);
+    @local_9 = location_2d(13, 21, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(45, 1);
+    @local_9 = location_2d(10, 28, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(19, 2);
+    @local_9 = location_2d(13, 37, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_25 = generate_item(41, 1);
+    @local_9 = location_2d(24, 42, -2, -2);
+    local_1.add_item(local_9, local_25, 0, false);
+    @local_9 = location_2d(36, 46, 38, 43);
+    local_1.add_manalith_unit(local_9, 0);
+    local_5 = string("");
+    @local_9 = location_2d(30, 1, -2, -2);
+    @local_22 = location_2d(48, 50, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "frozen_hinterland_6", 4, local_5, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Frozen Hinterland", "frozen_hinterland_6");
+    local_1.set_bgm("frozen_hinterland");
+    local_1.add_bgs("cold_wind", -15.0, true);
+    local_1.encounter_frequency = 60;
+    @local_28 = local_1.add_feral(140, 100, 45, 47, true);
+    @local_28 = local_1.add_feral(297, 90, 45, 47, true);
+    @local_28 = local_1.add_feral(85, 60, 45, 47, true);
+    @local_28 = local_1.add_feral(287, 45, 45, 47, true);
+    local_4 = string("");
+    @local_9 = location_2d(48, 49, -2, -2);
+    @local_22 = location_2d(30, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "frozen_hinterland_5", 4, local_4, true);
+    local_23 = string("");
+    @local_22 = location_2d(30, 1, -2, -2);
+    local_1.add_fly_point(local_22, local_23, "End of Frozen Hinterland");
+    @local_12 = @hyper_maustodon_encounter;
+    @local_22 = location_2d(55, 57, 59, -2);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    local_4 = string("");
+    @local_9 = location_2d(25, 1, -2, -2);
+    @local_22 = location_2d(55, 74, 59, -2);
+    local_1.add_connection(78, local_22, local_9, "edge_of_the_world", 0, local_4, true);
+    local_1.set_full_version();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Edge of the World", local_5);
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -25.0, true);
+    local_5 = string("");
+    @local_22 = location_2d(55, 73, -2, -2);
+    @local_9 = location_2d(25, 0, 29, -2);
+    local_1.add_connection(78, local_9, local_22, "frozen_hinterland_6", 1, local_5, true);
+    local_4 = string("");
+    @local_9 = location_2d(0, 29, 49, -2);
+    eternity_abyss_slot = local_1.add_landmark(local_9, "abyss", "It is a cliff.[/]Emptiness stretches out as far as the eye can see.[/]It seems if you were to fall off, you'd be falling eternally.", local_4, -2.0, -2.0);
+    @local_37 = @eternity_abyss;
+    add_interact_item_event(eternity_abyss_slot, local_37, 0);
+    local_4 = string("");
+    @local_22 = location_2d(56, 59, -2, -2);
+    @local_9 = location_2d(1, 23, 5, -2);
+    local_1.add_hole(local_9, local_22, "edge_of_the_world_2", true, true, local_4);
+    @local_9 = location_2d(6, 12, -2, -2);
+    abyss_portal_guy_slot = local_1.add_person(local_9, "I've been studying the abyss, and I believe it is a portal to another world.[/]I just can't figure out how to access it.[/]I think Hathorilian is the key.[/]If you ever come across some item relating to Hathorilian, you should try using it on the abyss, you might be astonished to find a whole new world, possibly the one the father is from!");
+    global_interacts[abyss_portal_guy_slot].set_inactive();
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Edge of the World", "edge_of_the_world_2");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -20.0, true);
+    local_4 = string("");
+    @local_9 = location_2d(3, 24, -2, -2);
+    @local_22 = location_2d(56, 60, -2, -2);
+    local_1.add_ladder(local_22, local_9, "edge_of_the_world", local_4);
+    local_4 = string(0);
+    local_1.set_group_id(local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(56, 51, -2, -2);
+    @local_12 = @picture_verify_1;
+    add_interact_event(local_1.add_movable_object(local_9, "boulder", local_23, 1, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_2d(61, 51, -2, -2);
+    @local_12 = @picture_verify_1;
+    add_interact_event(local_1.add_movable_object(local_22, "boulder", local_5, 2, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    local_5 = string("");
+    @local_9 = location_2d(59, 47, -2, -2);
+    @local_12 = @picture_verify_1;
+    add_interact_event(local_1.add_movable_object(local_9, "boulder", local_5, 3, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_2d(46, 51, 48, 48);
+    @local_12 = @picture_verify_1;
+    add_interact_event(local_1.add_object_as_movable(local_22, "table", local_5, local_4), local_12, 0, -1, -1);
+    local_1.reset_group_id();
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_2d(55, 44, 57, 42);
+    @local_12 = @warp_to_picture;
+    add_interact_event(local_1.add_landmark(local_22, "picture", local_5, local_4, -2.0, -2.0), local_12, 0, -1, -1);
+    local_4 = string("");
+    @local_9 = location_2d(34, 39, -2, -2);
+    @local_22 = location_2d(54, 26, 56, -2);
+    edge_of_the_world_locked_door_1_slot = local_1.add_connection(39, local_22, local_9, "edge_of_the_world_3", 0, local_4, true);
+    set_connection_lock(edge_of_the_world_locked_door_1_slot, true, "The door won't open.", -1, false);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.filename = "edge_of_the_world_2";
+    local_1.set_name("Edge of the World", "edge_of_the_world_2_mirror");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -20.0, true);
+    local_23 = string("");
+    @local_22 = location_2d(3, 24, -2, -2);
+    @local_9 = location_2d(56, 60, -2, -2);
+    global_interacts[local_1.add_ladder(local_9, local_22, "edge_of_the_world", local_23)].solid = true;
+    local_4 = string(0);
+    local_1.set_group_id(local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(57, 59, -2, -2);
+    local_1.add_movable_object(local_22, "boulder", local_23, 1, local_4, -2.0, -2.0);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(61, 59, -2, -2);
+    local_1.add_movable_object(local_9, "boulder", local_23, 2, local_4, -2.0, -2.0);
+    local_4 = string("");
+    local_23 = string("");
+    @local_22 = location_2d(59, 59, -2, -2);
+    local_1.add_movable_object(local_22, "boulder", local_23, 3, local_4, -2.0, -2.0);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(59, 56, 61, 53);
+    local_1.add_object_as_movable(local_9, "table", local_23, local_4);
+    local_1.reset_group_id();
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_entire_map();
+    local_8 = local_1.add_ambience(local_22, local_5, 0.0, -1, -2.0, -2.0, local_4);
+    @local_12 = @warp_from_picture;
+    add_interact_event(local_1.add_ambience(local_22, local_5, 0.0, -1, -2.0, -2.0, local_4), local_12, 0, -1, -1);
+    global_interacts[local_8].set_importance(9999, 0);
+    local_4 = string("");
+    @local_9 = location_2d(34, 39, -2, -2);
+    @local_22 = location_2d(54, 26, 56, -2);
+    global_interacts[local_1.add_connection(39, local_22, local_9, "edge_of_the_world_3", 0, local_4, true)].solid = true;
+    local_1.set_dungeon(true);
+    local_1.can_daedalus = false;
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Edge of the World", "edge_of_the_world_3");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -15.0, true);
+    local_4 = string("");
+    @local_22 = location_2d(54, 27, -2, -2);
+    @local_9 = location_2d(34, 40, 36, -2);
+    local_1.add_connection(39, local_9, local_22, "edge_of_the_world_2", 1, local_4, true);
+    @local_9 = location_2d(35, 37, -2, -2);
+    local_1.add_cannon(local_9, 0, 0, 10, 0);
+    @local_9 = location_2d(36, 26, -2, -2);
+    local_1.add_cannon(local_9, 18, 0, 0, 0);
+    @local_9 = location_2d(18, 26, -2, -2);
+    local_1.add_cannon(local_9, 13, 0, 0, 0);
+    @local_9 = location_2d(2, 28, -2, -2);
+    local_1.add_cannon(local_9, 0, 0, 0, 15);
+    @local_26 = create_equipment(109);
+    @local_9 = location_2d(0, 0, -2, -2);
+    local_1.add_chest(local_9, local_26, 5000, false, false);
+    @local_12 = @worlds_edge_race;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    worlds_edge_race_slot = add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @succeed_worlds_edge_race;
+    @local_9 = location_2d(0, 44, 5, 44);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    local_5 = string("");
+    @local_22 = location_2d(90, 1, -2, -2);
+    @local_9 = location_2d(0, 49, 5, -2);
+    local_1.add_connection(39, local_9, local_22, "edge_of_the_world_4", 0, local_5, true);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Edge of the World", "edge_of_the_world_4");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -10.0, true);
+    local_5 = string("");
+    @local_9 = location_2d(0, 48, -2, -2);
+    @local_22 = location_2d(90, 0, 95, -2);
+    local_1.add_connection(39, local_22, local_9, "edge_of_the_world_3", 1, local_5, true);
+    @local_22 = location_2d(0, 20, -4, 0);
+    local_1.add_spike_generator(local_22);
+    local_23 = string("");
+    @local_22 = location_2d(24, 1, -2, -2);
+    @local_9 = location_2d(94, 104, 97, -2);
+    local_1.add_connection(39, local_9, local_22, "edge_of_the_world_5", 0, local_23, true);
+    @local_9 = location_2d(89, 103, 91, 101);
+    local_1.add_manalith_unit(local_9, 0);
+    @local_9 = location_2d(16, 24, -2, 19);
+    local_1.add_periodic_trap(local_9, "timed_laser", -1, 1200, -1, -2, -2.0);
+    @local_22 = location_2d(32, 24, -2, 19);
+    local_1.add_periodic_trap(local_22, "timed_laser", -1, 1100, -1, -2, -2.0);
+    @local_9 = location_2d(41, 24, -2, 19);
+    local_1.add_periodic_trap(local_9, "timed_laser", -1, 1000, -1, -2, -2.0);
+    @local_22 = location_2d(50, 24, -2, 19);
+    local_1.add_periodic_trap(local_22, "timed_laser", -1, 900, -1, -2, -2.0);
+    @local_9 = location_2d(58, 24, -2, 19);
+    local_1.add_periodic_trap(local_9, "timed_laser", -1, 800, -1, -2, -2.0);
+    @local_22 = location_2d(65, 24, -2, 19);
+    local_1.add_periodic_trap(local_22, "timed_laser", -1, 700, -1, -2, -2.0);
+    @local_9 = location_2d(81, 24, -2, 19);
+    local_1.add_periodic_trap(local_9, "timed_laser", -1, 500, -1, -2, -2.0);
+    @local_22 = location_2d(90, 24, -2, 19);
+    local_1.add_periodic_trap(local_22, "timed_laser", -1, 400, -1, -2, -2.0);
+    @local_9 = range_2d(91, 94, 25, 25);
+    @local_22 = location_2d(91, 25, 92, -2);
+    local_1.add_moving_electricity(local_22, local_9, 350, 10, 51.0);
+    @local_9 = range_2d(91, 94, 33, 33);
+    @local_22 = location_2d(91, 33, 92, -2);
+    local_1.add_moving_electricity(local_22, local_9, 300, 10, 51.0);
+    @local_9 = location_2d(87, 36, -2, -2);
+    local_8 = local_1.add_speed_booster(local_9, 150, 0, 0, -99, true);
+    @local_22 = location_2d(-2, 33, -2, -2);
+    global_interacts[local_1.add_speed_booster(local_9, 150, 0, 0, -99, true)].set_extended_position(local_22);
+    global_interacts[local_8].restore_active_on_exit = true;
+    @local_22 = location_2d(0, 36, -4, 33);
+    local_1.add_spike_generator(local_22);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_5 = string("");
+    @local_22 = location_2d(11, 53, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_5, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_9 = location_2d(21, 51, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_22 = location_2d(30, 53, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_9 = location_2d(45, 51, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_22 = location_2d(54, 52, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_9 = location_2d(64, 52, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_22 = location_2d(78, 51, -2, -2);
+    local_1.add_scared_manamon(local_22, 112, local_23, -1, local_12, 0);
+    @local_12 = @chiroperta_warpback_worlds_edge;
+    local_23 = string("");
+    @local_9 = location_2d(91, 56, -2, -2);
+    local_1.add_scared_manamon(local_9, 112, local_23, -1, local_12, 0);
+    @local_22 = location_2d(0, 98, -4, 64);
+    local_1.add_spike_generator(local_22);
+    @local_22 = location_2d(48, 70, -2, 64);
+    local_1.add_periodic_trap(local_22, "timed_laser", -1, 400, -1, -2, -2.0);
+    @local_9 = location_2d(34, 70, -2, 64);
+    local_1.add_periodic_trap(local_9, "timed_laser", -1, 400, -1, -2, -2.0);
+    @local_12 = @removing_speed_boost_in_worlds_edge;
+    @local_22 = location_2d(6, 70, -2, 64);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Edge of the World", "edge_of_the_world_5");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -5.0, true);
+    local_5 = string("");
+    @local_9 = location_2d(94, 103, -2, -2);
+    @local_22 = location_2d(24, 0, 27, -2);
+    door_leaving_final_area_slot = local_1.add_connection(39, local_22, local_9, "edge_of_the_world_4", 1, local_5, true);
+    local_5 = string(0);
+    local_1.set_group_id(local_5);
+    local_5 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(25, 8, 27, 6);
+    @local_12 = @picture_verify_2;
+    add_interact_event(local_1.add_object_as_movable(local_22, "table", local_4, local_5), local_12, 0, -1, -1);
+    local_5 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(30, 10, 32, -2);
+    @local_12 = @picture_verify_2;
+    add_interact_event(local_1.add_object_as_movable(local_22, "bench", local_4, local_5), local_12, 0, -1, -1);
+    local_5 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(32, 20, -2, -2);
+    @local_12 = @picture_verify_2;
+    add_interact_event(local_1.add_object_as_movable(local_22, "person", local_4, local_5), local_12, 0, -1, -1);
+    local_5 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(18, 5, -2, -2);
+    @local_12 = @picture_verify_2;
+    add_interact_event(local_1.add_object_as_movable(local_22, "statue", local_4, local_5), local_12, 0, -1, -1);
+    local_1.reset_group_id();
+    local_5 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(23, 35, 25, 33);
+    @local_12 = @warp_to_picture;
+    add_interact_event(local_1.add_landmark(local_22, "picture", local_4, local_5, -2.0, -2.0), local_12, 0, -1, -1);
+    local_5 = string("");
+    @local_9 = location_2d(10, 1, -2, -2);
+    @local_22 = location_2d(22, 39, 26, -2);
+    edge_of_the_world_locked_door_2_slot = local_1.add_connection(39, local_22, local_9, "edge_of_the_world_6", 0, local_5, true);
+    set_connection_lock(edge_of_the_world_locked_door_2_slot, true, "The door won't open.", -1, false);
+    @local_12 = @block_redo_final_cutscene;
+    @local_22 = location_2d(22, 39, 26, 38);
+    @local_13 = local_1;
+    block_redo_final_cutscene_slot = add_event(local_13, local_22, local_12, 1, 0, true);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.filename = "edge_of_the_world_5";
+    local_1.set_name("Edge of the World", "edge_of_the_world_5_mirror");
+    local_1.set_bgm("heart_of_requiem");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", -5.0, true);
+    local_23 = string("");
+    @local_9 = location_2d(94, 103, -2, -2);
+    @local_22 = location_2d(24, 0, 27, -2);
+    global_interacts[local_1.add_connection(39, local_22, local_9, "edge_of_the_world_4", 1, local_23, true)].solid = true;
+    local_4 = string("");
+    local_5 = string("");
+    @local_22 = location_entire_map();
+    local_8 = local_1.add_ambience(local_22, local_5, 0.0, -1, -2.0, -2.0, local_4);
+    @local_12 = @warp_from_picture;
+    add_interact_event(local_1.add_ambience(local_22, local_5, 0.0, -1, -2.0, -2.0, local_4), local_12, 0, -1, -1);
+    global_interacts[local_8].set_importance(9999, 0);
+    local_4 = string(0);
+    local_1.set_group_id(local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(18, 18, 20, 16);
+    local_1.add_object_as_movable(local_9, "table", local_23, local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(18, 20, 20, -2);
+    local_1.add_object_as_movable(local_9, "bench", local_23, local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(19, 15, -2, -2);
+    local_1.add_object_as_movable(local_9, "person", local_23, local_4);
+    local_4 = string("");
+    local_23 = string("");
+    @local_9 = location_2d(24, 13, -2, -2);
+    local_1.add_object_as_movable(local_9, "statue", local_23, local_4);
+    local_1.reset_group_id();
+    local_4 = string("");
+    @local_9 = location_2d(10, 1, -2, -2);
+    @local_22 = location_2d(22, 39, 26, -2);
+    global_interacts[local_1.add_connection(39, local_22, local_9, "edge_of_the_world_6", 1, local_4, true)].solid = true;
+    local_1.set_dungeon(true);
+    local_1.can_daedalus = false;
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Edge of the World", "edge_of_the_world_6");
+    local_1.set_bgm("heart");
+    local_1.add_bgs("edge_of_the_world", -10.0, true);
+    local_1.add_bgs("requiem_heart", 0.0, true);
+    local_4 = string("");
+    @local_22 = location_2d(22, 38, -2, -2);
+    @local_9 = location_2d(10, 0, 14, -2);
+    local_1.add_connection(39, local_9, local_22, "edge_of_the_world_5", 1, local_4, true);
+    @local_9 = location_2d(10, 8, -2, -2);
+    edge_of_world_artisoul_slot = local_1.add_field_manamon(local_9, 254, "The Artisoul is tangled in a mess of wires connecting it to the machines.[nm]The Artisoul has passed out on the ground.[/]You aren't sure if it will recover.", -2.0, -2.0);
+    local_4 = string("");
+    @local_22 = location_2d(9, 9, -2, 7);
+    local_8 = local_1.add_landmark(local_22, "evil_machine", "This is one of two machines the Artisoul is bound to.[/]I must have something with me I could use to destroy these machines.", local_4, -2.0, -2.0);
+    @local_37 = @destroy_the_machines;
+    add_interact_item_event(local_1.add_landmark(local_22, "evil_machine", "This is one of two machines the Artisoul is bound to.[/]I must have something with me I could use to destroy these machines.", local_4, -2.0, -2.0), local_37, 0);
+    final_evil_machine_1_slot = local_8;
+    local_4 = string("");
+    @local_9 = location_2d(11, 9, -2, 7);
+    local_8 = local_1.add_landmark(local_9, "evil_machine", "This is one of two machines the Artisoul is bound to.[/]I must have something with me I could use to destroy these machines.", local_4, -2.0, -2.0);
+    @local_37 = @destroy_the_machines;
+    add_interact_item_event(local_1.add_landmark(local_9, "evil_machine", "This is one of two machines the Artisoul is bound to.[/]I must have something with me I could use to destroy these machines.", local_4, -2.0, -2.0), local_37, 0);
+    final_evil_machine_2_slot = local_8;
+    @local_12 = @artisoul_in_torment;
+    @local_22 = location_2d(0, 6, 500, 6);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @soul_searching;
+    @local_9 = location_entire_map();
+    @local_13 = local_1;
+    soul_searching_slot = add_event(local_13, local_9, local_12, 1, 0, true);
+    @local_12 = @back_from_brainscape;
+    @local_22 = location_2d(14, 11, -2, -2);
+    @local_13 = local_1;
+    back_from_brainscape_slot = add_event(local_13, local_22, local_12, 1, 0, true);
+    local_4 = string("");
+    @local_9 = location_2d(1, 5, -2, -2);
+    @local_22 = location_2d(17, 2, 18, 1);
+    hathorilian_backtrack_hole_slot = local_1.add_hole(local_22, local_9, "requia", false, false, local_4);
+    global_interacts[hathorilian_backtrack_hole_slot].set_inactive();
+    local_1.set_full_version();
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name(local_5, "brainscape");
+    local_1.set_bgm("brainscape");
+    local_1.add_bgs("brainscape", -8.0, true);
+    local_5 = string("");
+    local_23 = string("");
+    local_4 = string("");
+    @local_22 = location_2d(0, 0, 0, 0);
+    brainscape_scene_manager_slot = local_1.add_landmark(local_22, local_4, local_23, local_5, -2.0, -2.0);
+    global_interacts[brainscape_scene_manager_slot].set_inactive();
+    @local_12 = @brainscape_scene_trigger;
+    @local_9 = location_2d(0, 5, 5, 0);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_12 = @brainscape_scene_trigger;
+    @local_22 = location_2d(10, 36, 30, 10);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @brainscape_scene_trigger;
+    @local_9 = location_2d(0, 49, 5, 44);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_12 = @brainscape_scene_trigger;
+    @local_22 = location_2d(30, 49, 35, 44);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @brainscape_scene_trigger;
+    @local_9 = location_2d(45, 39, 49, 34);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_12 = @brainscape_scene_trigger;
+    @local_22 = location_2d(45, 4, 49, 0);
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    local_1.set_full_version();
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Qikini Ruins", local_5);
+    local_1.set_bgm("qikini");
+    local_1.add_bgs("desert", -15.0, false);
+    local_1.change_weather(7);
+    local_23 = string("");
+    @local_9 = location_2d(146, 158, -2, -2);
+    @local_22 = location_2d(46, 0, 49, -2);
+    local_1.add_connection(39, local_22, local_9, "lower_catacombs_f5", 1, local_23, true);
+    local_23 = string("");
+    @local_22 = location_2d(40, 7, -2, -2);
+    @local_9 = location_2d(0, 7, -2, 6);
+    local_1.add_connection(12, local_9, local_22, "qikini_bridge", -2, local_23, true);
+    @local_9 = location_2d(44, 13, 48, 9);
+    local_1.add_manalith_unit(local_9, 0);
+    local_23 = string("");
+    local_5 = string("");
+    @local_9 = location_2d(45, 5, -2, -2);
+    local_1.add_fly_point(local_9, local_5, local_23);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_23 = string("");
+    local_1.set_name("Qikini Bridge", local_23);
+    local_1.set_bgm("qikini");
+    local_1.add_bgs("desert", -15.0, false);
+    local_1.change_weather(7);
+    local_4 = string("");
+    @local_9 = location_2d(131, 158, -2, -2);
+    @local_22 = location_2d(31, 0, -2, -2);
+    local_1.add_connection(27, local_22, local_9, "lower_catacombs_f5", -2, local_4, true);
+    local_4 = string("");
+    @local_22 = location_2d(1, 7, -2, -2);
+    @local_9 = location_2d(41, 7, -2, 6);
+    local_1.add_connection(12, local_9, local_22, "qikini_ruins", -2, local_4, true);
+    local_4 = string("");
+    @local_9 = location_2d(30, 9, -2, -2);
+    @local_22 = location_2d(0, 9, -2, 6);
+    local_1.add_connection(12, local_22, local_9, "desert_dragon_lair", -2, local_4, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_4 = string("");
+    local_1.set_name("Desert Dragon Lair", local_4);
+    local_1.set_bgm("dragons_lair");
+    local_1.add_bgs("cave3", -15.0, true);
+    local_1.encounter_bgm = local_1.bgm;
+    local_1.encounter_frequency = 26;
+    @local_28 = local_1.add_feral(253, 300, 44, 46, true);
+    @local_28 = local_1.add_feral(220, 150, 44, 46, true);
+    @local_28 = local_1.add_feral(260, 200, 44, 46, true);
+    @local_28 = local_1.add_feral(292, 100, 44, 46, true);
+    @local_28 = local_1.add_feral(74, 100, 44, 46, true);
+    local_23 = string("");
+    @local_9 = location_2d(91, 158, -2, -2);
+    @local_22 = location_2d(19, 0, 22, -2);
+    local_1.add_connection(39, local_22, local_9, "lower_catacombs_f5", 1, local_23, true);
+    local_23 = string("");
+    @local_22 = location_2d(1, 9, -2, -2);
+    @local_9 = location_2d(31, 9, -2, 6);
+    local_1.add_connection(12, local_9, local_22, "qikini_bridge", -2, local_23, true);
+    local_23 = string("");
+    @local_9 = location_2d(29, 1, -2, -2);
+    @local_22 = location_2d(29, 22, 31, -2);
+    @local_12 = @desert_dragon_lair_first_gate;
+    add_interact_event(local_1.add_connection(54, local_22, local_9, "desert_dragon_lair_2", 0, local_23, true), local_12, 0, -1, -1);
+    @local_12 = @desert_dragon_lair_reset;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    add_noninvasive_event(local_13, local_22, local_12, 0, true);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Desert Dragon Lair", "desert_dragon_lair_2");
+    local_1.set_bgm("dragons_lair");
+    local_1.add_bgs("cave3", -15.0, true);
+    local_1.encounter_bgm = local_1.bgm;
+    local_1.encounter_frequency = 26;
+    @local_28 = local_1.add_feral(253, 300, 50, 52, true);
+    @local_28 = local_1.add_feral(220, 150, 50, 52, true);
+    @local_28 = local_1.add_feral(260, 200, 50, 52, true);
+    @local_28 = local_1.add_feral(292, 100, 50, 52, true);
+    @local_28 = local_1.add_feral(74, 100, 50, 52, true);
+    local_5 = string("");
+    @local_22 = location_2d(29, 21, -2, -2);
+    @local_9 = location_2d(29, 0, 31, -2);
+    local_1.add_connection(54, local_9, local_22, "desert_dragon_lair", 1, local_5, true);
+    @local_9 = location_2d(31, 3, -2, -2);
+    local_1.add_person(local_9, "Make sure to check your thirst with h.");
+    @local_22 = location_entire_map();
+    local_1.add_object(65, local_22);
+    @local_25 = generate_item(49, 1);
+    @local_9 = location_2d(16, 5, -2, -2);
+    local_1.add_chest(local_9, local_25, 0, false, false);
+    local_5 = string("");
+    @local_22 = location_2d(13, 1, -2, -2);
+    @local_9 = location_2d(13, 29, 17, -2);
+    local_1.add_connection(39, local_9, local_22, "desert_dragon_lair_3", 0, local_5, true);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Desert Dragon Lair", "desert_dragon_lair_3");
+    local_1.set_bgm("dragons_lair");
+    local_1.add_bgs("cave3", -15.0, true);
+    local_1.encounter_bgm = local_1.bgm;
+    local_1.encounter_frequency = 26;
+    @local_28 = local_1.add_feral(253, 300, 50, 52, true);
+    @local_28 = local_1.add_feral(220, 150, 50, 52, true);
+    @local_28 = local_1.add_feral(260, 200, 50, 52, true);
+    @local_28 = local_1.add_feral(292, 100, 50, 52, true);
+    @local_28 = local_1.add_feral(74, 100, 50, 52, true);
+    local_5 = string("");
+    @local_22 = location_2d(13, 28, -2, -2);
+    @local_9 = location_2d(13, 0, 17, -2);
+    local_1.add_connection(39, local_9, local_22, "desert_dragon_lair_2", 0, local_5, true);
+    @local_9 = location_2d(31, 3, -2, -2);
+    local_1.add_person(local_9, "Make sure to check your thirst with h.");
+    local_5 = string("");
+    @local_9 = location_2d(13, 28, -2, -2);
+    @local_22 = location_2d(13, 0, 17, -2);
+    local_1.add_connection(39, local_22, local_9, "desert_dragon_lair_2", 1, local_5, true);
+    @local_22 = location_entire_map();
+    local_1.add_object(65, local_22);
+    @local_22 = location_2d(7, 29, 9, 8);
+    local_1.add_conveyor_belt(local_22, 0, 150);
+    @local_22 = location_2d(14, 30, 16, 8);
+    local_1.add_conveyor_belt(local_22, 1, 150);
+    @local_22 = location_2d(20, 34, 21, 32);
+    desert_dragon_lair_quartantula_slot = local_1.add_musical_critic(local_22, "quartantula/intro1", "c4:150,e4:150,a4:500,a4:200,e4:200,c4:300");
+    @local_12 = @quartantula_web_handler;
+    add_interact_event(desert_dragon_lair_quartantula_slot, local_12, 0, -1, -1);
+    local_31 = 0;
+    for (local_36 = 12; local_36 <= 30; local_36 += 4) {
+        local_5 = local_34[local_31];
+        @local_22 = location_2d(7, local_36, 16, (local_36 - 1));
+        local_1.add_musical_web(local_22, local_5, desert_dragon_lair_quartantula_slot);
+        local_31++;
+    }
+    @local_26 = create_equipment(119);
+    @local_22 = location_2d(26, 32, -2, -2);
+    local_1.add_chest(local_22, local_26, 0, false, false);
+    local_5 = string("");
+    @local_9 = location_2d(1, 19, -2, -2);
+    @local_22 = location_2d(39, 27, -2, 23);
+    @local_12 = @desert_dragon_lair_second_gate;
+    add_interact_event(local_1.add_connection(54, local_22, local_9, "desert_dragon_lair_4", 0, local_5, true), local_12, 0, -1, -1);
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_1.set_name("Desert Dragon Lair", "desert_dragon_lair_4");
+    local_1.set_bgm("dragons_lair");
+    local_1.add_bgs("cave3", -15.0, true);
+    local_1.encounter_bgm = local_1.bgm;
+    local_1.encounter_frequency = 26;
+    @local_28 = local_1.add_feral(253, 300, 60, 62, true);
+    @local_28 = local_1.add_feral(220, 150, 60, 62, true);
+    @local_28 = local_1.add_feral(260, 200, 60, 62, true);
+    @local_28 = local_1.add_feral(292, 100, 60, 62, true);
+    @local_28 = local_1.add_feral(74, 100, 60, 62, true);
+    local_5 = string("");
+    @local_9 = location_2d(38, 27, -2, -2);
+    @local_22 = location_2d(0, 19, -2, 15);
+    local_1.add_connection(54, local_22, local_9, "desert_dragon_lair_3", 1, local_5, true);
+    @local_22 = location_2d(1, 14, -2, -2);
+    local_1.add_dragon_strike_chest(local_22, "250,250,250,250,250,250,500,500", null, 25000, false, false);
+    @local_9 = location_entire_map();
+    local_1.add_object(65, local_9);
+    @local_12 = @protector_battle;
+    @local_9 = location_2d(16, 0, -2, -2);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    local_5 = string("");
+    @local_22 = location_2d(1, 24, -2, -2);
+    @local_9 = location_2d(24, 24, -2, 20);
+    death_dimension_slot = local_1.add_connection(78, local_9, local_22, "death_dimension", 0, local_5, true);
+    global_interacts[death_dimension_slot].set_inactive();
+    local_1.set_dungeon(true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Death Dimension", local_5);
+    local_1.set_bgm("brainscape");
+    local_1.add_bgs("brainscape", -8.0, true);
+    local_1.set_full_version();
+    local_1.set_dungeon(true);
+    local_4 = string("");
+    @local_9 = location_2d(23, 24, -2, -2);
+    @local_22 = location_2d(0, 24, -2, 20);
+    local_1.add_connection(78, local_22, local_9, "desert_dragon_lair_4", 1, local_4, true);
+    @local_12 = @rinzina_essence_battle;
+    @local_22 = location_entire_map();
+    @local_13 = local_1;
+    add_event(local_13, local_22, local_12, 0, 0, true);
+    @local_12 = @pierre_battle;
+    @local_9 = location_2d(8, -3, -4, 0);
+    @local_13 = local_1;
+    add_event(local_13, local_9, local_12, 0, 0, true);
+    @local_13 = local_1;
+    local_2.add(local_13);
+}
+
+void create_destroyed_requiem_world()
+{
+    map@ local_1;
+    region@ local_2;
+    string local_4;
+    region@ local_7;
+    string local_5;
+    monster_party@ local_15;
+    string local_18;
+    location@ local_16;
+    event@ local_19;
+    map@ local_20;
+    @local_1 = map();
+    @local_2 = region();
+    local_4 = string("");
+    local_2.set_name("Destructing Requiem", local_4);
+    local_2.allow_manamon_capture = false;
+    local_2.battle_type = 1;
+    @local_7 = local_2;
+    add_region(local_7);
+    local_1.reset();
+    local_5 = string("");
+    local_1.set_name("Requiem Implosion", local_5);
+    local_1.set_bgm("requiem_destruction");
+    local_1.add_bgs("destruction", -15.0, true);
+    local_1.encounter_frequency = 70;
+    @local_15 = local_1.add_feral(217, 100, 45, 45, true);
+    @local_15 = local_1.add_feral(27, 100, 45, 45, true);
+    @local_15 = local_1.add_feral(119, 100, 45, 45, true);
+    @local_15 = local_1.add_feral(300, 100, 45, 45, true);
+    @local_15 = local_1.add_feral(253, 100, 45, 45, true);
+    local_4 = string("");
+    local_5 = string("");
+    local_18 = "requiem_portal";
+    @local_16 = location_2d(95, 3, 99, 0);
+    @local_19 = @oghmas_last_stand;
+    add_interact_event(local_1.add_landmark(local_16, local_18, local_5, local_4, -2.0, -2.0), local_19, 0, -1, -1);
+    @local_20 = local_1;
+    local_2.add(local_20);
+}
+
+void create_quennsette()
+{
+    int local_4;
+    map@ local_3;
+    region@ local_5;
+    string local_7;
+    region@ local_9;
+    monster_party@ local_17;
+    item@ local_18;
+    location@ local_19;
+    string local_8;
+    location@ local_21;
+    map@ local_23;
+    event@ local_25;
+    equipment@ local_26;
+    string local_24;
+    int local_31;
+    mode_container@ local_33;
+    mode_container@ local_32;
+    int __nvgt_out_10_7043;
+    int __nvgt_out_14_7043;
+    int __nvgt_out_15_7043;
+    monster_party@ local_2;
+    dynamic_ambience@ local_34;
+    dynamic_ambience@ local_1;
+    ambience_helper@ local_35;
+    @local_3 = map();
+    @local_5 = region();
+    local_7 = string("");
+    local_5.set_name("Quennsette", local_7);
+    @local_9 = local_5;
+    add_region(local_9);
+    local_3.reset();
+    local_3.set_name("Old Cave", "old_forest_cave");
+    local_3.set_bgm("awaken");
+    local_3.add_bgs("interact/cave_drips", -15.0, true);
+    local_3.encounter_frequency = 100;
+    @local_17 = local_3.add_feral(55, 100, 30, -1, true);
+    @local_18 = generate_item(43, 1);
+    @local_19 = location_2d(39, 8, -2, -2);
+    local_3.add_item(local_19, local_18, 0, false);
+    local_8 = string("");
+    @local_19 = location_2d(90, 89, -2, -2);
+    @local_21 = location_2d(0, 0, 11, -2);
+    local_3.add_connection(39, local_21, local_19, "grotena_rainforest", 1, local_8, true);
+    @local_18 = generate_item(44, 2);
+    @local_21 = location_2d(0, 6, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(115, 1);
+    @local_21 = location_2d(0, 39, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Grotena Rainforest", local_8);
+    local_3.set_bgm("grotena_rainforest");
+    local_3.add_bgs("rainforest", -15.0, false);
+    local_3.encounter_frequency = 70;
+    @local_17 = local_3.add_feral(262, 250, 33, 35, true);
+    @local_17 = local_3.add_feral(256, 200, 33, 35, true);
+    @local_17 = local_3.add_feral(225, 150, 33, 35, true);
+    @local_17 = local_3.add_feral(184, 150, 33, 35, true);
+    @local_17 = local_3.add_feral(264, 130, 33, 35, true);
+    @local_17 = local_3.add_feral(66, 50, 33, 35, true);
+    local_3.clear_encounter_tiles();
+    local_3.add_encounter_tile(27);
+    @local_17 = local_3.add_feral(83, 50, 25, 25, true);
+    @local_17 = local_3.add_feral(86, 70, 25, 25, true);
+    @local_17 = local_3.add_feral(93, 70, 25, 25, true);
+    local_3.change_weather(4);
+    local_8 = string("");
+    @local_21 = location_2d(0, 1, -2, -2);
+    @local_19 = location_2d(90, 90, 101, -2);
+    local_3.add_connection(39, local_19, local_21, "old_forest_cave", 0, local_8, true);
+    local_8 = default_string;
+    local_7 = default_string;
+    @local_19 = location_2d(0, 49, -2, -2);
+    @local_21 = location_2d(109, 109, -2, -2);
+    local_3.add_climbable(69, local_21, local_19, "grotena_rainforest_2", local_7, local_8);
+    local_8 = string("");
+    @local_21 = location_2d(109, 108, -2, -2);
+    grotena_tree_blocker_slot = local_3.add_person(local_21, local_8);
+    @local_25 = @grotena_forest_tree_blocker;
+    add_interact_event(grotena_tree_blocker_slot, local_25, 0, -1, -1);
+    @local_25 = @give_tree_blocker_glarie_flower;
+    add_interact_event(grotena_tree_blocker_slot, local_25, 1, -1, -1);
+    @local_26 = create_equipment(92);
+    @local_21 = location_2d(75, 69, -2, -2);
+    local_3.add_chest(local_21, local_26, 0, false, false);
+    @local_18 = generate_item(37, 1);
+    @local_21 = location_2d(83, 50, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(24, 1);
+    @local_21 = location_2d(74, 44, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_25 = @where_am_i;
+    @local_19 = location_entire_map();
+    @local_23 = local_3;
+    add_event(local_23, local_19, local_25, 0, 0, true);
+    local_8 = string("");
+    @local_21 = location_2d(6, 1, -2, -2);
+    @local_19 = location_2d(6, 7, -2, -2);
+    rainforest_tent_slot = local_3.add_connection(71, local_19, local_21, "rainforest_tent", -2, local_8, true);
+    set_connection_lock(rainforest_tent_slot, true, "Tugging on the tent's zipper yields no results.[/]It seems to be locked from the inside.", -1, false);
+    @local_19 = location_2d(0, 5, 5, 0);
+    glarie_detector_slot = local_3.add_object(72, local_19);
+    global_interacts[glarie_detector_slot].set_inactive();
+    local_7 = string("");
+    @local_19 = location_2d(14, 16, -2, -2);
+    @local_21 = location_2d(126, 7, -2, 0);
+    @local_25 = @rena_wonders_about_player;
+    add_interact_event(local_3.add_connection(12, local_21, local_19, "mamish_outskirts", -2, local_7, true), local_25, 0, -1, 3);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Grotena Rainforest", "grotena_rainforest_2");
+    local_3.set_bgm("grotena_rainforest");
+    local_3.add_bgs("rainforest", -15.0, false);
+    local_3.encounter_frequency = 30;
+    @local_17 = local_3.add_feral(262, 250, 33, 35, true);
+    @local_17 = local_3.add_feral(256, 200, 33, 35, true);
+    @local_17 = local_3.add_feral(225, 150, 33, 35, true);
+    @local_17 = local_3.add_feral(184, 150, 33, 35, true);
+    @local_17 = local_3.add_feral(264, 130, 33, 35, true);
+    @local_17 = local_3.add_feral(66, 50, 33, 35, true);
+    local_3.clear_encounter_tiles();
+    local_3.add_encounter_tile(27);
+    @local_17 = local_3.add_feral(83, 50, 25, 25, true);
+    @local_17 = local_3.add_feral(86, 70, 25, 25, true);
+    @local_17 = local_3.add_feral(93, 70, 25, 25, true);
+    local_3.change_weather(4);
+    local_24 = string("");
+    @local_19 = location_2d(109, 108, -2, -2);
+    @local_21 = location_2d(0, 50, -2, -2);
+    local_3.add_climbable(69, local_21, local_19, "grotena_rainforest", local_24, "Climb down the tree?");
+    @local_18 = generate_item(94, 1);
+    @local_19 = location_2d(47, 26, -2, -2);
+    local_3.add_item(local_19, local_18, 0, false);
+    @local_21 = location_2d(48, 8, -2, -2);
+    local_3.add_chest(local_21, null, 2500, false, false);
+    @local_26 = create_equipment(89);
+    @local_21 = location_2d(93, 66, -2, -2);
+    local_3.add_item(local_21, local_26, 0, false);
+    @local_18 = generate_item(58, 1);
+    @local_21 = location_2d(83, 66, -2, -2);
+    @local_25 = @got_swim_gear;
+    add_interact_event(local_3.add_item(local_21, local_18, 0, false), local_25, 0, -1, 1);
+    @local_21 = location_2d(3, 53, -2, -2);
+    local_3.add_tamer(local_21, 51, "eddy", 0, -1, 0);
+    @local_19 = location_2d(1, 41, -2, -2);
+    local_3.add_tamer(local_19, 48, "nathan", 0, -1, 0);
+    @local_21 = location_2d(27, 39, -2, -2);
+    local_3.add_tamer(local_21, 23, "annie", 0, -1, 0);
+    @local_19 = location_2d(30, 57, -2, -2);
+    local_3.add_tamer(local_19, 48, "ida", 0, -1, 0);
+    @local_21 = location_2d(59, 65, -2, -2);
+    local_3.add_tamer(local_21, 49, "jay", 0, -1, 0);
+    @local_19 = location_2d(57, 45, -2, -2);
+    local_3.add_tamer(local_19, 43, "mary", 0, -1, 0);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Grotena Rainforest", "rainforest_tent");
+    local_3.set_bgm("grotena_rainforest");
+    local_3.add_bgs("rain_on_tent", -15.0, true);
+    local_8 = string("");
+    @local_21 = location_2d(6, 6, -2, -2);
+    @local_19 = location_2d(6, 0, -2, -2);
+    local_3.add_connection(71, local_19, local_21, "grotena_rainforest", -2, local_8, true);
+    local_8 = string("");
+    @local_19 = location_2d(6, 7, -2, -2);
+    local_4 = local_3.add_person(local_19, local_8);
+    @local_25 = @enable_glarie_detector;
+    add_interact_event(local_3.add_person(local_19, local_8), local_25, 0, -1, -1);
+    @local_25 = @spirit_for_flower_exchange;
+    add_interact_event(local_4, local_25, 1, -1, -1);
+    local_8 = string("");
+    @local_19 = location_2d(0, 9, -2, -2);
+    @local_25 = @grotena_essentials_shop;
+    set_shop(local_3.add_person(local_19, local_8), local_25, 0);
+    @local_19 = location_2d(0, 3, 3, 1);
+    local_3.add_manalith_unit(local_19, 0);
+    @local_19 = location_2d(6, 4, -2, -2);
+    local_3.set_return_on_death(local_19);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Mamish Outskirts", local_8);
+    local_3.set_bgm("world06");
+    local_3.add_bgs("outskirts_night", -15.0, true);
+    local_3.swimming_bgm = "";
+    local_3.encounter_frequency = 40;
+    @local_17 = local_3.add_feral(32, 200, 36, 37, true);
+    @local_17 = local_3.add_feral(240, 170, 36, 37, true);
+    @local_17 = local_3.add_feral(134, 170, 34, 35, true);
+    @local_17 = local_3.add_feral(248, 40, 34, 35, true);
+    @local_17 = local_3.add_feral(267, 20, 35, 36, true);
+    @local_17 = local_3.add_feral(100, 20, 35, 36, true);
+    local_3.clear_encounter_tiles();
+    local_3.add_encounter_tile(27);
+    @local_17 = local_3.add_feral(274, 300, 35, 37, true);
+    @local_17 = local_3.add_feral(94, 100, 35, 37, true);
+    @local_17 = local_3.add_feral(206, 100, 35, 37, true);
+    local_8 = string("");
+    @local_21 = location_2d(125, 7, -2, -2);
+    @local_19 = location_2d(13, 16, -2, 9);
+    local_3.add_connection(12, local_19, local_21, "grotena_rainforest", -2, local_8, true);
+    @local_18 = generate_item(44, 5);
+    @local_19 = location_2d(0, 0, -2, -2);
+    local_24 = string("");
+    @local_18 = generate_item(118, 1);
+    global_interacts[local_3.add_chest(local_19, local_18, 0, false, false)].add_hidden_item(local_18, 0, local_24);
+    @local_21 = location_2d(26, 29, -2, -2);
+    local_3.add_tamer(local_21, 23, "chantal", 0, -1, 0);
+    @local_19 = location_2d(34, 73, 38, 69);
+    local_3.add_manalith_unit(local_19, 0);
+    @local_18 = generate_item(67, 1);
+    @local_19 = location_2d(46, 73, -2, -2);
+    local_3.add_chest(local_19, local_18, 0, false, false);
+    @local_21 = location_2d(1, 86, -2, -2);
+    local_3.add_tamer(local_21, 40, "stephen", 0, -1, 0);
+    @local_19 = location_2d(19, 99, -2, -2);
+    local_3.add_tamer(local_19, 23, "may", 0, -1, 0);
+    local_24 = string("");
+    @local_21 = location_2d(5, 1, -2, -2);
+    @local_19 = location_2d(108, 43, 112, -2);
+    local_3.add_connection(39, local_19, local_21, "great_cave_geodaehan", -2, local_24, true);
+    @local_25 = @meeting_benjamin;
+    @local_19 = location_2d(109, 13, 113, -2);
+    @local_23 = local_3;
+    meeting_benjamin_slot = add_event(local_23, local_19, local_25, 1, 0, true);
+    local_24 = string("");
+    @local_21 = location_2d(0, 1, -2, -2);
+    @local_19 = location_2d(3, 119, 9, -2);
+    mamia_gate_slot = local_3.add_connection(14, local_19, local_21, "mamia", -2, local_24, true);
+    set_connection_lock(mamia_gate_slot, true, "The gate leads to a city, but it is locked tightly.", -1, false);
+    @local_19 = location_2d(10, 99, -2, -2);
+    local_3.add_tamer(local_19, 44, "milly", 0, -1, 0);
+    @local_21 = location_2d(105, 28, -2, -2);
+    local_3.add_tamer(local_21, 44, "destry", 0, -1, 0);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Great Cave Geodaehan", local_8);
+    local_3.set_bgm("geodaehan");
+    local_3.add_bgs("cave", -15.0, true);
+    local_3.encounter_frequency = 28;
+    @local_17 = local_3.add_feral(58, 240, 35, 36, true);
+    @local_17 = local_3.add_feral(117, 160, 35, 37, true);
+    @local_17 = local_3.add_feral(290, 50, 30, 34, true);
+    local_24 = string("");
+    @local_19 = location_2d(108, 42, -2, -2);
+    @local_21 = location_2d(5, 0, 9, -2);
+    local_3.add_connection(39, local_21, local_19, "mamish_outskirts", -2, local_24, true);
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(27, 21, -2, -2);
+    @local_19 = location_2d(7, 10, -2, -2);
+    local_3.add_ladder(local_19, local_21, local_7, local_24);
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(7, 9, -2, -2);
+    @local_19 = location_2d(27, 20, -2, -2);
+    local_3.add_ladder(local_19, local_21, local_7, local_24);
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(37, 41, -2, -2);
+    @local_19 = location_2d(27, 30, -2, -2);
+    local_3.add_ladder(local_19, local_21, local_7, local_24);
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(27, 29, -2, -2);
+    @local_19 = location_2d(37, 40, -2, -2);
+    local_3.add_ladder(local_19, local_21, local_7, local_24);
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(45, 110, -2, -2);
+    @local_19 = location_2d(25, 90, -2, -2);
+    local_3.add_ladder(local_19, local_21, local_7, local_24);
+    local_24 = string("");
+    @local_21 = location_2d(18, 16, -2, -2);
+    @local_19 = location_2d(86, 142, -2, -2);
+    local_3.add_connection(35, local_19, local_21, "abandoned_shrine", 0, local_24, true);
+    local_8 = string("");
+    local_24 = string("");
+    @local_19 = location_2d(25, 89, -2, -2);
+    @local_21 = location_2d(45, 109, -2, -2);
+    local_3.add_ladder(local_21, local_19, local_24, local_8);
+    @local_26 = create_equipment(16);
+    @local_19 = location_2d(45, 111, -2, -2);
+    local_3.add_item(local_19, local_26, 0, false);
+    @local_21 = location_2d(85, 142, 86, -2);
+    abandoned_shrine_block_slot = local_3.add_landmark(local_21, "boulder", "Its a boulder alright, but its way too big to move.", "bump_stone", -2.0, -2.0);
+    global_interacts[abandoned_shrine_block_slot].set_inactive();
+    local_8 = string("");
+    @local_19 = location_2d(42, 41, -2, -2);
+    local_3.add_breakable_metal_box(local_19, local_8);
+    local_8 = string("");
+    @local_19 = location_2d(104, 45, -2, -2);
+    local_3.add_breakable_metal_box(local_19, local_8);
+    for (local_31 = 104; local_31 <= 120; local_31 += 2) {
+        local_8 = string("");
+        @local_19 = location_2d(local_31, 45, -2, -2);
+        local_3.add_breakable_metal_box(local_19, local_8);
+    }
+    @local_26 = create_equipment(93);
+    @local_19 = location_2d(124, 45, -2, -2);
+    local_3.add_chest(local_19, local_26, 0, false, false);
+    @local_18 = generate_item(0, 5);
+    @local_19 = location_2d(66, 149, -2, -2);
+    local_3.add_chest(local_19, local_18, 0, false, false);
+    local_3.set_dungeon(true);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Abandoned Shrine", local_8);
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_7 = string("");
+    @local_21 = location_2d(86, 142, -2, -2);
+    @local_19 = location_2d(18, 16, -2, -2);
+    local_3.add_connection(35, local_19, local_21, "great_cave_geodaehan", 0, local_7, true);
+    local_7 = string("");
+    @local_19 = location_2d(13, 5, -2, -2);
+    @local_21 = location_2d(13, 20, 23, -2);
+    local_3.add_connection(39, local_21, local_19, "abandoned_shrine_2", 0, local_7, true);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Abandoned Shrine", "abandoned_shrine_2");
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_24 = string("");
+    @local_21 = location_2d(13, 19, -2, -2);
+    @local_19 = location_2d(13, 4, 23, -2);
+    local_3.add_connection(39, local_19, local_21, "abandoned_shrine", 1, local_24, true);
+    @local_19 = location_2d(0, 6, 4, 2);
+    local_3.add_manalith_unit(local_19, 0);
+    @local_26 = create_equipment(94);
+    @local_19 = location_2d(5, 0, -2, -2);
+    local_3.add_item(local_19, local_26, 0, false);
+    local_8 = string("");
+    @local_21 = location_2d(21, 1, -2, -2);
+    @local_19 = location_2d(21, 26, 24, -2);
+    local_3.add_connection(39, local_19, local_21, "abandoned_shrine_3", 0, local_8, true);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Abandoned Shrine", "abandoned_shrine_3");
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_24 = string("");
+    @local_19 = location_2d(21, 25, -2, -2);
+    @local_21 = location_2d(21, 0, 24, -2);
+    local_3.add_connection(39, local_21, local_19, "abandoned_shrine_2", 1, local_24, true);
+    @local_25 = @floating_in_the_shrine;
+    @local_21 = location_2d(0, 5, 500, 5);
+    @local_23 = local_3;
+    add_event(local_23, local_21, local_25, 0, 0, true);
+    local_7 = string("");
+    local_24 = string("");
+    @local_19 = location_2d(27, 1, -2, -2);
+    @local_21 = location_2d(21, 6, -2, -2);
+    local_4 = local_3.add_hole(local_21, local_19, local_24, true, true, local_7);
+    @local_25 = @holes_in_the_floor;
+    add_interact_event(local_3.add_hole(local_21, local_19, local_24, true, true, local_7), local_25, 0, -1, 1);
+    @local_33 = global_interacts[local_4].get_mode_container(0);
+    @local_32 = local_33;
+    local_24 = string("");
+    local_7 = string("");
+    @local_21 = location_2d(27, 1, -2, -2);
+    @local_19 = location_2d(24, 8, 24, 7);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_19, local_21, local_7, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_19 = location_2d(27, 1, -2, -2);
+    @local_21 = location_2d(32, 7, 36, 5);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_21, local_19, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_21 = location_2d(27, 1, -2, -2);
+    @local_19 = location_2d(27, 11, 31, 11);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_19, local_21, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_19 = location_2d(27, 1, -2, -2);
+    @local_21 = location_2d(15, 17, 17, 13);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_21, local_19, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_21 = location_2d(27, 1, -2, -2);
+    @local_19 = location_2d(16, 21, 19, 21);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_19, local_21, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_19 = location_2d(27, 1, -2, -2);
+    @local_21 = location_2d(31, 18, -2, -2);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_21, local_19, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_21 = location_2d(27, 1, -2, -2);
+    @local_19 = location_2d(22, 14, -2, -2);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_19, local_21, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    local_8 = string("");
+    @local_19 = location_2d(27, 1, -2, -2);
+    @local_21 = location_2d(25, 14, 26, -2);
+    @local_33 = local_32;
+    global_interacts[local_3.add_hole(local_21, local_19, local_8, true, true, local_24)].overwrite_mode(0, local_33);
+    local_24 = string("");
+    @local_21 = location_2d(85, 1, -2, -2);
+    @local_19 = location_2d(16, 23, -2, -2);
+    local_3.add_connection(27, local_19, local_21, "abandoned_shrine_f2", 4, local_24, true);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_24 = string("");
+    local_3.set_name("Abandoned Shrine F2", local_24);
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -20.0, false);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_8 = string("");
+    @local_19 = location_2d(16, 22, -2, -2);
+    @local_21 = location_2d(85, 0, -2, -2);
+    local_3.add_connection(27, local_21, local_19, "abandoned_shrine_3", 4, local_8, true);
+    @local_25 = @hathorilian_tells_all;
+    @local_21 = location_2d(35, 9, 35, 1);
+    @local_23 = local_3;
+    add_event(local_23, local_21, local_25, 0, 0, true);
+    @local_25 = @hathorilians_trial;
+    @local_19 = location_2d(18, 9, 18, 1);
+    @local_23 = local_3;
+    add_event(local_23, local_19, local_25, 0, 0, true);
+    @local_26 = create_equipment(95);
+    @local_21 = location_2d(3, 15, -2, -2);
+    local_3.add_chest(local_21, local_26, 0, false, false);
+    @local_19 = location_2d(86, 142, -2, -2);
+    @local_21 = location_2d(3, 14, -2, -2);
+    local_3.add_teleporter(local_21, local_19, "great_cave_geodaehan", false, "warp");
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_7 = string("");
+    local_3.set_name("Mamia", local_7);
+    local_3.set_bgm("mamia");
+    local_3.add_bgs("country3", -15.0, true);
+    local_8 = string("");
+    local_7 = string("");
+    @local_19 = location_2d(2, 34, -2, -2);
+    local_3.add_fly_point(local_19, local_7, local_8);
+    @local_21 = location_2d(12, 1, -2, -2);
+    @local_19 = location_2d(15, 21, -2, -2);
+    local_3.add_connection(13, local_19, local_21, "benjamins_house", 0, "house1", true);
+    @local_19 = location_2d(10, 1, -2, -2);
+    @local_21 = location_2d(2, 35, -2, -2);
+    local_3.add_connection(13, local_21, local_19, "mamia_hotel", 0, "sliding_door", true);
+    local_8 = string("");
+    @local_21 = location_2d(3, 118, -2, -2);
+    @local_19 = location_2d(0, 0, 6, -2);
+    local_3.add_connection(14, local_19, local_21, "mamish_outskirts", -2, local_8, true);
+    @local_25 = @keasha_the_idle;
+    @local_19 = location_entire_map();
+    @local_23 = local_3;
+    add_event(local_23, local_19, local_25, 0, 0, true);
+    @local_25 = @keasha_is_murdered;
+    @local_21 = location_2d(2, 34, 2, 34);
+    @local_23 = local_3;
+    add_event(local_23, local_21, local_25, 0, 0, true);
+    @local_19 = location_2d(19, 39, -2, -2);
+    mamish_earl_slot = local_3.add_person(local_19, "Earl: I can smell the scent of non-organic electricity![/]Your not a mamish observer, are you.[nm] [nm]Earl: Look, I don't watch films, I didn't even know she was here, OK?[nm]Earl: Look, my whole world's rocked by this scandal man.");
+    @local_25 = @mamish_earl;
+    add_interact_event(mamish_earl_slot, local_25, 1, -1, -1);
+    @local_19 = location_2d(7, 21, -2, -2);
+    mamish_adam_slot = local_3.add_person(local_19, "Adam: My dad Benjamin says he found you out in the middle of nowhere.[/]I'm glad he was able to help you.[nm] [nm]Adam: That's all I have to say, I wish I could help more.");
+    @local_25 = @mamish_adam;
+    add_interact_event(mamish_adam_slot, local_25, 1, -1, -1);
+    @local_21 = location_2d(23, 13, -2, -2);
+    mamish_dale_slot = local_3.add_person(local_21, "Dale: Our town is the best thing that's ever happened to the world.[/][nm] [nm]Dale: I'm very devoted to the angels, but I'm not going to lie to cover for a corrupt one.[nm]Dale: Adam, noh, never would I have thought.");
+    @local_25 = @mamish_dale;
+    add_interact_event(mamish_dale_slot, local_25, 1, -1, -1);
+    @local_21 = location_2d(19, 3, -2, -2);
+    mamish_tristan_slot = local_3.add_person(local_21, "Tristan: The dance was absolutely terrific![/]I wish I could really party like I hear the outsiders will sometimes do.[nm] [nm]Tristan: I've always been suspicious of The Angels and their controlling activities.[nm]Tristan: See, I told ya, didn't I?[/]Suspicious, the lot of them.");
+    @local_25 = @mamish_tristan;
+    add_interact_event(mamish_tristan_slot, local_25, 1, -1, -1);
+    @local_21 = location_2d(8, 1, -2, -2);
+    @local_19 = location_2d(7, 26, -2, -2);
+    local_3.add_connection(13, local_19, local_21, "mamia_marketplace", 0, "sliding_door", true);
+    @local_25 = @mamia_party_is_over;
+    @local_19 = location_2d(13, 42, 17, 42);
+    @local_23 = local_3;
+    mamia_postmystery_block_slot = add_event(local_23, local_19, local_25, 0, 0, true);
+    @local_18 = generate_item(17, 2);
+    @local_19 = location_2d(5, 43, -2, -2);
+    local_3.add_item(local_19, local_18, 500, true);
+    @local_18 = generate_item(45, 1);
+    @local_19 = location_2d(17, 26, -2, -2);
+    local_3.add_item(local_19, local_18, 0, false);
+    @local_21 = location_2d(2, 1, -2, -2);
+    @local_19 = location_2d(21, 58, -2, -2);
+    local_3.add_connection(13, local_19, local_21, "logans_house", 0, "house6", true);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Benjamin's House", local_8);
+    local_3.set_bgm("mamia");
+    @local_19 = location_2d(15, 20, -2, -2);
+    @local_21 = location_2d(12, 0, -2, -2);
+    local_3.add_connection(13, local_21, local_19, "mamia", 1, "house1", true);
+    @local_25 = @better_not_leave;
+    @local_21 = location_2d(12, 1, -2, -2);
+    @local_23 = local_3;
+    better_not_leave_slot = add_event(local_23, local_21, local_25, 0, 0, true);
+    local_24 = string("");
+    local_7 = string("");
+    @local_19 = location_2d(0, 7, -2, -2);
+    local_4 = local_3.add_landmark(local_19, "washing_bucket", local_7, local_24, -2.0, -2.0);
+    @local_25 = @washing_up;
+    add_interact_event(local_3.add_landmark(local_19, "washing_bucket", local_7, local_24, -2.0, -2.0), local_25, 0, -1, -1);
+    @local_25 = @post_washing_up;
+    add_interact_event(local_4, local_25, 1, -1, -1);
+    @local_21 = location_2d(5, 11, -2, -2);
+    mamish_benjamin_slot = local_3.add_person(local_21, "I'm getting ready for a meeting, but make yourself at home.[nm] [nm]I hope your leaving well enough alone.");
+    @local_25 = @mamish_benjamin;
+    add_interact_event(mamish_benjamin_slot, local_25, 1, -1, -1);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Mana Hotel", "mamia_hotel");
+    @local_23 = local_3;
+    make_standard_hotel(local_23, __nvgt_out_10_7043, __nvgt_out_14_7043, __nvgt_out_15_7043);
+    @local_21 = location_2d(2, 34, -2, -2);
+    @local_19 = location_2d(10, 0, -2, -2);
+    local_3.add_connection(13, local_19, local_21, "mamia", 1, "sliding_door", true);
+    @local_19 = location_2d(14, 6, -2, -2);
+    local_3.add_person(local_19, "Yeah sure, we have a transportal, and yeah sure, its technology, but that's different.[/]Its only for people traveling through anyway.");
+    local_24 = string("");
+    @local_19 = location_2d(6, 1, -2, -2);
+    mamish_officer_slot = local_3.add_person(local_19, local_24);
+    global_interacts[mamish_officer_slot].set_inactive();
+    @local_25 = @you_play_detective;
+    add_interact_event(mamish_officer_slot, local_25, 0, -1, -1);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_3.set_name("Manamon Marketplace", "mamia_marketplace");
+    @local_23 = local_3;
+    make_standard_shop(local_23);
+    @local_19 = location_2d(7, 25, -2, -2);
+    @local_21 = location_2d(8, 0, -2, -2);
+    local_3.add_connection(13, local_21, local_19, "mamia", 1, "sliding_door", true);
+    local_7 = string("");
+    @local_21 = location_2d(5, 5, -2, -2);
+    @local_25 = @mamia_shop;
+    set_shop(local_3.add_person(local_21, local_7), local_25, 0);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_7 = string("");
+    local_3.set_name("Logan's House", local_7);
+    local_3.set_bgm("mamia");
+    @local_21 = location_2d(21, 57, -2, -2);
+    @local_19 = location_2d(2, 0, -2, -2);
+    local_3.add_connection(13, local_19, local_21, "mamia", 1, "house6", true);
+    local_8 = string("");
+    @local_19 = location_2d(8, 2, -2, -2);
+    @local_25 = @logans_wagon;
+    add_interact_event(local_3.add_person(local_19, local_8), local_25, 0, -1, -1);
+    @local_23 = local_3;
+    local_5.add(local_23);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Aimort Plateau", local_8);
+    local_3.set_bgm("wasteland");
+    local_3.add_bgs("wasteland", -15.0, true);
+    local_3.encounter_frequency = 37;
+    @local_17 = local_3.add_feral(113, 100, 37, 39, true);
+    @local_17 = local_3.add_feral(219, 70, 36, 38, true);
+    @local_17 = local_3.add_feral(116, 40, 37, 39, true);
+    @local_17 = local_3.add_feral(211, 10, 33, -1, true);
+    @local_2 = local_17;
+    local_2.add_monster(211, 30, 30, 5);
+    @local_17 = local_3.add_feral(267, 20, 37, 39, true);
+    @local_17 = local_3.add_feral(254, 5, 37, -1, true);
+    @local_23 = local_3;
+    @local_34 = setup_dynamic_ambience(local_23);
+    @local_1 = local_34;
+    local_8 = string("");
+    @local_35 = local_1.add("birds/crow", 700, 12, false, local_8);
+    local_24 = string("");
+    @local_35 = local_1.add("aircraft", 110000, 5, true, local_24);
+    local_35.set_ms_range(30000, 10000);
+    local_7 = string("");
+    @local_35 = local_1.add("grave/short", 15000, 4, false, local_7);
+    local_7 = string("");
+    @local_35 = local_1.add("grave/long", 100000, 2, false, local_7);
+    local_8 = string("");
+    @local_19 = location_2d(43, 67, -2, -2);
+    @local_21 = location_2d(111, 34, -2, 30);
+    local_3.add_connection(74, local_21, local_19, "kiarre->springdale_turf_2", -2, local_8, true);
+    @local_18 = generate_item(45, 1);
+    @local_21 = location_2d(157, 50, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(32, 1);
+    @local_21 = location_2d(151, 62, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(62, 1);
+    @local_21 = location_2d(156, 120, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(98, 1);
+    @local_21 = location_2d(169, 141, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(19, 1);
+    @local_21 = location_2d(169, 139, -2, -2);
+    local_3.add_item(local_21, local_18, 0, true);
+    @local_18 = generate_item(37, 1);
+    @local_21 = location_2d(147, 135, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(29, 1);
+    @local_21 = location_2d(139, 104, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(24, 2);
+    @local_21 = location_2d(133, 79, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(36, 1);
+    @local_21 = location_2d(153, 43, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_18 = generate_item(22, 1);
+    @local_21 = location_2d(113, 15, -2, -2);
+    local_3.add_item(local_21, local_18, 0, false);
+    @local_21 = location_2d(144, 26, -2, -2);
+    local_3.add_item(local_21, null, 10000, true);
+    @local_21 = location_2d(140, 61, -2, -2);
+    local_3.add_tamer(local_21, 60, "lorraine", 0, -1, 0);
+    @local_19 = location_2d(151, 79, -2, -2);
+    local_3.add_tamer(local_19, 18, "regina", 0, -1, 0);
+    @local_21 = location_2d(144, 117, -2, -2);
+    local_3.add_tamer(local_21, 27, "romio", 0, -1, 0);
+    @local_18 = generate_item(35, 1);
+    @local_19 = location_2d(166, 52, -2, -2);
+    local_3.add_item(local_19, local_18, 0, false);
+    @local_23 = local_3;
+    local_5.add(local_23);
+}
+
+void create_past_quennsette()
+{
+    map@ local_3;
+    region@ local_5;
+    string local_7;
+    region@ local_9;
+    string local_8;
+    location@ local_16;
+    location@ local_17;
+    map@ local_20;
+    event@ local_26;
+    @local_3 = map();
+    @local_5 = region();
+    local_7 = string("");
+    local_5.set_name("Past Quennsette", local_7);
+    @local_9 = local_5;
+    add_region(local_9);
+    local_3.reset();
+    local_8 = string("");
+    local_3.set_name("Abandoned Shrine", local_8);
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_8 = string("");
+    @local_16 = location_2d(13, 5, -2, -2);
+    @local_17 = location_2d(13, 20, 23, -2);
+    local_3.add_connection(39, local_17, local_16, "abandoned_shrine_2", 0, local_8, true);
+    @local_17 = location_2d(15, 28, -2, -2);
+    @local_16 = location_2d(13, 15, -2, -2);
+    local_3.add_teleporter(local_16, local_17, "requiem->edge_of_the_world", false, "warp");
+    @local_20 = local_3;
+    local_5.add(local_20);
+    local_3.reset();
+    local_3.set_name("Abandoned Shrine", "abandoned_shrine_2");
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_8 = string("");
+    @local_16 = location_2d(13, 19, -2, -2);
+    @local_17 = location_2d(13, 4, 23, -2);
+    local_3.add_connection(39, local_17, local_16, "abandoned_shrine", 1, local_8, true);
+    @local_17 = location_2d(0, 6, 4, 2);
+    local_3.add_manalith_unit(local_17, 0);
+    @local_17 = location_2d(5, 0, -2, -2);
+    local_8 = (default_gold_text + "[/]It is a single, new, shiny peace of gold.[/]You know, like you used to get at the beginning of the game by defeating a feral Manamon.[/]Lucky you.[/]Be sure to pay it forward.");
+    global_interacts[local_3.add_item(local_17, null, 1, false)].edit_hidden_item_obtain_text(0, local_8, -1);
+    local_7 = string("");
+    @local_16 = location_2d(21, 1, -2, -2);
+    @local_17 = location_2d(21, 26, 24, -2);
+    local_3.add_connection(39, local_17, local_16, "abandoned_shrine_3", 0, local_7, true);
+    @local_20 = local_3;
+    local_5.add(local_20);
+    local_3.reset();
+    local_3.set_name("Abandoned Shrine", "abandoned_shrine_3");
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -15.0, true);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_7 = string("");
+    @local_17 = location_2d(21, 25, -2, -2);
+    @local_16 = location_2d(21, 0, 24, -2);
+    local_3.add_connection(39, local_16, local_17, "abandoned_shrine_2", 1, local_7, true);
+    local_7 = string("");
+    local_8 = string("");
+    @local_16 = location_2d(27, 1, -2, -2);
+    @local_17 = location_2d(21, 6, -2, -2);
+    local_3.add_hole(local_17, local_16, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_17 = location_2d(27, 1, -2, -2);
+    @local_16 = location_2d(24, 8, 24, 7);
+    local_3.add_hole(local_16, local_17, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_16 = location_2d(27, 1, -2, -2);
+    @local_17 = location_2d(32, 7, 36, 5);
+    local_3.add_hole(local_17, local_16, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_17 = location_2d(27, 1, -2, -2);
+    @local_16 = location_2d(27, 11, 31, 11);
+    local_3.add_hole(local_16, local_17, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_16 = location_2d(27, 1, -2, -2);
+    @local_17 = location_2d(15, 17, 17, 13);
+    local_3.add_hole(local_17, local_16, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_17 = location_2d(27, 1, -2, -2);
+    @local_16 = location_2d(16, 21, 19, 21);
+    local_3.add_hole(local_16, local_17, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_16 = location_2d(27, 1, -2, -2);
+    @local_17 = location_2d(31, 18, -2, -2);
+    local_3.add_hole(local_17, local_16, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_17 = location_2d(27, 1, -2, -2);
+    @local_16 = location_2d(22, 14, -2, -2);
+    local_3.add_hole(local_16, local_17, local_8, true, true, local_7);
+    local_7 = string("");
+    local_8 = string("");
+    @local_16 = location_2d(27, 1, -2, -2);
+    @local_17 = location_2d(25, 14, 26, -2);
+    local_3.add_hole(local_17, local_16, local_8, true, true, local_7);
+    local_7 = string("");
+    @local_17 = location_2d(85, 1, -2, -2);
+    @local_16 = location_2d(16, 23, -2, -2);
+    local_3.add_connection(27, local_16, local_17, "abandoned_shrine_f2", 4, local_7, true);
+    @local_20 = local_3;
+    local_5.add(local_20);
+    local_3.reset();
+    local_7 = string("");
+    local_3.set_name("Abandoned Shrine F2", local_7);
+    local_3.set_bgm("abandoned_shrine");
+    local_3.add_bgs("hathorilian_shrine", -20.0, false);
+    local_3.set_dungeon(true);
+    local_3.encounter_frequency = 25;
+    local_8 = string("");
+    @local_16 = location_2d(16, 22, -2, -2);
+    @local_17 = location_2d(85, 0, -2, -2);
+    local_3.add_connection(27, local_17, local_16, "abandoned_shrine_3", 4, local_8, true);
+    @local_26 = @hathorilian_overload;
+    @local_17 = location_2d(0, 9, 12, 0);
+    @local_20 = local_3;
+    add_event(local_20, local_17, local_26, 0, 0, true);
+    @local_20 = local_3;
+    local_5.add(local_20);
+}
+
+bool varify_key(string arg0)
+{
+    string local_1;
+    int local_3;
+    local_1 = obtain_computer_id();
+    for (local_3 = 1; local_3 <= 16; local_3++) {
+        local_1 = string_hash(local_1, 1, false);
+    }
+    local_1 = string_left(local_1, 10);
+    if (arg0 == local_1) {
+        return true;
+    }
+    return false;
+}
+
+string obtain_computer_id()
+{
+    string local_2;
+    local_2 = generate_computer_id("originalmanamon10", false);
+    return local_2;
+}
+
+void handle_beta_registration()
+{
+    string local_2;
+    string local_8;
+    string local_9;
+    if (connect_to_vgstorm) {
+        local_2 = url_get("http://www.vgstorm.com/playmmn.txt");
+        if (string_left(local_2, 2) == "no") {
+            local_8 = string_trim_left(local_2, 2);
+            speak(local_8, true, true, false);
+            exit();
+        } else {
+            if (string_left(local_2, 3) == "yes") {
+                local_9 = string_trim_left(local_2, 3);
+                if (local_9 != "") {
+                    speak(local_9, true, true, true);
+                }
+            } else {
+                speak("Unable to connect to the internet. The beta version of Manamon needs to be able to connect to the internet upon startup for beta bulletin messages and other various reasons.", true, true, false);
+                exit();
+            }
+        }
+    }
+    if (!varify_key(key)) {
+        if (question("Registration", "Do you have a key and would like to register Manamon Beta?", false) == 2) {
+            local_8 = obtain_computer_id();
+            clipboard_copy_text(local_8);
+            alert("Registration", "Your computer id was copied to your clipboard.");
+            exit();
+        }
+        local_9 = input_box("Registration", "Please enter the key given to you by the developer.");
+        if ((local_9 == "") && (get_last_error() == -12)) {
+            exit();
+        }
+        if (!varify_key(local_9)) {
+            alert("Error!", "Invalid key!");
+            exit();
+        }
+        key = local_9;
+    }
+}
+
+void load_beta_registration()
+{
+    file@ local_1;
+    @local_1 = file();
+    local_1.open((save_directory + "betareg.dat"), "rb");
+    key = local_1.read(0.0);
+}
+
+void save_beta_registration()
+{
+    file@ local_1;
+    @local_1 = file();
+    local_1.open((save_directory + "betareg.dat"), "wb");
+    local_1.write(key);
+}
+
+void create_type_effectiveness_file()
+{
+    file@ local_1;
+    @local_1 = file();
+    local_1.open("type_effectiveness_manual.txt", "wb");
+    local_1.write(get_type_effectiveness_table());
+    local_1.close();
+}
+
+string get_type_effectiveness_table()
+{
+    string local_1;
+    int local_2;
+    string local_5;
+    string local_6;
+    local_1 = "";
+    local_2 = 1;
+    for (; local_2 < 21; local_2++) {
+        if (!is_real_element(local_2)) {
+            continue;
+        }
+        local_5 = get_type_effectiveness_text(local_2);
+        local_6 = (local_5 + "\r\n");
+        local_1 += local_6;
+    }
+    return local_1;
+}
+
+string get_type_effectiveness_text(int arg0)
+{
+    string local_1;
+    string local_5;
+    local_1 = (((get_element_name(arg0) + " is very effective against ") + get_effective_list(arg0)) + ".\r\n");
+    local_1 += (((get_element_name(arg0) + " is not very effective against ") + get_ineffective_list(arg0)) + ".\r\n");
+    local_5 = get_immunity_list(arg0);
+    if (local_5 != "") {
+        local_1 += (((get_element_name(arg0) + " does not effect ") + local_5) + ".\r\n");
+    }
+    return local_1;
+}
+
+string[]@ get_effective_list_as_array(int arg0)
+{
+    string[]@ local_1;
+    int local_2;
+    @local_1 = array<string>();
+    local_2 = 1;
+    for (; local_2 < 21; local_2++) {
+        if (!is_real_element(local_2)) {
+            continue;
+        }
+        if (type_effectiveness(arg0, local_2) != 2.0) {
+            continue;
+        }
+        local_1.insert_last(get_element_name(local_2));
+    }
+    return local_1;
+}
+
+string get_effective_list(int arg0)
+{
+    string[]@ local_1;
+    string local_6;
+    string[]@ local_2;
+    @local_1 = get_effective_list_as_array(arg0);
+    if (local_1.get_length() <= 0) {
+        return "nothing";
+    }
+    local_6 = "and";
+    @local_2 = local_1;
+    return combine_strings(local_2, local_6);
+}
+
+string[]@ get_ineffective_list_as_array(int arg0)
+{
+    string[]@ local_1;
+    int local_2;
+    @local_1 = array<string>();
+    local_2 = 1;
+    for (; local_2 < 21; local_2++) {
+        if (!is_real_element(local_2)) {
+            continue;
+        }
+        if (type_effectiveness(arg0, local_2) != 0.5) {
+            continue;
+        }
+        local_1.insert_last(get_element_name(local_2));
+    }
+    return local_1;
+}
+
+string get_ineffective_list(int arg0)
+{
+    string[]@ local_1;
+    string local_6;
+    string[]@ local_2;
+    @local_1 = get_ineffective_list_as_array(arg0);
+    if (local_1.get_length() <= 0) {
+        return "nothing";
+    }
+    local_6 = "and";
+    @local_2 = local_1;
+    return combine_strings(local_2, local_6);
+}
+
+string[]@ get_immunity_list_as_array(int arg0)
+{
+    string[]@ local_1;
+    int local_2;
+    @local_1 = array<string>();
+    local_2 = 1;
+    for (; local_2 < 21; local_2++) {
+        if (!is_real_element(local_2)) {
+            continue;
+        }
+        if (type_effectiveness(arg0, local_2) != -200.0) {
+            continue;
+        }
+        local_1.insert_last(get_element_name(local_2));
+    }
+    return local_1;
+}
+
+string get_immunity_list(int arg0)
+{
+    string[]@ local_1;
+    string local_6;
+    string[]@ local_2;
+    @local_1 = get_immunity_list_as_array(arg0);
+    if (local_1.get_length() <= 0) {
+        return "";
+    }
+    local_6 = "and";
+    @local_2 = local_1;
+    return combine_strings(local_2, local_6);
+}
+
+int rank_type(int arg0)
+{
+    string[]@ local_2;
+    int local_1;
+    int local_4;
+    int local_6;
+    int local_7;
+    int local_8;
+    @local_2 = get_effective_list_as_array(arg0);
+    local_1 = local_2.get_length();
+    @local_2 = get_ineffective_list_as_array(arg0);
+    local_4 = local_2.get_length();
+    @local_2 = get_ineffective_list_as_array(arg0);
+    local_6 = 0;
+    local_7 = 0;
+    local_8 = 1;
+    for (; local_8 < 21; local_8++) {
+        if (!is_real_element(local_8)) {
+            continue;
+        }
+        if (type_effectiveness(local_8, arg0) == 0.5) {
+            local_6++;
+        }
+        if (type_effectiveness(local_8, arg0) == 2.0) {
+            local_7++;
+        }
+        if (type_effectiveness(local_8, arg0) != -200.0) {
+            continue;
+        }
+        local_6 += 2;
+    }
+    return ((((local_1 * 3) - local_4) - (local_2.get_length() * 2)) + local_6) - local_7;
+}
+
+void generate_element_rank_report()
+{
+    element_rank[]@ local_1;
+    int local_2;
+    element_rank@ local_6;
+    file@ local_7;
+    string local_8;
+    string local_9;
+    @local_1 = array<element_rank>();
+    local_2 = 1;
+    for (; local_2 < 21; local_2++) {
+        if (!is_real_element(local_2)) {
+            continue;
+        }
+        @local_6 = element_rank();
+        local_6.type = local_2;
+        local_6.rank = rank_type(local_2);
+        local_1.insert_last(local_6);
+    }
+    local_1.sort_descending();
+    @local_7 = file();
+    local_7.open("ranks.txt", "wb");
+    for (local_2 = 0; local_2 < local_1.get_length(); local_2++) {
+        local_8 = get_element_name(local_1[local_2].type);
+        local_9 = (local_8 + " - ");
+        local_8 = (local_9 + int64(local_1[local_2].rank));
+        local_9 = (local_8 + "\r\n");
+        local_7.write(local_9);
+    }
+    local_7.close();
+}
+
+void setup_registry()
+{
+    string local_3;
+    string local_4;
+    string local_6;
+    string local_8;
+    local_3 = game_name;
+    local_4 = "VGStorm";
+    if (!reg.setup(local_4, local_3, false)) {
+        local_6 = get_last_error_text();
+        local_8 = ("Error creating the registry. " + local_6);
+        alert("Error!", local_8);
+        return;
+    }
+}
+
+bool register_software(bool arg0 = false)
+{
+    int local_1;
+    string local_7;
+    string local_8;
+    string local_6;
+    while (true) {
+        if (false) {
+            break;
+        }
+        local_1 = 0;
+        speak("Please enter the name you registered with.", false, true, true);
+        local_7 = input_box("Name", "Please enter the name you registered with.");
+        if (local_7 == "") {
+            if (get_last_error() == -12) {
+                speak("cancelled.", true, true, false);
+                return false;
+            }
+            speak("This box cannot be left empty.", true, true, true);
+            continue;
+        }
+        while (true) {
+            speak("Please enter the registration key you received after purchasing the game.", false, true, true);
+            local_8 = input_box("Key", "Please enter the registration key given to you when you purchased the game.");
+            if (local_8 == "") {
+                if (get_last_error() == -12) {
+                    speak("cancelled.", true, true, false);
+                    return false;
+                }
+                speak("This box cannot be left empty.", true, true, true);
+                continue;
+            }
+            if ((get_key(local_7, local_8) == local_8) && !is_blocked_key(local_7, local_8)) {
+                if ((get_key(local_7, local_8) == "") || (local_8 == "")) {
+                    return false;
+                }
+                registry_username = local_7;
+                registry_key = local_8;
+                if (!arg0) {
+                    local_6 = string_hash(string_encrypt((get_account_name() + get_account_password()), "smg123!!;!\x00!!;!!\x00"), 2, true);
+                    registry_username = "";
+                    registry_key = "";
+                    if (!reg.write_string("bl01", local_6)) {
+                        speak("Error! Unable to write to registry.", true, true, false);
+                        return false;
+                    }
+                }
+                if (!reg.write_string("registry_username", local_7)) {
+                    speak("Error! Unable to write to registry.", true, true, false);
+                    return false;
+                }
+                if (!reg.write_string("registry_key", local_8)) {
+                    speak("Error! Unable to write to registry.", true, true, false);
+                    return false;
+                }
+                speak("The game was registered successfully!", true, true, false);
+                bv.end_attempt(random(1, 10));
+                return true;
+            }
+            speak("Sorry, the name and key you provided appears to be invalid.", true, true, false);
+            local_1 = 0;
+            break;
+        }
+        if (local_1 != 0) {
+            break;
+        }
+    }
+    return false;
+}
+
+bool is_registered(bool arg0 = true)
+{
+    if (arg0) {
+        if (registry_blocked()) {
+            load_registry_info();
+            return false;
+        }
+    }
+    if ((registry_username != "") && (registry_key != "")) {
+        if (get_key(registry_username, registry_key) == registry_key) {
+            if (is_blocked_key(registry_username, registry_key)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+    if (!load_registry_info()) {
+        return false;
+    }
+    if ((registry_username == "") || (registry_key == "")) {
+        return false;
+    }
+    if (get_key(registry_username, registry_key) == registry_key) {
+        if (is_blocked_key(registry_username, registry_key)) {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+
+bool load_registry_info()
+{
+    string local_4;
+    if (!reg.exists("registry_username")) {
+        return false;
+    }
+    if (!reg.exists("registry_key")) {
+        return false;
+    }
+    local_4 = reg.read_string("registry_username");
+    registry_username = local_4;
+    local_4 = reg.read_string("registry_key");
+    registry_key = local_4;
+    return true;
+}
+
+string get_key(string arg0, string arg1)
+{
+    string local_7;
+    int local_1;
+    string local_4;
+    int local_8;
+    int local_9;
+    string local_11;
+    local_1 = string_contains(arg1, "-", 1);
+    if (local_1 == -1) {
+        return "";
+    }
+    if (local_1 < 4) {
+        return "";
+    }
+    local_4 = string_left(arg1, local_1);
+    arg0 = ((local_4 + arg0) + "manamon210");
+    local_7 = arg0;
+    for (local_8 = 0; local_8 < 948; local_8++) {
+        arg0 = string_hash(arg0, 2, true);
+        if ((((local_8 == 400) || (local_8 == 490)) || (local_8 == 750)) || (local_8 == 911)) {
+            arg0 = string_reverse(arg0);
+        }
+        local_9 = arg0.length();
+        if (local_9 > 60) {
+            local_9 = 60;
+        }
+        if (local_8 == 149) {
+            arg0 = remove_character_from_string_regver(arg0, local_9);
+        }
+        if ((local_8 > 679) && (local_8 <= 687)) {
+            arg0 = remove_character_from_string_regver(arg0, (local_9 * 2));
+        }
+        if (local_8 == 479) {
+            arg0 = (((arg0 + local_7) + arg0) + local_7);
+        }
+    }
+    arg0 = string_reverse(arg0);
+    arg0 = remove_character_from_string_regver(arg0, 50);
+    for (local_9 = 0; local_9 < 296; local_9++) {
+        arg0 = string_hash(arg0, 2, false);
+    }
+    local_11 = string_mid(arg0, 100, 8);
+    local_11 += string_mid(arg0, 8, 6);
+    local_11 += string_mid(arg0, 133, 1);
+    local_11 = ((string_left(local_11, 8) + "-") + string_trim_left(local_11, 8));
+    return (local_4 + "-") + local_11;
+}
+
+string remove_character_from_string_regver(string arg0, int arg1)
+{
+    arg0 = (string_left(arg0, arg1) + string_trim_left(arg0, (arg1 + 1)));
+    return arg0;
+}
+
+void check_save_file_status()
+{
+    if (((has_item(91) || has_item(50)) || has_item(58)) || has_item(111)) {
+        terminate_demo();
+    }
+    if (((has_item(97) || has_item(112)) || has_item(113)) || has_item(114)) {
+        terminate_demo();
+    }
+    if (initial_map.require_registered()) {
+        terminate_demo();
+    }
+    if (beat_game) {
+        terminate_demo();
+    }
+}
+
+void kick_if_not_registered()
+{
+    if (is_registered(true)) {
+        return;
+    }
+    terminate_demo();
+}
+
+bool is_blocked_key(string arg0, string arg1)
+{
+    string local_2;
+    string local_4;
+    local_2 = arg0;
+    bl(local_2);
+    local_4 = string_hash(arg0, 2, false);
+    if ((local_4 == "5CC6DD978C37A4BBFC3A50A981C23D64AFD0F621CB7D8EE990F5B87B4776C55FBFFB35D147BA9F833B8A2E275B33DBD09399F9744B29769794ED12635E522995") || (local_4 == "2020C412C5E134E9737148DA7333CEEE2666F22E816F7348B70A675FA23BBE3D04BF1CA43BBD562895726EC0182F52D0151A9AC22DD05F3AA4A78BECFDFD8152")) {
+        return true;
+    }
+    return false;
+}
+
+string bl(string arg0)
+{
+    arg0 = string_encrypt(arg0, "al\x00ba");
+    arg0 = string_base64_encode(arg0);
+    arg0 = string_hash(arg0, 2, false);
+    return arg0;
+}
+
+void create_victory_container()
+{
+    victory_container@ local_1;
+    @local_1 = victory_container();
+    local_1.set_victory_party(your_party);
+    local_1.victory_date.reset();
+    local_1.defeat_gametime = gametime;
+    local_1.victory_count = stadium_victory_count;
+    victory_containers.insert_last(local_1);
+    if (victory_containers.get_length() > 100) {
+        victory_containers.remove_at(0);
+    }
+}
+
+void view_master_records()
+{
+    int local_3;
+    calendar@ local_6;
+    calendar@ local_4;
+    string local_15;
+    string local_16;
+    victory_container_item[]@ local_23;
+    victory_container_item[]@ local_22;
+    int local_24;
+    int local_25;
+    string local_26;
+    while (true) {
+        if (false) {
+            break;
+        }
+        menu_reset(false);
+        for (local_3 = (victory_containers.get_length() - 1); local_3 >= 0; local_3--) {
+            @local_6 = victory_containers[local_3].victory_date;
+            @local_4 = local_6;
+            local_15 = string(local_3);
+            local_16 = ((((((((("Victory " + int64(victory_containers[local_3].victory_count)) + " on ") + local_4.get_month_name()) + " ") + int64(local_4.get_day())) + ", ") + int64(local_4.get_year())) + ", total gametime was ") + calculate_gametime(victory_containers[local_3].defeat_gametime, true));
+            menu_add_item(local_16, local_15, false);
+        }
+        local_3 = menu_run_extended("Select a victory you wish to examine.", true, 1, true, false, true);
+        if (local_3 == 0) {
+            return;
+        }
+        menu_reset(false);
+        @local_23 = victory_containers[int(string_to_number(menu_get_item_name(local_3)))].victory_party;
+        @local_22 = local_23;
+        local_24 = local_22.get_length();
+        for (local_25 = 0; local_25 < local_24; local_25++) {
+            local_26 = get_species_name(local_22[local_25].type);
+            if (local_22[local_25].nickname != "") {
+                local_26 += (", nicknamed " + local_22[local_25].nickname);
+            }
+            local_26 += (", level " + int64(local_22[local_25].level));
+            local_16 = string("");
+            menu_add_item(local_26, local_16, false);
+        }
+        menu.menu_type = 1;
+        menu_run_extended("Viewing team", true, 1, true, false, true);
+    }
+}
+
+void output_stat_report()
+{
+    int local_1;
+    creature_stat_holder[]@ local_5;
+    int local_6;
+    transformation_entry@ local_7;
+    transformation_entry@ local_8;
+    character@ local_10;
+    file@ local_11;
+    string local_13;
+    string local_12;
+    local_1 = 0;
+    if (question("Question", "Only final forms?", false) == 1) {
+        local_1 = 1;
+    }
+    @local_5 = array<creature_stat_holder>(308);
+    local_6 = 1;
+    for (; local_6 < 308; local_6++) {
+        @local_7 = get_transformation(local_6);
+        @local_8 = null;
+        if ((local_1 != 0) && ((local_7 !is local_8) && !local_7.nodes.is_empty())) {
+            continue;
+        }
+        local_5[local_6].counter = get_initial_totals(local_6);
+        @local_10 = create_manamon(local_6);
+        local_5[local_6].name = local_10.name;
+    }
+    local_5.sort_descending();
+    @local_11 = file();
+    local_11.open("manamon_stat_report.txt", "wb");
+    local_6 = 0;
+    for (; local_6 < local_5.get_length(); local_6++) {
+        if (local_5[local_6].name == "") {
+            continue;
+        }
+        local_13 = (local_5[local_6].name + ": ");
+        local_12 = (local_13 + int64(local_5[local_6].counter));
+        local_13 = (local_12 + "\r\n");
+        local_11.write(local_13);
+    }
+    local_11.close();
+}
+
+void output_elemental_manamon_report()
+{
+    int local_4;
+    elemental_node[]@ local_5;
+    int local_6;
+    elemental_node@ local_7;
+    character@ local_8;
+    int local_10;
+    file@ local_13;
+    int local_18;
+    int local_19;
+    int[]@ local_20;
+    int[]@ local_21;
+    string local_22;
+    total_element_holder[]@ local_23;
+    int[]@ local_24;
+    local_4 = 0;
+    if (question("Basic", "Basic, single type evaluation?", false) == 1) {
+        local_4 = 1;
+    }
+    if (local_4 != 0) {
+        @local_5 = array<elemental_node>();
+        for (local_6 = 0; local_6 < 21; local_6++) {
+            @local_7 = elemental_node();
+            local_7.elements.insert_last(local_6);
+            local_7.counter = 0;
+            local_5.insert_last(local_7);
+        }
+        for (local_6 = 1; local_6 < 308; local_6++) {
+            @local_8 = create_manamon(local_6);
+            for (local_10 = 0; local_10 < local_8.elements.get_length(); local_10++) {
+                local_5[local_8.elements[local_10]].counter += 1;
+                local_5[local_8.elements[local_10]].names.insert_last(local_8.name);
+            }
+        }
+        @local_13 = file();
+        local_13.open("basic_element_report.txt", "wb");
+        local_5.sort_descending();
+        local_6 = 0;
+        for (; local_6 < local_5.get_length(); local_6++) {
+            if (local_5[local_6].counter == 0) {
+                continue;
+            }
+            local_13.write((((get_element_name(local_5[local_6].elements[0]) + " ") + int64(local_5[local_6].counter)) + "\r\n"));
+        }
+        local_13.write("\r\n\r\n");
+        local_10 = 0;
+        for (; local_10 < local_5.get_length(); local_10++) {
+            if (local_5[local_10].counter == 0) {
+                continue;
+            }
+            local_13.write((((get_element_name(local_5[local_10].elements[0]) + " ") + int64(local_5[local_10].counter)) + "\r\n"));
+            for (local_6 = 0; local_6 < local_5[local_10].names.get_length(); local_6++) {
+                local_13.write((local_5[local_10].names[local_6] + "\r\n"));
+            }
+        }
+        return;
+    }
+    @local_5 = array<elemental_node>();
+    for (local_6 = 1; local_6 < 308; local_6++) {
+        @local_8 = create_manamon(local_6);
+        local_10 = local_5.get_length();
+        local_18 = 0;
+        for (local_19 = 0; local_19 < local_10; local_19++) {
+            @local_20 = local_8.elements;
+            @local_21 = local_5[local_19].elements;
+            if (debug_compare_elements(local_21, local_20, false)) {
+                local_5[local_19].counter += 1;
+                local_18 = 1;
+            }
+        }
+        if (local_18 == 0) {
+            @local_7 = elemental_node();
+            local_7.elements = local_8.elements;
+            local_7.counter = 1;
+            local_5.insert_last(local_7);
+        }
+    }
+    local_5.sort_ascending();
+    @local_23 = array<total_element_holder>(21);
+    for (local_6 = 0; local_6 < local_23.get_length(); local_6++) {
+        local_23[local_6].element = local_6;
+        local_23[local_6].counter = 0;
+    }
+    local_19 = local_5.get_length();
+    for (local_6 = 0; local_6 < local_19; local_6++) {
+        @local_20 = local_5[local_6].elements;
+        local_22 += (((list_elements(local_20) + " = ") + int64(local_5[local_6].counter)) + "\r\n");
+        @local_20 = local_5[local_6].elements;
+        @local_24 = local_20;
+        local_18 = local_24.get_length();
+        for (local_10 = 0; local_10 < local_18; local_10++) {
+            local_23[local_24[local_10]].counter += local_5[local_6].counter;
+        }
+    }
+    local_22 += "\r\nTotal Element Report:\r\n";
+    local_23.sort_ascending();
+    local_10 = local_23.get_length();
+    local_6 = 0;
+    for (; local_6 < local_10; local_6++) {
+        if (((local_23[local_6].element == 0) || (local_23[local_6].element == 21)) || (local_23[local_6].element == 23)) {
+            continue;
+        }
+        local_22 += (((get_element_name(local_23[local_6].element) + " = ") + int64(local_23[local_6].counter)) + "\r\n");
+    }
+    @local_13 = file();
+    local_13.open("Elemental Statistics Report.txt", "wb");
+    local_13.write(local_22);
+}
+
+void debug_hotkeys()
+{
+    string local_9;
+    if (!get_SCRIPT_COMPILED() && key_pressed(KEY_F2)) {
+        local_9 = ((("x " + int64(player.get_x())) + ", y ") + int64(player.get_y()));
+        voice.speak_interrupt(local_9);
+    }
+}
+
+void debug_panel_menu()
+{
+    int local_6;
+    int local_26;
+    int local_23;
+    int local_18;
+    int local_38;
+    string local_4;
+    string local_13;
+    simulator@ local_15;
+    text_validator@ local_19;
+    int local_16;
+    item@ local_21;
+    item@ local_22;
+    string local_3;
+    string local_17;
+    collect@ local_20;
+    equipment@ local_28;
+    equipment@ local_29;
+    collect@ local_30;
+    character@[]@ local_31;
+    sound@ local_32;
+    character@ local_33;
+    character@ local_35;
+    string local_40;
+    string __nvgt_out_8_1978;
+    string local_42;
+    region@ local_44;
+    region@ local_43;
+    int __nvgt_out_1_2032;
+    region@ __nvgt_ret_2032;
+    map@ local_47;
+    map@ local_14;
+    location@ local_48;
+    menu_reset(false);
+    menu_add_item("Force encounter", "forceencounter", false);
+    if (!debug_encounters_off) {
+        menu_add_item("Disable encounters", "encountermod", false);
+    } else {
+        menu_add_item("Enable random encounters", "encountermod", false);
+    }
+    menu_add_item("Battle Simulator", "simulator", false);
+    menu_add_item("Edit Manamon", "edit", false);
+    menu_add_item("Create Unknown Gift", "creategift", false);
+    menu_add_item("Reports", "reports", false);
+    menu_add_item("Give items", "items", false);
+    menu_add_item("Force Action", "forceaction", false);
+    menu_add_item("core", "core", false);
+    menu_add_item("Warp", "warp", false);
+    local_4 = (((("Debug panel. map: " + current_map.internal_name) + ". Alternate filename of map ") + current_map.alternate_filename) + ".");
+    local_6 = menu_run_extended(local_4, true, 1, true, false, true);
+    if (local_6 <= 0) {
+        return;
+    }
+    local_13 = menu_get_item_name(local_6);
+    if (local_13 == "forceencounter") {
+        current_map.encounter_enemy();
+    }
+    if (local_13 == "encountermod") {
+        if (debug_encounters_off) {
+            debug_encounters_off = false;
+        } else {
+            debug_encounters_off = true;
+        }
+    }
+    if (local_13 == "simulator") {
+        @local_15 = simulator();
+    }
+    if (local_13 == "edit") {
+        debug_edit_manamon();
+    }
+    if (local_13 == "creategift") {
+        make_new_gift();
+    }
+    if (local_13 == "reports") {
+        local_16 = multiple_choice("Which report?", "Elemental report[nc]stat report[nc]Frequency Analysis[nc]Show lots of statistics about current game file", "question", false, true, true);
+        if (local_16 == 1) {
+            output_elemental_manamon_report();
+        }
+        if (local_16 == 2) {
+            output_stat_report();
+        }
+        if (local_16 == 3) {
+            @local_19 = create_numeric_validator(1, 1000000, false, -1, false);
+            frequency_analysis(select_species(1, 308, "more"), get_numeric_input("How many encounters?", local_19));
+        }
+        if (local_16 == 4) {
+            show_lots_of_statistics();
+        }
+    }
+    if (local_13 == "items") {
+        if (multiple_choice("Items or equipment?", "Items[nc]Equipment", "question", false, true, true) == 1) {
+            menu_reset(false);
+            local_16 = 0;
+            for (; local_16 < 130; local_16++) {
+                @local_21 = create_item(local_16);
+                @local_22 = null;
+                if (local_21 is local_22) {
+                    continue;
+                }
+                if (local_21.get_name() == "") {
+                    continue;
+                }
+                local_3 = string(local_21.type);
+                local_17 = local_21.get_name();
+                menu_add_item(local_17, local_3, false);
+            }
+            menu.left_right_movement = 6;
+            local_16 = menu_run_extended("Select an item to receive.", true, 1, true, false, true);
+            if (local_16 == 0) {
+                return;
+            }
+            local_13 = menu_get_item_name(local_16);
+            if (local_13 == "none") {
+                return;
+            }
+            local_26 = choose_quantity("How many?", 1, 100, true, null, -1);
+            if (local_26 == -1) {
+                return;
+            }
+            @local_22 = generate_item(int(string_to_number(local_13)), local_26);
+            @local_20 = local_22;
+        } else {
+            menu_reset(false);
+            local_16 = 0;
+            for (; local_16 < 151; local_16++) {
+                @local_28 = create_equipment(local_16);
+                @local_29 = null;
+                if (local_28 is local_29) {
+                    continue;
+                }
+                if (local_28.name == "") {
+                    continue;
+                }
+                local_4 = string(local_28.type);
+                menu_add_item(local_28.name, local_4, false);
+            }
+            menu.left_right_movement = 7;
+            local_23 = menu_run_extended("Select the equipment to receive.", true, 1, true, false, true);
+            if (local_23 == 0) {
+                return;
+            }
+            local_13 = menu_get_item_name(local_23);
+            if (local_13 == "none") {
+                return;
+            }
+            @local_29 = create_equipment(int(string_to_number(local_13)));
+            @local_20 = local_29;
+        }
+        local_4 = string("");
+        @local_30 = local_20;
+        get_item(local_30, true, local_4, true);
+    }
+    if (local_13 == "forceaction") {
+        menu_reset(false);
+        menu_add_item("Heal All", "heal", false);
+        menu_add_item("Game Over", "gameover", false);
+        menu_add_item("Save", "save", false);
+        menu_add_item("Give gold", "givegold", false);
+        local_13 = menu_get_item_name(menu_run_extended("Force what action?", true, 1, true, false, true));
+        if (local_13 == "heal") {
+            @local_31 = your_party;
+            heal_all(local_31);
+            local_17 = string("");
+            @local_32 = play_se("heal", false, 0.0, 0, local_17, false, 100.0);
+        }
+        if (local_13 == "gameover") {
+            gameover("gameover");
+        }
+        if (local_13 == "save") {
+            save_screen();
+        }
+        if (local_13 == "givegold") {
+            get_gold(int(string_to_number(input_box("Gold", "Enter gold to get."))), default_gold_text, false);
+        }
+    }
+    if (local_13 == "core") {
+        @local_33 = create_manamon(select_species(1, 308, "more"));
+        @local_19 = create_numeric_validator(false, -1, false);
+        local_33.set_level(get_numeric_input("Enter level", local_19), true, true, false);
+        while (true) {
+            if (false) {
+                break;
+            }
+            local_3 = string("");
+            local_18 = multiple_choice("select action", "Kill Manamon[nc]Explicitly set level", local_3, true, true, true);
+            if (local_18 == 0) {
+                break;
+            }
+            if (local_18 == 1) {
+                @local_35 = create_manamon(select_species(1, 308, "more"));
+                @local_19 = create_numeric_validator(false, -1, false);
+                local_35.set_level(get_numeric_input("Enter level", local_19), true, true, false);
+                local_38 = local_33.current_exp;
+                local_33.current_exp += local_35.get_experience_for_kill();
+                local_33.check_experience(false, double(local_38));
+            }
+            if (local_18 == 2) {
+                @local_19 = create_numeric_validator(false, -1, false);
+                local_33.set_level(get_numeric_input("Enter level", local_19), true, true, false);
+            }
+        }
+    }
+    if (local_13 == "warp") {
+        local_40 = input_box("Input", "Input destination map.");
+        if (local_40 == "") {
+            local_40 = current_map.internal_name;
+        }
+        local_42 = parse_region_to_string(local_40, __nvgt_out_8_1978);
+        if (local_42 == "") {
+            @local_44 = current_region();
+            @local_43 = local_44;
+        } else {
+            if (region_exists(local_42)) {
+                @__nvgt_ret_2032 = region_from_name(local_42, __nvgt_out_1_2032);
+                @local_44 = __nvgt_ret_2032;
+                @local_43 = local_44;
+            } else {
+                speak("That region doesn't exist.", true, true, false);
+                return;
+            }
+        }
+        if (!local_43.map_exists(__nvgt_out_8_1978)) {
+            speak("That map doesn't exist.", true, true, false);
+            return;
+        }
+        local_38 = int(string_to_number(input_box("X", "X position")));
+        local_18 = int(string_to_number(input_box("Y", "Y position")));
+        @local_47 = local_43.map_from_name(__nvgt_out_8_1978);
+        local_47.load_map_file(false);
+        if ((((local_38 < 0) || (local_18 < 0)) || (local_38 >= local_47.level_width)) || (local_18 >= local_47.level_height)) {
+            local_4 = (((("That map is only " + int64(local_47.level_width)) + " by ") + int64(local_47.level_height)) + ".");
+            speak(local_4, true, true, false);
+            return;
+        }
+        local_3 = string("");
+        @local_14 = local_47;
+        @local_48 = location_2d(local_38, local_18, -2, -2);
+        teleport(local_48, local_14, local_3);
+    }
+}
+
+void debug_edit_manamon()
+{
+    character@[]@ local_1;
+    int local_3;
+    int local_4;
+    string local_9;
+    string local_10;
+    string local_16;
+    int local_18;
+    text_validator@ local_20;
+    character@ local_21;
+    tamer@ local_23;
+    character@ local_17;
+    character@ local_22;
+    @local_1 = your_party;
+    menu_reset(false);
+    local_3 = local_1.get_length();
+    for (local_4 = 0; local_4 < local_3; local_4++) {
+        local_9 = string(local_4);
+        local_10 = ((local_1[local_4].display_name + ", ") + local_1[local_4].name);
+        menu_add_item(local_10, local_9, false);
+    }
+    menu_add_item("Create Manamon", "create", false);
+    local_4 = menu_run_extended("Select the Manamon you'd like to edit.", true, 1, true, false, true);
+    if (local_4 == 0) {
+        return;
+    }
+    local_16 = menu_get_item_name(local_4);
+    if (local_16 == "create") {
+        local_18 = select_species(1, 308, "more");
+        if (local_18 <= 0) {
+            return;
+        }
+        @local_20 = create_numeric_validator(1, 100, false, -1, false);
+        @local_21 = create_manamon(local_18);
+        local_21.set_level(get_numeric_input("Enter the level of this manamon.", local_20), true, true, false);
+        @local_23 = player.tamer;
+        @local_21.owner_tamer = local_23;
+        @local_21.owner_party = local_1;
+        @local_17 = local_21;
+        local_10 = string("");
+        local_21.set_display_name(local_10);
+        local_21.set_controlled(true);
+        @local_22 = local_17;
+        received_manamon(local_22);
+        local_17.set_deviant(false);
+        if (your_party.get_length() >= 6) {
+            @local_22 = local_17;
+            add_manamon_to_storage(local_22);
+        } else {
+            @local_22 = local_17;
+            local_1.insert_last(local_22);
+        }
+    }
+    @local_22 = null;
+    if (local_17 is local_22) {
+        @local_22 = local_1[int(string_to_number(local_16))];
+        @local_17 = local_22;
+    }
+    @local_22 = local_17;
+    debug_edit_this_manamon(local_22);
+}
+
+int select_species(int arg0 = species_initial + 1, int arg1 = species_final, string arg2 = "more")
+{
+    int local_2;
+    string local_3;
+    character@ local_4;
+    character@ local_5;
+    string local_7;
+    menu_reset(false);
+    local_2 = arg0;
+    for (; local_2 < arg1; local_2++) {
+        local_3 = "";
+        @local_4 = create_manamon(local_2);
+        @local_5 = null;
+        if (local_4 is local_5) {
+            continue;
+        }
+        local_3 = local_4.name;
+        local_7 = string(local_2);
+        menu_add_item(local_3, local_7, false);
+    }
+    menu_add_item(arg2, "shift", false);
+    menu.left_right_movement = 20;
+    local_2 = menu_run_extended("Select the manamon you wish to add.", true, 1, true, false, true);
+    if (local_2 == 0) {
+        return -1;
+    }
+    local_3 = menu_get_item_name(local_2);
+    if (local_3 == "shift") {
+        if (arg1 == 308) {
+            return select_species(50000001, 50000008, "back to main");
+        }
+        return select_species(1, 308, "more");
+    }
+    return int(string_to_number(local_3));
+}
+
+void debug_edit_this_manamon(character@ arg0)
+{
+    int local_10;
+    string local_7;
+    character@ local_8;
+    string local_15;
+    menu_reset(false);
+    local_7 = ("Set Controlled, currently " + arg0.get_controlled());
+    menu_add_item(local_7, "control", false);
+    @local_8 = arg0;
+    local_7 = (("Set deviant state, currently " + get_deviant_state(local_8)) + "");
+    menu_add_item(local_7, "deviant", false);
+    menu_add_item("Edit moves", "editmoves", false);
+    menu_add_item("Edit stats", "editstats", false);
+    menu_add_item("Edit abilities", "editabilities", false);
+    local_10 = menu_run_extended("Select something to edit", true, 1, true, false, true);
+    if (local_10 == 0) {
+        return;
+    }
+    local_15 = menu_get_item_name(local_10);
+    if (local_15 == "editmoves") {
+        @local_8 = arg0;
+        edit_moves(local_8);
+    }
+    if (local_15 == "editstats") {
+        @local_8 = arg0;
+        edit_stats(local_8);
+    }
+    if (local_15 == "control") {
+        arg0.set_controlled(!arg0.get_controlled());
+    }
+    if (local_15 == "editabilities") {
+        @local_8 = arg0;
+        edit_abilities(local_8);
+    }
+    if (local_15 == "deviant") {
+        menu_reset(false);
+        menu_add_item("Set undetermined", "unset", false);
+        menu_add_item("Set deviant", "dev", false);
+        menu_add_item("Set not deviant", "notdev", false);
+        local_10 = menu_run_extended("Select the deviant state.", true, 1, true, false, true);
+        if (local_10 == 0) {
+            return;
+        }
+        local_15 = menu_get_item_name(local_10);
+        if (local_15 == "unset") {
+            arg0.already_checked_deviant = false;
+        }
+        if (local_15 == "dev") {
+            arg0.force_deviant(true);
+        }
+        if (local_15 == "notdev") {
+            arg0.force_deviant(false);
+        }
+    }
+}

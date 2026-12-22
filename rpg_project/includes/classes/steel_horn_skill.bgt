@@ -1,0 +1,29 @@
+// includes/classes/steel_horn_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class steel_horn_skill : skill {
+
+    steel_horn_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(20);
+        this.set_type(175);
+        this.accuracy = 95;
+        this.add_element(20);
+        this.set_description("The user charges head first into the foe.");
+        local_3 = string("");
+        local_4 = "Steel Horn";
+        this.set_name(local_4, local_3);
+    }
+
+}

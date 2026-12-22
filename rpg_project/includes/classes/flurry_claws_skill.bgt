@@ -1,0 +1,31 @@
+// includes/classes/flurry_claws_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flurry_claws_skill : skill {
+
+    flurry_claws_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        consecutive_boost@ local_5;
+        string local_7;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 15;
+        this.set_max_up(20);
+        this.set_type(222);
+        this.accuracy = 95;
+        this.add_element(14);
+        @local_5 = this.set_consecutive_multiplier(1.9, 5, false);
+        this.set_description("Though the move starts out week, it becomes stronger if used repeatedly without missing.");
+        local_7 = string("");
+        local_8 = "Flurry Claws";
+        this.set_name(local_8, local_7);
+    }
+
+}

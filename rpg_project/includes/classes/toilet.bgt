@@ -1,0 +1,39 @@
+// includes/classes/toilet.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class toilet : interact {
+
+    toilet() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 30;
+        this.sound_file = "toilet";
+        this.pan_step = 3.0;
+        this.volume_step = 3.3499999046325684;
+    }
+
+    void act()
+    {
+        string local_7;
+        string local_12;
+        if (this.action_timer.get_elapsed() >= 50000.0) {
+            local_7 = string("");
+            local_12 = "ambience/toilet_flush";
+            this.play_sound(local_12, false, -2.0, -2.0, -2.0, local_7, false);
+            this.action_timer.restart();
+        }
+    }
+
+    void enter_area()
+    {
+        interact::enter_area();
+        this.action_timer.force(50000.0);
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/thornita_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thornita_manamon : character {
+
+    thornita_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(128);
+        local_3 = string("");
+        this.set_name("Thornita", false, local_3);
+        this.set_initial_stats(89.0, 78.0, 70.0, 80.0, 70.0, 70.0, 0.0);
+        this.base_experience = 139.0;
+        this.base_gold = 22.0;
+        this.set_rareness(60);
+        this.set_height(1.2);
+        this.set_weight(34.0);
+        this.add_elements(3, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a large thorny-bush looking creature. It has one giant beautiful golden flower on the top of its body. The rest of its form is covered in light gray leaves. Its flower pedals are the only places on its body free of thorns, barring most of the upper area of the golden flower.");
+        this.set_description(local_4);
+        local_4 = (("It releases toxic spores from its golden flower. If you accidentally touch one of its thorns, your skin will be punctured and a thin liquid will be ejected into your bloodstream. " + this.name) + " can also lull their victims to sleep by releasing a different kind of spore into the air.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(10, -1);
+        this.add_skill(97, 1);
+        this.add_skill(47, 5);
+        this.add_skill(50, 10);
+        this.add_skill(302, 14);
+        this.add_skill(185, 17);
+        this.add_skill(170, 21);
+        this.add_skill(169, 24);
+        this.add_skill(289, 27);
+        this.add_skill(107, 32);
+        this.add_skill(49, 36);
+        this.add_skill(171, 41);
+        this.add_skill(324, 44);
+        this.add_skill(109, 47);
+    }
+
+}

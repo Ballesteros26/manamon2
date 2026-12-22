@@ -1,0 +1,48 @@
+// includes/classes/flammerick_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flammerick_manamon : character {
+
+    flammerick_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(2);
+        local_3 = string("");
+        this.set_name("Flammerick", false, local_3);
+        this.set_initial_stats(56.0, 71.0, 58.0, 73.0, 67.0, 70.0, 0.0);
+        this.base_experience = 130.0;
+        this.base_gold = 12.0;
+        this.add_elements(1, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " has a scaly, reptilian body. It stands on four legs. Midway along its back is a black pentagram. It's ears are malformed and jagged. It's nose and mouth are burnt black from the heat of the fire inside of its body.");
+        this.set_description(local_4);
+        local_4 = (("In some religions, owning a " + this.name) + " or any of its forms is evil. In actual fact, despite its appearance of evil, Flammerick grow very attached and loving toward their tamer. The hole in its back no longer exists from when it was a Flammia because it has developed more effective ways of regulating body temperature.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(1.1400000000000001);
+        this.set_weight(22.7);
+        this.add_ability(26, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(13, 7);
+        this.add_skill(24, 12);
+        this.add_skill(327, 15);
+        this.add_skill(25, 18);
+        this.add_skill(264, 22);
+        this.add_skill(32, 24);
+        this.add_skill(33, 28);
+        this.add_skill(34, 33);
+        this.add_skill(35, 36);
+        @local_24 = this.add_transformation(3, 0, 38, -1, -1);
+    }
+
+}

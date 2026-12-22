@@ -1,0 +1,53 @@
+// includes/classes/skeletone_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class skeletone_manamon : character {
+
+    skeletone_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(294);
+        local_3 = string("");
+        this.set_name("Skeletone", false, local_3);
+        this.set_initial_stats(90.0, 95.0, 70.0, 95.0, 84.0, 65.0, 0.0);
+        this.base_experience = 139.0;
+        this.base_gold = 40.0;
+        this.set_rareness(65);
+        this.set_height(2.16);
+        this.set_weight(81.45);
+        this.add_elements(10, -1);
+        this.add_elements(17, -1);
+        local_4 = (("Though essentially " + this.name) + " is a bony oversized chipmunk, it doesn't much look like it. It has no squirrel-like fur and the cheeks so important to its prior form aren't visible. It has a bone where its tail should be that acts much like a tail. It can be curled and swung, but very slowly.");
+        this.set_description(local_4);
+        local_3 = (((("Using its tail, mouth, and various other methods, it can send air through its hollow body to produce different tones. Some call " + this.name) + " the world's only living musical instrument. There is no longer any question what kind of bone Zombone's Trombone is made out of, it is fashioned from one of its parent ") + get_possessive(this.name)) + " bones.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(79, -1);
+        this.add_alternate_ability(0, -1);
+        this.add_skill(394, 1);
+        this.add_skill(4, 1);
+        this.add_skill(319, 8);
+        this.add_skill(210, 12);
+        this.add_skill(211, 12);
+        this.add_skill(209, 16);
+        this.add_skill(147, 20);
+        this.add_skill(26, 23);
+        this.add_skill(320, 27);
+        this.add_skill(148, 30);
+        this.add_skill(284, 34);
+        this.add_skill(301, 38);
+        this.add_skill(369, 43);
+        this.add_skill(228, 47);
+        this.add_skill(402, 50);
+        this.add_skill(67, 53);
+        this.add_skill(99, 60);
+    }
+
+}

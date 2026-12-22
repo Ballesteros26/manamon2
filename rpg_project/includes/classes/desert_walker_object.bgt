@@ -1,0 +1,30 @@
+// includes/classes/desert_walker_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class desert_walker_object : ability {
+
+    desert_walker_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 51;
+        local_3 = "Desert Walker";
+        this.set_name(local_3);
+        this.description = "The user's evasion is boosted in a sandstorm.";
+    }
+
+    double dynamic_stat_boost(int arg0, double arg1)
+    {
+        if ((arg0 == 8) && fight.battlefield.has_effect(7)) {
+            return arg1 + 10.0;
+        }
+        return arg1;
+    }
+
+}

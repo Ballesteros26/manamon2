@@ -1,0 +1,30 @@
+// includes/classes/domestress_belt_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class domestress_belt_equipment : equipment, collect {
+
+    domestress_belt_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 88;
+        this.set_stat_boost(1, 0, 1.1500000000000001);
+        this.set_stat_boost(2, 0, 1.1);
+        this.set_stat_boost(3, 0, 1.1500000000000001);
+        this.set_stat_boost(4, 0, 1.1);
+        this.set_stat_boost(5, 0, 1.1);
+        this.add_required_species(62);
+        local_6 = "Domestress Belt";
+        this.set_name(local_6);
+        this.cost = 11500;
+        this.description = "This belt increases all of Domestress' stats. It may only be worn by Domestress.";
+    }
+
+}

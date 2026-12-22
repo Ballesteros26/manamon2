@@ -1,0 +1,77 @@
+// includes/classes/forbid_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class forbid_status : status {
+    skill@ forbidden_skill;
+
+    forbid_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 27;
+        this.add_runs(5);
+        this.set_pseudo();
+        this.length = random(3, 5);
+        @forbidden_skill = null;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        @forbidden_skill = this.owner.last_skill;
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+        string local_1;
+        string local_7;
+        local_1 = this.owner.display_name;
+        local_7 = (((get_possessive(local_1) + " ") + forbidden_skill.name) + " attack is being suppressed!");
+        battle_message(local_7, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " move is no longer forbidden.");
+        battle_message(local_6, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_4;
+        @local_1 = arg0.last_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        @local_4 = arg0;
+        return status::can_infect(local_4);
+    }
+
+    bool restricts_skill(skill@ arg0)
+    {
+        if (arg0.type == forbidden_skill.type) {
+            return true;
+        }
+        return false;
+    }
+
+}

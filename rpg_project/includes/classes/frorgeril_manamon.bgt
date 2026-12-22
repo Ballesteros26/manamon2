@@ -1,0 +1,51 @@
+// includes/classes/frorgeril_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class frorgeril_manamon : character {
+
+    frorgeril_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(42);
+        local_3 = string("");
+        this.set_name("Frorgeril", false, local_3);
+        this.set_initial_stats(75.0, 66.0, 68.0, 80.0, 80.0, 70.0, 0.0);
+        this.base_experience = 171.0;
+        this.base_gold = 22.0;
+        this.set_rareness(60);
+        this.set_height(1.3800000000000001);
+        this.set_weight(91.0);
+        this.add_elements(2, -1);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " looks like an overly fat frog. It has two pairs of webbed feet. Its arms and legs are green but the rest of its body is bright yellow. Crisscrossing stripes of green cover its back.");
+        this.set_description(local_4);
+        local_4 = (get_possessive(this.name) + " body is always charged with electricity. If it is happy and peaceful the electricity may be as low as 3 volts, but when angered, it can be as high as 250 volts.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(60, -1);
+        this.add_alternate_ability(88, -1);
+        this.add_skill(144, 1);
+        this.add_skill(104, 1);
+        this.add_skill(4, 1);
+        this.add_skill(96, 5);
+        this.add_skill(103, 11);
+        this.add_skill(14, 16);
+        this.add_skill(346, 19);
+        this.add_skill(82, 23);
+        this.add_skill(223, 26);
+        this.add_skill(105, 30);
+        this.add_skill(349, 34);
+        this.add_skill(44, 37);
+        this.add_skill(76, 44);
+        this.add_skill(41, 61);
+        this.add_skill(351, 66);
+    }
+
+}

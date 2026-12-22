@@ -1,0 +1,90 @@
+// includes/classes/transformation_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class transformation_item : item, collect {
+
+    transformation_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+    }
+
+    bool use()
+    {
+        character@ local_2;
+        int local_1;
+        @local_2 = this.user;
+        local_1 = (this.will_transform(local_2) ? 1 : 0);
+        if (local_1 == 0) {
+            this.fail(local_2, true);
+        }
+        return local_1 != 0;
+    }
+
+    bool will_affect(character@ arg0)
+    {
+        character@ local_2;
+        int local_1;
+        @local_2 = arg0;
+        local_1 = (this.will_transform(local_2) ? 1 : 0);
+        if (local_1 == 0) {
+            @local_2 = arg0;
+            this.fail(local_2, false);
+        }
+        return local_1 != 0;
+    }
+
+    bool speak_highlighted()
+    {
+        return true;
+    }
+
+    bool will_transform(character@ arg0)
+    {
+        transformation_entry@ local_3;
+        transformation_entry@ local_4;
+        int local_5;
+        int local_6;
+        character@ local_8;
+        arg0.add_criterion(1, this.type);
+        @local_3 = get_transformation(arg0.type);
+        @local_4 = null;
+        if (local_3 is local_4) {
+            return false;
+        }
+        local_5 = local_3.nodes.get_length();
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            @local_8 = arg0;
+            if (local_3.nodes[local_6].can_transform_into(local_8)) {
+                arg0.reset_transformation_criteria();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void fail(character@ arg0 = null, bool arg1 = true)
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_7;
+        @local_1 = arg0;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = this.user;
+            @arg0 = local_1;
+        }
+        if (arg1) {
+            local_7 = "The item had no effect.";
+            speak(local_7, true, true, true);
+        }
+        arg0.reset_transformation_criteria();
+    }
+
+}

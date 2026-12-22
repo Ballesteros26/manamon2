@@ -1,0 +1,25 @@
+// includes/classes/premium_mananet_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class premium_mananet_item : capture_item, collect {
+
+    premium_mananet_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        capture_item::reset();
+        this.type = 125;
+        local_3 = "Premium Mananet";
+        this.set_name(local_3);
+        this.cost = 500;
+        this.description = "An oddly designed net compressed to a ball of string. When thrown, it will ensnare the opponent and it may be captured. Unlike a normal Mananet, the item can be reused until a Manamon is captured.";
+        this.multiplier = 1.0;
+        this.single_use = false;
+    }
+
+}

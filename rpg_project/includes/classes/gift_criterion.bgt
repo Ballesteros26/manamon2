@@ -1,0 +1,55 @@
+// includes/classes/gift_criterion.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gift_criterion {
+    int type;
+    int value;
+    string reason;
+
+    gift_criterion() {
+        reason = string();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "type");
+        arg0.set(local_1, int64(type));
+        local_1 = (arg1 + "value");
+        arg0.set(local_1, int64(value));
+        local_1 = (arg1 + "reason");
+        arg0.set(local_1, reason);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        int64 __nvgt_out_3_32;
+        string local_6;
+        bool __nvgt_ret_58;
+        local_1 = (arg1 + "type");
+        arg0.get(local_1, __nvgt_out_3_11);
+        type = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "value");
+        arg0.get(local_1, __nvgt_out_3_32);
+        value = int(__nvgt_out_3_32);
+        local_1 = (arg1 + "reason");
+        __nvgt_ret_58 = arg0.get(local_1, local_6);
+        reason = local_6;
+    }
+
+    bool meets_criteria()
+    {
+        if (type == 0) {
+            if (has_item(value)) {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+}

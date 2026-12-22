@@ -1,0 +1,21 @@
+// includes/classes/map_fade_state.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class map_fade_state {
+    bool fading_something;
+    bool changing_ambience;
+    bool should_activate_weather;
+    int[]@ unwanted_ambiences;
+    map@ old_map;
+
+    map_fade_state() {
+        fading_something = false;
+        changing_ambience = false;
+        should_activate_weather = false;
+        @unwanted_ambiences = null;
+        @old_map = null;
+    }
+
+}

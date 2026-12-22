@@ -1,0 +1,37 @@
+// includes/classes/collect.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+interface collect {
+    void reset();
+    void serialize(dictionary@ arg0, string arg1);
+    void deserialize(dictionary@ arg0, string arg1);
+    bool is_equipment();
+    string get_name();
+    int get_cost();
+    int get_item_classification();
+    int get_item_type();
+    character@ equipped_by();
+    character@ get_user();
+    void set_quantity(int arg0);
+    void add_quantity(int arg0);
+    void subtract_quantity(int arg0);
+    int get_quantity();
+    string get_additional_display_information();
+    bool is_battle_item();
+    void set_obtain_text(string arg0);
+    string get_obtain_text();
+    string get_description();
+    bool include_a_or_an();
+    void upon_sell(int arg0);
+    bool can_choose_quantity();
+    string get_quantity_adjective();
+    string get_obtain_sound();
+    bool get_include_pocket_message();
+    void on_obtain();
+    void play_obtain_synomatic();
+    bool store_separately();
+    bool obtain();
+    bool is_key_item();
+}

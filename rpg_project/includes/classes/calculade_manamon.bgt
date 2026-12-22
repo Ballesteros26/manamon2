@@ -1,0 +1,46 @@
+// includes/classes/calculade_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class calculade_manamon : character {
+
+    calculade_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(272);
+        local_3 = string("");
+        this.set_name("Calculade", false, local_3);
+        this.set_initial_stats(90.0, 60.0, 60.0, 80.0, 60.0, 30.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 17.0;
+        this.set_rareness(115);
+        this.set_height(0.9600000000000001);
+        this.set_weight(14.0);
+        this.add_elements(3, -1);
+        this.add_elements(5, -1);
+        this.set_description("This Manamon has one single foot supporting its tubular body. It has razor sharp leaves berried in its body, to the point they can barely be seen, but they can certainly be felt if contact is made. The wounds left by these leaves reportedly feel like papercuts. It has a very large head which oddly resembles a giant strawberry.");
+        this.set_manapedia_entry("This manamon gathers energy by hopping. Once it has hopped 10 to 20 times, it can then hop once and glide through the air for hours. Its intelligence is slightly less on average than a human's, but its mathematical capabilities are far in advance of humans who's mathematical prowess is considered of genius proportions.");
+        this.add_ability(59, -1);
+        this.add_skill(98, 1);
+        this.add_skill(281, 1);
+        this.add_skill(142, 6);
+        this.add_skill(21, 11);
+        this.add_skill(19, 14);
+        this.add_skill(220, 18);
+        this.add_skill(313, 21);
+        this.add_skill(47, 24);
+        this.add_skill(282, 27);
+        this.add_skill(169, 31);
+        this.add_skill(302, 34);
+        @local_23 = this.add_transformation(273, 6, 35, 0, 11);
+        @local_23 = this.add_transformation(50000003, 6, 35, 12, 23);
+    }
+
+}

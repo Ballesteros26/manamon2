@@ -1,0 +1,15 @@
+// includes/classes/element_modifier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class element_modifier {
+    int element;
+    double multiplier;
+    bool target_self;
+
+    element_modifier() {
+        target_self = true;
+    }
+
+}

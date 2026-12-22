@@ -1,0 +1,32 @@
+// includes/classes/overcharge_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class overcharge_skill : skill {
+
+    overcharge_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        consecutive_boost@ local_5;
+        string local_7;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 15;
+        this.set_max_up(20);
+        this.set_type(344);
+        this.accuracy = 95;
+        this.add_element(4);
+        @local_5 = this.set_consecutive_multiplier(1.9, 5, false);
+        this.set_description("The user sends out a boomerang shaped blast of electricity. Though the move starts out week, it becomes stronger if used repeatedly without missing.");
+        local_7 = string("");
+        local_8 = "Overcharge";
+        this.set_name(local_8, local_7);
+        this.set_delay(1500);
+    }
+
+}

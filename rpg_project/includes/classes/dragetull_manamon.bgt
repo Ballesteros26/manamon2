@@ -1,0 +1,50 @@
+// includes/classes/dragetull_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragetull_manamon : character {
+
+    dragetull_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(121);
+        local_3 = string("");
+        this.set_name("Dragetull", false, local_3);
+        this.set_initial_stats(59.0, 71.0, 55.0, 66.0, 83.0, 70.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 26.0;
+        this.set_rareness(50);
+        this.set_height(3.9);
+        this.set_weight(23.1);
+        this.add_elements(6, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is an adult dragon. It has nine tongues, horns, fangs, and large wings. Its torso is thick and covered with hard brown scales while its underbelly is light blue. It's covered in spines from its head down through its winding neck to its powerful tail.");
+        this.set_description(local_4);
+        local_4 = (((("When " + this.name) + " is flying through the sky its underbelly acts as a form of camouflage enabling it to blend in with the sky and clouds. ") + this.name) + " usually hunt in groups of 5 and tend to be led by a dominant male.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(12, -1);
+        this.add_skill(13, 1);
+        this.add_skill(14, 1);
+        this.add_skill(76, 9);
+        this.add_skill(192, 14);
+        this.add_skill(347, 19);
+        this.add_skill(176, 22);
+        this.add_skill(193, 26);
+        this.add_skill(395, 31);
+        this.add_skill(172, 34);
+        this.add_skill(194, 38);
+        this.add_skill(222, 42);
+        this.add_skill(195, 47);
+        this.add_skill(348, 51);
+        @local_24 = this.add_transformation(122, 0, 55, -1, -1);
+    }
+
+}

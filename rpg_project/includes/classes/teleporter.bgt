@@ -1,0 +1,64 @@
+// includes/classes/teleporter.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class teleporter : connection {
+
+    teleporter() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.type = 31;
+        this.volume_step = 3.5;
+        this.pan_step = 3.687000036239624;
+        this.sound_file = "teleporter";
+        this.action_file = "warp";
+        this.pause_entering_transition = 500;
+        this.strict_destination = true;
+    }
+
+    bool can_collide(interact@ arg0)
+    {
+        if (this.hidden || !this.active) {
+            return false;
+        }
+        if (this.disable_impact_effect) {
+            return true;
+        }
+        return false;
+    }
+
+    void impact(interact@ arg0)
+    {
+        location@ local_2;
+        location@ local_4;
+        string local_6;
+        string local_10;
+        if (this.disable_impact_effect) {
+            return;
+        }
+        @local_2 = this.collision_destination;
+        if (!local_2.is_set()) {
+            @local_4 = this.destination;
+            @local_2 = local_4;
+        }
+        if (arg0.host_map_name != this.destination_map_name) {
+            return;
+        }
+        local_6 = string("");
+        local_10 = this.action_file;
+        this.play_sound(local_10, false, 1.2000000476837158, 1.2000000476837158, -2.0, local_6, false);
+        @local_4 = local_2;
+        arg0.move(local_4);
+    }
+
+    string get_transition_filename()
+    {
+        return "interacts/" + this.action_file;
+    }
+
+}

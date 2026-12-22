@@ -1,0 +1,30 @@
+// includes/classes/solar_cannon_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class solar_cannon_skill : skill {
+
+    solar_cannon_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 120;
+        this.set_max_up(10);
+        this.set_type(217);
+        this.set_special(true, true);
+        this.accuracy = 70;
+        this.add_element(3);
+        this.set_description("The user focuses solar energy in order to fire a concentrated blast of energy at the foe.");
+        local_4 = string("");
+        local_5 = "Solar Cannon";
+        this.set_name(local_5, local_4);
+    }
+
+}

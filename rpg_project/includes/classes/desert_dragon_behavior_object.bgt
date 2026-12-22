@@ -1,0 +1,80 @@
+// includes/classes/desert_dragon_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class desert_dragon_behavior_object : ability {
+
+    desert_dragon_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000006;
+        local_3 = "Desert Dragon Behavior";
+        this.set_name(local_3);
+        this.add_runs(5);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        sound@ local_17;
+        string local_14;
+        string local_18;
+        character@[]@ local_21;
+        character@ local_20;
+        int __nvgt_out_2_240;
+        if (this.owner.type != 100000005) {
+            return;
+        }
+        if (int(get_percent(this.owner.stat[0].base, this.owner.stat[0].current)) <= 80) {
+            @local_17 = play_move(192, true, 0, 0, "move");
+            local_14 = string("");
+            local_18 = "boss/machine_break";
+            @local_17 = play_se(local_18, true, 0.0, 0, local_14, false, 100.0);
+            local_14 = (this.owner.display_name + " smashed the quake machine to bits.");
+            battle_message(local_14, false, true);
+            this.owner.remove_ability(this.type);
+            @local_21 = arg0;
+            @local_20 = arg0[find_manamon_by_type(local_21, 100000006)];
+            fight.remove_battler(local_20, __nvgt_out_2_240, true);
+        }
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        if (arg0.owner.type != 100000006) {
+            return false;
+        }
+        if (!this.owner.is_charging_or_recharging(157)) {
+            arg1 = "Desert Dragon quickly jumps out of harm's way.";
+            return true;
+        }
+        return false;
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        character@ local_1;
+        skill@ local_7;
+        skill@ local_8;
+        @local_1 = arg0.user.opImplCast();
+        if (local_1.type != 100000006) {
+            return 0.0;
+        }
+        @local_7 = arg0.the_skill;
+        @local_8 = null;
+        if (local_7 is local_8) {
+            return 0.0;
+        }
+        @local_7 = arg0.get_skill();
+        if (local_7.type != 53) {
+            return 0.0;
+        }
+        return arg1;
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/weather_booster_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class weather_booster_equipment : equipment, collect {
+
+    weather_booster_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 127;
+        local_3 = "Weather Booster";
+        this.set_name(local_3);
+        this.cost = 11500;
+        this.description = "This strange gem causes weather effects created by the user to last longer.";
+    }
+
+    int modify_duration_of_field_effect(field_effect@ arg0, int arg1)
+    {
+        if (!arg0.is_weather()) {
+            return arg1;
+        }
+        return 8;
+    }
+
+}

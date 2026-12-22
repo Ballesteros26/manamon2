@@ -1,0 +1,42 @@
+// includes/classes/leefox_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class leefox_manamon : character {
+
+    leefox_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(7);
+        local_3 = string("");
+        this.set_name("Leefox", false, local_3);
+        this.set_initial_stats(50.0, 47.0, 54.0, 57.0, 55.0, 62.0, 0.0);
+        this.base_experience = 64.0;
+        this.base_gold = 6.0;
+        this.set_rareness(50);
+        this.set_height(0.28);
+        this.set_weight(6.359999999999999);
+        this.add_elements(3, -1);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " resembles a fox cub with green fur. It has a small stick-like protrusion below each of its small leafy ears. It also has a small stick-like protrusion on each of its legs, jutting straight out above the paw.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " can go for over three months without eating or drinking, surviving on just the energy consumed from sunlight. It may grow week and sickly at night after the first month of such a diet. Insects are periodically alarmed when the grassy surface they alight on turns out to be a ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(19, -1);
+        this.add_skill(0, 1);
+        this.add_skill(207, 1);
+        this.add_skill(11, 7);
+        this.add_skill(26, 11);
+        this.add_skill(47, 15);
+        @local_24 = this.add_transformation(8, 0, 19, -1, -1);
+    }
+
+}

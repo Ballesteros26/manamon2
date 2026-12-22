@@ -1,0 +1,32 @@
+// includes/classes/bite_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bite_skill : skill {
+
+    bite_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 55;
+        this.set_max_up(30);
+        this.set_type(22);
+        this.accuracy = 100;
+        this.add_element(14);
+        @local_6 = this.add_status(26, 10, false, -1, -1);
+        this.add_attribute(skill_biting);
+        this.set_description("The user sinks its fangs into the opponent. The move may cause the opponent to recoil.");
+        local_9 = string("");
+        local_10 = "Bite";
+        this.set_name(local_10, local_9);
+    }
+
+}

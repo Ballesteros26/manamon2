@@ -1,0 +1,40 @@
+// includes/classes/no_move_selection.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class no_move_selection : status {
+
+    no_move_selection() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 100002;
+        this.add_runs(7);
+        this.persistent = false;
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        this.uninfect();
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool forbid_move_selection()
+    {
+        return true;
+    }
+
+}

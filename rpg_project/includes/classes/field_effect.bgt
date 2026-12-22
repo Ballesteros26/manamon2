@@ -1,0 +1,255 @@
+// includes/classes/field_effect.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_effect {
+    int type;
+    string set_effect_text;
+    string set_uneffect_text;
+    int turn_counter;
+    field@ owner_field;
+    character@[]@ relevant_party;
+    int minimum_turns;
+    int maximum_turns;
+    int duration;
+    int targets;
+    string bgs;
+    int ambience_slot;
+    bool external_ambience;
+    bool silent;
+
+    field_effect() {
+        set_effect_text = string();
+        set_uneffect_text = string();
+        bgs = string();
+        ambience_slot = -1;
+        this.reset();
+    }
+
+    void reset()
+    {
+        type = 0;
+        set_effect_text = "";
+        set_uneffect_text = "";
+        turn_counter = 0;
+        @relevant_party = null;
+        minimum_turns = 0;
+        maximum_turns = 0;
+        duration = 0;
+        targets = 0;
+        this.destroy_ambience();
+        external_ambience = false;
+        silent = false;
+        bgs = "";
+    }
+
+    void destroy_ambience()
+    {
+        if (!external_ambience) {
+            if (ambience_slot > -1) {
+                ambience.destroy(ambience_slot);
+            }
+            ambience_slot = -1;
+        }
+        this.handle_external_ambience();
+    }
+
+    bool effects_party(character@[]@ arg0)
+    {
+        character@[]@ local_1;
+        character@[]@ local_2;
+        character@[]@ local_4;
+        character@[]@ local_5;
+        @local_1 = relevant_party;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return true;
+        }
+        @local_4 = relevant_party;
+        @local_5 = arg0;
+        if (local_4 is local_5) {
+            return true;
+        }
+        return false;
+    }
+
+    void set_effect(character@ arg0)
+    {
+        string local_5;
+        string local_14;
+        character@ local_15;
+        character@ local_16;
+        if (!external_ambience) {
+            if (bgs != "") {
+                this.destroy_ambience();
+                local_5 = ("field/" + bgs);
+                ambience_slot = this.play_ambience(local_5);
+                ambience.nodes[ambience_slot].play(-60.0);
+                ambience.nodes[ambience_slot].async_fade(9999.0, -15.0, 1000.0, false);
+            }
+        }
+        local_14 = set_effect_text;
+        @local_15 = arg0;
+        @local_16 = null;
+        if (local_15 !is local_16) {
+            local_14 = string_replace(local_14, "%possessive_user%", get_possessive(arg0.display_name), true);
+        }
+        this.calculate_duration();
+        @local_16 = arg0;
+        this.modify_duration(local_16);
+        battle_message(local_14, false, true);
+    }
+
+    void unset_effect()
+    {
+        soundsystem_object@ local_2;
+        string local_5;
+        @local_2 = this.fade_out_field_ambience(false);
+        this.handle_external_ambience();
+        ambience_slot = -1;
+        if (!silent) {
+            local_5 = set_uneffect_text;
+            battle_message(local_5, false, true);
+        }
+        turn_counter = 0;
+    }
+
+    void set_texts(string arg0, string arg1)
+    {
+        set_effect_text = arg0;
+        set_uneffect_text = arg1;
+    }
+
+    void set_duration(int arg0, int arg1 = - 1)
+    {
+        if (arg1 < 0) {
+            arg1 = arg0;
+        }
+        if ((arg0 < 0) || (arg1 < 0)) {
+            return;
+        }
+        minimum_turns = arg0;
+        maximum_turns = arg1;
+    }
+
+    bool end_of_round()
+    {
+        field_effect@ local_4;
+        turn_counter += 1;
+        if ((duration >= 0) && (turn_counter >= duration)) {
+            @local_4 = this;
+            fight.battlefield.remove_effect(local_4);
+            return true;
+        }
+        return false;
+    }
+
+    void calculate_duration()
+    {
+        duration = random(minimum_turns, maximum_turns);
+    }
+
+    bool can_be_placed(character@[]@ arg0)
+    {
+        int local_1;
+        character@[]@ local_3;
+        local_1 = 1;
+        @local_3 = arg0;
+        if (fight.effect_on_party(type, local_3)) {
+            local_1 = 0;
+        }
+        return local_1 != 0;
+    }
+
+    bool is_element_modifier()
+    {
+        return false;
+    }
+
+    void at_battle_end()
+    {
+        soundsystem_object@ local_2;
+        if (!external_ambience) {
+            @local_2 = this.fade_out_field_ambience(false);
+        }
+    }
+
+    soundsystem_object@ fade_out_field_ambience(bool arg0 = false)
+    {
+        soundsystem_object@ local_12;
+        soundsystem_object@ local_1;
+        if (ambience_slot > -1) {
+            ambience.nodes[ambience_slot].async_fade(9999.0, -60.0, 1000.0, false);
+            @local_12 = ambience.nodes[ambience_slot].async_fade_monitor;
+            @local_1 = local_12;
+        }
+        while (true) {
+            @local_12 = null;
+            if (!((arg0 && (local_1 !is local_12)) && !local_1.update())) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+        this.destroy_ambience();
+        return local_1;
+    }
+
+    void set_external_ambience(int arg0)
+    {
+        ambience_slot = arg0;
+        external_ambience = true;
+    }
+
+    bool is_weather()
+    {
+        return false;
+    }
+
+    void handle_external_ambience()
+    {
+        if (!external_ambience) {
+            return;
+        }
+        current_map.current_weather.set_ambience_slot(-1);
+    }
+
+    bool allow_stat_change(character@ arg0, character@ arg1, stat_change_helper@ arg2)
+    {
+        return true;
+    }
+
+    int play_ambience(string arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_8;
+        local_1 = ambience.nodes.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (ambience.nodes[local_3].filename == arg0) {
+                return local_3;
+            }
+        }
+        local_8 = arg0;
+        return ambience.add_temporary(local_8, true, -15.0);
+    }
+
+    bool allow_status(character@ arg0, character@ arg1, status@ arg2)
+    {
+        return true;
+    }
+
+    void modify_duration(character@ arg0)
+    {
+        character@ local_1;
+        character@ local_2;
+        field_effect@ local_4;
+        @local_1 = arg0;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            @local_4 = this;
+            duration = arg0.modify_duration_of_field_effect(local_4);
+        }
+    }
+
+}

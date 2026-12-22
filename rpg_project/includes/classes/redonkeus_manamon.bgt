@@ -1,0 +1,48 @@
+// includes/classes/redonkeus_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class redonkeus_manamon : character {
+
+    redonkeus_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(142);
+        local_3 = string("");
+        this.set_name("Redonkeus", false, local_3);
+        this.set_initial_stats(75.0, 115.0, 56.0, 40.0, 73.0, 77.0, 0.0);
+        this.base_experience = 147.0;
+        this.base_gold = 23.0;
+        this.set_rareness(65);
+        this.set_height(1.52);
+        this.set_weight(150.6);
+        this.add_elements(18, -1);
+        local_4 = (this.name + " is a donkey with a strong muscular body. It has two intersecting stripes across its sides. It has odd front hooves which are great for attacking foes. It has a black strip of fur rapping around from its lower back to underbelly.");
+        this.set_description(local_4);
+        local_3 = (((this.name + " are very aggressive manamon. They will often kill their mates for no obvious reason. They will train their young to fight as soon as they are able to walk and run. If a newborn ") + get_possessive(this.name)) + " battling skills do not meet the approval of both parents, they may be exiled or killed.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(14, -1);
+        this.add_alternate_ability(93, -1);
+        this.add_skill(176, 1);
+        this.add_skill(24, 1);
+        this.add_skill(115, 6);
+        this.add_skill(118, 11);
+        this.add_skill(304, 15);
+        this.add_skill(204, 18);
+        this.add_skill(309, 22);
+        this.add_skill(80, 24);
+        this.add_skill(395, 27);
+        this.add_skill(94, 30);
+        this.add_skill(108, 35);
+        this.add_skill(72, 40);
+        this.add_skill(336, 45);
+    }
+
+}

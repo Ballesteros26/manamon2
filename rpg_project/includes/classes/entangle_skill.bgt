@@ -1,0 +1,29 @@
+// includes/classes/entangle_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class entangle_skill : skill {
+
+    entangle_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(22);
+        this.set_type(47);
+        this.accuracy = 100;
+        this.add_stat_change(8, -1, 100, false);
+        this.add_element(3);
+        this.set_description("The user entangles the foe in vines. It lowers the foe's evasiveness stat by one stage.");
+        local_6 = string("");
+        local_7 = "Entangle";
+        this.set_name(local_7, local_6);
+    }
+
+}

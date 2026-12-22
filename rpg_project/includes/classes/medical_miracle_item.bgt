@@ -1,0 +1,53 @@
+// includes/classes/medical_miracle_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class medical_miracle_item : healer_item, collect {
+
+    medical_miracle_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        healer_item::reset();
+        local_2 = "Medical Miracle";
+        this.set_name(local_2);
+        this.type = 45;
+        this.cost = 2500;
+        this.healing_percent = 100;
+        this.description = "The leaves of a plant said to have healing properties. It heals the user to full health, and cures all status ailments.";
+        this.link_item(35);
+    }
+
+    void speak_heal_message(int arg0)
+    {
+        string local_6;
+        local_6 = (((((this.user.display_name + " swallowed the ") + this.name) + ", healing ") + int64(arg0)) + " health and curing all ailments.");
+        this.item_speak(local_6);
+    }
+
+    bool will_fail()
+    {
+        if (!this.has_curable_status() && healer_item::will_fail()) {
+            return true;
+        }
+        return false;
+    }
+
+    bool has_curable_status()
+    {
+        int local_1;
+        int local_3;
+        local_1 = this.user.statuses.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (this.user.statuses[local_3].is_primary_status()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

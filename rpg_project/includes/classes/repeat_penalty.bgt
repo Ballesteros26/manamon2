@@ -1,0 +1,112 @@
+// includes/classes/repeat_penalty.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class repeat_penalty : status {
+    int fail_mod;
+    int mod_amount;
+
+    repeat_penalty() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 42;
+        this.persistent = false;
+        this.add_runs(7);
+        this.set_pseudo();
+        this.length = -1;
+        fail_mod = 0;
+        mod_amount = 60;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        turn@ local_1;
+        skill@ local_4;
+        skill@ local_5;
+        @local_1 = this.info.move;
+        @local_4 = local_1.the_skill;
+        @local_5 = null;
+        @local_4 = local_1.the_skill;
+        if (((local_1.action != 3) || (local_4 is local_5)) || !this.skill_is_applicable(local_4)) {
+            this.uninfect();
+            return true;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        status@ local_5;
+        status@ local_4;
+        repeat_penalty@ local_6;
+        if (this.owner.has_status(this.type)) {
+            @local_5 = this.owner.get_status(this.type);
+            @local_4 = local_5;
+            @local_6 = cast<repeat_penalty@>(local_4);
+            local_6.add_fail_mod(mod_amount);
+            return false;
+        }
+        fail_mod = mod_amount;
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        return true;
+    }
+
+    bool owner_fail(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        skill@ local_1;
+        int local_4;
+        @local_1 = arg0;
+        if (!this.skill_is_applicable(local_1)) {
+            return false;
+        }
+        if (fail_mod > 90) {
+            fail_mod = 90;
+        }
+        local_4 = random(1, 100);
+        if (local_4 < fail_mod) {
+            this.uninfect();
+            return true;
+        }
+        return false;
+    }
+
+    void add_fail_mod(int arg0)
+    {
+        fail_mod += arg0;
+    }
+
+    bool skill_is_applicable(skill@ arg0)
+    {
+        status@[]@ local_2;
+        status@[]@ local_1;
+        int local_3;
+        int local_5;
+        @local_2 = arg0.statuses;
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            if (local_1[local_5].type == this.type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

@@ -1,0 +1,33 @@
+// includes/classes/volume_level_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class volume_level_skill : skill {
+
+    volume_level_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_5;
+        string local_4;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = -4;
+        this.set_max_up(15);
+        this.set_type(91);
+        this.set_special(true, true);
+        this.accuracy = 85;
+        this.add_element(17);
+        this.set_description("The user synthesizes a loud sound. The higher the user's level, the higher the damage caused by the sound.");
+        @local_5 = @volume_level_formula;
+        this.set_effect_points_formula(local_5);
+        local_4 = string("");
+        local_6 = "Volume Level";
+        this.set_name(local_6, local_4);
+    }
+
+}

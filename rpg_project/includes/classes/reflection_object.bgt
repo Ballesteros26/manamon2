@@ -1,0 +1,30 @@
+// includes/classes/reflection_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class reflection_object : ability {
+
+    reflection_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 46;
+        local_3 = "Reflection";
+        this.set_name(local_3);
+        this.description = "The Manamon's accuracy cannot be decreased.";
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        if ((int(arg1.stat) == 7) && (int(arg1.modifier) < 0)) {
+            return false;
+        }
+        return true;
+    }
+
+}

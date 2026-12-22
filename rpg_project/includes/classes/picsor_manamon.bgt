@@ -1,0 +1,41 @@
+// includes/classes/picsor_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class picsor_manamon : character {
+
+    picsor_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(168);
+        local_3 = string("");
+        this.set_name("Picsor", false, local_3);
+        this.set_initial_stats(50.0, 55.0, 45.0, 35.0, 45.0, 53.0, 0.0);
+        this.base_experience = 67.0;
+        this.base_gold = 4.0;
+        this.set_rareness(230);
+        this.set_height(0.36000000000000004);
+        this.set_weight(7.72);
+        this.add_elements(14, -1);
+        this.add_elements(11, -1);
+        this.set_description("A small, fierce little creature, its legs are very stumpy and close to the ground. You can barely see its legs though due to the mop of fur on its body. The majority of its fur is a creamy white color, but its legs and face are black. There are a few dull patches of black throughout the rest of its coat as well. This creature's face looks rather squished in; its snout is just barely raised from the rest of its face. Its ears are long and floppy; they are barely distinguishable from the rest of its coat. Finally, it has a stubby cream colored tail.");
+        local_3 = (("Many humans have tried to keep " + this.name) + " as pets due to their fluffy and cute appearance. Unfortunately, that seldom works out for the human. This creature might look adorable, but it is a little spitfire. It almost never stops moving and when kept in captivity, you will find it running around in circles just to burn off some of its energy. This Manamon is also highly mischievous and will often get into things that it's not supposed to.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(68, -1);
+        this.add_alternate_ability(97, -1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(94, 5);
+        this.add_skill(198, 10);
+        this.add_skill(22, 15);
+        @local_24 = this.add_transformation(169, 0, 18, -1, -1);
+    }
+
+}

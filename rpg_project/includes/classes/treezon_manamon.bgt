@@ -1,0 +1,48 @@
+// includes/classes/treezon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class treezon_manamon : character {
+
+    treezon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(215);
+        local_3 = string("");
+        this.set_name("Treezon", false, local_3);
+        this.set_initial_stats(67.0, 115.0, 62.0, 84.0, 65.0, 60.0, 0.0);
+        this.base_experience = 160.0;
+        this.base_gold = 40.0;
+        this.set_rareness(45);
+        this.set_height(1.37);
+        this.set_weight(37.11);
+        this.add_elements(3, -1);
+        this.add_elements(16, -1);
+        local_4 = (((this.name + " is a miniature oak tree. The roots that used to slither on the ground when it was its prior form Furivia now work and look more like the legs of spiders. It has the same hallowed black eyes as the two forms that came before it, but now it has a hallowed out jagged smile to match. The foliage of this tree consists of dark brown leaves that look like they're dying. Its viney branches that used to makeup its first form Thornub's body are twisted together on ") + this.name) + " to give it two thorny arms.");
+        this.set_description(local_4);
+        local_3 = (((((((((("During a battle, " + this.name) + " is known for wrapping its opponent in its arms like a cobra, and by doing this, ") + this.name) + " can infect the foe with a large amount of venom from its thorns. ") + this.name) + " is a very disloyal Manamon, making it difficult to handle as a tamer. Earning ") + get_possessive(this.name)) + " respect is very difficult, but if it can be done, usually ") + this.name) + " will remain civil toward you.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(5, -1);
+        this.add_skill(288, 1);
+        this.add_skill(140, 6);
+        this.add_skill(79, 11);
+        this.add_skill(47, 16);
+        this.add_skill(186, 20);
+        this.add_skill(50, 21);
+        this.add_skill(236, 27);
+        this.add_skill(291, 30);
+        this.add_skill(51, 34);
+        this.add_skill(40, 38);
+        this.add_skill(289, 42);
+        this.add_skill(290, 50);
+        this.add_skill(292, 56);
+    }
+
+}

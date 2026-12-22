@@ -1,0 +1,139 @@
+// includes/classes/background_verifier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class background_verifier {
+    thundercloud_network@ net;
+    secure_int state;
+    secure_int slot;
+    ecdh@ crypt;
+    timer time;
+    secure_int next_run;
+
+    background_verifier() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        state = -1;
+        slot = -1;
+        @net = null;
+        @crypt = null;
+        time.restart();
+        next_run = 0;
+    }
+
+    void poll()
+    {
+        wireless_manager@ local_1;
+        wireless_manager@ local_2;
+        thundercloud_network@ local_4;
+        thundercloud_network@ local_5;
+        secure_int@ local_6;
+        double local_9;
+        @local_1 = online;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            @local_4 = net;
+            @local_5 = null;
+            if (local_4 !is local_5) {
+                this.end_attempt(15);
+            }
+            return;
+        }
+        @local_6 = @state;
+        @local_4 = net;
+        @local_5 = null;
+        if ((local_6.opCmp(0) < 0) && (local_4 is local_5)) {
+            this.begin_check();
+        }
+        @local_6 = @state;
+        if (local_6.opCmp(0) == 0) {
+            this.handle_initiate_state();
+        }
+        @local_6 = @state;
+        if (local_6.opCmp(1) == 0) {
+            this.handle_authenticate_state();
+        }
+        @local_6 = @state;
+        if (local_6.opCmp(9) == 0) {
+            local_9 = time.get_elapsed();
+            if (next_run.opCmp(int(local_9)) <= 0) {
+                this.begin_check();
+            }
+        }
+    }
+
+    void begin_check()
+    {
+        ecdh@ local_5;
+        thundercloud_network@ local_4;
+        int __nvgt_ret_50;
+        ecdh@ local_6;
+        if (!is_registered(true)) {
+            this.end_attempt(90);
+            return;
+        }
+        @local_4 = thundercloud_network();
+        @net = local_4;
+        state = 0;
+        __nvgt_ret_50 = net.begin_initiate_request(local_5);
+        @local_6 = local_5;
+        @crypt = local_6;
+        slot = __nvgt_ret_50;
+        time.restart();
+    }
+
+    void handle_initiate_state()
+    {
+        ecdh@ local_11;
+        if (time.get_elapsed() >= 20000.0) {
+            this.end_attempt(15);
+            return;
+        }
+        if (net.async_commands[slot].poll()) {
+            @local_11 = crypt;
+            if (!net.conclude_initiate_request(local_11, slot, true)) {
+                this.end_attempt(15);
+                return;
+            }
+            state = 1;
+            slot = net.begin_authenticate_request();
+            time.restart();
+        }
+    }
+
+    void handle_authenticate_state()
+    {
+        int local_9;
+        if (time.get_elapsed() >= 20000.0) {
+            this.end_attempt(15);
+            return;
+        }
+        if (net.async_commands[slot].poll()) {
+            local_9 = net.conclude_authenticate_request(slot, true);
+            if (local_9 == 0) {
+                this.end_attempt(90);
+                return;
+            }
+            if (local_9 == -21) {
+                fuck_off = true;
+                this.end_attempt(1440);
+                return;
+            }
+            this.end_attempt(15);
+        }
+    }
+
+    void end_attempt(int arg0 = 0)
+    {
+        this.reset();
+        if (arg0 > 0) {
+            state = 9;
+            next_run = ((arg0 * 60) * 1000);
+        }
+    }
+
+}

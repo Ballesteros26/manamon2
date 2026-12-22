@@ -1,0 +1,32 @@
+// includes/classes/divinity_booster_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class divinity_booster_equipment : equipment, collect {
+
+    divinity_booster_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 128;
+        local_3 = "Divinity Booster";
+        this.set_name(local_3);
+        this.cost = 14500;
+        this.description = "This strange gem causes the effects of the wielder's divine protection and divine barrier attacks to last longer.";
+    }
+
+    int modify_duration_of_field_effect(field_effect@ arg0, int arg1)
+    {
+        if ((arg0.type == 0) || (arg0.type == 1)) {
+            return 7;
+        }
+        return arg1;
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/thunderstorm_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thunderstorm_skill : skill {
+
+    thunderstorm_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        trap_damage@ local_9;
+        string local_4;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 20;
+        this.set_max_up(15);
+        this.set_type(83);
+        this.accuracy = 80;
+        this.set_special(true, true);
+        this.add_element(4);
+        this.set_description("The user engulfs the foe in a raging thunderstorm. The foe will become trapped for 2 to 5 turns.");
+        @local_9 = this.add_trap_damage(100, 2, 5, true, 6.25);
+        local_4 = string("");
+        local_10 = "Thunderstorm";
+        this.set_name(local_10, local_4);
+    }
+
+}

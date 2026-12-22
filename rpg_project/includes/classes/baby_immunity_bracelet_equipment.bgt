@@ -1,0 +1,46 @@
+// includes/classes/baby_immunity_bracelet_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class baby_immunity_bracelet_equipment : equipment, collect {
+
+    baby_immunity_bracelet_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 125;
+        local_3 = "Baby Immunity Bracelet";
+        this.set_name(local_3);
+        this.cost = 12500;
+        this.description = "A rare bracelet that causes the wearer to become immune to moves with effect points 40 or less.";
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_6;
+        string local_7;
+        string local_8;
+        @local_1 = arg0.owner;
+        @local_2 = this.owner;
+        if (local_1 is local_2) {
+            return false;
+        }
+        if ((arg0.effect_points > 0) && (arg0.effect_points <= 40)) {
+            local_6 = this.owner.display_name;
+            local_7 = get_possessive(local_6);
+            local_8 = (local_7 + " bracelet lights up and deflects the attack.");
+            arg1 = local_8;
+            return true;
+        }
+        return false;
+    }
+
+}

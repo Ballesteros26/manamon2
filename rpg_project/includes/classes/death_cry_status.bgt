@@ -1,0 +1,65 @@
+// includes/classes/death_cry_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class death_cry_status : status {
+
+    death_cry_status() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 10;
+        local_3 = "Death Cry";
+        this.set_name(local_3);
+        this.add_runs(14);
+        this.persistent = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_6;
+        string local_3;
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        if (this.turns_elapsed >= 4) {
+            local_6 = (get_possessive(this.owner.display_name) + " time has run out!");
+            battle_message(local_6, false, true);
+            this.owner.hurt(int(this.owner.stat[0].base), null, false, 1.0);
+            local_3 = (("Death Cry has caused " + this.owner.display_name) + " to be knocked out!");
+            battle_message(local_3, false, true);
+            return false;
+        }
+        local_6 = (("Death cry is in effect on " + this.owner.display_name) + ".");
+        battle_message(local_6, false, true);
+        return false;
+    }
+
+    bool infect()
+    {
+        this.length = -1;
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has fallen under a deadly spell!");
+        battle_message(local_5, false, true);
+    }
+
+    void uninfect()
+    {
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+}

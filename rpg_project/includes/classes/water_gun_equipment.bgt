@@ -1,0 +1,26 @@
+// includes/classes/water_gun_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class water_gun_equipment : equipment, collect {
+
+    water_gun_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 67;
+        this.add_skill(274);
+        this.add_required_element(2);
+        local_3 = "Water Gun";
+        this.set_name(local_3);
+        this.cost = 10000;
+        this.description = "A small water pistol. When equipped, the user may use the move Tidalgun. It may only be equipped by water type Manamon, but it has no penalty.";
+    }
+
+}

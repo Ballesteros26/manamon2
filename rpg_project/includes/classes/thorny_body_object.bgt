@@ -1,0 +1,49 @@
+// includes/classes/thorny_body_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thorny_body_object : ability {
+
+    thorny_body_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 10;
+        this.add_runs(13);
+        local_3 = "Thorny Body";
+        this.set_name(local_3);
+        this.run_if_battle_finished = true;
+        this.description = "If the foe makes contact with the Manamon, they will suffer a small amount of damage due to the Manamon's thorny exterior.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        int local_5;
+        string local_17;
+        string local_20;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (!local_1.touches_foe()) {
+            return;
+        }
+        local_5 = int(percentage(arg2.stat[0].base, 5.0));
+        if (local_5 < 1) {
+            local_5 = 1;
+        }
+        arg2.hurt(local_5, null, false, 1.0);
+        local_17 = this.owner.display_name;
+        local_20 = (((((arg2.display_name + " suffered ") + int64(local_5)) + " damage from ") + get_possessive(local_17)) + " thorny body.");
+        battle_message(local_20, false, true);
+    }
+
+}

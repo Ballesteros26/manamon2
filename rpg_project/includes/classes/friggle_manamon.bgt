@@ -1,0 +1,52 @@
+// includes/classes/friggle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class friggle_manamon : character {
+
+    friggle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(41);
+        local_3 = string("");
+        this.set_name("Friggle", false, local_3);
+        this.set_initial_stats(62.0, 58.0, 65.0, 65.0, 65.0, 60.0, 0.0);
+        this.base_experience = 136.0;
+        this.base_gold = 16.0;
+        this.set_rareness(130);
+        this.set_height(0.91);
+        this.set_weight(58.160000000000004);
+        this.add_elements(2, -1);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " is frog-like. Its body is mostly green, but large amounts of yellow can be seen on it. Its tongue is long and yellow. Sometimes a single spark will roll off the tip of its tongue.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " quickly become feared by nearby sea life because of their electrical abilities. If it is in water and releases a significant amount of electricity, ") + this.name) + " have been known to accidentally fry themselves to a crisp. Sometimes ") + this.name) + " can be seen jumping up and down during thunderstorms.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(60, -1);
+        this.add_alternate_ability(88, -1);
+        this.add_skill(144, 1);
+        this.add_skill(104, 1);
+        this.add_skill(4, 1);
+        this.add_skill(96, 5);
+        this.add_skill(103, 11);
+        this.add_skill(14, 16);
+        this.add_skill(346, 19);
+        this.add_skill(82, 23);
+        this.add_skill(223, 26);
+        this.add_skill(105, 29);
+        this.add_skill(349, 32);
+        this.add_skill(44, 35);
+        this.add_skill(76, 43);
+        this.add_skill(106, 52);
+        @local_24 = this.add_transformation(42, 1, 14, -1, -1);
+    }
+
+}

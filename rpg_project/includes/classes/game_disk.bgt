@@ -1,0 +1,84 @@
+// includes/classes/game_disk.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class game_disk : field_item {
+    minigame_disk@ disk;
+
+    game_disk() {
+        super();
+    }
+
+    void reset()
+    {
+        field_item::reset();
+        this.type = 64;
+        this.pan_step = 4.0;
+        this.volume_step = 4.0;
+        this.sound_file = "game_disk";
+        this.disappear_if_empty = true;
+        this.set_inactive();
+        @disk = null;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        minigame_disk@ local_3;
+        minigame_disk@ local_4;
+        string local_6;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::serialize(local_2, local_1);
+        @local_3 = disk;
+        @local_4 = null;
+        if (local_3 is local_4) {
+            local_6 = (arg1 + "nulldisk");
+            arg0.set(local_6, 0);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::deserialize(local_2, local_1);
+        if (arg0.exists((arg1 + "nulldisk"))) {
+            @disk = null;
+        }
+    }
+
+    bool chest_is_open()
+    {
+        return this.chest_is_empty();
+    }
+
+    void get_treasure()
+    {
+        minigame_disk@ local_1;
+        string local_6;
+        sound@ local_11;
+        @local_1 = disk;
+        game_library.insert_last(local_1);
+        local_6 = string("");
+        @local_11 = play_se("get_disk", false, 0.0, 0, local_6, false, 100.0);
+        rest(50);
+        play_me("get_disk", 9997.0, true, true, true);
+        local_6 = (("You obtained a Game disk.[/]The label says \"" + disk.name) + "\"");
+        storyline_scroll(local_6, true, true, false);
+        @disk = local_1;
+    }
+
+    bool chest_is_empty()
+    {
+        if (disk is null) {
+            return true;
+        }
+        return false;
+    }
+
+}

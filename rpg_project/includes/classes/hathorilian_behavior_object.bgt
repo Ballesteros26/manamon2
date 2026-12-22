@@ -1,0 +1,117 @@
+// includes/classes/hathorilian_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hathorilian_behavior_object : ability {
+    double last_percent;
+    int last_box_index;
+
+    hathorilian_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000009;
+        local_3 = "Hathorilian Behavior";
+        this.set_name(local_3);
+        this.add_runs(14);
+        last_percent = 100.0;
+        last_box_index = -1;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        this.handle_percent();
+    }
+
+    void handle_percent()
+    {
+        character@ local_14;
+        character@ local_15;
+        character@[]@ local_20;
+        int local_22;
+        boom_box_manamon@ local_23;
+        int local_24;
+        status@ local_25;
+        string local_27;
+        sound@ local_29;
+        string local_28;
+        if ((last_percent > -1.0) && ((last_percent - get_percent(this.owner.stat[0].base, this.owner.stat[0].current)) >= 1.0)) {
+            last_percent = -1.0;
+            @local_14 = create_manamon(100000010);
+            local_14.set_level(30, true, true, false);
+            local_14.set_stats(true, false);
+            @local_15 = local_14;
+            fight.add_battler(local_15, null, -1);
+            character@[] __nvgt_list_21_161 = {local_14};
+            @local_20 = __nvgt_list_21_161;
+            @local_15 = create_manamon(100000010);
+            @local_14 = local_15;
+            local_14.set_level(30, true, true, false);
+            local_14.set_stats(true, false);
+            @local_15 = local_14;
+            fight.add_battler(local_15, null, -1);
+            @local_15 = local_14;
+            local_20.insert_last(local_15);
+            for (local_22 = 0; local_22 < local_20.get_length(); local_22++) {
+                @local_15 = this.owner;
+                @local_23 = cast<boom_box_manamon@>(local_20[local_22]);
+                @local_23.associated_with = local_15;
+            }
+            local_24 = 1;
+            if (last_box_index < 0) {
+                if (random(1, 10) <= 5) {
+                    local_24 = 0;
+                }
+            } else {
+                if (last_box_index == 0) {
+                    local_24 = 1;
+                } else {
+                    if (last_box_index == 1) {
+                        local_24 = 0;
+                    }
+                }
+            }
+            last_box_index = local_24;
+            @local_25 = local_20[local_24].give_status(local_15, 15000001, false);
+            @local_25 = this.owner.give_status(local_15, 15000002, false);
+            local_27 = string("");
+            @local_29 = play_se("boom_boxes", true, 0.0, 0, local_27, false, 100.0);
+            local_28 = (this.owner.display_name + " places two boxes on the field and disappears.");
+            battle_message(local_28, false, true);
+        }
+        if ((last_percent == -1.0) && !this.boxes_on_field()) {
+            last_percent = get_percent(this.owner.stat[0].base, this.owner.stat[0].current);
+        }
+    }
+
+    bool boxes_on_field()
+    {
+        character@[]@ local_3;
+        character@[]@ local_1;
+        int local_4;
+        int local_6;
+        boom_box_manamon@ local_8;
+        character@ local_9;
+        character@ local_10;
+        @local_3 = this.owner.get_battle_party();
+        @local_1 = local_3;
+        local_4 = local_1.get_length();
+        for (local_6 = 0; local_6 < local_4; local_6++) {
+            if (local_1[local_6].type == 100000010) {
+                @local_8 = cast<boom_box_manamon@>(local_1[local_6]);
+                @local_9 = local_8.associated_with;
+                @local_10 = this.owner;
+                if (local_9 is local_10) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+}

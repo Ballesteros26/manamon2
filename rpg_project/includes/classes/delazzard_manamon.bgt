@@ -1,0 +1,46 @@
+// includes/classes/delazzard_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class delazzard_manamon : character {
+
+    delazzard_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(260);
+        local_3 = string("");
+        this.set_name("Delazzard", false, local_3);
+        this.set_initial_stats(80.0, 100.0, 83.0, 100.0, 80.0, 77.0, 0.0);
+        this.base_experience = 155.0;
+        this.base_gold = 33.0;
+        this.set_rareness(60);
+        this.set_height(1.09);
+        this.set_weight(22.67);
+        this.add_elements(16, -1);
+        this.set_description("This creature is now bipedal, unlike its other previous forms. Its colors are reversed as well. Its main color is now a deep purple while the patches on its side are dark blue. Its cheek pouches are dark blue as well, and much more bulbous and protruding off of the side of its face.");
+        local_3 = (("This creature's most powerful weapon is its spit. If it bites a human, the human will have to find some sort of antidote or perish within one hour. Even if this beast just spits on you, the toxins will soak through your skin and make you sick for nearly two weeks. Fortunately, " + this.name) + " do not typically want to get close enough to humans to ever be a danger to them.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(25, -1);
+        this.add_skill(185, 1);
+        this.add_skill(232, 1);
+        this.add_skill(24, 4);
+        this.add_skill(235, 7);
+        this.add_skill(271, 12);
+        this.add_skill(289, 17);
+        this.add_skill(323, 19);
+        this.add_skill(95, 24);
+        this.add_skill(333, 27);
+        this.add_skill(165, 31);
+        this.add_skill(225, 34);
+        this.add_skill(243, 39);
+        this.add_skill(284, 46);
+        this.add_skill(334, 56);
+    }
+
+}

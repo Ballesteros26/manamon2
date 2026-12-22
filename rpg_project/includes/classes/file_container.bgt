@@ -1,0 +1,20 @@
+// includes/classes/file_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class file_container {
+    string hash;
+    string filename;
+    string data;
+    string message;
+    bool in_progress;
+
+    file_container() {
+        hash = string();
+        filename = string();
+        data = string();
+        message = string();
+    }
+
+}

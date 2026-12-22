@@ -1,0 +1,30 @@
+// includes/classes/viscism_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class viscism_skill : skill {
+
+    viscism_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 50;
+        this.set_max_up(20);
+        this.set_type(186);
+        this.accuracy = 100;
+        this.add_element(16);
+        this.set_ongoing_effect(2, 5, -1, -1);
+        this.set_description("The user attacks the foe with toxic slime, but loses control. The move must be used in succession for 2 to 5 turns.");
+        local_6 = string("");
+        local_7 = "Viscism";
+        this.set_name(local_7, local_6);
+    }
+
+}

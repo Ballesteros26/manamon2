@@ -1,0 +1,45 @@
+// includes/classes/kangachan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kangachan_manamon : character {
+
+    kangachan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(229);
+        local_3 = string("");
+        this.set_name("Kangachan", false, local_3);
+        this.set_initial_stats(98.0, 77.0, 56.0, 84.0, 56.0, 83.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 22.0;
+        this.set_rareness(50);
+        this.set_height(2.3699999999999997);
+        this.set_weight(102.59);
+        this.add_elements(18, -1);
+        local_3 = (("This manamon is, to put it simply, the combination of its two prior forms. This Manamon has the same black fur and body shape as its previous forms. Its hind legs are now much larger. The most noticeable difference, though, is the Rootle in " + get_possessive(this.name)) + " marsupial pouch.");
+        this.set_description(local_3);
+        this.set_manapedia_entry("As the Rootle in its pouch ages, the little creature will get out of its pouch and fight alongside of its parent during special moves. When the Rootle is old enough to fight on its own, it will get kicked out of the pouch and live in a pack of other young Rootle. The parent will then try to get another Rootle for its pouch.");
+        this.add_ability(74, -1);
+        this.add_skill(304, 1);
+        this.add_skill(1, 1);
+        this.add_skill(305, 5);
+        this.add_skill(191, 11);
+        this.add_skill(204, 16);
+        this.add_skill(36, 20);
+        this.add_skill(306, 26);
+        this.add_skill(308, 26);
+        this.add_skill(307, 26);
+        this.add_skill(309, 32);
+        this.add_skill(221, 38);
+        this.add_skill(310, 43);
+        this.add_skill(311, 50);
+    }
+
+}

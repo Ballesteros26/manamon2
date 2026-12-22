@@ -1,0 +1,33 @@
+// includes/classes/burning_heart_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class burning_heart_object : ability {
+
+    burning_heart_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 26;
+        local_3 = "Burning Heart";
+        this.set_name(local_3);
+        this.description = "When the user has only a fourth or less of their maximum health remaining, the power of flame type moves is boosted.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (!arg1.has_element(1)) {
+            return 1.0;
+        }
+        if (int(get_percent(this.owner.stat[0].base, this.owner.stat[0].current)) <= 25) {
+            return 1.3334;
+        }
+        return 1.0;
+    }
+
+}

@@ -1,0 +1,44 @@
+// includes/classes/sapple_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sapple_manamon : character {
+
+    sapple_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(43);
+        local_3 = string("");
+        this.set_name("Sapple", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 53.0, 50.0, 65.0, 35.0, 0.0);
+        this.base_experience = 72.0;
+        this.base_gold = 9.0;
+        this.set_rareness(180);
+        this.set_height(2.8499999999999996);
+        this.set_weight(115.2);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is a tree monster that is made of a thin trunk and a few leafless branches. Its roots and bark are light brown. Its eyes and mouth are located near the middle of the tree.");
+        this.set_description(local_4);
+        local_4 = (this.name + " requires its roots to be constantly connected to the ground due to it not being able to generate energy through any other means. It can occasionally unroot itself and move around, but only for extremely short periods.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(59, -1);
+        this.add_skill(11, 1);
+        this.add_skill(107, 1);
+        this.add_skill(45, 7);
+        this.add_skill(234, 11);
+        this.add_skill(98, 13);
+        this.add_skill(247, 16);
+        this.add_skill(47, 19);
+        this.add_skill(331, 23);
+        @local_24 = this.add_transformation(44, 0, 25, -1, -1);
+    }
+
+}

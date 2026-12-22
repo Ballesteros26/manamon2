@@ -1,0 +1,27 @@
+// includes/classes/katana_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class katana_equipment : equipment, collect {
+
+    katana_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 139;
+        this.set_stat_boost(1, 12, -1.0);
+        this.set_stat_boost(5, 12, -1.0);
+        this.set_stat_boost(3, -20, -1.0);
+        local_6 = "Katana";
+        this.set_name(local_6);
+        this.cost = 14000;
+        this.description = "A lightweight curved two handed sword. It boosts strength and speed but penalizes magic attack.";
+    }
+
+}

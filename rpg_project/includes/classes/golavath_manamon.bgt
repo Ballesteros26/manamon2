@@ -1,0 +1,46 @@
+// includes/classes/golavath_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class golavath_manamon : character {
+
+    golavath_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(161);
+        local_3 = string("");
+        this.set_name("Golavath", false, local_3);
+        this.set_initial_stats(85.0, 79.0, 80.0, 94.0, 84.0, 91.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 34.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a large orange frog with noticeably large human-like feet. When it opens its mouth, you can see a tongue shaped flame where its tongue should be. It has a perfectly round face with a bright red nose. Its legs are covered by bright red scales. Its body has filled out so that the legs look less odd, but the feet still seem too big for it.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("It can jump very high in the air, and land again with no scratch on its body. Its feet are now good for fighting, as well as jumping and running. If it tries to run over rough terrain, it is known to fall over on its face. Its arms are roughly 1 twentieth as powerful as its legs, so it cannot use them to climb. It can however jump high enough so that climbing is usually unnecessary.");
+        this.set_rareness(50);
+        this.set_height(3.0);
+        this.set_weight(132.0);
+        this.add_ability(26, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(219, 7);
+        this.add_skill(13, 12);
+        this.add_skill(220, 18);
+        this.add_skill(141, 23);
+        this.add_skill(156, 26);
+        this.add_skill(247, 29);
+        this.add_skill(221, 32);
+        this.add_skill(196, 37);
+        this.add_skill(191, 43);
+        this.add_skill(211, 47);
+        this.add_skill(253, 55);
+    }
+
+}

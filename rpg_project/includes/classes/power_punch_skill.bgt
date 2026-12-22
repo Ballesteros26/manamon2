@@ -1,0 +1,30 @@
+// includes/classes/power_punch_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class power_punch_skill : skill {
+
+    power_punch_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(20);
+        this.set_type(71);
+        this.add_element(18);
+        this.accuracy = 100;
+        this.add_attribute(skill_punching);
+        this.set_description("The user punches the enemy hard.");
+        local_4 = string("");
+        local_5 = "Power Punch";
+        this.set_name(local_5, local_4);
+    }
+
+}

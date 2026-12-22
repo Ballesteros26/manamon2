@@ -1,0 +1,30 @@
+// includes/classes/splash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class splash_skill : skill {
+
+    splash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_boost@ local_10;
+        string local_3;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.target_self = true;
+        this.set_type(104);
+        this.add_element(2);
+        this.set_description("The user splashes itself several times. The power of water moves is slightly increased for 5 turns.");
+        @local_10 = this.add_element_boost(100, 2, 1.27, true, 5, 5);
+        local_3 = string("");
+        local_11 = "Splash";
+        this.set_name(local_11, local_3);
+    }
+
+}

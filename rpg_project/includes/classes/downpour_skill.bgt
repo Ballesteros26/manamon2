@@ -1,0 +1,32 @@
+// includes/classes/downpour_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class downpour_skill : skill {
+
+    downpour_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        weather@ local_7;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(223);
+        this.target_self = true;
+        this.add_element(2);
+        this.set_description("The user summons a storm.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Downpour", local_3);
+        local_3 = string("");
+        local_4 = string("");
+        @local_7 = this.add_weather(4, -1, -1, local_4, local_3);
+    }
+
+}

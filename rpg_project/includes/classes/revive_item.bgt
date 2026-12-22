@@ -1,0 +1,68 @@
+// includes/classes/revive_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class revive_item : healer_item, collect {
+
+    revive_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        healer_item::reset();
+        this.type = 19;
+        local_3 = "Revive";
+        this.set_name(local_3);
+        this.description = "A magical powder that when sprinkled on a knocked out creature will regenerate it to half health.";
+        this.cost = 4000;
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_5;
+        tamer@ local_7;
+        tamer@ local_8;
+        character@[]@ local_10;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        if (!this.user.is_dead()) {
+            this.item_speak("It won't have any effect");
+            return false;
+        }
+        this.heal_after_revive();
+        this.play_item_sfx();
+        local_5 = (this.user.display_name + " has been revived.");
+        this.item_speak(local_5);
+        @local_7 = this.user.owner_tamer;
+        @local_8 = null;
+        if (battle_in_progress() && (local_7 !is local_8)) {
+            if (!this.user.owner_tamer.has_all_allowed_creatures_on_field()) {
+                @local_2 = this.user;
+                @local_10 = this.user.owner_party;
+                fight.handle_sending_out(local_10, local_2, -1, true);
+            }
+        }
+        return true;
+    }
+
+    void play_item_sfx()
+    {
+        this.play_item_se("revive", false);
+        this.item_wait(700);
+        this.play_item_se("heal", true);
+    }
+
+    void heal_after_revive()
+    {
+        this.user.stat[0].current = round((this.user.stat[0].base / 2.0), 0);
+    }
+
+}

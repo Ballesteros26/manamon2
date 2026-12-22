@@ -1,0 +1,179 @@
+// includes/classes/doctor_murettes.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class doctor_murettes : person {
+    manapedia_evaluator@[] evaluators;
+
+    doctor_murettes() {
+        super();
+    }
+
+    void reset()
+    {
+        item@ local_3;
+        equipment@ local_4;
+        person::reset();
+        this.type = 43;
+        evaluators.resize(0);
+        @local_3 = generate_item(16, 1);
+        this.add_reward(10, 0, local_3);
+        @local_3 = generate_item(22, 1);
+        this.add_reward(10, 10, local_3);
+        @local_4 = create_equipment(2);
+        this.add_reward(50, 0, local_4);
+        @local_4 = create_equipment(28);
+        this.add_reward(100, 50, local_4);
+        @local_3 = generate_item(49, 1);
+        this.add_reward(100, 0, local_3);
+        @local_4 = create_equipment(42);
+        this.add_reward(100, 100, local_4);
+        @local_4 = create_equipment(41);
+        this.add_reward(157, 0, local_4);
+        @local_3 = generate_item(69, 1);
+        this.add_reward(157, 150, local_3);
+        @local_3 = generate_item(70, 1);
+        this.add_reward(70, 70, local_3);
+        @local_3 = generate_item(67, 1);
+        this.add_reward(157, 50, local_3);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        int local_3;
+        int local_8;
+        string local_1;
+        @local_2 = arg0;
+        interact::serialize(local_2, arg1);
+        local_3 = evaluators.get_length();
+        arg0.set((arg1 + "evaluators"), int64(local_3));
+        for (local_8 = 0; local_8 < local_3; local_8++) {
+            local_1 = ((arg1 + "evaluators_") + int64(local_8));
+            @local_2 = arg0;
+            evaluators[local_8].serialize(local_2, local_1);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        int64 __nvgt_out_7_54;
+        bool __nvgt_ret_54;
+        int local_3;
+        int local_9;
+        string local_1;
+        @local_2 = arg0;
+        interact::deserialize(local_2, arg1);
+        if (arg0.exists((arg1 + "evaluators"))) {
+            __nvgt_ret_54 = arg0.get((arg1 + "evaluators"), __nvgt_out_7_54);
+            local_3 = int(__nvgt_out_7_54);
+        } else {
+            local_3 = 0;
+        }
+        evaluators.resize(local_3);
+        for (local_9 = 0; local_9 < local_3; local_9++) {
+            local_1 = ((arg1 + "evaluators_") + int64(local_9));
+            @local_2 = arg0;
+            evaluators[local_9].deserialize(local_2, local_1);
+        }
+    }
+
+    void interact_with_player()
+    {
+        int local_4;
+        int local_5;
+        string local_15;
+        manapedia_evaluator@[]@ local_16;
+        int local_18;
+        int local_19;
+        manapedia_evaluator@ local_20;
+        battle@ local_23;
+        if (this.modes[int(this.mode)].get_speech() != " ") {
+            this.pause_on_act();
+            this.standard_act();
+            this.resume_on_act();
+            return;
+        }
+        this.pause_on_act();
+        local_4 = get_caught_manamon_count();
+        local_5 = get_seen_manamon_count();
+        local_15 = (((((("Hey " + player.name()) + ", let me take a look at your Manapedia.[/]You've seen ") + int64(local_5)) + " unique species of Manamon and you've captured ") + int64(local_4)) + " unique species of Manamon.");
+        storyline_scroll(local_15, true, true, false);
+        @local_16 = this.get_new_rewards();
+        if (!local_16.is_empty()) {
+            storyline_scroll("Let me reward you for your hard work.", true, true, false);
+        }
+        local_18 = local_16.get_length();
+        for (local_19 = 0; local_19 < local_18; local_19++) {
+            @local_20 = local_16[local_19];
+            this.receive_reward(local_20);
+        }
+        if ((local_5 >= 158) && (local_4 >= 158)) {
+            storyline_scroll("Wow, that's every Manamon native to Tangeria![/]No doubt that took a lot of work.[/]I've not brought my battling skills out for a long time.[/]Will you do me the honor of battling me?", true, true, false);
+            if (multiple_choice("Will you?", "Yes[nc]No", "question", false, true, true) == 2) {
+                storyline_scroll("Oh.[/]Well if you're sure.", true, true, false);
+                this.resume_on_act();
+                return;
+            }
+            @local_23 = battle_tamer(38, "murettes", 0, 1, false);
+            local_23.bgm = "final_battle";
+            local_23.set_big_victory_music();
+            local_23.start();
+            storyline_scroll("You have really made Sirot proud![/]Congratulations for completely filling your Manapedia!", true, true, false);
+            this.add_mode(1);
+        }
+        this.resume_on_act();
+    }
+
+    void receive_reward(manapedia_evaluator@ arg0)
+    {
+        string local_3;
+        collect@ local_5;
+        local_3 = string("");
+        @local_5 = arg0.reward;
+        get_item(local_5, false, local_3, true);
+        arg0.obtained = true;
+    }
+
+    void add_reward(int arg0, int arg1, collect@ arg2)
+    {
+        manapedia_evaluator@ local_1;
+        manapedia_evaluator@ local_3;
+        @local_1 = manapedia_evaluator();
+        local_1.seen_count = arg0;
+        local_1.caught_count = arg1;
+        @local_1.reward = arg2;
+        local_1.obtained = false;
+        @local_3 = local_1;
+        evaluators.insert_last(local_3);
+    }
+
+    manapedia_evaluator@[]@ get_new_rewards()
+    {
+        int local_1;
+        int local_3;
+        manapedia_evaluator@[]@ local_4;
+        int local_5;
+        int local_6;
+        manapedia_evaluator@ local_8;
+        local_1 = get_seen_manamon_count();
+        local_3 = get_caught_manamon_count();
+        @local_4 = array<manapedia_evaluator@>();
+        local_5 = evaluators.get_length();
+        local_6 = 0;
+        for (; local_6 < local_5; local_6++) {
+            if (evaluators[local_6].obtained) {
+                continue;
+            }
+            if ((evaluators[local_6].seen_count > local_1) || (evaluators[local_6].caught_count > local_3)) {
+                continue;
+            }
+            @local_8 = evaluators[local_6];
+            local_4.insert_last(local_8);
+        }
+        return local_4;
+    }
+
+}

@@ -1,0 +1,25 @@
+// includes/classes/elf_charm_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class elf_charm_equipment : equipment, collect {
+
+    elf_charm_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 78;
+        this.add_element_modifier(5, 1.25, true);
+        local_6 = "Elf Charm";
+        this.set_name(local_6);
+        this.cost = 7500;
+        this.description = "This rather odd star-shaped charm can be grasped by a Manamon to increase the power of their magic element attacks by 25%.";
+    }
+
+}

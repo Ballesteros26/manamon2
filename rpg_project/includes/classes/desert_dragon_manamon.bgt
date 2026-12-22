@@ -1,0 +1,77 @@
+// includes/classes/desert_dragon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class desert_dragon_manamon : character {
+
+    desert_dragon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000005);
+        local_3 = string("");
+        this.set_name("Desert Dragon", false, local_3);
+        this.set_initial_stats(400.0, 100.0, 100.0, 120.0, 100.0, 50.0, 0.0);
+        this.base_experience = 900.0;
+        this.base_gold = 4000.0;
+        this.set_rareness(0);
+        this.set_height(4.0);
+        this.set_weight(670.0);
+        this.add_elements(15, -1);
+        this.add_elements(6, -1);
+        this.set_description("A generic looking earth colored dragon. It has thick scales covering its entire body in armor, as well as wings that look as dangerous as they look efficient at flying.");
+        this.add_primary_boss_abilities();
+        this.add_ability(45, -1);
+        this.add_ability(100000005, -1);
+        this.add_ability(100000006, -1);
+        this.add_skill(157, 1);
+        this.add_skill(156, 1);
+        this.add_skill(192, 1);
+        this.add_skill(118, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        turn@ local_4;
+        character@ local_5;
+        int local_8;
+        string __nvgt_out_12_106;
+        string __nvgt_out_11_106;
+        @local_1 = arg2;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_4 = arg3;
+            @local_1 = arg2;
+            @local_5 = arg0;
+            return character::calculate_score(local_5, arg1, local_1, local_4);
+        }
+        local_8 = (((fight.round_count % 3) == 0) ? 1 : 0);
+        if (arg2.type == 157) {
+            if (local_8 != 0) {
+                @local_2 = arg2;
+                @local_5 = arg0;
+                @local_5 = arg0;
+                if (is_immune(local_5, local_2) || arg2.will_fail(local_5, __nvgt_out_12_106, __nvgt_out_11_106)) {
+                    return 0.0;
+                }
+                return 10000.0;
+            }
+            return -1.0;
+        }
+        if (local_8 != 0) {
+            return -1.0;
+        }
+        @local_4 = arg3;
+        @local_2 = arg2;
+        @local_5 = arg0;
+        return character::calculate_score(local_5, arg1, local_2, local_4);
+    }
+
+}

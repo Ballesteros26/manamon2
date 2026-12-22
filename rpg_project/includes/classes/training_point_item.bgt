@@ -1,0 +1,77 @@
+// includes/classes/training_point_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class training_point_item : item, collect {
+    int max_tp_to_give;
+
+    training_point_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        this.battle_item = false;
+        this.item_classification = 0;
+        this.select_user = true;
+        this.field_item = true;
+        max_tp_to_give = 0;
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        double local_5;
+        double local_10;
+        string local_13;
+        double local_15;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        local_5 = double(this.user.get_total_train_worth(false));
+        local_10 = this.user.get_allowed_usable_training_points();
+        if (local_5 >= local_10) {
+            local_13 = "This item would have no effect if used.";
+            speak(local_13, true, true, true);
+            return false;
+        }
+        local_15 = (local_10 - local_5);
+        if ((max_tp_to_give > 0) && (local_15 > double(max_tp_to_give))) {
+            local_15 = double(max_tp_to_give);
+        }
+        this.user.pending_points = local_15;
+        this.user.give_pending_points_message(false);
+        this.user.pending_points = double(int(this.user.pending_points));
+        this.user.verify_training_point_validity();
+        return true;
+    }
+
+    string get_usage_info(character@ arg0)
+    {
+        double local_10;
+        string local_11;
+        local_10 = (arg0.get_allowed_usable_training_points() - double(arg0.get_total_train_worth(false)));
+        if ((max_tp_to_give > 0) && (local_10 > double(max_tp_to_give))) {
+            local_10 = double(max_tp_to_give);
+        }
+        if (local_10 < 0.0) {
+            local_10 = 0.0;
+        }
+        local_11 = (local_10 + " TP");
+        return local_11;
+    }
+
+    void play_item_sfx()
+    {
+        this.play_item_se("crunch", false);
+        this.item_wait(250);
+        this.play_item_se("heal", true);
+    }
+
+}

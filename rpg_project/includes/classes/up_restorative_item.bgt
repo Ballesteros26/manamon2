@@ -1,0 +1,25 @@
+// includes/classes/up_restorative_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class up_restorative_item : usage_point_item, collect {
+
+    up_restorative_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        usage_point_item::reset();
+        this.type = 47;
+        this.all_moves = true;
+        this.percent = 50.0;
+        local_5 = "U P Restorative";
+        this.set_name(local_5);
+        this.description = "A drink which restores half of the maximum usage points of all the user's skills.";
+        this.cost = 3500;
+    }
+
+}

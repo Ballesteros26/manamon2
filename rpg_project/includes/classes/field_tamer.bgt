@@ -1,0 +1,483 @@
+// includes/classes/field_tamer.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_tamer : person {
+    field_tamer_container@[] tamers;
+
+    field_tamer() {
+        super();
+    }
+
+    void reset()
+    {
+        location@ local_3;
+        person::reset();
+        this.sound_file = "person";
+        this.type = 17;
+        this.pan_step = 2.25;
+        this.volume_step = 2.0;
+        this.make_moving();
+        @local_3 = make_unset_location(1, 1);
+        this.set_sight(local_3);
+        tamers.resize(0);
+    }
+
+    void init()
+    {
+        this.associate_tamer();
+        interact::init();
+    }
+
+    void create_speeches()
+    {
+        string local_1;
+        int local_2;
+        int local_5;
+        int local_6;
+        field_tamer_container@ local_7;
+        field_tamer_container@ local_8;
+        string[]@ local_11;
+        string[]@ local_9;
+        int local_12;
+        int local_13;
+        string local_10;
+        interact::create_speeches();
+        local_1 = "";
+        local_2 = tamers.get_length();
+        if (this.modes.get_length() < (local_2 + 1)) {
+            this.modes_resize((local_2 + 1));
+        }
+        local_5 = this.modes.get_length();
+        local_6 = 0;
+        for (; local_6 < local_5; local_6++) {
+            @local_7 = tamers[local_6];
+            @local_8 = null;
+            if ((local_6 < local_2) && (local_7 !is local_8)) {
+                tamers[local_6].set_tamer();
+                local_1 = tamers[local_6].the_tamer.field_text;
+                tamers[local_6].clear_tamer();
+                continue;
+            }
+            if (local_1 == "") {
+                continue;
+            }
+            @local_11 = this.split_speeches(local_1, 0);
+            @local_9 = array<string>();
+            @local_9 = local_11;
+            local_12 = local_9.get_length();
+            if (this.modes.get_length() < (local_6 + local_12)) {
+                this.modes_resize((local_6 + local_12));
+                local_5 = this.modes.get_length();
+            }
+            for (local_13 = 0; local_13 < local_12; local_13++) {
+                local_10 = local_9[local_13];
+                this.modes[(local_6 + local_13)].set_speech(local_10);
+            }
+            local_1 = "";
+        }
+    }
+
+    void set_mode(int arg0)
+    {
+        interact::set_mode(arg0);
+        if (this.host_map !is current_map) {
+            return;
+        }
+        this.associate_tamer();
+    }
+
+    void fix_mode_issues()
+    {
+        interact::fix_mode_issues();
+        if (int(this.mode) >= tamers.get_length()) {
+            tamers.resize((int(this.mode) + 1));
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        interact::serialize(arg0, arg1);
+        this.serialize_permissions(arg0, arg1);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        interact::deserialize(arg0, arg1);
+        this.deserialize_permissions(arg0, arg1);
+    }
+
+    void enter_area()
+    {
+        this.associate_tamer();
+    }
+
+    bool can_move()
+    {
+        if (interact::can_move() && this.tamer_at_mode(-1)) {
+            return true;
+        }
+        return false;
+    }
+
+    bool object_allowed_to_interact_with_player()
+    {
+        if (this.tamer_at_mode(-1)) {
+            return true;
+        }
+        return false;
+    }
+
+    void interact_with_player()
+    {
+        if (this.tamer_at_mode(-1) && !this.keys_were_down) {
+            rest(250);
+        }
+        this.encounter_behavior();
+    }
+
+    void encounter_behavior()
+    {
+        if (!this.tamer_at_mode(-1)) {
+            this.pause_on_act();
+            this.standard_act();
+            this.resume_on_act();
+            return;
+        }
+        this.pause_on_act();
+        this.handle_battle();
+        this.resume_on_act();
+    }
+
+    void handle_battle()
+    {
+        int local_13;
+        sound@ local_1;
+        sound@ local_10;
+        field_tamer@[]@ local_12;
+        field_tamer@[]@ local_11;
+        int local_14;
+        tamer@ local_17;
+        tamer@ local_16;
+        field_tamer_container@ local_18;
+        battle@ local_21;
+        this.set_tamer();
+        @local_1 = music;
+        fade(local_1, music.get_volume(), -100.0, 50.0, false);
+        @local_10 = sound();
+        @local_1 = local_10;
+        @current_sound = local_1;
+        after_battle_bgm = current_bgm;
+        this.introduction();
+        @local_12 = this.get_field_tamers();
+        @local_11 = array<field_tamer@>();
+        @local_11 = local_12;
+        local_13 = local_11.get_length();
+        for (local_14 = 0; local_14 < local_13; local_14++) {
+            local_11[local_14].set_tamer();
+            local_11[local_14].introduction();
+            @local_17 = local_11[local_14].get_tamer();
+            @local_16 = this.get_tamer();
+            local_16.set_partner(local_17, true);
+        }
+        @local_1 = local_10;
+        fade(local_1, local_10.get_volume(), -100.0, 50.0, false);
+        @local_18 = this.get_container(-1);
+        @local_16 = this.get_tamer();
+        @local_21 = battle_tamer(local_16, local_18.creatures_on_field, true, -1);
+        this.victory();
+        local_13 = local_11.get_length();
+        for (local_14 = 0; local_14 < local_13; local_14++) {
+            local_11[local_14].victory();
+        }
+    }
+
+    void introduction()
+    {
+        tamer@ local_1;
+        string local_7;
+        sound@ local_12;
+        string local_11;
+        tamer@ local_2;
+        @local_1 = this.get_tamer();
+        if (local_1.appear_sfx == "") {
+            local_7 = string("");
+            @local_12 = play_se("notice", true, 0.0, 0, local_7, false, 100.0);
+        } else {
+            local_11 = string("");
+            @local_12 = play_se(local_1.appear_sfx, true, 0.0, 0, local_11, false, 100.0);
+        }
+        local_11 = local_1.get_intro_bgm();
+        change_music(local_11, true);
+        @local_2 = this.get_tamer();
+        storyline_scroll(local_2.intro_text, true, true, false);
+    }
+
+    void victory()
+    {
+        tamer@ local_1;
+        character@[]@ local_8;
+        string local_7;
+        string local_12;
+        sound@ local_13;
+        map@ local_14;
+        map@ local_15;
+        @local_1 = this.get_tamer();
+        if (local_1.heal_text != "") {
+            @local_1 = this.get_tamer();
+            storyline_scroll(local_1.heal_text, true, true, false);
+            @local_8 = your_party;
+            heal_all(local_8);
+            local_7 = string("");
+            local_12 = "heal";
+            @local_13 = play_se(local_12, true, 0.0, 0, local_7, false, 100.0);
+        }
+        this.check_events();
+        this.clear_tamer();
+        this.add_mode(1);
+        this.set_act_always(false, -9999999);
+        this.hidden = false;
+        @local_14 = current_map;
+        @local_15 = null;
+        if (local_14 !is local_15) {
+            current_map.reset_encounter_counter();
+        }
+        if (this.should_deactivate_after_fight()) {
+            this.set_inactive();
+        }
+    }
+
+    field_tamer@[]@ get_field_tamers()
+    {
+        field_tamer@[]@ local_1;
+        interact@[]@ local_3;
+        interact@[]@ local_2;
+        int local_4;
+        field_tamer_container@ local_6;
+        int local_8;
+        interact@ local_11;
+        field_tamer@ local_10;
+        field_tamer@ local_12;
+        field_tamer_container@ local_14;
+        int local_17;
+        int local_18;
+        int local_19;
+        field_tamer@ local_20;
+        @local_1 = array<field_tamer@>();
+        @local_3 = current_map.interacts;
+        @local_2 = local_3;
+        local_4 = local_2.get_length();
+        @local_6 = this.get_container(-1);
+        local_8 = 0;
+        for (; local_8 < local_4; local_8++) {
+            if (local_2[local_8].type != 17) {
+                continue;
+            }
+            @local_11 = local_2[local_8];
+            @local_10 = this;
+            if (local_11 is local_10) {
+                continue;
+            }
+            @local_12 = cast<field_tamer@>(local_2[local_8]);
+            if (!local_12.tamer_at_mode(-1)) {
+                continue;
+            }
+            @local_14 = local_12.get_container(-1);
+            if ((local_12.can_object_act() || local_6.is_forced_partner(local_14.class_id, local_14.internal_name, local_14.battle_count)) || local_12.is_forced_partner(local_6.class_id, local_6.internal_name, local_6.battle_count)) {
+                local_17 = 0;
+                local_18 = local_1.get_length();
+                for (local_19 = 0; local_19 < local_18; local_19++) {
+                    @local_20 = local_1[local_19];
+                    if (local_20 is local_12) {
+                        local_17 = 1;
+                        break;
+                    }
+                }
+                if (local_17 == 0) {
+                    @local_10 = local_12;
+                    local_1.insert_last(local_10);
+                }
+            }
+        }
+        return local_1;
+    }
+
+    void add_tamer(int arg0, string arg1, int arg2, int arg3, int arg4 = 0)
+    {
+        field_tamer_container@ local_2;
+        field_tamer_container@ local_3;
+        if (arg4 >= tamers.get_length()) {
+            tamers.resize((arg4 + 1));
+        }
+        @local_2 = field_tamer_container();
+        local_2.class_id = arg0;
+        local_2.internal_name = arg1;
+        local_2.battle_count = arg2;
+        local_2.creatures_on_field = arg3;
+        @local_3 = local_2;
+        @tamers[arg4] = local_3;
+    }
+
+    void associate_tamer()
+    {
+        tamer@ local_5;
+        tamer@ local_6;
+        location@ local_7;
+        if (!this.tamer_at_mode(-1)) {
+            return;
+        }
+        tamers[int(this.mode)].set_tamer();
+        @local_5 = tamers[int(this.mode)].the_tamer;
+        @local_6 = null;
+        if (local_5 is local_6) {
+            return;
+        }
+        @local_7 = local_5.movement.sight;
+        this.set_sight(local_7);
+        @local_7 = local_5.movement.move_range;
+        this.set_path(local_7);
+        this.set_movement_speed(local_5.movement.speed);
+        tamers[int(this.mode)].force_field_partners = local_5.force_field_partners;
+        if (this.is_invisible()) {
+            this.make_invisible();
+        }
+        tamers[int(this.mode)].clear_tamer();
+    }
+
+    field_tamer_container@ get_container(int arg0 = - 1)
+    {
+        field_tamer_container@ local_2;
+        if (arg0 < 0) {
+            arg0 = int(this.mode);
+        }
+        if (tamers.get_length() <= arg0) {
+            return null;
+        }
+        @local_2 = tamers[arg0];
+        return local_2;
+    }
+
+    tamer@ get_tamer()
+    {
+        tamer@ local_2;
+        @local_2 = tamers[int(this.mode)].the_tamer;
+        return local_2;
+    }
+
+    bool tamer_at_mode(int arg0 = - 1)
+    {
+        field_tamer_container@ local_2;
+        field_tamer_container@ local_3;
+        if (arg0 < 0) {
+            arg0 = int(this.mode);
+        }
+        if (arg0 >= tamers.get_length()) {
+            return false;
+        }
+        @local_2 = tamers[arg0];
+        @local_3 = null;
+        if (local_2 is local_3) {
+            return false;
+        }
+        return true;
+    }
+
+    int get_last_class_id()
+    {
+        int local_1;
+        int local_4;
+        local_1 = int(this.mode);
+        if (local_1 >= tamers.get_length()) {
+            local_1 = (tamers.get_length() - 1);
+        }
+        local_4 = local_1;
+        for (; local_4 >= 0; local_4--) {
+            if (!this.tamer_at_mode(local_4)) {
+                continue;
+            }
+            return tamers[local_4].class_id;
+        }
+        return -1;
+    }
+
+    void set_tamer()
+    {
+        tamers[int(this.mode)].set_tamer();
+    }
+
+    void clear_tamer()
+    {
+        tamers[int(this.mode)].clear_tamer();
+    }
+
+    bool is_forced_partner(int arg0, string arg1, int arg2)
+    {
+        string local_3;
+        field_tamer_container@ local_2;
+        local_3 = arg1;
+        @local_2 = this.get_container(-1);
+        return local_2.is_forced_partner(arg0, local_3, arg2);
+    }
+
+    bool should_deactivate_after_fight()
+    {
+        if (this.modes[int(this.mode)].get_speech() != "") {
+            return false;
+        }
+        return true;
+    }
+
+    bool has_tamer(int arg0, string arg1, int arg2)
+    {
+        int local_1;
+        int local_3;
+        field_tamer_container@ local_4;
+        field_tamer_container@ local_5;
+        local_1 = tamers.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            @local_4 = tamers[local_3];
+            @local_5 = null;
+            if (local_4 is local_5) {
+                continue;
+            }
+            if (!(((tamers[local_3].class_id == arg0) && (tamers[local_3].internal_name == arg1)) && (tamers[local_3].battle_count == arg2))) {
+                continue;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    int get_silence_type()
+    {
+        map@ local_1;
+        map@ local_2;
+        world_weather@ local_4;
+        world_weather@ local_5;
+        @local_1 = current_map;
+        @local_2 = null;
+        @local_4 = current_map.current_weather;
+        @local_5 = null;
+        if (((local_1 !is local_2) && (local_4 !is local_5)) && (current_map.current_weather.ambience_slot > -1)) {
+            return 1;
+        }
+        return 0;
+    }
+
+    bool is_invisible()
+    {
+        if (this.get_tamer().appear_sfx != "") {
+            return true;
+        }
+        this.get_tamer();
+        return false;
+    }
+
+    void make_invisible()
+    {
+        this.hidden = true;
+    }
+
+}

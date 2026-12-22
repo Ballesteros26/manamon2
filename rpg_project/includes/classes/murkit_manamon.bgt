@@ -1,0 +1,44 @@
+// includes/classes/murkit_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class murkit_manamon : character {
+
+    murkit_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(12);
+        local_3 = string("");
+        this.set_name("Murkit", false, local_3);
+        this.set_initial_stats(35.0, 50.0, 40.0, 50.0, 40.0, 50.0, 0.0);
+        this.base_experience = 60.0;
+        this.base_gold = 4.0;
+        this.set_rareness(225);
+        this.set_height(0.2);
+        this.set_weight(6.81);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " has black fur all over its body except the brown fur around its paws. It is rather large for a kitten, resembling a fully grown cat. Its four canine teeth are very prominent when it opens its mouth.");
+        this.set_description(local_4);
+        local_4 = (((("Although many researchers say it is more kitten-like in its mentality and behavior, it looks more like a mature cat.  There is an old legend which states that if a litter of " + this.name) + " are born on Halloween, the ") + this.name) + " would die before the next sunrise. This legend has been proven to be just that, a legend, with little or no factual foundation.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(56, -1);
+        this.add_skill(6, 1);
+        this.add_skill(2, 4);
+        this.add_skill(22, 7);
+        this.add_skill(164, 10);
+        this.add_skill(28, 13);
+        this.add_skill(198, 16);
+        this.add_skill(26, 20);
+        this.add_skill(393, 24);
+        @local_24 = this.add_transformation(13, 0, 25, -1, -1);
+    }
+
+}

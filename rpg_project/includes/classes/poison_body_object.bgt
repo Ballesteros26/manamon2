@@ -1,0 +1,43 @@
+// includes/classes/poison_body_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class poison_body_object : ability {
+
+    poison_body_object() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        ability::reset();
+        this.type = 96;
+        this.add_runs(13);
+        @local_6 = this.add_status(0, 30, false, -1, -1);
+        this.set_name("Poison Body");
+        this.description = "If contact is made with this Manamon, the foe may become poisoned.";
+        local_8 = (("%targetname% has been poisoned due to the ability " + this.name) + ".");
+        this.add_text(local_8, -1);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_5;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (!local_1.touches_foe()) {
+            return;
+        }
+        @local_5 = arg2;
+        this.inflict_statuses(local_5);
+    }
+
+}

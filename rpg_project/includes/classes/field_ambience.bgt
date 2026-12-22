@@ -1,0 +1,46 @@
+// includes/classes/field_ambience.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_ambience : interact {
+
+    field_ambience() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 1;
+        this.solid = false;
+        this.volume_step = 2.5;
+        this.pan_step = 2.994999885559082;
+        this.set_importance(-5, 0);
+        this.solid = false;
+        this.sound_filepath = "sounds/ambience/interact/";
+        this.sound_file = "";
+    }
+
+    bool should_pause_noise(int arg0)
+    {
+        if ((arg0 == 1) || (arg0 == 2)) {
+            return true;
+        }
+        return false;
+    }
+
+    void set_examined()
+    {
+    }
+
+    void get_examine_information()
+    {
+    }
+
+    int pause_get_default_change_by()
+    {
+        return -5;
+    }
+
+}

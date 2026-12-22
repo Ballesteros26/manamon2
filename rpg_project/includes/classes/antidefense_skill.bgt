@@ -1,0 +1,36 @@
+// includes/classes/antidefense_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class antidefense_skill : skill {
+
+    antidefense_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        stat_change_override@ local_5;
+        string local_3;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 5;
+        this.set_max_up(10);
+        this.set_type(356);
+        this.accuracy = 100;
+        this.add_element(13);
+        this.set_description("The move's power doubles for each stage increase of defense. It will reduce the opponent's defense back to normal.");
+        @local_4 = @antidefense_formula;
+        this.set_effect_points_formula(local_4);
+        @local_5 = @antidefense_stat_formula;
+        this.set_stat_change_formula(local_5);
+        local_3 = string("");
+        local_6 = "Antidefense";
+        this.set_name(local_6, local_3);
+        this.set_delay(979);
+    }
+
+}

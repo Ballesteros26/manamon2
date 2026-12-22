@@ -1,0 +1,41 @@
+// includes/classes/dyaz_armor_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dyaz_armor_object : ability {
+
+    dyaz_armor_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000001;
+        local_3 = "Dyaz Armor";
+        this.set_name(local_3);
+        this.description = "The Manamon is immune to moves that are not of the same type. It also weakens the opponent's moves.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 0.4;
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        string local_6;
+        if (!arg0.is_damaging_move()) {
+            return false;
+        }
+        if (arg0.has_element(this.owner.elements[0])) {
+            return false;
+        }
+        local_6 = (this.owner.display_name + " was unaffected!");
+        arg1 = local_6;
+        return true;
+    }
+
+}

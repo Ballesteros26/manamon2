@@ -1,0 +1,24 @@
+// includes/classes/other_worldly_connection.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class other_worldly_connection : connection {
+
+    other_worldly_connection() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 3.5;
+        this.pan_step = 3.687000036239624;
+        this.sound_file = "other_worldly";
+        this.action_file = "other_worldly";
+        this.type = 78;
+        this.pause_entering_transition = 4500;
+        this.pause_exiting_transition = 4500;
+    }
+
+}

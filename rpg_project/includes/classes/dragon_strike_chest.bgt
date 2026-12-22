@@ -1,0 +1,70 @@
+// includes/classes/dragon_strike_chest.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragon_strike_chest : chest {
+    string scroll;
+
+    dragon_strike_chest() {
+        scroll = string();
+        super();
+    }
+
+    void reset()
+    {
+        chest::reset();
+        this.type = 81;
+    }
+
+    void get_treasure()
+    {
+        int local_17;
+        character@[]@ local_2;
+        character@ local_1;
+        character@ local_4;
+        string local_9;
+        sound@ local_14;
+        string local_13;
+        string local_18;
+        @local_2 = player.tamer.party;
+        @local_1 = get_manamon_in_party_with_move(367, local_2);
+        @local_4 = null;
+        if (local_1 is local_4) {
+            storyline_scroll("The lid opens to reveal a strange aura.[/]You seem to be unable to access this chest just now.[/]There is a symbol of a dragon on the chest, could that be significant?", true, true, false);
+            local_9 = string("");
+            @local_14 = play_se("close_chest", true, 0.0, 0, local_9, false, 100.0);
+            return;
+        }
+        local_13 = (("There is a strange aura obscuring the chest's contents.[/]" + local_1.display_name) + " can use its Dragon Strike attack to eliminate the aura.");
+        storyline_scroll(local_13, true, true, false);
+        while (true) {
+            if (false) {
+                break;
+            }
+            local_17 = multiple_choice("Use Dragon Strike?", "Yes[nc]Preview[nc]More info[nc]No", "question", false, true, true);
+            if (local_17 == 4) {
+                return;
+            }
+            if (local_17 == 1) {
+                break;
+            }
+            if (local_17 == 3) {
+                storyline_scroll("Paladin of the sky is a game you may or may not have played.[/]In this game, in order to deal damage to an opponent using magic, you had to complete a dragon strike combo.[/]In order to open this chest, you will have to complete a dragon strike combo.[/]You will hear a beep.[/]Almost as soon as you hear the beep you need to press the left alt key.[/]This is almost impossible, so you'll want to listen to the preview first so you know what you're dealing with.[/]The combo is always the same for a given chest.[/]Now, some combos will pan beeps to your left or right.[/]If this occurs, instead of using left alt, you'll need to use left control or left shift if the beep is to your left or right control or right shift if it is on your right.", true, true, false);
+            }
+            if (local_17 == 2) {
+                paladin_dragon_strike(scroll, 100, false, false);
+            }
+        }
+        if (paladin_dragon_strike(scroll, 100, true, false) == 100) {
+            local_18 = string("");
+            @local_14 = play_se("paladin/strike_chest_success", true, 0.0, 0, local_18, false, 100.0);
+            chest::get_treasure();
+            return;
+        }
+        speak("Failure", true, true, false);
+        local_9 = string("");
+        @local_14 = play_se("close_chest", true, 0.0, 0, local_9, false, 100.0);
+    }
+
+}

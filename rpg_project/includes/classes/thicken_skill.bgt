@@ -1,0 +1,29 @@
+// includes/classes/thicken_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thicken_skill : skill {
+
+    thicken_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(15);
+        this.add_element(20);
+        this.target_self = true;
+        this.add_stat_change(2, 1, 100, false);
+        this.set_description("The user thickens its body in order to increase its defense.");
+        local_6 = string("");
+        local_7 = "Thicken";
+        this.set_name(local_7, local_6);
+    }
+
+}

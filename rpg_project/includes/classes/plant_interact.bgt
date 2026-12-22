@@ -1,0 +1,31 @@
+// includes/classes/plant_interact.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class plant_interact : interact {
+
+    plant_interact() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 61;
+        this.pan_step = 7.0;
+        this.volume_step = 7.0;
+    }
+
+    void act()
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = this.action_file;
+        this.play_sound(local_8, false, -2.0, -2.0, -2.0, local_3, false);
+        this.set_inactive();
+        this.run_events_and_texts();
+    }
+
+}

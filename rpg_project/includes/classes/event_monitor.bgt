@@ -1,0 +1,43 @@
+// includes/classes/event_monitor.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class event_monitor : field_event {
+    int monitor_rate;
+
+    event_monitor() {
+        super();
+    }
+
+    void reset()
+    {
+        field_event::reset();
+        this.type = 84;
+        monitor_rate = 0;
+    }
+
+    void init()
+    {
+        this.make_noninvasive();
+        interact::init();
+    }
+
+    void act_always()
+    {
+        location@ local_8;
+        if ((monitor_rate > 0) && (this.action_timer.get_elapsed() < double(monitor_rate))) {
+            return;
+        }
+        @local_8 = player.get_location();
+        if (this.is_inside(local_8)) {
+            this.act();
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+}

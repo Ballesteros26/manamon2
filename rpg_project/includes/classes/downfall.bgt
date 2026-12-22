@@ -1,0 +1,183 @@
+// includes/classes/downfall.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class downfall : minigame {
+    int x;
+    int y;
+    int parachute;
+    int top;
+    timer movement;
+    timer falling;
+
+    downfall() {
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Downfall.";
+        this.info = "How well can you fall without killing yourself? Freefall for as long as you dare, Let your parachute out at the right time, and land in the right spot.";
+        this.token_cost = 3;
+    }
+
+    uint play()
+    {
+        string local_6;
+        sound_pool@ local_11;
+        this.prepare_sounds();
+        x = random(0, 10);
+        top = random(75, 135);
+        y = top;
+        parachute = 0;
+        local_6 = (this.path + "fall.wav");
+        this.game.play_stationary(local_6, true, false);
+        local_6 = (this.path + "down.wav");
+        this.game.play_stationary(local_6, false, false);
+        local_6 = (this.path + "beacon.wav");
+        this.game.play_2d(local_6, x, y, 5, 0, true, false);
+        while (true) {
+            if (y <= 0) {
+                break;
+            }
+            if (!this.do_it_all()) {
+                return 0;
+            }
+            if (!this.check_parachute()) {
+                return 0;
+            }
+        }
+        local_6 = this.get_impact();
+        this.play_wait(local_6);
+        @local_11 = @this.game;
+        fade_out_environment(local_11, 0.5, -60.0, true);
+        local_6 = this.get_message();
+        speak(local_6, true, true, true);
+        return this.get_score();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/downfall/";
+        string[] __nvgt_list_2_84 = {"down", "fall", "land", "splat", "splash", "beacon", "parachute"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_84;
+        this.add_preloads(local_3);
+        this.game.pan_step = 1.5;
+        this.game.volume_step = 1.5;
+        this.game.behind_pitch_decrease = 0.0;
+        this.game.max_distance = 30;
+    }
+
+    bool do_it_all()
+    {
+        if (this.handle_exit()) {
+            return false;
+        }
+        this.move();
+        this.fall();
+        waiting(true, true, 5, true);
+        return true;
+    }
+
+    void fall()
+    {
+        if (falling.get_elapsed() < 120.0) {
+            return;
+        }
+        falling.restart();
+        y -= 1;
+        this.game.update_listener_2d(x, y);
+    }
+
+    void move()
+    {
+        double local_4;
+        double local_6;
+        if (parachute <= 0) {
+            return;
+        }
+        local_4 = movement.get_elapsed();
+        local_6 = 350.0;
+        if (local_4 < local_6) {
+            return;
+        }
+        movement.restart();
+        if (key_down(KEY_LEFT)) {
+            x -= 1;
+        }
+        if (key_down(KEY_RIGHT)) {
+            x += 1;
+        }
+        if (x < 0) {
+            x = 0;
+        }
+        if (x > 10) {
+            x = 10;
+        }
+        this.game.update_listener_2d(x, y);
+    }
+
+    bool check_parachute()
+    {
+        if (parachute > 0) {
+            return true;
+        }
+        if (key_pressed(KEY_RETURN)) {
+            return this.open_parachute();
+        }
+        return true;
+    }
+
+    bool open_parachute()
+    {
+        string local_6;
+        int local_1;
+        local_6 = (this.path + "parachute.wav");
+        local_1 = this.game.play_stationary(local_6, false, false);
+        while (true) {
+            if (!this.game.sound_is_playing(local_1)) {
+                break;
+            }
+            if (!this.do_it_all()) {
+                return false;
+            }
+        }
+        parachute = y;
+        return true;
+    }
+
+    string get_impact()
+    {
+        if ((x == 5) && (parachute > 0)) {
+            return "land";
+        }
+        if (parachute <= 0) {
+            return "splat";
+        }
+        return "splash";
+    }
+
+    string get_message()
+    {
+        if ((x == 5) && (parachute > 0)) {
+            return "You landed successfully!";
+        }
+        if (parachute <= 0) {
+            return "Oops. You didn't open your parachute on time. You're nothing but a bouncing blob of blood in the air.";
+        }
+        return "Oops. You didn't land in the right spot. You're drowning in the ocean.";
+    }
+
+    int get_score()
+    {
+        if ((x == 5) && (parachute > 0)) {
+            return top - parachute;
+        }
+        return 0;
+    }
+
+}

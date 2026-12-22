@@ -1,0 +1,41 @@
+// includes/classes/flarebra_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flarebra_manamon : character {
+
+    flarebra_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(185);
+        local_3 = string("");
+        this.set_name("Flarebra", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 46.0, 56.0, 45.0, 60.0, 0.0);
+        this.base_experience = 82.0;
+        this.base_gold = 10.0;
+        this.add_elements(1, -1);
+        this.set_description("This creature has a body shape similar to a young zebra. It has a coarse coat that is predominately a muted red, but also has stripes of dark gray. The stripes are shaped similar to wispy flames. The creature has pointy little ears. Its tail is always curved up and has a flame consuming it.");
+        this.set_manapedia_entry("This little creature is a thrill seeker. It will do anything to get a bit of an adrenaline rush, from walking along edges of cliffs to wading through a turbulent creek.  The flame on its tale grows in intensity and ferocity when it's experiencing a thrill. Often, they can get that excitement that they seek through battle.");
+        this.set_rareness(180);
+        this.set_height(0.8200000000000001);
+        this.set_weight(23.14);
+        this.add_ability(26, -1);
+        this.add_skill(1, 1);
+        this.add_skill(220, 1);
+        this.add_skill(13, 5);
+        this.add_skill(115, 8);
+        this.add_skill(249, 13);
+        this.add_skill(204, 18);
+        this.add_skill(247, 21);
+        this.add_skill(250, 25);
+        @local_23 = this.add_transformation(186, 0, 25, -1, -1);
+    }
+
+}

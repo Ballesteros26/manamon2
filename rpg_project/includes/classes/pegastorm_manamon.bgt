@@ -1,0 +1,50 @@
+// includes/classes/pegastorm_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pegastorm_manamon : character {
+
+    pegastorm_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(268);
+        local_3 = string("");
+        this.set_name("Pegastorm", false, local_3);
+        this.set_initial_stats(85.0, 90.0, 65.0, 85.0, 65.0, 74.0, 0.0);
+        this.base_experience = 158.0;
+        this.base_gold = 29.0;
+        this.set_rareness(60);
+        this.set_height(1.6800000000000002);
+        this.set_weight(61.6);
+        this.add_elements(4, -1);
+        this.add_elements(13, -1);
+        local_3 = (((this.name + " is a large winged horse with a unicorn horn crowning its head. Its body is white while its mane, tail and hooves are blue. Both its singular horn and its grand wings are golden yellow. ") + get_possessive(this.name)) + " entire body appears to glow with an ethereal light.");
+        this.set_description(local_3);
+        local_3 = (((((this.name + " usually makes its home atop mountain peaks and has been worshiped as a deity by various cultures throughout history given its awesome power, inspiring appearance and elusive nature. The electrical energy ") + this.name) + " draws through its horn and into its body is used to aid its sustained flight and to emit powerful bolts of lightning and dazzling bursts of light. Many cultures allege a relationship between ") + this.name) + " and the mythic Manamon Peggisen, but the two Manamon are completely different in all but their mutual similar appearance to a pegasus.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(58, -1);
+        this.add_skill(175, 1);
+        this.add_skill(76, 1);
+        this.add_skill(266, 7);
+        this.add_skill(285, 10);
+        this.add_skill(336, 14);
+        this.add_skill(90, 17);
+        this.add_skill(83, 21);
+        this.add_skill(180, 23);
+        this.add_skill(343, 25);
+        this.add_skill(268, 29);
+        this.add_skill(233, 33);
+        this.add_skill(106, 37);
+        this.add_skill(145, 43);
+        this.add_skill(260, 46);
+        this.add_skill(345, 50);
+        this.add_skill(191, 56);
+    }
+
+}

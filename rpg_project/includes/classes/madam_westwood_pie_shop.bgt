@@ -1,0 +1,29 @@
+// includes/classes/madam_westwood_pie_shop.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class madam_westwood_pie_shop : shop {
+
+    madam_westwood_pie_shop() {
+        super();
+    }
+
+    void reset()
+    {
+        shop::reset();
+        this.show_continue_shopping_prompt = false;
+        this.add_item(85, 450);
+    }
+
+    void run()
+    {
+        int local_3;
+        local_3 = this.quantity_screen(0);
+        if (local_3 == -1) {
+            return;
+        }
+        this.purchase_item(0, local_3);
+    }
+
+}

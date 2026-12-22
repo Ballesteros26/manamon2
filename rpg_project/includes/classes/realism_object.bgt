@@ -1,0 +1,26 @@
+// includes/classes/realism_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class realism_object : ability {
+
+    realism_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 36;
+        this.set_name("Realism");
+        this.description = "The manamon's realistic and logical mind prevents it from becoming cursed. It also prevents the moves Night Terror and Death Cry from effecting the Manamon.";
+        local_3 = (("%targetname% was unaffected due to its " + this.name) + " ability.");
+        this.add_text(local_3, -1);
+        this.add_status_immunity(20);
+        this.add_status_immunity(10);
+        this.add_status_immunity(19);
+    }
+
+}

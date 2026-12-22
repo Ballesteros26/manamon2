@@ -1,0 +1,54 @@
+// includes/classes/defending_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class defending_status : status {
+
+    defending_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 100001;
+        this.add_runs(5);
+        this.set_pseudo();
+        this.length = 0;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        sound@ local_10;
+        string local_9;
+        local_5 = string("");
+        @local_10 = play_se("defend", true, 0.0, 0, local_5, false, 100.0);
+        local_9 = (this.owner.display_name + " crouches into a defensive stance.");
+        battle_message(local_9, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " is no longer defending");
+        battle_message(local_6, false, true);
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 0.5;
+    }
+
+}

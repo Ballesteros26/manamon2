@@ -1,0 +1,32 @@
+// includes/classes/desert_garb_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class desert_garb_equipment : equipment, collect {
+
+    desert_garb_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 83;
+        local_3 = "Desert Garb";
+        this.set_name(local_3);
+        this.cost = 2000;
+        this.description = "This stuffy looking covering keeps sandstorm from damaging the wearer.";
+    }
+
+    bool immune_to_field_effect(field_effect@ arg0)
+    {
+        if (arg0.type == 7) {
+            return true;
+        }
+        return false;
+    }
+
+}

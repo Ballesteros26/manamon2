@@ -1,0 +1,31 @@
+// includes/classes/subliminal_radio_wave_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class subliminal_radio_wave_skill : skill {
+
+    subliminal_radio_wave_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(67);
+        this.accuracy = 80;
+        this.add_element(17);
+        @local_6 = this.add_status(5, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user broadcasts a strange signal with hidden intent. The move confuses the foe.");
+        local_8 = string("");
+        local_9 = "Subliminal Radio Wave";
+        this.set_name(local_9, local_8);
+    }
+
+}

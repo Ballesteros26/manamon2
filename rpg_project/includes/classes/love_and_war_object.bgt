@@ -1,0 +1,33 @@
+// includes/classes/love_and_war_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class love_and_war_object : ability {
+
+    love_and_war_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 98;
+        local_3 = "Love and War";
+        this.set_name(local_3);
+        this.description = "If attacking a Manamon of the opposite gender, the attack will do a bit less damage, but if used against an opponent of the same gender, the move's power will be boosted.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if ((arg0.is_boss() || (this.owner.gender == 2)) || (arg0.gender == 2)) {
+            return 1.0;
+        }
+        if (this.owner.gender == arg0.gender) {
+            return 1.3;
+        }
+        return 0.7500000000000001;
+    }
+
+}

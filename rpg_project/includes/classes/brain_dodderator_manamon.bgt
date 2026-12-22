@@ -1,0 +1,52 @@
+// includes/classes/brain_dodderator_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class brain_dodderator_manamon : character {
+
+    brain_dodderator_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(50000003);
+        local_3 = string("");
+        this.set_name("Brain Dodderator", false, local_3);
+        this.set_initial_stats(135.0, 70.0, 75.0, 90.0, 75.0, 40.0, 0.0);
+        this.pronunciation = "dodderator";
+        this.base_experience = 169.0;
+        this.base_gold = 30.0;
+        this.set_rareness(70);
+        this.set_height(1.4);
+        this.set_weight(56.01);
+        this.add_elements(3, -1);
+        this.add_elements(5, -1);
+        this.set_original_form(273, true);
+        local_3 = (((("This Manamon has one single foot supporting its fat tubular body. It has several small leaves protruding from its body, but their edges are no longer sharp. The leaves, however, do appear to steam when " + this.name) + " is angry. ") + get_possessive(this.name)) + " has a very large head which oddly resembles a giant strawberry. White energy pours from the top of the strawberry.");
+        this.set_description(local_3);
+        local_3 = (("Its leaves no longer serve a purpose, and are just on its body for decoration. " + this.name) + " can perform mathematical calculations at roughly 3 times the rate of its prior form. Its tubular body expands when it has stored up a lot of water and other useful nutrients, but when it is malnourished, its body becomes droopy, resembling a balloon in the process of slowly deflating.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(59, -1);
+        this.add_skill(98, 1);
+        this.add_skill(281, 1);
+        this.add_skill(142, 6);
+        this.add_skill(21, 11);
+        this.add_skill(19, 14);
+        this.add_skill(220, 18);
+        this.add_skill(313, 21);
+        this.add_skill(47, 24);
+        this.add_skill(282, 27);
+        this.add_skill(169, 31);
+        this.add_skill(302, 34);
+        this.add_skill(322, 38);
+        this.add_skill(283, 43);
+        this.add_skill(217, 47);
+        this.add_skill(226, 51);
+        this.add_skill(320, 57);
+    }
+
+}

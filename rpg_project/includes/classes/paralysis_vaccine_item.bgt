@@ -1,0 +1,25 @@
+// includes/classes/paralysis_vaccine_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class paralysis_vaccine_item : status_cure, collect {
+
+    paralysis_vaccine_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        status_cure::reset();
+        local_2 = "Paralysis Vaccine";
+        this.set_name(local_2);
+        this.type = 5;
+        this.cost = 50;
+        this.add_status_type(3);
+        this.item_classification = 1;
+        this.description = "A small pill designed to cure the user from the Paralysis status condition.";
+    }
+
+}

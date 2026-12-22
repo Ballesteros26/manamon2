@@ -1,0 +1,44 @@
+// includes/classes/partner_tamer_helper.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class partner_tamer_helper {
+    int class_id;
+    string internal_name;
+    int battle_count;
+
+    partner_tamer_helper() {
+        internal_name = string();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "class_id");
+        arg0.set(local_1, int64(class_id));
+        local_1 = (arg1 + "internal_name");
+        arg0.set(local_1, internal_name);
+        local_1 = (arg1 + "battle_count");
+        arg0.set(local_1, int64(battle_count));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        string local_6;
+        bool __nvgt_ret_37;
+        int64 __nvgt_out_3_64;
+        local_1 = (arg1 + "class_id");
+        arg0.get(local_1, __nvgt_out_3_11);
+        class_id = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "internal_name");
+        __nvgt_ret_37 = arg0.get(local_1, local_6);
+        internal_name = local_6;
+        local_1 = (arg1 + "battle_count");
+        arg0.get(local_1, __nvgt_out_3_64);
+        battle_count = int(__nvgt_out_3_64);
+    }
+
+}

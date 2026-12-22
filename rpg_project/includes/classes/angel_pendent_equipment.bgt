@@ -1,0 +1,25 @@
+// includes/classes/angel_pendent_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class angel_pendent_equipment : equipment, collect {
+
+    angel_pendent_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 115;
+        this.add_ability(34, false);
+        local_4 = "Angel Pendent";
+        this.set_name(local_4);
+        this.cost = 15000;
+        this.description = "This rare pendent gives the user the ability natural healing.";
+    }
+
+}

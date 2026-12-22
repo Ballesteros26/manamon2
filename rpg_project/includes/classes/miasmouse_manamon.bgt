@@ -1,0 +1,45 @@
+// includes/classes/miasmouse_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class miasmouse_manamon : character {
+
+    miasmouse_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(244);
+        local_3 = string("");
+        this.set_name("Miasmouse", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 75.0, 60.0, 68.0, 60.0, 0.0);
+        this.base_experience = 86.0;
+        this.base_gold = 7.0;
+        this.set_rareness(145);
+        this.add_elements(16, -1);
+        local_3 = (((this.name + " is a rodent Manamon with dull purple fur and pale pink skin. Its fanged mouth is twisted in a snarl which drips with thick green spittle. ") + get_possessive(this.name)) + " claws are also tipped with this toxic fluid. Its large ears are shabby and appear chewed in places where flesh is missing.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " is a truly disgusting creature. They live almost exclusively in sewers and other habitats where filth and sickness congregate. While most organisms avoid these things at all costs, ") + this.name) + " and its kind seem to require such conditions in order to thrive. They travel as great, swarming masses.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(0.39000000000000007);
+        this.set_weight(19.8);
+        this.add_ability(32, -1);
+        this.add_alternate_ability(43, -1);
+        this.add_skill(6, 1);
+        this.add_skill(29, 1);
+        this.add_skill(3, 7);
+        this.add_skill(289, 12);
+        this.add_skill(198, 15);
+        this.add_skill(225, 19);
+        this.add_skill(323, 24);
+        this.add_skill(116, 28);
+        this.add_skill(243, 34);
+        @local_25 = this.add_transformation(245, 0, 35, -1, -1);
+    }
+
+}

@@ -1,0 +1,45 @@
+// includes/classes/swinguin_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class swinguin_manamon : character {
+
+    swinguin_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(288);
+        local_3 = string("");
+        this.set_name("Swinguin", false, local_3);
+        this.set_initial_stats(45.0, 60.0, 50.0, 75.0, 70.0, 80.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 12.0;
+        this.add_elements(12, -1);
+        this.add_elements(7, -1);
+        this.set_description("This Manamon is similar to a penguin but it is dark blue in color with an ice blue belly and yellow bill. Extending from its hind quarters is a long tail feather which ends in a heavy disk shape. When hovering with its small flippers/wings this pendulous appendage hangs below its yellow feet.");
+        local_3 = (((this.name + " is capable of limited flight, flapping its wings to get into the air and swinging its tail feather back and forth to maintain balance. It also uses this swinging tail to keep a steady course while sliding across the ice on its belly. This latter method of travel is much faster for ") + this.name) + ".");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(140);
+        this.set_height(0.6500000000000001);
+        this.set_weight(14.7);
+        this.add_ability(73, -1);
+        this.add_skill(85, 1);
+        this.add_skill(213, 1);
+        this.add_skill(363, 7);
+        this.add_skill(360, 11);
+        this.add_skill(339, 16);
+        this.add_skill(222, 20);
+        this.add_skill(30, 23);
+        this.add_skill(364, 25);
+        this.add_skill(202, 30);
+        this.add_skill(167, 33);
+        @local_24 = this.add_transformation(289, 0, 34, -1, -1);
+    }
+
+}

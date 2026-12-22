@@ -1,0 +1,43 @@
+// includes/classes/manapedia_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manapedia_item : key_item, collect {
+
+    manapedia_item() {
+        super();
+    }
+
+    void reset()
+    {
+        key_item::reset();
+        this.type = 120;
+        this.set_name("Manapedia");
+        this.description = "A device used to record information about seen and captured manamon.";
+        this.include_pocket_message = false;
+        this.set_obtain_text("%playername% %obtainword% the %justitemname%");
+    }
+
+    string get_item_me()
+    {
+        return "special_item";
+    }
+
+    double get_me_volume()
+    {
+        double local_2;
+        local_2 = (item::get_me_volume() + 5.0);
+        if (local_2 > 0.0) {
+            local_2 = 0.0;
+        }
+        return local_2;
+    }
+
+    bool obtain()
+    {
+        player.give_manapedia();
+        return true;
+    }
+
+}

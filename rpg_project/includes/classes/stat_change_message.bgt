@@ -1,0 +1,23 @@
+// includes/classes/stat_change_message.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stat_change_message {
+    stat_change_helper@[] changes;
+    bool decreased;
+    string text;
+    string stat_phrase;
+    int priority;
+    character@ target;
+    stat_change_message@ consolidated_with;
+    int creating_ability;
+
+    stat_change_message() {
+        text = string();
+        stat_phrase = string();
+        priority = 0;
+        creating_ability = -1;
+    }
+
+}

@@ -1,0 +1,33 @@
+// includes/classes/birdbrain_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class birdbrain_object : ability {
+
+    birdbrain_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 105;
+        local_3 = "Birdbrain";
+        this.set_name(local_3);
+        this.description = "Its air attacks are boosted. Manamon without the air element gain a 50 percent boost, while air Manamon gain a 25 percent boost.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (!arg1.has_element(7)) {
+            return 1.0;
+        }
+        if (this.owner.has_element(7)) {
+            return 1.25;
+        }
+        return 1.5;
+    }
+
+}

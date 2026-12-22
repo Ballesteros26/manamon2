@@ -1,0 +1,124 @@
+// includes/classes/class_type.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class class_type : base_object {
+    internal_stat@[] stat;
+    int kind;
+    double base_experience;
+    double base_gold;
+    int intellect;
+    bool save_variation_info;
+
+    class_type() {
+        super();
+        this.reset();
+    }
+
+    void reset()
+    {
+        if (stat.is_empty()) {
+            this.setup_stats();
+        } else {
+            stat.resize(0);
+        }
+        kind = 0;
+        base_experience = 0.0;
+        base_gold = 0.0;
+        intellect = 1;
+        save_variation_info = true;
+    }
+
+    void setup_stats()
+    {
+        int local_2;
+        int local_3;
+        int local_4;
+        internal_stat@ local_5;
+        if (loading_manapedia) {
+            return;
+        }
+        stat.resize(9);
+        local_2 = stat.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            local_4 = 0;
+            if (local_3 == 0) {
+                local_4 = 1;
+            }
+            if (local_3 == 6) {
+                local_4 = 2;
+            }
+            @local_5 = create_stat_instance(local_4);
+            @stat[local_3] = local_5;
+            stat[local_3].stat_id = int8(local_3);
+            if (local_3 >= 7) {
+                stat[local_3].battle_stat = true;
+            }
+        }
+        this.setup_battle_stats();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        int local_5;
+        int local_6;
+        string local_9;
+        dictionary@ local_10;
+        arg0.set((arg1 + "kind"), int64(kind));
+        arg0.set((arg1 + "save_variation_info"), save_variation_info);
+        local_5 = stat.get_length();
+        arg0.set((arg1 + "stat"), int64(local_5));
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            local_9 = ((arg1 + ".stat.") + int64(local_6));
+            @local_10 = arg0;
+            stat[local_6].serialize(local_10, local_9, save_variation_info);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        bool __nvgt_out_5_52;
+        local_1 = (arg1 + "kind");
+        arg0.get(local_1, __nvgt_out_3_11);
+        kind = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "save_variation_info");
+        if (arg0.exists(local_1)) {
+            local_1 = (arg1 + "save_variation_info");
+            arg0.get(local_1, __nvgt_out_5_52);
+            save_variation_info = __nvgt_out_5_52;
+            return;
+        }
+        save_variation_info = true;
+    }
+
+    void set_initial_stats(double arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6 = 0)
+    {
+        if (stat.is_empty()) {
+            return;
+        }
+        stat[0].initial = arg0;
+        stat[1].initial = arg1;
+        stat[2].initial = arg2;
+        stat[3].initial = arg3;
+        stat[4].initial = arg4;
+        stat[5].initial = arg5;
+        stat[6].initial = arg6;
+        this.set_initial_stats_in_table();
+    }
+
+    void set_initial_stats_in_table()
+    {
+    }
+
+    void setup_battle_stats()
+    {
+        stat[7].base = 100.0;
+        stat[7].reset_current();
+        stat[8].base = 100.0;
+        stat[8].reset_current();
+    }
+
+}

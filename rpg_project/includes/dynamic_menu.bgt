@@ -1,0 +1,629 @@
+// includes/dynamic_menu.bgt
+// Recovered from rpg.exe. This run declares exactly what BGT's
+// shipped dynamic_menu.bgt declares, so that is its name.
+
+class dynamic_menu_item {
+    string option;
+    bool is_filename;
+    string name;
+    bool disabled;
+    int[] key_shortcut;
+    bool silent_shortcut;
+
+    dynamic_menu_item() {
+        option = string();
+        name = string();
+        option = "";
+        is_filename = true;
+        name = "";
+        disabled = false;
+        key_shortcut.resize(0);
+        silent_shortcut = false;
+    }
+
+}
+
+class dynamic_menu {
+    bool wrap;
+    bool allow_escape;
+    bool enable_home_and_end;
+    int left_right_movement;
+    int menu_type;
+    tts_voice_manager@ tts_handle;
+    sound@ sound_handle;
+    int speech_output;
+    menu_callback@ callback_handle;
+    string callback_data;
+    bool running;
+    int menu_position;
+    dynamic_menu_item[] item_list;
+    joystick@ stick;
+    int stick_ok;
+    int stick_cancel;
+
+    dynamic_menu() {
+        callback_data = string();
+        running = false;
+        this.reset(true);
+    }
+
+    int add_item(string arg0, string arg1 = "", bool arg2 = false)
+    {
+        string local_1;
+        string local_3;
+        local_1 = arg1;
+        local_3 = arg0;
+        return this.add_item_extended(local_3, true, local_1, arg2);
+    }
+
+    int add_item_tts(string arg0, string arg1 = "", bool arg2 = false)
+    {
+        string local_1;
+        string local_3;
+        local_1 = arg1;
+        local_3 = arg0;
+        return this.add_item_extended(local_3, false, local_1, arg2);
+    }
+
+    bool set_speech_mode(int arg0)
+    {
+        if ((arg0 < 0) || (arg0 > 4)) {
+            return false;
+        }
+        speech_output = arg0;
+        return true;
+    }
+
+    int get_item_count()
+    {
+        return item_list.get_length();
+    }
+
+    bool is_empty()
+    {
+        return this.get_item_count() == 0;
+    }
+
+    int get_position()
+    {
+        if (!running) {
+            return -1;
+        }
+        return menu_position;
+    }
+
+    bool is_running()
+    {
+        return running;
+    }
+
+    bool set_tts_object(tts_voice_manager@ arg0)
+    {
+        if (running) {
+            return false;
+        }
+        @tts_handle = arg0;
+        return true;
+    }
+
+    bool set_sound_object(sound@ arg0)
+    {
+        if (running) {
+            return false;
+        }
+        @sound_handle = arg0;
+        return true;
+    }
+
+    bool set_callback(menu_callback@ arg0, string arg1)
+    {
+        if (running) {
+            return false;
+        }
+        @callback_handle = arg0;
+        callback_data = arg1;
+        return true;
+    }
+
+    string get_item_name(int arg0)
+    {
+        if ((arg0 < 1) || (arg0 > item_list.get_length())) {
+            return "";
+        }
+        return item_list[(arg0 - 1)].name;
+    }
+
+    bool configure_joystick(joystick@ arg0 = null, int arg1 = - 1, int arg2 = - 1)
+    {
+        if ((arg1 > -1) && (arg2 == arg1)) {
+            return false;
+        }
+        @stick = arg0;
+        stick_ok = arg1;
+        stick_cancel = arg2;
+        return true;
+    }
+
+    int run(string arg0, bool arg1)
+    {
+        string local_3;
+        local_3 = arg0;
+        return this.run_extended(local_3, arg1, 0, false);
+    }
+
+    int run_extended(string arg0, bool arg1, int arg2, bool arg3)
+    {
+        int local_3;
+        int local_4;
+        int local_6;
+        sound@ local_9;
+        sound@ local_10;
+        sound@ local_11;
+        sound@ local_7;
+        int local_12;
+        int local_13;
+        tts_voice_manager@ local_14;
+        tts_voice_manager@ local_15;
+        tts_voice_manager@ local_16;
+        tts_voice_manager@ local_8;
+        int local_17;
+        menu_callback@ local_20;
+        menu_callback@ local_21;
+        dynamic_menu@ local_23;
+        string local_18;
+        string local_25;
+        int[]@ local_27;
+        int local_22;
+        joystick@ local_29;
+        joystick@ local_30;
+        int[]@ local_32;
+        int[]@ local_31;
+        int local_33;
+        int[]@ local_34;
+        int[]@ local_35;
+        string local_39;
+        if (running) {
+            return -1;
+        }
+        local_3 = item_list.get_length();
+        if (local_3 == 0) {
+            return -1;
+        }
+        if (arg2 > local_3) {
+            return -1;
+        }
+        menu_position = arg2;
+        local_4 = 0;
+        if ((arg2 < 1) && arg3) {
+            return -1;
+        }
+        local_6 = (arg3 ? 1 : 0);
+        @local_9 = sound_handle;
+        @local_10 = null;
+        if (local_9 is local_10) {
+            @local_11 = sound();
+            @local_7 = local_11;
+        } else {
+            @local_9 = sound_handle;
+            @local_7 = local_9;
+        }
+        local_12 = (arg1 ? 1 : 0);
+        if (local_12 == 0) {
+            for (local_13 = 0; local_13 < local_3; local_13++) {
+                if (!item_list[local_13].is_filename) {
+                    local_12 = 1;
+                    break;
+                }
+            }
+        }
+        if ((speech_output == 0) && (local_12 != 0)) {
+            @local_14 = tts_handle;
+            @local_15 = null;
+            if (local_14 is local_15) {
+                @local_16 = tts_voice_manager();
+                @local_8 = local_16;
+            } else {
+                @local_14 = tts_handle;
+                @local_8 = local_14;
+            }
+        }
+        local_13 = 0;
+        local_17 = 0;
+        if (arg0 != "") {
+            if (arg1) {
+                if ((speech_output > 0) && (speech_output < 5)) {
+                    if (!screen_reader_speak_interrupt(speech_output, arg0)) {
+                        return -1;
+                    }
+                } else {
+                    if (!local_8.speak_interrupt(arg0)) {
+                        return -1;
+                    }
+                }
+            } else {
+                if (!local_7.stream(obfuscate_sound_file(arg0))) {
+                    return -1;
+                }
+                local_7.play();
+            }
+        }
+        running = true;
+        while (true) {
+            if (false) {
+                break;
+            }
+            @local_20 = callback_handle;
+            @local_21 = null;
+            if (local_20 !is local_21) {
+                @local_23 = this;
+                @local_20 = callback_handle;
+                local_22 = local_20(local_23, callback_data);
+                if (local_22 != 0) {
+                    running = false;
+                    return local_22;
+                }
+            }
+            if (local_4 != 0) {
+                if (item_list[(menu_position - 1)].disabled) {
+                    play_disabled_se();
+                }
+                if (item_list[(menu_position - 1)].is_filename) {
+                    @local_14 = null;
+                    if (local_8 !is local_14) {
+                        local_8.stop();
+                    }
+                    local_18 = item_list[(menu_position - 1)].option;
+                    if (!local_7.stream(obfuscate_sound_file(local_18))) {
+                        running = false;
+                        return -1;
+                    }
+                    local_7.play();
+                } else {
+                    if (local_7.get_active()) {
+                        local_7.close();
+                    }
+                    local_25 = item_list[(menu_position - 1)].option;
+                    if (!item_list[(menu_position - 1)].silent_shortcut) {
+                        @local_27 = array<int>();
+                        @local_27 = item_list[(menu_position - 1)].key_shortcut;
+                        if (local_25 != "") {
+                            local_25 += (" " + shortcut_to_string(local_27));
+                        }
+                    }
+                    if ((speech_output > 0) && (speech_output < 5)) {
+                        if (!screen_reader_speak_interrupt(speech_output, local_25)) {
+                            running = false;
+                            return -1;
+                        }
+                    } else {
+                        if (!local_8.speak_interrupt(local_25)) {
+                            running = false;
+                            return -1;
+                        }
+                    }
+                }
+                local_4 = 0;
+            }
+            if (local_6 != 0) {
+                local_22 = 0;
+                if (!arg1) {
+                    if (!local_7.get_playing()) {
+                        local_22 = 1;
+                    }
+                } else {
+                    if ((speech_output > 0) && (speech_output < 5)) {
+                        local_22 = 1;
+                    } else {
+                        if (!local_8.speaking()) {
+                            local_22 = 1;
+                        }
+                    }
+                }
+                if (local_22 != 0) {
+                    local_6 = 0;
+                    if (item_list[(menu_position - 1)].is_filename) {
+                        local_4 = 1;
+                        continue;
+                    }
+                    if ((speech_output > 0) && (speech_output < 5)) {
+                        if (!screen_reader_speak(speech_output, item_list[(menu_position - 1)].option)) {
+                            running = false;
+                            return -1;
+                        }
+                    } else {
+                        local_4 = 1;
+                        continue;
+                    }
+                }
+            }
+            local_22 = 0;
+            if (interact_keys()) {
+                local_22 = 1;
+            }
+            @local_29 = stick;
+            @local_30 = null;
+            if ((local_29 !is local_30) && (stick_ok >= 0)) {
+                if (stick.button_pressed(stick_ok)) {
+                    local_22 = 1;
+                }
+            }
+            @local_32 = keys_down();
+            @local_31 = array<int>();
+            @local_31 = local_32;
+            if (!local_31.is_empty()) {
+                local_33 = 0;
+                for (; local_33 < local_3; local_33++) {
+                    @local_32 = item_list[local_33].key_shortcut;
+                    @local_34 = local_32;
+                    if (local_34.is_empty()) {
+                        continue;
+                    }
+                    @local_27 = array<int>();
+                    @local_27 = local_34;
+                    @local_35 = array<int>();
+                    @local_35 = local_31;
+                    if (compare_key_arrays(local_35, local_27)) {
+                        menu_position = (local_33 + 1);
+                        local_22 = 1;
+                        break;
+                    }
+                }
+            }
+            if (local_22 != 0) {
+                if (menu_type == 2) {
+                    continue;
+                }
+                if (menu_type == 1) {
+                    running = false;
+                    play_cancel_noise();
+                    return 0;
+                }
+                if ((menu_position != 0) && !item_list[(menu_position - 1)].disabled) {
+                    running = false;
+                    return menu_position;
+                }
+            }
+            local_22 = 0;
+            if (allow_escape) {
+                if (key_pressed(KEY_F5)) {
+                    play_cancel_noise();
+                    all_menus_cancel = true;
+                    local_22 = 1;
+                }
+                if (backup_keys()) {
+                    local_22 = 1;
+                }
+                @local_30 = stick;
+                @local_29 = null;
+                if ((local_30 !is local_29) && (stick_cancel >= 0)) {
+                    if (stick.button_pressed(stick_cancel)) {
+                        local_22 = 1;
+                    }
+                }
+                if (local_22 != 0) {
+                    running = false;
+                    play_cancel_noise();
+                    return 0;
+                }
+            }
+            @local_29 = stick;
+            @local_30 = null;
+            if (local_29 !is local_30) {
+                if (stick.get_y() < -150) {
+                    local_13 = 1;
+                } else {
+                    if (stick.get_y() > 150) {
+                        local_13 = 2;
+                    } else {
+                        local_13 = 0;
+                    }
+                }
+                if (local_13 == 0) {
+                    local_17 = 0;
+                }
+                if (local_17 != 0) {
+                    local_13 = 0;
+                } else {
+                    local_17 = local_13;
+                }
+            }
+            if (((left_right_movement > 0) && !shift_keys_down()) && key_pressed(KEY_RIGHT)) {
+                menu_position += left_right_movement;
+                if (menu_position > item_list.get_length()) {
+                    menu_position -= item_list.get_length();
+                }
+                local_4 = 1;
+                play_menu_move_noise();
+                continue;
+            }
+            if (((left_right_movement > 0) && !shift_keys_down()) && key_pressed(KEY_LEFT)) {
+                menu_position -= left_right_movement;
+                if (menu_position < 1) {
+                    menu_position = (item_list.get_length() + menu_position);
+                }
+                local_4 = 1;
+                play_menu_move_noise();
+                continue;
+            }
+            if ((!control_keys_down() && key_pressed(this.get_backward_key())) || (local_13 == 1)) {
+                local_6 = 0;
+                if (menu_position == 0) {
+                    menu_position = local_3;
+                    local_4 = 1;
+                    play_menu_move_noise();
+                    continue;
+                }
+                if (menu_position == 1) {
+                    if (wrap) {
+                        menu_position = local_3;
+                        local_4 = 1;
+                        local_18 = string("");
+                        @local_9 = play_se("menu_wrap", false, 0.0, 0, local_18, false, 100.0);
+                        rest(100);
+                        continue;
+                    }
+                    continue;
+                }
+                menu_position--;
+                local_4 = 1;
+                play_menu_move_noise();
+                continue;
+            }
+            if (control_keys_down() && key_pressed(this.get_backward_key())) {
+                local_6 = 0;
+                @local_23 = this;
+                local_33 = menu_get_available_item(local_23, menu_position, false, true, false);
+                if (local_33 == menu_position) {
+                    continue;
+                }
+                if (local_33 > menu_position) {
+                    local_18 = string("");
+                    @local_10 = play_se("menu_wrap", false, 0.0, 0, local_18, false, 100.0);
+                    rest(100);
+                } else {
+                    play_menu_move_noise();
+                }
+                menu_position = local_33;
+                local_4 = 1;
+                continue;
+            }
+            if (control_keys_down() && key_pressed(this.get_forward_key())) {
+                local_6 = 0;
+                @local_23 = this;
+                local_33 = menu_get_available_item(local_23, menu_position, true, true, false);
+                if (local_33 == menu_position) {
+                    continue;
+                }
+                if (local_33 < menu_position) {
+                    local_18 = string("");
+                    @local_9 = play_se("menu_wrap", false, 0.0, 0, local_18, false, 100.0);
+                    rest(100);
+                } else {
+                    play_menu_move_noise();
+                }
+                menu_position = local_33;
+                local_4 = 1;
+                continue;
+            }
+            if ((!control_keys_down() && key_pressed(this.get_forward_key())) || (local_13 == 2)) {
+                local_6 = 0;
+                if (menu_position == local_3) {
+                    if (wrap) {
+                        menu_position = 1;
+                        local_4 = 1;
+                        local_18 = string("");
+                        @local_9 = play_se("menu_wrap", false, 0.0, 0, local_18, false, 100.0);
+                        rest(100);
+                        continue;
+                    }
+                    continue;
+                }
+                menu_position++;
+                local_4 = 1;
+                play_menu_move_noise();
+                continue;
+            }
+            if (key_pressed(KEY_F1)) {
+                speak(arg0, false, true, true);
+            }
+            if (enable_home_and_end) {
+                if (home_key_pressed()) {
+                    local_6 = 0;
+                    menu_position = 1;
+                    local_4 = 1;
+                    local_39 = string("");
+                    @local_9 = play_se("home", false, 0.0, 0, local_39, false, 100.0);
+                    continue;
+                }
+                if (end_key_pressed()) {
+                    local_6 = 0;
+                    menu_position = local_3;
+                    local_4 = 1;
+                    local_39 = string("");
+                    @local_10 = play_se("end", false, 0.0, 0, local_39, false, 100.0);
+                    continue;
+                }
+            }
+            wait(5);
+        }
+        running = false;
+        return -1;
+    }
+
+    bool reset(bool arg0)
+    {
+        if (running) {
+            return false;
+        }
+        item_list.resize(0);
+        menu_type = 0;
+        left_right_movement = 0;
+        if (arg0) {
+            wrap = true;
+            allow_escape = true;
+            enable_home_and_end = false;
+            speech_output = 0;
+            @tts_handle = null;
+            @sound_handle = null;
+            @callback_handle = null;
+            @stick = null;
+        }
+        return true;
+    }
+
+    int add_item_extended(string arg0, bool arg1, string arg2 = "", bool arg3 = false)
+    {
+        int local_3;
+        if (running) {
+            return -1;
+        }
+        local_3 = item_list.get_length();
+        item_list.resize((local_3 + 1));
+        item_list[local_3].option = arg0;
+        item_list[local_3].is_filename = arg1;
+        item_list[local_3].name = arg2;
+        item_list[local_3].disabled = arg3;
+        return local_3 + 1;
+    }
+
+    int get_forward_key()
+    {
+        return KEY_DOWN;
+    }
+
+    int get_backward_key()
+    {
+        return KEY_UP;
+    }
+
+    string get_option_text(int arg0)
+    {
+        if ((arg0 < 0) || (arg0 >= item_list.get_length())) {
+            return "";
+        }
+        return item_list[arg0].option;
+    }
+
+    int get_option_id(string arg0)
+    {
+        int local_1;
+        string local_3;
+        int local_4;
+        string local_5;
+        local_1 = item_list.get_length();
+        for (local_4 = 0; local_4 < local_1; local_4++) {
+            local_5 = this.get_item_name((local_4 + 1));
+            local_3 = local_5;
+            if (local_3 == arg0) {
+                return local_4;
+            }
+        }
+        return -1;
+    }
+
+    void reserve(int arg0)
+    {
+        item_list.reserve(arg0);
+    }
+
+}

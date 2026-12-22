@@ -1,0 +1,18 @@
+// includes/classes/rhythm_macro_addon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class macro_addon {
+        string name;
+        int position;
+        int placement_condition;
+        double offset;
+
+        macro_addon() {
+            name = string();
+        }
+
+    }
+}

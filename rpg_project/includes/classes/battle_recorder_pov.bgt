@@ -1,0 +1,135 @@
+// includes/classes/battle_recorder_pov.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class battle_recorder_pov {
+    tamer@ the_tamer;
+    int side;
+    turn[] moves;
+    int[] replacements;
+    int current_move_index;
+
+    battle_recorder_pov() {
+        current_move_index = 0;
+    }
+
+    void reset()
+    {
+        tamer@ local_1;
+        tamer@ local_2;
+        character@[]@ local_4;
+        character@[]@ local_5;
+        character@[]@ local_7;
+        int local_8;
+        int local_9;
+        @local_1 = the_tamer;
+        @local_2 = null;
+        @local_4 = the_tamer.party;
+        @local_5 = null;
+        if ((local_1 !is local_2) && (local_4 !is local_5)) {
+            @local_7 = the_tamer.party;
+            local_8 = local_7.get_length();
+            for (local_9 = 0; local_9 < local_8; local_9++) {
+                local_7[local_9].destroy();
+            }
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        character@[]@ local_5;
+        string local_6;
+        dictionary@ local_7;
+        int local_9;
+        int local_10;
+        int local_13;
+        arg0.set((arg1 + "side"), int64(side));
+        @local_5 = the_tamer.party;
+        heal_all(local_5);
+        local_6 = (arg1 + "the_tamer");
+        @local_7 = arg0;
+        the_tamer.serialize(local_7, local_6);
+        local_9 = moves.get_length();
+        arg0.set((arg1 + "moves"), int64(local_9));
+        for (local_10 = 0; local_10 < local_9; local_10++) {
+            local_6 = ((arg1 + "moves") + int64(local_10));
+            @local_7 = arg0;
+            moves[local_10].serialize(local_7, local_6);
+        }
+        local_10 = replacements.get_length();
+        arg0.set((arg1 + "replacements"), int64(replacements.get_length()));
+        for (local_13 = 0; local_13 < local_10; local_13++) {
+            arg0.set(((arg1 + "replacements_") + int64(local_13)), int64(replacements[local_13]));
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_3_11;
+        tamer@ local_6;
+        tamer@ local_7;
+        string local_8;
+        dictionary@ local_9;
+        character@[]@ local_10;
+        int local_11;
+        int local_12;
+        character@[]@ local_14;
+        int64 __nvgt_out_3_171;
+        bool __nvgt_ret_171;
+        int local_15;
+        int64 __nvgt_out_18_215;
+        arg0.get((arg1 + "side"), __nvgt_out_3_11);
+        side = int(__nvgt_out_3_11);
+        @local_6 = tamer();
+        @local_7 = local_6;
+        @the_tamer = local_7;
+        local_8 = (arg1 + "the_tamer");
+        @local_9 = arg0;
+        the_tamer.deserialize(local_9, local_8, false);
+        @local_10 = the_tamer.party;
+        the_tamer.controlled = false;
+        local_11 = local_10.get_length();
+        for (local_12 = 0; local_12 < local_11; local_12++) {
+            local_10[local_12].set_controlled(false);
+            if (side == 0) {
+                @local_14 = your_party;
+                @local_10[local_12].owner_party = local_14;
+            }
+        }
+        __nvgt_ret_171 = arg0.get((arg1 + "replacements"), __nvgt_out_3_171);
+        local_12 = int(__nvgt_out_3_171);
+        replacements.resize(int(__nvgt_out_3_171));
+        for (local_15 = 0; local_15 < local_12; local_15++) {
+            arg0.get(((arg1 + "replacements_") + int64(local_15)), __nvgt_out_18_215);
+            replacements[local_15] = int(__nvgt_out_18_215);
+        }
+    }
+
+    turn@ get_next_move(dictionary@ arg0, string arg1, character@ arg2)
+    {
+        turn@ local_1;
+        character@ local_7;
+        string local_8;
+        dictionary@ local_9;
+        @local_1 = turn();
+        @local_7 = arg2;
+        local_8 = ((arg1 + "moves") + int64(current_move_index));
+        @local_9 = arg0;
+        local_1.deserialize(local_9, local_8, local_7);
+        current_move_index += 1;
+        return local_1;
+    }
+
+    int get_replacement()
+    {
+        int local_2;
+        if (replacements.is_empty()) {
+            return -1;
+        }
+        local_2 = replacements[0];
+        replacements.remove_at(0);
+        return local_2;
+    }
+
+}

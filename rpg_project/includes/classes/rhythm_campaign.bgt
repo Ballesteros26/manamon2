@@ -1,0 +1,44 @@
+// includes/classes/rhythm_campaign.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class campaign {
+        rhythm::campaign_item@[] items;
+        string name;
+
+        campaign() {
+            name = string();
+        }
+
+        campaign_item@ last_item()
+        {
+            rhythm::campaign_item@ local_2;
+            if (items.is_empty()) {
+                return null;
+            }
+            @local_2 = items[(items.get_length() - 1)];
+            return local_2;
+        }
+
+        void add_campaign_item(string arg0)
+        {
+            rhythm::campaign_item@ local_1;
+            @local_1 = rhythm::campaign_item();
+            local_1.set_game(arg0);
+            items.insert_last(local_1);
+        }
+
+        void play()
+        {
+            int local_1;
+            int local_3;
+            local_1 = items.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                items[local_3].play();
+            }
+        }
+
+    }
+}

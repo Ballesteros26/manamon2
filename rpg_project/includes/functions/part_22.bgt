@@ -1,0 +1,839 @@
+// includes/functions/part_22.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void dragon_stadium_word_puzzle_4(interact@ arg0)
+{
+    string local_10;
+    string[]@ local_8;
+    string[]@ local_7;
+    battle@ local_12;
+    string[]@ local_13;
+    storyline_scroll("I've got another word for you.", true, true, false);
+    local_10 = string("");
+    @local_8 = string_to_string_array("zeroterri");
+    @local_8 = unscramble(local_8, local_10);
+    @local_7 = array<string>();
+    @local_7 = local_8;
+    @local_8 = array<string>();
+    @local_8 = local_7;
+    if (string_array_to_string(local_8) == "terrorize") {
+        storyline_scroll("That's right![/]You can pass.[/]If you beat me!", true, true, false);
+        @local_12 = battle_tamer(63, "sapphire", 0, -1, true);
+        arg0.set_inactive();
+        return;
+    }
+    string[] __nvgt_list_14_194 = {"The goal of a terrorist.", "The last three letters are i, z, e."};
+    @local_13 = __nvgt_list_14_194;
+    local_10 = ("That's not quite what I was looking for.[/]Here's a hint.[/]" + local_13[random(0, (local_13.get_length() - 1))]);
+    storyline_scroll(local_10, true, true, false);
+    player.restore_position();
+}
+
+void dragon_stadium_word_puzzle_5(interact@ arg0)
+{
+    string[]@ local_7;
+    string local_6;
+    string[]@ local_10;
+    string[]@ local_8;
+    int local_11;
+    string[]@ local_13;
+    battle@ local_16;
+    storyline_scroll("I've got another word for you.", true, true, false);
+    @local_7 = array<string>();
+    local_6 = player.name();
+    @local_10 = string_to_string_array(local_6);
+    @local_8 = array<string>();
+    @local_8 = local_10;
+    while (true) {
+        if (local_8.is_empty()) {
+            break;
+        }
+        local_11 = random(0, (local_8.get_length() - 1));
+        local_7.insert_last(string_to_lower_case(local_8[local_11]));
+        local_8.remove_at(local_11);
+    }
+    local_6 = string("");
+    @local_10 = array<string>();
+    @local_10 = local_7;
+    @local_10 = unscramble(local_10, local_6);
+    @local_13 = array<string>();
+    @local_13 = local_10;
+    @local_10 = array<string>();
+    @local_10 = local_13;
+    if (string_array_to_string(local_10) == string_to_lower_case(player.name())) {
+        storyline_scroll("That's right![/]You can pass.[/]If you beat me!", true, true, false);
+        @local_16 = battle_tamer(63, "angel", 0, -1, true);
+        arg0.set_inactive();
+        return;
+    }
+    storyline_scroll("That's not quite what I was looking for.", true, true, false);
+    player.restore_position();
+}
+
+void dragon_stadium_word_puzzle_6(interact@ arg0)
+{
+    string[]@ local_7;
+    string[]@ local_10;
+    string[]@ local_9;
+    storyline_scroll("I've got another puzzle for you, with a slight twist.", true, true, false);
+    string[] __nvgt_list_8_106 = {"is", "the", "battle", "ready", "to", "leader", "stadium"};
+    @local_7 = __nvgt_list_8_106;
+    @local_10 = array<string>();
+    @local_10 = local_7;
+    @local_10 = unscramble(local_10, " ");
+    @local_9 = array<string>();
+    @local_9 = local_10;
+    @local_10 = array<string>();
+    @local_10 = local_9;
+    if (string_array_to_string(local_10) == "thestadiumleaderisreadytobattle") {
+        storyline_scroll("That's right![/]You can pass.[/]I hope you are prepared to take on Tatsuo.[/]She really speaks the dragon Manamon's language.", true, true, false);
+        arg0.set_inactive();
+        return;
+    }
+    @local_10 = array<string>();
+    @local_10 = local_9;
+    if (string_array_to_string(local_10) == "isthestadiumleaderreadytobattle") {
+        storyline_scroll("Good try, but it isn't a question we're looking for.[/]No question mark in sight.[/]Well, no period either, but...", true, true, false);
+    } else {
+        storyline_scroll("That's not quite what I was looking for.", true, true, false);
+    }
+    player.restore_position();
+}
+
+void leader_tatsuo(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    item@ local_10;
+    equipment@ local_11;
+    storyline_scroll("The dragon is one of the most complex and unique creatures on our planet.[/]I believe this strongly.[/]I also believe there are others who would make this same claim about other animals or other species of Manamon, but I do not believe they have half the evidence I have.[/]Come, and I shall show you the power and might of the dragon!", true, true, false);
+    @local_7 = battle_tamer(11, "tatsuo", get_final_stadium_number(), 1, false);
+    local_7.bgm = "stadium_battle";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.start();
+    storyline_scroll("Impressive.[/]Is it in your future aspirations to become a stadium leader when you inevitably fail to take home the master's trophy?[/]Oh but I see you are somewhat indignant at my, as I'm sure you perceive it, premature assessment.[/]I assure you tamer it has nothing to do with your technique, but merely odds, statistics.[/]99 percent of my opponents never end up becoming the master's stadium trophy holder.[/]But you are one step closer now, I will grant you that.[/]Here is the token of your victory.", true, true, false);
+    local_6 = string("");
+    @local_10 = generate_item(112, 1);
+    get_item(local_10, false, local_6, true);
+    storyline_scroll("And in addition to this token, you will also, of course, receive my signature accessory that may help you in more tangible ways.", true, true, false);
+    local_6 = string("");
+    @local_11 = create_equipment(111);
+    get_item(local_11, false, local_6, true);
+    storyline_scroll("If you do not have a strong dragon Manamon, I would advise you to train one up, despite the fact they are somewhat difficult to raise at times.[/]Good luck, and just be thinking of alternative paths you can take after your stadium challenge, just in case I am correct.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void crisselle_teaches_rhythm(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    location@ local_16;
+    location@ local_17;
+    move_scene@ local_15;
+    map@ local_21;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_9 = (("No way, " + player.name()) + ", is that you?");
+    storyline_scroll(local_9, true, true, false);
+    @local_16 = location_2d_zeroed(0, 1, 0, 0);
+    @local_16 = player.get_modified_location(local_16);
+    @local_17 = location_2d_zeroed(0, 6, 0, 0);
+    @local_17 = player.get_modified_location(local_17);
+    @local_15 = move_scene(local_17, local_16, 165, 0);
+    local_15.set_sound_values(2.0, 2.0);
+    local_15.run();
+    local_5 = (("My childhood friend, Crisselle, ran up to me with a grin on her face.[/]I wanted to run into you " + player.name()) + ", but I figured, hey, no way![/]You must be here for your third key?[/]Already got it. I said, silently cursing myself for the note of pride that was so apparent when I said it.[/]Quickly changing the subject I asked, so what are you doing here?[/]I've not started my Manamon journey, if that's what you're thinking. She said sadly.[/]No, I'm here, well, actually it would be much more awesome to show you, come with me!");
+    storyline_scroll(local_5, true, true, false);
+    global_interacts[music_hall_block_slot].set_inactive();
+    arg0.add_mode(1);
+    local_5 = string("");
+    @local_21 = map_from_name("music_hall");
+    @local_17 = location_2d(5, 6, -2, -2);
+    teleport(local_17, local_21, local_5);
+}
+
+void crisselle_explains_music_hall(interact@ arg0)
+{
+    string local_9;
+    local_9 = (("Welcome to the Music Hall.[/]I got invited to a rhythm competition in Tangeria.[/]So my dad paid for me to come to Brytanburg and practice my rhythm skills at the music hall.[/]I invited you here because I think you would enjoy trying out the rhythm games here just about as much as I do.[/]So go on, give it ago.[/]I'll see you around " + player.name()) + ".");
+    storyline_scroll(local_9, true, true, false);
+    arg0.add_mode(1);
+}
+
+void mordunt_stadium_switch_1(interact@ arg0)
+{
+    map@ local_1;
+    string local_4;
+    @local_1 = current_map;
+    if (local_1.alternate_filename == "") {
+        return;
+    }
+    local_4 = string("");
+    local_1.set_new_filename(local_4);
+    changed_mordunt_stadium_map();
+}
+
+void mordunt_stadium_switch_2(interact@ arg0)
+{
+    map@ local_1;
+    string local_4;
+    @local_1 = current_map;
+    if (local_1.alternate_filename == "mordunt_stadium_2") {
+        return;
+    }
+    local_4 = "mordunt_stadium_2";
+    local_1.set_new_filename(local_4);
+    changed_mordunt_stadium_map();
+}
+
+void mordunt_stadium_switch_3(interact@ arg0)
+{
+    map@ local_1;
+    string local_4;
+    @local_1 = current_map;
+    if (local_1.alternate_filename == "mordunt_stadium_3") {
+        return;
+    }
+    local_4 = "mordunt_stadium_3";
+    local_1.set_new_filename(local_4);
+    changed_mordunt_stadium_map();
+}
+
+void mordunt_stadium_switch_4(interact@ arg0)
+{
+    map@ local_1;
+    string local_4;
+    @local_1 = current_map;
+    if (local_1.alternate_filename == "mordunt_stadium_4") {
+        return;
+    }
+    local_4 = "mordunt_stadium_4";
+    local_1.set_new_filename(local_4);
+    changed_mordunt_stadium_map();
+}
+
+void changed_mordunt_stadium_map()
+{
+    string local_5;
+    sound@ local_10;
+    find_tile@[]@ local_11;
+    local_5 = string("");
+    @local_10 = play_se("scene/falling_mysterious", true, 0.0, 0, local_5, false, 100.0);
+    @local_11 = sonars;
+    find_tiles(local_11);
+    speak("Floor plan changed.", false, true, true);
+}
+
+void mordunt_stadium_all_tamers_cleared(interact@ arg0)
+{
+    int local_1;
+    interact@[]@ local_5;
+    interact@[]@ local_3;
+    int local_6;
+    int local_7;
+    interact@ local_8;
+    interact@ local_9;
+    string local_16;
+    string local_19;
+    sound@ local_20;
+    local_1 = 1;
+    @local_5 = current_map.get_interacts_on_map_of_type(17);
+    @local_3 = local_5;
+    local_6 = local_3.get_length();
+    local_7 = 0;
+    for (; local_7 < local_6; local_7++) {
+        @local_8 = local_3[local_7];
+        @local_9 = arg0;
+        if (local_8 is local_9) {
+            continue;
+        }
+        if (int(local_3[local_7].mode) >= 1) {
+            continue;
+        }
+        local_1 = 0;
+    }
+    if (local_1 != 0) {
+        global_interacts[mordunt_stadium_forcefield_1_slot].set_inactive();
+        local_16 = string("");
+        local_19 = "barrier_down";
+        @local_20 = play_se(local_19, false, 0.0, 0, local_16, false, 100.0);
+    }
+}
+
+void leader_bram(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    item@ local_10;
+    equipment@ local_11;
+    storyline_scroll("The actions we take alter the floor plan of our future.[/]That is the symbolic significance of my stadium puzzle.[/]It is not enough to challenge the tamers who come through, if there is not something to offer to them as well.[/]You cannot rely on brute strength and skill.[/]Wisdom, knowledge, and the ability to appreciate every second.[/]My name is Bram, and I am the undead leader of Kiarre.[/]Undead Manamon scare people.[/]I get it.[/]But they are as loyal and kind, if raised correctly, as they are horrifying to the uninitiated.[/]They are perhaps known better for their battling, and you'll see that first hand.", true, true, false);
+    @local_7 = battle_tamer(11, "bram", get_final_stadium_number(), 1, false);
+    local_7.bgm = "stadium_battle";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.start();
+    storyline_scroll("You battle like a pro.[/]This banal challenge may seem droll to someone who has exterminated the evils you have.[/]Why is the allure of recognition still a charming goal for you?[/]You could stop right now, tell your story, and have all the recognition of a master, and maybe even more than that.[/]I know what it is![/]You are goal driven, that must be it.[/]You started out on a mission to become the master, and you won't stop until it has happened.[/]Your manamon have worked this hard, they deserve to see it through to the end.[/]Well damn, if that isn't spectacular![/]Take my key, take it!", true, true, false);
+    local_6 = string("");
+    @local_10 = generate_item(113, 1);
+    get_item(local_10, false, local_6, true);
+    storyline_scroll("Take this, too.", true, true, false);
+    local_6 = string("");
+    @local_11 = create_equipment(112);
+    get_item(local_11, false, local_6, true);
+    storyline_scroll("You have great skill, and a great spirit![/]I've been a stadium leader for many years, and I recognize something in you, something, something that only stadium masters have.[/]Become the master!", true, true, false);
+    arg0.add_mode(1);
+}
+
+void enable_encounters_in_sonasette_tunnel(interact@ arg0)
+{
+    current_map.encounter_frequency = 20;
+    current_map.save_encounter_frequency = true;
+    current_map.set_next_encounter();
+    arg0.add_mode(1);
+}
+
+void sonasette_elder_1(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    battle@ local_14;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("My name is Dorothea, one of Sonasette's elders.[/]I guide the people of this city to live in a way that brings honor to their name and to the name of Sonasette City.[/]I guide our people to always make good decisions in all that they do, but of course, the final choice is up to the individual.[/]We are a highly private community however, and we do not allow visitors in the strictest sense.[/]But we have recently built a stadium here that, of course, results in an influx of outsiders.[/]So in order to preserve our sacred traditions, you will need to defeat me and my sister before you will be allowed in any of the buildings.[/]This hotel is the only venue you may enter.", true, true, false);
+    if (multiple_choice("If you would like to be a visitor to our city, you must defeat me in battle, are you ready?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("But of course, I understand.[/]You need to rest up.[/]Or perhaps you think my sister may be an easier challenge.[/]Come back when you are ready to fight.", true, true, false);
+        return;
+    }
+    storyline_scroll("And so shall it be!", true, true, false);
+    @local_14 = battle_tamer(60, "dorothea", 0, -1, true);
+    storyline_scroll("Elaborate technique, laudable a stratagem.", true, true, false);
+    arg0.add_mode(1);
+    check_to_unlock_sonasette();
+}
+
+void sonasette_elder_2(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    battle@ local_14;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Your legs are aching to take you to the Master's Stadium, are they not?[/]My name is Hester, and I am one of the two Sonasette elders.[/]I cannot of course know how many stadium keys you have.[/]But I do know one thing for certain, you do not have the seven you need to enter the Ascendance Path.[/]How do I know this?[/]Because Sonasette is home to one of the seven stadiums, and nobody is allowed in any of our buildings, with exception of the hotel, until I and my sister Dorothea have tested the partnership and personality of you and your Manamon.[/]Only worthy tamers truly enter Sonasette City.", true, true, false);
+    if (multiple_choice("If you would like to be a visitor to our city, you must defeat me in battle, are you ready?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("But of course, I understand.[/]You need to rest up.[/]Or perhaps you think my sister may be an easier challenge.[/]Come back when you are ready to fight.", true, true, false);
+        return;
+    }
+    storyline_scroll("And so shall it be!", true, true, false);
+    @local_14 = battle_tamer(60, "hester", 0, -1, true);
+    storyline_scroll("You win.[/]Great job.[/]One more thing before you go.[/]This is the Validation Road.[/]It used to be so beautiful.[/]You have just completed an adventure, you have accomplished great things.[/]Oh yes, I know.[/]Word spreads, my friend.[/]Do not become accustomed to a world of heroes and villains.[/]The biggest struggles in life, well, things just aren't always quite so obvious.[/]Take the drought for example.[/]Are there good guys and bad guys?[/]Perhaps.[/]We all take a portion of the burden.[/]We do not all treat mother nature as she deserves to be treated.[/]Not you, not I.[/]You've noticed the effects of the drought throughout your journey, there is no doubt.\r\n[/]Well you may have solved a lot of problems in your short time as a tamer, but I'm afraid the drought is more than one person can handle.[/]Was it the war?[/]Climate change?[/]Just a period in Kiarre's ultimate history?[/]Time will tell.[/]There may be closure for many things.[/]But issues like this, well, it takes time.", true, true, false);
+    current_map.change_weather(4);
+    rest(1000);
+    storyline_scroll("Ah![/]Rain.[/]What a coincidence.[/]It will take more than just one little weather pattern to fix things, but perhaps its a start.[/]Maybe we can get some closure, in a few years.[/]If we're lucky.", true, true, false);
+    arg0.add_mode(1);
+    check_to_unlock_sonasette();
+}
+
+void check_to_unlock_sonasette()
+{
+    string local_6;
+    if ((int(global_interacts[sonasette_elder_1_slot].mode) >= 1) && (int(global_interacts[sonasette_elder_2_slot].mode) >= 1)) {
+        local_6 = string("");
+        set_connection_lock(sonasette_stadium_door_slot, false, local_6, -1, false);
+        local_6 = string("");
+        set_connection_lock(sonasette_marketplace_door_slot, false, local_6, -1, false);
+        local_6 = string("");
+        set_connection_lock(sonasette_h1_door_slot, false, local_6, -1, false);
+    }
+}
+
+void leader_blaze(interact@ arg0)
+{
+    battle@ local_11;
+    string local_6;
+    sound@ local_15;
+    string local_9;
+    item@ local_16;
+    string local_8;
+    equipment@ local_17;
+    map@ local_18;
+    storyline_scroll("Youch![/]I hope you didn't take too much of a beating![/]My name is Blaze, this stadium's leader.[/]Ah yes, you are quite correct, no stadium tamers.[/]Usually at least one stadium doesn't.", true, true, false);
+    if (multiple_choice("I know my traps can hurt, want to heal before our battle?", "Yes[nc]No", "question", false, true, true) == 1) {
+        storyline_scroll("Go ahead.[/]If you want to heal up at the hotel and try the puzzle again in hopes you'll do better, feel free to take the warp pad to my right.", true, true, false);
+        return;
+    }
+    storyline_scroll("No?[/]Then perhaps the heat hasn't been turned up enough.[/]Allow me to fix that!", true, true, false);
+    @local_11 = battle_tamer(11, "blaze", get_final_stadium_number(), 1, false);
+    local_11.bgm = "stadium_battle";
+    local_11.add_bgs("stadium_battle");
+    local_11.stadium_battle = true;
+    local_11.set_big_victory_music();
+    local_11.start();
+    storyline_scroll("You are on fire, what a hot performance![/]Ha![/]Just said that to see how much you'd cringe![/]But no seriously, how did you like fighting my aunties Dorothea and Hester?[/]Yeah, they are my aunties.[/]They inspired my love for fire and flame![/]I always get competent tamers because they keep the people who don't stand a chance against my stadium from ever coming in.[/]Which means.", true, true, false);
+    local_6 = string("");
+    @local_15 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Oh no![/]I'm out of stadium keys![/]I guess you'll have to try again later, goodbye.", true, true, false);
+    while (true) {
+        if (!(((!key_down(KEY_LEFT) && !key_down(KEY_RIGHT)) && !key_down(KEY_UP)) && !key_down(KEY_DOWN))) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    storyline_scroll("Ah come on kid, I was only joking.", true, true, false);
+    local_9 = string("");
+    @local_16 = generate_item(114, 1);
+    get_item(local_16, false, local_9, true);
+    storyline_scroll("Hey, on the bright side, if you don't much care for my humor, you never have to see me again after I give you this!", true, true, false);
+    local_8 = string("");
+    @local_17 = create_equipment(113);
+    get_item(local_17, false, local_8, true);
+    storyline_scroll("Hey, how close are you to seven keys eh?[/]You got em all yet?[/]No?[/]Yes?[/]Well whichever, you can't be far off with a team like that.[/]Hey, good luck.", true, true, false);
+    @local_18 = map_from_name("validation_road");
+    local_18.change_weather(5);
+    arg0.add_mode(1);
+}
+
+void ascendance_path_switch_1(interact@ arg0)
+{
+    water_current@ local_1;
+    string local_8;
+    @local_1 = cast<water_current@>(global_interacts[ascendance_path_backward_current_slot]);
+    if (local_1.direction == 1) {
+        local_1.change_direction(0);
+    } else {
+        local_1.change_direction(1);
+    }
+    local_8 = "The water current has been reversed.";
+    speak(local_8, true, true, false);
+}
+
+void ascendance_path_pandourbit(interact@ arg0)
+{
+    battle@ local_4;
+    create_enemy(39, 55, 1);
+    @local_4 = normal_battle(true);
+    arg0.set_inactive();
+}
+
+void ascendance_turrubble(interact@ arg0)
+{
+    if (turrubble_fight(55, -1)) {
+        arg0.set_inactive();
+    }
+}
+
+void ascendance_path_multiladder(interact@ arg0)
+{
+    field_switch@ local_1;
+    string local_5;
+    map@ local_3;
+    interact@[]@ local_8;
+    interact@[]@ local_7;
+    int local_11;
+    int local_13;
+    interact@ local_15;
+    interact@ local_9;
+    interact@ local_10;
+    @local_1 = cast<field_switch@>(arg0);
+    local_5 = "ascendance_path_f8_6";
+    @local_3 = map_from_name(local_5);
+    @local_8 = local_3.interacts;
+    @local_7 = local_8;
+    local_11 = local_7.get_length();
+    local_13 = 0;
+    for (; local_13 < local_11; local_13++) {
+        if (local_7[local_13].type != 31) {
+            continue;
+        }
+        if (local_7[local_13].is_active()) {
+            @local_15 = local_7[local_13];
+            @local_9 = local_15;
+            break;
+        }
+        @local_15 = local_7[local_13];
+        @local_10 = local_15;
+    }
+    if (local_1.on) {
+        local_9.set_inactive();
+        return;
+    }
+    local_10.set_active();
+}
+
+void ascendance_path_stone_tablet_1(interact@ arg0)
+{
+    interact@ local_1;
+    string local_7;
+    string local_11;
+    sound@ local_12;
+    @local_1 = global_interacts[ascendance_path_stone_tablet_forcefield_slot];
+    local_1.set_inactive();
+    local_7 = string("");
+    local_11 = "barrier_down";
+    @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+    arg0.add_mode(1);
+}
+
+void stone_tablets_explained(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Those stones, they are engraved with letters.[/]To find out what letter is associated with the stone tablet, press control enter.[/]You can move them about like normal boulders.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void catacombs_for_later(interact@ arg0)
+{
+    string local_6;
+    local_6 = "These stairs lead deeper into the Catacombs.[/]I should probably wait to go here later, and focus on getting out of the catacombs and back to Chinkon Hill.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void hyper_grandlan_battle(interact@ arg0)
+{
+    character@[]@ local_9;
+    character@ local_8;
+    battle@ local_11;
+    string local_6;
+    sound@ local_16;
+    play_manamon_sfx(100000021, false, 0, 0);
+    rest(1000);
+    speak("It can't be!", true, true, false);
+    rest(500);
+    storyline_scroll("Another hyper Manamon?", true, true, false);
+    play_manamon_sfx(100000021, false, 0, 0);
+    rest(750);
+    @local_9 = enemy_party;
+    @local_8 = create_manamon(100000021, local_9, 53, false);
+    @local_11 = normal_battle(false);
+    local_8.intellect = 100;
+    local_8.assign_flat_variation(40);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The Hyper Grandlan appears confused and perplexed, but is nevertheless intent on eliminating this new presence.";
+    local_11.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    local_11.make_whole_party_experience();
+    local_11.start();
+    storyline_scroll("So why, if the requiem world is destroyed.", true, true, false);
+    local_6 = string("");
+    @local_16 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("But of course![/]Only the creations inside of the machine were destroyed, the entities that had escaped still exist.[/]After all, I still have the items I collected during my stay in Requia.[/]The ice shoes, and the underground keys.[/]But then, why didn't Oghma just take Andromeda out of the computer world, if she'd be able to live like a real person again?[/]Ah, but Dyaz, and these hyper forms, they aren't right.[/]They are evil, one may even say.[/]Confused and unable to make sense of the world.[/]Its torture for the entities that escape into our world.[/]Plus, Hathorilian turned against Oghma in this world.[/]Still, the Oghminions that he brought from the Requiem world, they weren't really any worse for ware.[/]This all is making my head hurt.[/]But there are still hyper forms in the world, that is clear.[/]I may not have seen the last of them, then.", true, true, false);
+    prepare_master_stadium();
+    arg0.add_mode(1);
+}
+
+void prepare_master_stadium()
+{
+    string local_4;
+    local_4 = string("");
+    set_connection_lock(master_stadium_ascendance_slot, false, local_4, -1, false);
+    global_interacts[random_master_stadium_guy_slot].add_mode(1);
+    local_4 = string("");
+    set_connection_lock(master_stadium_inner_door_slot, false, local_4, -1, false);
+}
+
+void master_tamer_lionel(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    storyline_scroll("Hello, I am Lionel, your first opponent.[/]I am a fighting Manamon master.[/]I was once the Ittanill City stadium leader in Qquennsette, where I tamed the same types of Manamon.[/]I moved back to Kiarre when there were rumblings of war.[/]You see, I am and always have been a Kiarre citizen, and I did not know what might happen if I stayed in quennsette.[/]Not that I was scared, I've never been scared of anything in my life.[/]But sometimes the greater strength is in not fighting.[/]This fight's results, however, are determined by combat, so let's see what you've got.", true, true, false);
+    @local_7 = battle_tamer(36, "lionel", int(master_stadium_mode), 1, false);
+    local_7.bgm = "master_stadium_battle_1";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.start();
+    storyline_scroll("The battle speaks for itself.[/]You are strong.[/]Go forward.", true, true, false);
+    arg0.add_mode(1);
+    local_6 = string("");
+    set_connection_lock(master_stadium_room_2_slot, false, local_6, -1, false);
+}
+
+void master_tamer_victoria(interact@ arg0)
+{
+    battle@ local_7;
+    string local_11;
+    string local_14;
+    string local_6;
+    storyline_scroll("OK, so bla bla, mysterious ambiguous statement, mysterious ambiguous question, yadda yadda ya.[/]People expect me to be like all mysterious and that because I love Ghost Manamon.[/]I love Ghost Manamon cause their Frigglin' cool, that's it.[/]That is literally the only reason!", true, true, false);
+    @local_7 = battle_tamer(36, "victoria", int(master_stadium_mode), 1, false);
+    local_7.bgm = "master_stadium_battle_2";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.start();
+    local_11 = "man";
+    local_14 = (("My poor poor ghosties![/]Did the mean " + get_gendered(local_11, "woman", player.gender())) + " hurt my widdle ghosties?[/]Ah get over it, this happens all the time.");
+    storyline_scroll(local_14, true, true, false);
+    arg0.add_mode(1);
+    local_6 = string("");
+    set_connection_lock(master_stadium_room_3_slot, false, local_6, -1, false);
+}
+
+void master_tamer_diamond(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    storyline_scroll("We all love using a real powerhouse of a Manamon.[/]But sometimes being able to inflict smaller hits is worth the resistance you might gain to the foe's attacks.[/]I like a little of both.[/]Well a lot of both.[/]Well I love Manamon.[/]Prepare for this very poorly executed pun![/]I will steel your dreams of becoming the master!", true, true, false);
+    @local_7 = battle_tamer(36, "diamond", int(master_stadium_mode), 1, false);
+    local_7.bgm = "master_stadium_battle_3";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.start();
+    storyline_scroll("Solid battle tactic.[/]You've got a heart of gold.[/]Your really silver today.[/]No, that last one, sheesh.[/]You really kicked brass.[/]Uh uh uh.[/]You're a real gem.[/]I'm feeling a little stoned.[/]That last one wasn't a pun.", true, true, false);
+    arg0.add_mode(1);
+    local_6 = string("");
+    set_connection_lock(master_stadium_room_4_slot, false, local_6, -1, false);
+}
+
+void master_tamer_dexter(interact@ arg0)
+{
+    battle@ local_7;
+    string local_6;
+    storyline_scroll("Still going for the master title, after the stress you must have been through in the past weeks?[/]Well that is admirable.[/]I hope, but err, I guess I'm not, the first person to say that huh.[/]Clears throat.[/]Anyway, umm, you probably don't remember me, my name is Dexter.[/]We met in Mechamo?[/]You know, right after you were attacked by those Eshconites in Mechamo?[/]I told you about the Omilis Ruby.[/]Well I suppose I wasn't very significant.[/]Sorry.[/]I guess I thought I was more instrumental than that.[/]But I guess you would have found all of that out anyway, since Oghma was looking for the ruby.[/]Sorry, I'll, I'll stop now.[/]Right.[/]Battle, OK, let's do it.", true, true, false);
+    @local_7 = battle_tamer(36, "dexter", int(master_stadium_mode), 1, false);
+    local_7.bgm = "master_stadium_battle_4";
+    local_7.add_bgs("stadium_battle");
+    local_7.stadium_battle = true;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.start();
+    storyline_scroll("Thanks for all you did for this country and the community.[/]If you don't become the master well, I just think that would be a real disappointment.[/]You deserve the title as an honorary thing if you ask me.[/]But I guess there's no challenge in that.[/]Well, you've only got one final battle.[/]Your whole journey has led up to this moment.[/]Or well, perhaps, I mean, there was the Oghma stuff.[/]Perhaps that was, well,[/]I'm a little starstruck, and I apologize because normally I'm more level headed than that, it's just.[/]Well anyway, just, good luck.[/]Make sure you're prepared.[/]Don't get too over confident or cocky or anything.[/]Not that you wouldn't, well anyway.[/]Sorry.", true, true, false);
+    arg0.add_mode(1);
+    local_6 = string("");
+    set_connection_lock(master_stadium_final_room_slot, false, local_6, -1, false);
+}
+
+void final_master_sequence_part_1(interact@ arg0)
+{
+    string local_5;
+    sound@ local_11;
+    string local_15;
+    string local_10;
+    map@ local_16;
+    location@ local_17;
+    rest(2500);
+    speak("You hear two female voices and one male voice, but they're just out of your line of sight.", true, true, false);
+    rest(2500);
+    storyline_scroll("Male: Look, I was going to resign.[/]So I'm doing it, now.[/]I Rubin, resign.[/]You both want to battle me.[/]Well battle each other then.[/]The winner between the two of you can be master.[/]I'm done.[/]I thought I could do it, but I can't.[/]How could I ever use Draco Breaker again?[/]I just, I'm not prepared to do it.[/]Female 1 and female 2: Well you up for it?[/]They laugh.[/]Female 2: You think you can beat me?[/]Female 1: I think I stand a chance.[/]I'm not going to go easy on you.[/]I recognized the voices of the two challengers, they were.", true, true, false);
+    local_5 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_15 = (("Excuse me, " + get_gendered("sir", "mam", player.gender())) + "? A staff member said.[/]There is a battle in progress, please go back into the waiting room.");
+    storyline_scroll(local_15, true, true, false);
+    @local_11 = play_se("exiting_loud_door", true, 0.0, 0, "sounds/interacts/", false, 100.0);
+    who_is_the_master = -1;
+    local_10 = string("");
+    @local_16 = map_from_name("master_stadium_waiting_room");
+    @local_17 = location_2d(5, 1, -2, -2);
+    teleport(local_17, local_16, local_10);
+    arg0.add_mode(1);
+}
+
+void final_master_sequence_part_2(interact@ arg0)
+{
+    if (who_is_the_master < 0) {
+        determine_the_master();
+    }
+    if (who_is_the_master == 0) {
+        master_rena_battle();
+        return;
+    }
+    master_mercilla_battle();
+}
+
+void determine_the_master()
+{
+    tamer@ local_1;
+    tamer@ local_2;
+    tamer@ local_8;
+    int local_10;
+    battle@ local_13;
+    battle_event_callback@ local_16;
+    string local_6;
+    sound@ local_21;
+    string local_20;
+    @local_1 = player.tamer;
+    @local_2 = get_tamer(1, "rena", 0, false);
+    @local_8 = local_2;
+    player.change_tamer(local_8);
+    local_2.set_controlled(false);
+    for (local_10 = 0; local_10 < local_2.party.get_length(); local_10++) {
+        local_2.party[local_10].set_controlled(false);
+    }
+    @local_13 = battle_tamer(1, "mercilla", 0, 1, false);
+    local_13.bgm = "rubin_battle";
+    local_13.add_bgs("stadium_battle");
+    local_13.stadium_battle = true;
+    local_13.set_very_big_victory_music();
+    local_13.tamer_text_override = "%blank%";
+    local_13.allow_loss = true;
+    @local_16 = @the_master_battle_callback;
+    local_13.add_battle_event_callback(local_16, 0);
+    local_13.start();
+    @local_8 = local_1;
+    player.change_tamer(local_8);
+    if (who_is_the_master == 0) {
+        storyline_scroll("Rena: You put up a good fight Mercilla.[/]Mercilla: Thanks, but you deserve the title of Stadium Master.[/]That was such a close battle.", true, true, false);
+        local_6 = string("");
+        @local_21 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+        storyline_scroll("I wondered when you'd show up.[/]Rena whirled around after Mercilla said this, and her face split into a grin when she saw me.[/]So you're going to be my first challenger! She said delighted.", true, true, false);
+        return;
+    }
+    storyline_scroll("Mercilla: I can't, I can't believe it![/]Rena: You did it.[/]I almost had you![/]Matthew will be so ashamed.[/]Mercilla: You know, I couldn't tell you lost by that expression.[/]Rena: Well it was a good battle.[/]I can't begrudge you that battle, it was so close![/]But it looks like your first challenger is already waiting for you.", true, true, false);
+    local_20 = string("");
+    @local_21 = play_se("notice", true, 0.0, 0, local_20, false, 100.0);
+    storyline_scroll("Mercilla whirled around as Rena said this, and, seeing me, smiled a huge, genuine smile.", true, true, false);
+}
+
+void master_rena_battle()
+{
+    string local_3;
+    sound@ local_10;
+    change_music("rena", true);
+    rest(500);
+    local_3 = (("I expected you to already be the master by time I got here. Rena said.[/]I never quite completed my stadium challenge when I came to Kiarre.[/]One of my Manamon see, well, they got very ill and I didn't feel much like finishing my journey after she passed on.[/]After what happened though, with dad, I felt it was time to finish what I started.[/]And I did it.[/]Matthew will be so proud of me, I know it.[/]Hey, " + player.name()) + ", even if you beat me ya know.[/]I've accomplished what I came here to accomplish.[/]You've got the makings of a master.[/]But I won't make it easy for you.[/]I'm going to hold on to the title for as long as I can.[/]Ready?");
+    storyline_scroll(local_3, true, true, false);
+    battle_master();
+    storyline_scroll("Rena began to cry.[/]She wasn't sad, she didn't seemed bothered by losing even.[/]She was overcome with emotion.[/]The last three years of her life.[/]They had been stressful, hectic, and educational.[/]Though I do not know Rena from when her story began in Tangeria many years ago, I knew she wasn't the same girl she was then.[/]The young adult standing before me wasn't even the same scared quivering girl from Madam Boveel's.[/]Thank you, thank you for the battle. She said, wiping her eyes on her sleeve.[/]You deserve to be the master so damn much.[/]Congratulations.", true, true, false);
+    @local_10 = music;
+    fade(local_10, 9999.0, -60.0, 5000.0, true);
+    ending();
+}
+
+void master_mercilla_battle()
+{
+    string local_3;
+    sound@ local_10;
+    change_music("sangora", true);
+    rest(500);
+    local_3 = (((((("I had to do it " + player.name()) + ", challenge the master, I mean.[/]I went on a journey when I was a child of course, never got too far.[/]I wasn't cut out for it.[/]But Sangora never got to and Norman, well.[/]As soon as you left after the funeral, I, I caught a week Manamon and registered with it to take on the Stadium Challenge.[/]You were only 4 stadium keys ahead of me, and it took you a long time to deal with Oghma.[/]By time you stayed at my house after your ordeal in the requiem world, I already had one more key than you.[/]I got started back a bit more slowly than you, but I still got here a few minutes ahead of you, where I challenged Rena for the Master Stadium Trophy.[/]And here we are now.[/]You deserve to be the master ") + player.name()) + ", and I've accomplished what I came here to do.[/]But if you think I'm just going to hand it over, you are wrong.[/]I have a duty to maintain my title for as long as I can.[/]So, ") + player.name()) + ", I'm going to give it everything I've got.[/]\r\nReady?");
+    storyline_scroll(local_3, true, true, false);
+    battle_master();
+    rest(1000);
+    storyline_scroll("Mercilla didn't say anything for a moment.[/]Remember, we first met when I bumped into you on the way to work. She said.[/]I didn't know how important you would become to me.[/]We share a common, defining incident together that nobody else does.[/]I had come to really care for Sangora after she came to stay with me.[/]I'm not wealthy, but I didn't even mind that I was having to take the cost on to my own shoulders.[/]I think that you are the only other person in the world that understands it all.[/]I'm glad you were the one to defeat me and take the trophy.[/]If there were anyone else in the world who deserves it, it'd be you.", true, true, false);
+    @local_10 = music;
+    fade(local_10, 9999.0, -60.0, 5000.0, true);
+    ending();
+}
+
+void battle_master()
+{
+    string local_1;
+    battle@ local_4;
+    local_1 = "rena";
+    if (who_is_the_master != 0) {
+        local_1 = "mercilla";
+    }
+    @local_4 = battle_tamer(37, local_1, int(master_stadium_mode), 1, false);
+    local_4.bgm = "special_battle";
+    local_4.add_bgs("stadium_battle");
+    local_4.stadium_battle = true;
+    local_4.set_very_big_victory_music();
+    local_4.start();
+}
+
+void ending()
+{
+    int local_4;
+    string local_3;
+    sound@ local_11;
+    string local_10;
+    map@ local_18;
+    location@ local_19;
+    change_music("the_end", true);
+    rest(2500);
+    for (local_4 = 0; local_4 < your_party.get_length(); local_4++) {
+        rest(500);
+        local_3 = string("");
+        @local_11 = play_se("scene/camera", false, 0.0, 0, local_3, false, 100.0);
+        rest(200);
+        if (local_4 == (your_party.get_length() - 1)) {
+            local_10 = string("");
+            @local_11 = play_se("stadium_cheer/death", false, 0.0, 0, local_10, false, 100.0);
+        }
+        play_manamon_sfx(your_party[local_4].type, true, 0, 0);
+        rest(500);
+    }
+    rest(3000);
+    local_10 = string("");
+    @local_11 = play_se("stadium_cheer/react50", true, 0.0, 0, local_10, false, 100.0);
+    storyline_scroll("Standing there, in the splendor of victory, I did feel somewhat, well,[/]I just kept thinking, this is how Andromeda felt.[/]On top of the world![/]Her fears of something bad happening on her journey proven completely ridiculous.[/]She was a historical figure now.[/]Hey, cheer up. A rather indignant Crisselle said seeing my gloomy look.[/]Thanks again for coming to see my battle. I said.[/]Wouldn't have missed it, after all, it couldn't have happened without me! Crisselle said gleefully.", true, true, false);
+    local_3 = string("");
+    @local_11 = play_se("scene/comedy1", false, 0.0, 0, local_3, false, 100.0);
+    rest(2000);
+    storyline_scroll("How do you figure, Crisselle? I said, gaping.[/]Well, I am the one who convinced you to go into the Cave of Fates. She explained.[/]The reason Alozza let you start on your journey was because you proved you could fight effectively with the Manamon she gave you, so, really, I'm the one who saved the world.[/]I grinned.[/]It wasn't worth pointing out that that was completely wrong, that actually Alozza was going to let me start my journey regardless, but Crisselle was just being true to form, and right now, it felt nice and homely to have this bit of normality back in my life.[/]I decided to step away from the crowd, the memories of all the happy faces floating before my eyes.[/]Mom: I'm so unbelievably proud.[/]Alozza: I knew you had potential, I just didn't know how much![/]Eshcon: Rena dragged me alone.[/]I didn't mean to sound harsh, sorry I guess.[/]Ms. Davidson: I always took you for a no good youngster, but you've made Kiarre proud.", true, true, false);
+    rest(1000);
+    storyline_scroll("I wondered what it was like for Andromeda to have a father to congratulate her.[/]I banished that thought.[/]She didn't have a mother to congratulate her, and besides, I hadn't thought about my father in a long time.[/]I yawned, and walked out of the victory celebration, to be alone for a bit.", true, true, false);
+    @local_11 = music;
+    fade(local_11, 9999.0, -60.0, 5000.0, true);
+    rest(500);
+    complete_game_sequence();
+    local_10 = string("");
+    @local_18 = map_from_name("lellapol_village");
+    @local_19 = location_2d(7, 7, -2, -2);
+    teleport(local_19, local_18, local_10);
+}
+
+void complete_game_sequence()
+{
+    sound@ local_9;
+    int local_10;
+    int[]@ local_19;
+    int local_21;
+    @local_9 = play_scene("requiem", beat_game, true, 0.0);
+    local_10 = ambience.add_temporary("country4", true, -15.0);
+    ambience.play_node(local_10, -5.0);
+    rest(500);
+    ambience.fade(9999.0, -25.0, 1000.0, true, false);
+    @local_9 = play_scene("epilogue", beat_game, true, -4.0);
+    ambience.let_all_conclude();
+    ambience.fade(9999.0, -60.0, 1000.0, true, false);
+    ambience.let_all_conclude();
+    ambience.destroy(local_10);
+    if (!beat_game) {
+        global_interacts[andromeda_in_her_tower_slot].set_active();
+    }
+    if (int(global_interacts[leader_skeeter_slot].mode) < 2) {
+        int[] __nvgt_list_20_272 = {leader_skeeter_slot, leader_brooklynne_slot, leader_roseanne_slot, leader_tatsuo_slot, leader_bram_slot, leader_blaze_slot};
+        @local_19 = __nvgt_list_20_272;
+        for (local_21 = 0; local_21 < local_19.get_length(); local_21++) {
+            global_interacts[local_19[local_21]].set_mode(2);
+        }
+        global_interacts[leader_adrik_slot].set_mode(4);
+        global_interacts[leader_roseanne_slot].add_mode(1);
+    }
+    beat_game = true;
+    stadium_victory_count += 1;
+    create_victory_container();
+    show_lots_of_statistics();
+    if (!global_interacts[masters_heights_slot].is_active()) {
+        global_interacts[masters_heights_slot].set_active();
+    }
+    if (!global_interacts[abyss_portal_guy_slot].is_active()) {
+        global_interacts[abyss_portal_guy_slot].set_active();
+    }
+    enable_hyper_rematches();
+    activate_catacomb_ports();
+}
+
+void enable_hyper_rematches()
+{
+    int[]@ local_1;
+    int local_3;
+    @local_1 = get_rematch_slots();
+    for (local_3 = 0; local_3 < local_1.get_length(); local_3++) {
+        global_interacts[local_1[local_3]].set_active();
+    }
+}

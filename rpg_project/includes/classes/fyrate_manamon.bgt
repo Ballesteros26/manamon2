@@ -1,0 +1,50 @@
+// includes/classes/fyrate_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fyrate_manamon : character {
+
+    fyrate_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(22);
+        local_3 = string("");
+        this.set_name("Fyrate", false, local_3);
+        this.set_initial_stats(78.0, 105.0, 74.0, 51.0, 73.0, 79.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 26.0;
+        this.set_rareness(120);
+        this.set_height(1.91);
+        this.set_weight(113.0);
+        this.add_elements(18, -1);
+        local_4 = (((this.name + " is humanoid in appearance. It appears as if it is wearing boots, but that is just its large abnormal foot. ") + this.name) + " are generally rotund looking. Its hands are always balled into fists and it appears to be wearing boxing gloves, although once again this is not so. A helmet like growth covers its head.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " have been observed headbutting trees to the ground in order to get berries, despite the fact they are capable of climbing to the top to pick them. It is no wonder that when a ") + this.name) + " comes to a forest, the local manamon try and fight it off.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(3, -1);
+        this.add_alternate_ability(89, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(24, 5);
+        this.add_skill(114, 9);
+        this.add_skill(18, 14);
+        this.add_skill(199, 17);
+        this.add_skill(71, 21);
+        this.add_skill(72, 25);
+        this.add_skill(73, 31);
+        this.add_skill(239, 36);
+        this.add_skill(43, 40);
+        this.add_skill(306, 44);
+        this.add_skill(308, 44);
+        this.add_skill(307, 44);
+        this.add_skill(36, 48);
+    }
+
+}

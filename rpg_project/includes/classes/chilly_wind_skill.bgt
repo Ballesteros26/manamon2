@@ -1,0 +1,31 @@
+// includes/classes/chilly_wind_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chilly_wind_skill : skill {
+
+    chilly_wind_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(15);
+        this.set_type(364);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(7);
+        this.add_element(12);
+        this.set_description("The user creates a gust of sub-zero wind full of large chunks of ice.");
+        local_4 = string("");
+        local_5 = "Chilly Wind";
+        this.set_name(local_5, local_4);
+    }
+
+}

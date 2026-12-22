@@ -1,0 +1,147 @@
+// includes/classes/eternity_angel_counter_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eternity_angel_counter_object : ability {
+
+    eternity_angel_counter_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000012;
+        this.add_runs(12);
+        local_3 = "Eternity Angel Counter";
+        this.set_name(local_3);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_4;
+        turn@ local_1;
+        turn@ local_2;
+        character@ local_5;
+        skill@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        int local_9;
+        turn@ local_10;
+        character@[]@ local_12;
+        int local_11;
+        @local_1 = this.info.move;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (local_1.action == 1) {
+            return;
+        }
+        @local_5 = this.owner;
+        if (!local_1.has_target(local_5)) {
+            return;
+        }
+        @local_6 = local_1.the_skill;
+        @local_7 = null;
+        if (local_6 is local_7) {
+            return;
+        }
+        @local_5 = local_1.get_user();
+        if (local_5.is_dead()) {
+            return;
+        }
+        @local_8 = local_1.the_skill;
+        if (local_1.missed || local_1.failed) {
+            return;
+        }
+        if (!local_8.is_damaging_move()) {
+            return;
+        }
+        if (local_1.not_ready) {
+            return;
+        }
+        local_9 = 0;
+        local_4 = local_8.get_random_element();
+        if (local_4 <= 20) {
+            if (local_4 >= 1) {
+                switch (local_4) {
+                    case 1:
+                        local_9 = 280;
+                        break;
+                    case 2:
+                        local_9 = 77;
+                        break;
+                    case 3:
+                        local_9 = 196;
+                        break;
+                    case 4:
+                        local_9 = 283;
+                        break;
+                    case 5:
+                        local_9 = 287;
+                        break;
+                    case 6:
+                        local_9 = 159;
+                        break;
+                    case 7:
+                        local_9 = 383;
+                        break;
+                    case 8:
+                        local_9 = 63;
+                        break;
+                    case 9:
+                        local_9 = 246;
+                        break;
+                    case 10:
+                        local_9 = 297;
+                        break;
+                    case 11:
+                        local_9 = 71;
+                        break;
+                    case 12:
+                        local_9 = 89;
+                        break;
+                    case 13:
+                        local_9 = 261;
+                        break;
+                    case 14:
+                        local_9 = 78;
+                        break;
+                    case 15:
+                        local_9 = 226;
+                        break;
+                    case 16:
+                        local_9 = 283;
+                        break;
+                    case 17:
+                        local_9 = 174;
+                        break;
+                    case 18:
+                        local_9 = 63;
+                        break;
+                    case 19:
+                        local_9 = 72;
+                        break;
+                    case 20:
+                        local_9 = 72;
+                }
+            }
+        }
+        @local_5 = this.owner;
+        @local_10 = create_counter_turn(local_9, local_5);
+        @local_5 = arg2;
+        @local_12 = arg1;
+        local_11 = find_manamon_in_party(local_12, local_5);
+        if (local_11 >= 0) {
+            @local_12 = arg1;
+            local_10.auto_set_targets(local_11, local_12, -1, -1, true);
+        }
+        local_10.the_skill.custom_use_text = "%ownername% countered with %movename%!";
+        @local_2 = local_10;
+        handle_counter_move(local_2);
+    }
+
+}

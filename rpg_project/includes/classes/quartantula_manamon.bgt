@@ -1,0 +1,49 @@
+// includes/classes/quartantula_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class quartantula_manamon : character {
+
+    quartantula_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(222);
+        local_3 = string("");
+        this.set_name("Quartantula", false, local_3);
+        this.set_initial_stats(69.0, 66.0, 73.0, 89.0, 59.0, 73.0, 0.0);
+        this.base_experience = 141.0;
+        this.base_gold = 22.0;
+        this.set_rareness(80);
+        this.set_height(0.6700000000000002);
+        this.set_weight(26.4);
+        this.add_elements(8, -1);
+        this.add_elements(17, -1);
+        local_4 = (("Larger than its prior form, " + this.name) + " also differs in many other areas besides its size. Its white and red markings are the same, however, it has four eyes instead of one and has a pattern on its back that resembles a full line of musical notation. Its mandibles, which are red in color, are larger too.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " has grown much more practiced in its musical weaving. Capable of spinning and sustaining four gossamer strings at once, ") + this.name) + " can create an array of sounds playing in harmony. Once a string is spun, it holds it between its mandibles and plucks the string with one of its eight legs.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(6, -1);
+        this.add_skill(10, 1);
+        this.add_skill(211, 3);
+        this.add_skill(39, 6);
+        this.add_skill(140, 12);
+        this.add_skill(299, 16);
+        this.add_skill(298, 19);
+        this.add_skill(86, 24);
+        this.add_skill(300, 29);
+        this.add_skill(242, 32);
+        this.add_skill(247, 35);
+        this.add_skill(137, 41);
+        this.add_skill(243, 47);
+        @local_24 = this.add_transformation(223, 4, -1, -1, -1);
+    }
+
+}

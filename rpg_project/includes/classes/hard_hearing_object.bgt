@@ -1,0 +1,29 @@
+// includes/classes/hard_hearing_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hard_hearing_object : ability {
+
+    hard_hearing_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 7;
+        local_3 = "Hard Hearing";
+        this.set_name(local_3);
+        this.description = "The manamon is immune to sound type attacks and the power of its own sound type attacks is slightly raised.";
+        this.add_element_modifier(17, 0.0, false);
+        this.add_element_modifier(17, 1.05, true);
+    }
+
+    void enter_battle()
+    {
+        this.give_element_modifiers();
+    }
+
+}

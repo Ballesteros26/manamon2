@@ -1,0 +1,42 @@
+// includes/classes/boat.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boat : carrier {
+
+    boat() {
+        super();
+    }
+
+    void reset()
+    {
+        carrier::reset();
+        this.type = 53;
+        this.sound_file = "boat";
+        this.can_override_tiles = true;
+    }
+
+    tile@ get_tile_override(location@ arg0)
+    {
+        tile@ local_3;
+        if (this.is_inside(arg0)) {
+            @local_3 = get_tile_by_id(13);
+            return local_3;
+        }
+        return null;
+    }
+
+    void player_board()
+    {
+        carrier::player_board();
+        player.add_object_immunity(26);
+    }
+
+    void player_deboard()
+    {
+        carrier::player_deboard();
+        player.remove_object_immunity(26);
+    }
+
+}

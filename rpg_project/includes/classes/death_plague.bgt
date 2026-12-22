@@ -1,0 +1,64 @@
+// includes/classes/death_plague.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class death_plague : status {
+
+    death_plague() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 4;
+        local_3 = "Death Plague";
+        this.set_name(local_3);
+        this.add_runs(14);
+        this.significant_status = true;
+        this.pseudo_status = false;
+        this.status_message = "infected with death plague";
+        this.persistent = true;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_1;
+        string local_12;
+        sound@ local_17;
+        string local_16;
+        local_1 = int(percentage(this.owner.stat[0].base, 20.0));
+        if (local_1 < 1) {
+            local_1 = 1;
+        }
+        local_12 = string("");
+        @local_17 = play_se("death_plague", true, 0.0, 0, local_12, false, 100.0);
+        this.owner.hurt(local_1, null, false, 1.0);
+        local_16 = (((this.owner.display_name + " suffered ") + int64(local_1)) + " damage from its Death Plague infection.");
+        battle_message(local_16, false, true);
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has fallen ill to Death Plague!");
+        battle_message(local_5, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        character@ local_1;
+        @local_1 = arg0;
+        if (!status::can_infect(local_1)) {
+            return false;
+        }
+        if (arg0.has_element(9) || arg0.has_element(10)) {
+            return false;
+        }
+        return true;
+    }
+
+}

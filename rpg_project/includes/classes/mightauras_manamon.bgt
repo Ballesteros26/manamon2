@@ -1,0 +1,51 @@
+// includes/classes/mightauras_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mightauras_manamon : character {
+
+    mightauras_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(280);
+        local_3 = string("");
+        this.set_name("Mightauras", false, local_3);
+        this.set_initial_stats(50.0, 115.0, 120.0, 44.0, 90.0, 60.0, 0.0);
+        this.base_experience = 169.0;
+        this.base_gold = 20.0;
+        this.set_rareness(50);
+        this.set_height(1.91);
+        this.set_weight(108.6);
+        this.add_elements(15, -1);
+        this.add_elements(20, -1);
+        local_4 = (((this.name + " is a hulking figure with deep brown fur. Its upper body is larger in proportion to its smaller cloven legs. Its bull's head features a white snout fitted with an iron ring and shining steel horns. ") + this.name) + " always carries a metal hammer. This weapon is expertly forged, with a smooth wooden handle a clean cuboid of steel at the head.");
+        this.set_description(local_4);
+        local_4 = (((("Years of carving tunnels and hewing stone and metal has made " + this.name) + " a master crafter - a rare talent for a Manamon. However, ") + this.name) + " does not possess human intelligence. Its ability is due to an instinctive understanding of earth, metal, geometry and spacial awareness.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(64, -1);
+        this.add_skill(1, 1);
+        this.add_skill(255, 5);
+        this.add_skill(264, 8);
+        this.add_skill(94, 14);
+        this.add_skill(108, 19);
+        this.add_skill(157, 23);
+        this.add_skill(336, 27);
+        this.add_skill(199, 31);
+        this.add_skill(168, 32);
+        this.add_skill(315, 37);
+        this.add_skill(291, 43);
+        this.add_skill(53, 50);
+        this.add_skill(175, 53);
+        this.add_skill(127, 57);
+        this.add_skill(316, 65);
+        this.add_skill(376, 70);
+    }
+
+}

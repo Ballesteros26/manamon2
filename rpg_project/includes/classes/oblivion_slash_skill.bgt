@@ -1,0 +1,30 @@
+// includes/classes/oblivion_slash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class oblivion_slash_skill : skill {
+
+    oblivion_slash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 130;
+        this.set_max_up(5);
+        this.set_type(60);
+        this.accuracy = 90;
+        this.add_element(11);
+        this.set_description("The user deals a powerful blow to the opponent. The user suffers a third of the damage dealt to the foe.");
+        this.percent_backlash = 33.33;
+        local_3 = string("");
+        local_6 = "Oblivion Slash";
+        this.set_name(local_6, local_3);
+    }
+
+}

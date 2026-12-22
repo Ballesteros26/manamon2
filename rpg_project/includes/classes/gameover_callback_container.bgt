@@ -1,0 +1,15 @@
+// includes/classes/gameover_callback_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gameover_callback_container {
+    gameover_callback@ callback;
+    bool remove_on_gameover;
+    bool remove_on_battle_end;
+    base_object@[]@ user_data;
+
+    gameover_callback_container() {
+    }
+
+}

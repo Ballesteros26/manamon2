@@ -1,0 +1,48 @@
+// includes/classes/furivia_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class furivia_manamon : character {
+
+    furivia_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(214);
+        local_3 = string("");
+        this.set_name("Furivia", false, local_3);
+        this.set_initial_stats(61.0, 90.0, 53.0, 75.0, 55.0, 54.0, 0.0);
+        this.base_experience = 129.0;
+        this.base_gold = 27.0;
+        this.set_rareness(100);
+        this.set_height(0.7300000000000001);
+        this.set_weight(10.05);
+        this.add_elements(3, -1);
+        this.add_elements(16, -1);
+        local_3 = (("The majority of " + get_possessive(this.name)) + " body is in the shape of a tree stump. The viney roots of the trunk work as its feet. The top part of the stump is jagged and gives the look that it was broken off. Twisty barbed branches stick out of this manamon's jagged top. It has the same hollow dark circles in its wood for eyes, just like its prior form, Thornub.");
+        this.set_description(local_3);
+        local_3 = (this.name + " is quite the prankster. It uses its plant-like appearance to blend into the forest around it. It will then pop out and scare unsuspecting hikers and campers. Even when it takes to a tamer, it still enjoys surprising them and doing various practical jokes. It has no practical use for this tomfoolery, as it does not hunt, and is hunted by no known species.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(5, -1);
+        this.add_skill(288, 1);
+        this.add_skill(140, 6);
+        this.add_skill(79, 11);
+        this.add_skill(47, 16);
+        this.add_skill(186, 20);
+        this.add_skill(50, 21);
+        this.add_skill(236, 27);
+        this.add_skill(70, 30);
+        this.add_skill(51, 34);
+        this.add_skill(40, 38);
+        this.add_skill(289, 42);
+        this.add_skill(290, 50);
+        @local_25 = this.add_transformation(215, 1, 87, -1, -1);
+    }
+
+}

@@ -1,0 +1,1031 @@
+// includes/functions/part_30.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void resume_tile_tones(int arg0 = pause_request_other)
+{
+    int local_1;
+    int local_3;
+    find_tile@[]@ local_6;
+    local_1 = sonars.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        sonars[local_3].resume();
+    }
+    @local_6 = sonars;
+    find_tiles(local_6);
+}
+
+void initialize_sonars()
+{
+    find_tile@ local_1;
+    find_tile@ local_5;
+    @local_1 = find_tile();
+    local_1.direction_sounds = true;
+    local_1.include_boundaries = true;
+    local_1.filename = "wall";
+    local_1.add_tile(0);
+    local_1.add_tile(6);
+    local_1.add_tile(46);
+    local_1.north_volume_boost = 2.0;
+    local_1.south_volume_boost = 3.0;
+    local_1.is_wall = true;
+    @local_5 = local_1;
+    add_sonar(local_5);
+    local_1.reset();
+    local_1.filename = "water";
+    local_1.add_tile(27);
+    local_1.volume = 0;
+    local_1.volume_step = 6.0;
+    @local_5 = local_1;
+    add_sonar(local_5);
+    local_1.reset();
+    local_1.direction_sounds = false;
+    local_1.filename = "land";
+    local_1.add_default_tiles();
+    local_1.add_tile(19);
+    local_1.set_only_on_tile(27);
+    local_1.volume = 0;
+    local_1.volume_step = 6.0;
+    @local_5 = local_1;
+    add_sonar(local_5);
+    local_1.reset();
+    local_1.filename = "ice";
+    local_1.add_tile(55);
+    local_1.volume = 0;
+    local_1.volume_step = 6.0;
+    @local_5 = local_1;
+    add_sonar(local_5);
+}
+
+void add_sonar(find_tile@ arg0)
+{
+    find_tile@ local_1;
+    @local_1 = find_tile();
+    local_1 = arg0;
+    sonars.insert_last(local_1);
+}
+
+void enable_all_sonars()
+{
+    int local_1;
+    int local_3;
+    local_1 = sonars.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        sonars[local_3].enabled = true;
+    }
+}
+
+void unpause_all_sonars()
+{
+    int local_1;
+    int local_3;
+    local_1 = sonars.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        sonars[local_3].paused = false;
+    }
+}
+
+bool fade(sound@ arg0, double arg1, double arg2, double arg3, bool arg4 = true)
+{
+    sound@ local_5;
+    timer@ local_7;
+    double local_9;
+    if (!arg0.get_active()) {
+        return false;
+    }
+    if (arg1 == 9999.0) {
+        arg1 = arg0.get_volume();
+    }
+    if (arg2 == 9999.0) {
+        arg2 = arg0.get_volume();
+    }
+    if (arg1 == 9996.0) {
+        arg1 = get_volume_for_current_track();
+    }
+    if (arg2 == 9996.0) {
+        arg2 = get_volume_for_current_track();
+    }
+    if (silent_mode) {
+        return false;
+    }
+    if (arg4 && !arg0.get_playing()) {
+        arg0.play_looped();
+    }
+    @local_5 = arg0;
+    audio.remove_volume_operation(local_5);
+    arg0.set_volume(arg1);
+    @local_7 = timer();
+    local_9 = local_7.get_elapsed();
+    while (true) {
+        if (local_9 >= arg3) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        arg0.set_volume((arg1 + (((arg2 - arg1) * local_9) / arg3)));
+        waiting(false, true, 5, true);
+        local_9 = local_7.get_elapsed();
+    }
+    arg0.set_volume(arg2);
+    if (arg4 && (arg2 <= -60.0)) {
+        if (music.get_active()) {
+            music.stop();
+        }
+    }
+    return false;
+}
+
+void change_music(string arg0, bool arg1 = true)
+{
+    load_bgm(arg0, arg1);
+    play_bgm(9996.0);
+}
+
+void load_bgm(string arg0, bool arg1 = true)
+{
+    soundsystem_object@ local_5;
+    string local_2;
+    if (silent_mode) {
+        return;
+    }
+    arg0 = substitute_music(arg0);
+    if ((music.get_playing() && (current_bgm == arg0)) && (arg0 != "")) {
+        return;
+    }
+    current_bgm = arg0;
+    if (current_sound.get_playing() && arg1) {
+        @local_5 = music_transition_fade(false);
+    }
+    if (arg0 == "") {
+        current_sound.close();
+        return;
+    }
+    local_2 = (("sounds/music/" + arg0) + ".wav");
+    current_sound.stream(obfuscate_sound_file(local_2));
+    current_sound.set_volume(get_volume_for_track(arg0));
+}
+
+void play_bgm(double arg0 = normal_bgm_volume)
+{
+    string local_4;
+    if (arg0 == 9996.0) {
+        local_4 = current_bgm;
+        arg0 = get_volume_for_track(local_4);
+    }
+    if (forbid_music_changes) {
+        return;
+    }
+    current_sound.set_volume(arg0);
+    if (!current_sound.get_playing()) {
+        current_sound.play_looped();
+    }
+}
+
+soundsystem_object@ music_transition_fade(bool arg0 = false)
+{
+    sound@ local_7;
+    soundsystem_object@ local_9;
+    soundsystem_object@ local_1;
+    @local_7 = current_sound;
+    @local_9 = audio.fade(local_7, current_sound.get_volume(), -50.0, 500);
+    @local_1 = local_9;
+    while (true) {
+        if (!(!arg0 && !local_1.concluded())) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    if (arg0) {
+        return local_1;
+    }
+    return local_9;
+}
+
+void music_stop(bool arg0 = true)
+{
+    fade(music, music.get_volume(), -50.0, 25.0, false);
+    music.stop();
+    current_bgm = "";
+}
+
+void fade_in(sound@ arg0)
+{
+    sound@ local_9;
+    @local_9 = arg0;
+    fade(local_9, music.get_volume(), double(default_volume), 150.0, false);
+}
+
+void restore_pool_defaults()
+{
+    pool.pan_step = 1.7999999523162842;
+    pool.volume_step = 1.75;
+    pool.behind_pitch_decrease = 15.0;
+    pool.stream_new_items = false;
+    pool.max_distance = 25;
+}
+
+sound@ play_scene(string arg0, bool arg1 = true, bool arg2 = true, double arg3 = 0)
+{
+    string local_7;
+    string local_12;
+    sound@ local_3;
+    sound@ local_13;
+    if (!get_SCRIPT_COMPILED()) {
+        arg1 = true;
+    }
+    local_7 = "sounds/scene/";
+    local_12 = arg0;
+    @local_3 = play_se(local_12, false, 0.0, int(arg3), local_7, false, 100.0);
+    while (true) {
+        if (!(arg2 && local_3.get_playing())) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        if (arg1 && interact_keys()) {
+            @local_13 = local_3;
+            fade(local_13, local_3.get_volume(), -60.0, 1500.0, true);
+            local_3.stop();
+        }
+    }
+    return local_3;
+}
+
+sound@ play_se(string arg0, bool arg1 = false, float arg2 = 0, int arg3 = 0, string arg4 = "", bool arg5 = false, double arg6 = 100)
+{
+    sound@ local_2;
+    string local_4;
+    sound@ local_3;
+    skip_story_elements = false;
+    if (silent_mode) {
+        @local_2 = sound();
+        return local_2;
+    }
+    if (arg4 != "") {
+        se.path = arg4;
+    }
+    local_4 = arg0;
+    @local_2 = se.prepare_play(local_4, arg2, arg3, arg5, arg6);
+    @local_3 = local_2;
+    se.path = sfx_path;
+    @local_2 = local_3;
+    se.play(local_2, arg1);
+    return local_3;
+}
+
+sound@ play_looping_se(string arg0, float arg1 = 0, int arg2 = 0, string arg3 = "", bool arg4 = false, double arg5 = 100)
+{
+    sound@ local_2;
+    string local_4;
+    sound@ local_3;
+    skip_story_elements = false;
+    if (silent_mode) {
+        @local_2 = sound();
+        return local_2;
+    }
+    if (arg3 != "") {
+        se.path = arg3;
+    }
+    local_4 = arg0;
+    @local_2 = se.prepare_play(local_4, arg1, arg2, arg4, arg5);
+    @local_3 = local_2;
+    se.path = sfx_path;
+    local_3.play_looped();
+    return local_3;
+}
+
+sound@ play_interact_se(string arg0, bool arg1 = false, float arg2 = 0, int arg3 = 0, bool arg4 = false, double arg5 = 100)
+{
+    string local_2;
+    string local_3;
+    sound@ local_4;
+    local_2 = "sounds/interacts/";
+    local_3 = arg0;
+    @local_4 = play_se(local_3, arg1, arg2, arg3, local_2, arg4, arg5);
+    return local_4;
+}
+
+void play_me(string arg0, double arg1 = normal_me_volume, bool arg2 = true, bool arg3 = true, bool arg4 = true)
+{
+    int local_3;
+    sound@ local_10;
+    string local_13;
+    if (arg3 && !arg2) {
+        arg2 = true;
+    }
+    local_3 = (current_sound.get_playing() ? 1 : 0);
+    if ((local_3 != 0) && arg2) {
+        @local_10 = current_sound;
+        fade(local_10, current_sound.get_volume(), -50.0, 5.0, false);
+    }
+    local_13 = (("sounds/music/me/" + arg0) + ".wav");
+    me.stream(obfuscate_sound_file(local_13));
+    if (arg1 != 9997.0) {
+        me.set_volume(arg1);
+    }
+    me.play();
+    while (true) {
+        if (!(arg4 && me.get_playing())) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    if ((local_3 != 0) && arg3) {
+        @local_10 = current_sound;
+        fade_in(local_10);
+    }
+}
+
+double get_stadium_volume()
+{
+    return -12.0;
+}
+
+void fade_out_music_and_ambience(int arg0, bool arg1 = false, int8 arg2 = - 60)
+{
+    sound@ local_6;
+    soundsystem_object@ local_8;
+    @local_6 = current_sound;
+    @local_8 = audio.fade(local_6, current_sound.get_volume(), double(int(arg2)), arg0);
+    ambience.fade(9999.0, double(int(arg2)), double(arg0), true, false);
+    if (arg1) {
+        audio.let_all_conclude();
+    }
+}
+
+void wait_for_sound(sound@ arg0)
+{
+    while (true) {
+        if (!arg0.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+}
+
+double get_ideal_volume_for_item_me()
+{
+    double local_2;
+    local_2 = double(default_volume);
+    if (local_2 < -5.0) {
+        local_2 /= 2.0;
+    } else {
+        local_2 = 0.0;
+    }
+    return local_2;
+}
+
+double get_volume_for_track(string arg0)
+{
+    string local_3;
+    double local_2;
+    local_3 = arg0;
+    local_2 = (double(default_volume) + get_volume_modifier(local_3));
+    if (local_2 > 0.0) {
+        local_2 = 0.0;
+    }
+    return local_2;
+}
+
+double get_volume_for_current_track()
+{
+    return get_volume_for_track(current_bgm);
+}
+
+double get_volume_modifier(string arg0)
+{
+    string local_1;
+    double __nvgt_out_5_23;
+    bool __nvgt_ret_23;
+    local_1 = string_to_lower_case(arg0);
+    arg0 = local_1;
+    __nvgt_ret_23 = volume_edits.get(arg0, __nvgt_out_5_23);
+    if (volume_edits.get(arg0, __nvgt_out_5_23)) {
+        return __nvgt_out_5_23;
+    }
+    return 0.0;
+}
+
+void add_volume_edit(string arg0, double arg1)
+{
+    arg0 = string_to_lower_case(arg0);
+    volume_edits.set(arg0, arg1);
+}
+
+void pause_until_complete_percent(sound@ arg0, int arg1 = 100)
+{
+    sound@ local_10;
+    @local_10 = arg0;
+    pause_until_complete(local_10, percentage(arg0.get_length(), double(arg1)));
+}
+
+void pause_until_complete(sound@ arg0, double arg1)
+{
+    while (true) {
+        if (!(arg0.get_playing() && (arg0.get_position() < arg1))) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+}
+
+bool load_map_file(string arg0, map@ arg1)
+{
+    dictionary@ local_1;
+    map@ local_2;
+    map@ local_3;
+    string local_6;
+    file@ local_7;
+    file@ local_5;
+    dictionary@ local_8;
+    string local_9;
+    dictionary@ local_13;
+    int64 __nvgt_out_11_115;
+    int64 __nvgt_out_11_128;
+    int64 __nvgt_out_11_143;
+    bool __nvgt_ret_143;
+    int local_15;
+    tile@[][]@ local_20;
+    tile@[][]@ local_19;
+    int local_21;
+    int local_22;
+    int local_23;
+    int local_24;
+    int64 __nvgt_out_29_249;
+    tile@ local_30;
+    int64 __nvgt_out_35_362;
+    bool __nvgt_ret_362;
+    int local_17;
+    int local_18;
+    int64 __nvgt_out_11_435;
+    bool __nvgt_ret_435;
+    int local_36;
+    int local_25;
+    tile@ local_31;
+    tile@ local_37;
+    @local_1 = arg1.loaded_tiles;
+    @local_2 = arg1;
+    @local_3 = null;
+    if (local_2 is local_3) {
+        return false;
+    }
+    local_6 = arg0;
+    @local_7 = open_file(local_6, false);
+    @local_5 = local_7;
+    @local_7 = null;
+    if (local_5 is local_7) {
+        return false;
+    }
+    @local_8 = dictionary();
+    local_9 = local_5.read(0.0);
+    local_9 = string_decrypt(local_9, "ze\x00levelinfo\x00dic\x000x08012373\x00ab00ffffffff");
+    @local_13 = deserialize(local_9);
+    local_8 = local_13;
+    local_8.get("level_height", __nvgt_out_11_115);
+    arg1.level_height = int(__nvgt_out_11_115);
+    local_8.get("level_width", __nvgt_out_11_128);
+    arg1.level_width = int(__nvgt_out_11_128);
+    __nvgt_ret_143 = local_8.get("mct", __nvgt_out_11_143);
+    local_15 = int(__nvgt_out_11_143);
+    if (!__nvgt_ret_143) {
+        local_15 = -2;
+    }
+    arg1.init();
+    @local_20 = arg1.world;
+    @local_19 = local_20;
+    local_21 = local_19.get_length();
+    for (local_22 = 0; local_22 < local_21; local_22++) {
+        local_23 = local_19[local_22].get_length();
+        for (local_24 = 0; local_24 < local_23; local_24++) {
+            local_25 = int(__nvgt_out_29_249);
+            if (local_8.get(((("" + int64(local_22)) + "_") + int64(local_24)), __nvgt_out_29_249)) {
+                local_1.set(string(local_25), int64(local_25));
+                @local_30 = get_tile_by_id(local_25);
+                @local_19[local_22][local_24] = local_30;
+                __nvgt_ret_362 = local_8.get((((("" + int64(local_22)) + "_") + int64(local_24)) + "r"), __nvgt_out_35_362);
+                local_17 = int(__nvgt_out_35_362);
+                if (__nvgt_ret_362) {
+                    local_18 = 0;
+                } else {
+                    local_17 = 0;
+                    __nvgt_ret_435 = local_8.get((((("" + int64(local_22)) + "_") + int64(local_24)) + "u"), __nvgt_out_11_435);
+                    local_18 = int(__nvgt_out_11_435);
+                    if (__nvgt_ret_435) {
+                        local_17 = 0;
+                    } else {
+                        local_18 = 0;
+                    }
+                }
+                for (local_36 = local_22; local_36 <= (local_22 + local_17); local_36++) {
+                    @local_19[local_36][local_24] = local_30;
+                }
+                for (local_36 = local_24; local_36 <= (local_24 + local_18); local_36++) {
+                    @local_19[local_22][local_36] = local_30;
+                }
+            }
+        }
+    }
+    if (local_15 >= -1) {
+        local_1.set(string(local_15), int64(local_15));
+        @local_30 = get_tile_by_id(local_15);
+        for (local_22 = 0; local_22 < local_21; local_22++) {
+            local_24 = local_19[local_22].get_length();
+            for (local_25 = 0; local_25 < local_24; local_25++) {
+                @local_31 = local_19[local_22][local_25];
+                @local_37 = null;
+                if (local_31 is local_37) {
+                    @local_19[local_22][local_25] = local_30;
+                }
+            }
+        }
+    }
+    local_5.close();
+    local_8.delete_all();
+    return true;
+}
+
+void minigame_debug_setup()
+{
+}
+
+void on_start_game_1()
+{
+}
+
+void on_start_game_2()
+{
+    string local_6;
+    if (is_registered(true)) {
+        global_interacts[end_demo_person_slot].set_inactive();
+        local_6 = string("");
+        set_connection_lock(haunted_thicket_gate_slot, false, local_6, -1, false);
+        global_interacts[thunder_prairie_block_slot].set_inactive();
+    } else {
+        global_interacts[end_demo_person_slot].set_active();
+        set_connection_lock(haunted_thicket_gate_slot, true, "This gate leads to the Haunted Thicket, a small optional area that is only available in the paid version of Manamon.", -1, false);
+        global_interacts[thunder_prairie_block_slot].set_active();
+    }
+    minigame_debug_setup();
+    if (!get_SCRIPT_COMPILED()) {
+        get_content_statistics();
+    }
+    add_volume_edit("eshcon_battle", 1.0);
+    add_volume_edit("master_stadium_battle_1", 2.0);
+    add_volume_edit("master_stadium_battle_2", 2.0);
+    add_volume_edit("master_stadium_battle_3", 2.0);
+    add_volume_edit("master_stadium_battle_4", 2.0);
+    add_volume_edit("special_battle", 2.0);
+    add_volume_edit("cave2_on_drugs", 4.0);
+    add_volume_edit("sansuran_battle", 3.0);
+    add_volume_edit("last_resort_battle", 3.0);
+    add_volume_edit("oghma_big_battle", 4.0);
+    add_volume_edit("mythic_battle", 5.0);
+    add_volume_edit("andromeda_battle", 2.0);
+    check_cheating();
+    if (has_item(92)) {
+        activate_game_disks();
+    }
+}
+
+void launch_manamon()
+{
+    instance@ local_5;
+    sound@ local_9;
+    sound@ local_12;
+    soundsystem_object@ local_20;
+    soundsystem_object@ local_13;
+    int local_3;
+    string local_4;
+    show_game_window(game_title);
+    if (debug) {
+        set_error_output("log_internal_errors.log");
+    }
+    if (get_SCRIPT_COMPILED()) {
+        if (!create_pack_file_index("data.dat")) {
+            error("Unable to create index on pack file.");
+        }
+    }
+    @local_5 = instance("Manamon 2");
+    load_options();
+    if (local_5.get_is_already_running()) {
+        speak("Manamon is already running. You can only have one instance of Manamon open at a time.", true, true, false);
+        exit();
+    }
+    if (create_resource_mode) {
+        alert("Created resources", "This is a friendly reminder that create_resource_mode is on, and should be cut off.");
+    }
+    prepare_audio();
+    setup_registry();
+    directory_create(battle_recordings_dir);
+    if (debug) {
+        start_profiling();
+    }
+    directory_create(string_trim_right(save_directory, 1));
+    @local_9 = play_scene("logo", false, false, 0.0);
+    while (true) {
+        if (!(local_9.get_playing() && (local_9.get_position() < (local_9.get_length() - 500.0)))) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        if (interact_keys()) {
+            @local_12 = local_9;
+            @local_20 = audio.fade(local_12, local_9.get_volume(), -60.0, 1500);
+            @local_13 = local_20;
+            break;
+        }
+    }
+    while (true) {
+        @local_20 = null;
+        if (!(((local_13 is local_20) || !local_13.concluded()) && local_9.get_playing())) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    initialize_menu_things();
+    if (check_updates_at_startup || registry_blocked()) {
+        check_for_updates(false);
+    }
+    if (file_hash("data/tamerdata.dat", 2, false) != tamerdata_hash) {
+        error("Asset error 1. Please reinstall the application using the official installer.");
+    }
+    manamon_intro.stream(obfuscate_sound_file("sounds/scene/manamon_intro.wav"));
+    local_3 = 0;
+    while (true) {
+        if (false) {
+            break;
+        }
+        try {
+            play_game((local_3 != 0));
+        } catch {
+            if (get_exception_info() == exception_game_reset) {
+                local_3 = 1;
+            } else {
+                local_4 = ("Unhandled exception " + get_exception_info());
+                error(local_4);
+            }
+        }
+    }
+}
+
+void play_game(bool arg0 = false)
+{
+    int local_14;
+    int local_16;
+    sound@ local_11;
+    sound@ local_6;
+    db_manager@ local_12;
+    string[][]@ local_13;
+    bool __nvgt_out_9_289;
+    dictionary@ __nvgt_ret_289;
+    dictionary@ local_15;
+    int64 __nvgt_out_5_311;
+    calendar@ local_17;
+    string local_18;
+    string __nvgt_out_1_380;
+    bool __nvgt_ret_380;
+    soundsystem_object@ local_22;
+    int local_23;
+    string local_10;
+    int[]@ local_29;
+    int local_31;
+    string local_34;
+    location@ local_39;
+    string local_35;
+    if (arg0) {
+        manamon_intro.stream(obfuscate_sound_file("sounds/scene/manamon_intro.wav"));
+    }
+    manamon_intro.set_volume(-2.0);
+    manamon_intro.play_looped();
+    if (!arg0) {
+        @local_11 = play_se("loading", false, 0.0, 0, "sounds/game_voice/", false, 100.0);
+        @local_6 = local_11;
+        if (get_SCRIPT_COMPILED()) {
+            pack.open("data.dat");
+            if (get_SCRIPT_COMPILED() && !pack.file_exists(obfuscate_sound_file("sounds/moves/desiccate_beam/move.wav"))) {
+                error("Packaged data error, please reinstall the application.");
+            }
+        }
+        load_resources();
+        @local_12 = db_manager();
+        @db = local_12;
+        @local_13 = db.run_query("begin;");
+        initialize_fundamentals();
+        @local_13 = db.run_query("commit;");
+        if (create_resource_mode) {
+            create_resources();
+            tamers.resize(0);
+            garbage_collect(0);
+        }
+    }
+    init_game();
+    if (!arg0) {
+        if (get_SCRIPT_COMPILED()) {
+        }
+    }
+    @__nvgt_ret_289 = load_save_file(__nvgt_out_9_289);
+    @local_15 = __nvgt_ret_289;
+    local_14 = (__nvgt_out_9_289 ? 1 : 0);
+    @save_data = local_15;
+    save_data.get("gametime", __nvgt_out_5_311);
+    local_16 = int(__nvgt_out_5_311);
+    @local_15 = save_data;
+    @local_17 = start_adventure;
+    deserialize_calendar(local_17, local_15, "start_adventure");
+    if (start_adventure.get_year() <= 0) {
+        start_adventure.reset();
+    }
+    local_18 = "";
+    __nvgt_ret_380 = save_data.get("current_map_name", __nvgt_out_1_380);
+    local_18 = __nvgt_out_1_380;
+    if (!arg0) {
+        while (true) {
+            if (!local_6.get_playing()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+        @local_11 = manamon_intro;
+        @local_22 = audio.fade(local_11, 9999.0, (manamon_intro.get_volume() - 8.0), 100);
+        @local_11 = play_se("load_done", false, 0.0, 0, "sounds/game_voice/", false, 100.0);
+        @local_6 = local_11;
+    }
+    local_23 = 0;
+    while (true) {
+        if (interact_keys()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        @local_11 = null;
+        if (((local_6 !is local_11) && (local_23 == 0)) && (local_6.get_position() >= (local_6.get_length() - 500.0))) {
+            local_23 = 1;
+            @local_11 = manamon_intro;
+            @local_22 = audio.fade(local_11, 9999.0, -2.0, 300);
+        }
+    }
+    @local_11 = manamon_intro;
+    @local_22 = audio.fade(local_11, 9999.0, -40.0, 500);
+    @local_11 = null;
+    if ((local_6 !is local_11) && local_6.get_playing()) {
+        @local_11 = local_6;
+        @local_22 = audio.fade(local_11, 0.0, -40.0, 500);
+    }
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    manamon_intro.stop();
+    manamon_intro.close();
+    @local_11 = null;
+    if (local_6 !is local_11) {
+        local_6.close();
+        @local_6 = local_11;
+    }
+    change_music("main_menu", true);
+    if (screen_reader) {
+        speak("Initializing Screen Reader.", false, true, true);
+    }
+    while (true) {
+        if (false) {
+            break;
+        }
+        menu_reset(false);
+        if (save_file_exists()) {
+            local_10 = ((((((((("Load game. Total playing time " + calculate_gametime(local_16, true)) + ", current location ") + local_18) + ". Adventure started on ") + start_adventure.get_month_name()) + " ") + int64(start_adventure.get_day())) + " ") + int64(start_adventure.get_year()));
+            menu_add_item(local_10, "load", false);
+        }
+        menu_add_item("New Game", "new", false);
+        menu_add_item("Options", "options", false);
+        menu_add_item("Learn Game Sounds", "lgs", false);
+        menu_add_item("Tutorial", "tutorial", false);
+        @local_29 = current_version;
+        local_10 = (("Read change log for version " + get_version_string(local_29)) + " and earlier");
+        menu_add_item(local_10, "changelog", false);
+        if (!is_registered(false)) {
+            menu_add_item("Register Manamon", "reg", false);
+        }
+        if (registry_blocked()) {
+            menu_add_item("Redeem your piracy", "regred", false);
+        }
+        menu_add_item("Exit", "exit", false);
+        local_31 = menu_run_extended("File menu", true, 1, true, false, true);
+        if (local_31 == 0) {
+            @local_11 = current_sound;
+            fade(local_11, 9999.0, -60.0, 500.0, true);
+            current_sound.stop();
+            @local_11 = play_scene("manamon_intro", true, true, -2.0);
+            change_music("main_menu", true);
+            continue;
+        }
+        local_34 = menu_get_item_name(local_31);
+        if (local_34 == "load") {
+            @local_11 = current_sound;
+            fade(local_11, current_sound.get_volume(), -80.0, 100.0, true);
+            allow_reset_game = true;
+            if (local_14 != 0) {
+                speak("The save file is invalid and the game will now exit.", true, true, false);
+                exit_game();
+            }
+            @local_15 = save_data;
+            load(local_15);
+            if (!is_registered(true)) {
+                speak_voice_message("demo_mode");
+                rest(700);
+                check_save_file_status();
+            }
+            break;
+        }
+        if (local_34 == "new") {
+            @local_11 = current_sound;
+            fade(local_11, current_sound.get_volume(), -80.0, 100.0, true);
+            allow_reset_game = true;
+            if (!is_registered(true)) {
+                speak_voice_message("demo_mode");
+                rest(700);
+            }
+            new_game();
+            break;
+        }
+        if (local_34 == "changelog") {
+            view_changelog();
+        }
+        if (local_34 == "options") {
+            options_menu();
+        }
+        if (local_34 == "lgs") {
+            @local_11 = current_sound;
+            @local_22 = audio.fade(local_11, 9999.0, -30.0, 100);
+            learn_game_sounds();
+            audio.let_all_conclude();
+            @local_11 = current_sound;
+            fade(local_11, 9999.0, 9996.0, 100.0, true);
+        }
+        if (local_34 == "tutorial") {
+            @local_11 = current_sound;
+            fade(local_11, 9999.0, -60.0, 500.0, true);
+            current_sound.stop();
+            start_tutorial();
+            reset_game();
+        }
+        if (local_34 == "reg") {
+            @local_11 = current_sound;
+            @local_22 = audio.fade(local_11, 9999.0, -30.0, 100);
+            audio.let_all_conclude();
+            register_software(false);
+            @local_11 = current_sound;
+            fade(local_11, 9999.0, 9996.0, 100.0, true);
+        }
+        if (local_34 == "regred") {
+            if (register_software(true)) {
+                speak("The game will now exit. When you restart, if your new key isn't also pirated, you will have access to the full version. Bye-bye, and thanks for coming around in the end.", true, true, false);
+                user_email = "";
+                exit_game();
+            }
+        }
+        if (local_34 == "unreg") {
+            reg.remove_value("registry_username");
+            reg.remove_value("registry_key");
+            registry_username = "";
+            registry_key = "";
+            speak("Your copy of Manamon has been returned to the demo mode.", true, true, false);
+        }
+        if (local_34 == "exit") {
+            @local_11 = current_sound;
+            @local_22 = audio.fade(local_11, 9999.0, -60.0, 750);
+            speak("Goodbye.", true, true, false);
+            exit_game();
+        }
+    }
+    if (initial_map.visits > 0) {
+        initial_map.visits -= 1;
+    }
+    on_start_game_1();
+    @local_39 = player.get_location();
+    initial_map.enter_map(local_39, true);
+    on_start_game_2();
+    audio.let_all_conclude();
+    while (true) {
+        if (false) {
+            break;
+        }
+        try {
+            current_map.play();
+        } catch {
+            local_35 = get_exception_info();
+            if (local_35 != exception_gameover) {
+                throw(local_35);
+            }
+        }
+    }
+}
+
+void get_debug_exp_data()
+{
+    character@ local_1;
+    string local_4;
+    int local_6;
+    file@ local_11;
+    @local_1 = create_manamon(1);
+    local_1.level = 0;
+    for (local_6 = 0; local_6 < 255; local_6++) {
+        local_4 += ((("level: " + int64((local_6 + 1))) + ", ") + local_1.experience_formula(-1));
+        local_1.increase_level(true);
+        local_4 += "\n";
+    }
+    @local_11 = file();
+    local_11.open("levelinfos.txt", "w");
+    local_11.write(local_4);
+    alert("done", "done");
+    exit();
+}
+
+void write_log(string arg0)
+{
+    log_text += (arg0 + "\r\n");
+    output_debug_log();
+}
+
+void output_debug_log()
+{
+    file@ local_1;
+    @local_1 = file();
+    local_1.open("debug.log", "wb");
+    local_1.write(log_text);
+}
+
+void output_sapi_log()
+{
+    file@ local_1;
+    @local_1 = file();
+    local_1.open("sapi_log.log", "wb");
+    local_1.write(debug_sapi_log);
+    local_1.close();
+}
+
+void debug_battles()
+{
+    double[]@ local_2;
+    double local_5;
+    int local_8;
+    int local_9;
+    int local_10;
+    int local_11;
+    character@ local_13;
+    int local_16;
+    int local_17;
+    int local_18;
+    battle@ local_21;
+    timer@ local_23;
+    silent_mode = true;
+    @local_2 = array<double>();
+    pool.pause_all(0);
+    player.tamer.controlled = false;
+    local_5 = 0.0;
+    for (local_8 = 1; local_8 <= 70; local_8 += 30) {
+        for (local_9 = 1; local_9 < 308; local_9++) {
+            local_10 = your_party.get_length();
+            for (local_11 = 0; local_11 < local_10; local_11++) {
+                your_party[local_11].reset();
+            }
+            your_party.resize(0);
+            garbage_collect(0);
+            @local_13 = player.tamer.add_manamon(local_9, local_8, false, -1);
+            for (local_11 = 1; local_11 <= 81; local_11 += 30) {
+                for (local_16 = 1; local_16 < 308; local_16++) {
+                    local_17 = enemy_party.get_length();
+                    for (local_18 = 0; local_18 < local_17; local_18++) {
+                        enemy_party[local_18].reset();
+                    }
+                    enemy_party.resize(0);
+                    garbage_collect(0);
+                    create_enemy(local_16, local_11, 1);
+                    if (key_down(KEY_R)) {
+                        alert("data", (local_5 + " battles have ran."));
+                    }
+                    @local_21 = normal_battle(false);
+                    local_21.allow_loss = true;
+                    @local_23 = timer();
+                    local_21.start();
+                    local_5 += 1;
+                }
+            }
+        }
+    }
+}
+
+void destroy_all_tamers()
+{
+    int local_1;
+    int local_3;
+    int local_4;
+    int local_6;
+    local_1 = tamers.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        local_4 = tamers[local_3].party.get_length();
+        for (local_6 = 0; local_6 < local_4; local_6++) {
+            tamers[local_3].party[local_6].reset();
+        }
+        tamers[local_3].reset(true);
+    }
+    tamers.resize(0);
+}

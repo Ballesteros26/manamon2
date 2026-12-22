@@ -1,0 +1,38 @@
+// includes/classes/grekko_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class grekko_manamon : character {
+
+    grekko_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(165);
+        local_3 = string("");
+        this.set_name("Grekko", false, local_3);
+        this.set_initial_stats(52.0, 50.0, 47.0, 45.0, 47.0, 65.0, 0.0);
+        this.base_experience = 64.0;
+        this.base_gold = 5.0;
+        this.add_elements(3, -1);
+        this.set_description("It is a large lizard with a leaf on its upper back which extends slightly below where the head meets the rest of its body. Its oddly shaped feet allow it to climb any surface it desires. It has large eyes with no lids. It has a small stinger which could easily be mistaken for a brier. It has enormous legs compared to normal lizards.");
+        local_3 = (this.name + " are more trouble than insects for farmers because of their appetite for plants and vegetables. It is known as the master of all terrain due to its ability to climb any surface. Its long legs allow it to move very quickly, but it is rather clumsy when moving below 5 miles per hour.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(50);
+        this.set_height(0.6000000000000001);
+        this.set_weight(15.1);
+        this.add_ability(19, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(98, 8);
+        this.add_skill(103, 14);
+        @local_24 = this.add_transformation(166, 0, 16, -1, -1);
+    }
+
+}

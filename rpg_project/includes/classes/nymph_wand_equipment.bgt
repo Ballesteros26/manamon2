@@ -1,0 +1,28 @@
+// includes/classes/nymph_wand_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class nymph_wand_equipment : equipment, collect {
+
+    nymph_wand_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 68;
+        this.set_stat_boost(3, 15, -1.0);
+        this.set_stat_boost(1, -10, -1.0);
+        this.set_stat_boost(2, -10, -1.0);
+        this.set_stat_boost(4, -5, -1.0);
+        local_6 = "Nymph Wand";
+        this.set_name(local_6);
+        this.cost = 3800;
+        this.description = "A thick stick made from a wood high in magical properties.";
+    }
+
+}

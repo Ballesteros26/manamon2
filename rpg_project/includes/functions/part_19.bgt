@@ -1,0 +1,975 @@
+// includes/functions/part_19.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void got_swim_gear(interact@ arg0)
+{
+    string local_6;
+    rest(500);
+    local_6 = "This Swim Gear will allow me to swim in some water that has previously been too deep to walk in.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void grotena_forest_tree_blocker(interact@ arg0)
+{
+    string local_4;
+    string local_12;
+    string local_5;
+    local_4 = "sister";
+    local_12 = (("Hey, you want up this tree kid?[/]Betcha do, huh?[/]Well I'm not moving![/]I've not got any money so I've got to find other ways of bargaining with people to get them to do my bidding.[/]I'm an outcast of the Mamish you know.[/]You don't know who the Mamish are?[/]Well it doesn't matter much, but I can hardly believe you've never heard of them.[/]Not from here, are ya.[/]No you aren't, I knew it the moment I saw you.[/]Anyway, as I was saying, if you want to get past me you'll need to pay a toll.[/]Noh noh kid, don't reach for your gold, I have no use for that corrupt garbage, I want your labor.[/]They're pretty hard to find, but this forest is home to a rare plant called the Glarie flower.[/]If you can bring me one, I'll get out of your way.[/]Why do I want it?[/]Medicinal properties friend, medicinal properties.[/]It is a natural pain killer.[/]\r\nI've sustained quite a few injuries in the past days, and I'll do anything to take the edge off some of this pain.[/]Right, you come back with that Glarie flower if you have even a drop of compassion in your little heart.[/]Alternatively, you can wait for me to die and climb over my decaying corpss.[/]Sup to you " + get_gendered("bruh", local_4, player.gender())) + ".");
+    storyline_scroll(local_12, true, true, false);
+    local_5 = string("");
+    set_connection_lock(rainforest_tent_slot, false, local_5, -1, false);
+    arg0.add_mode(1);
+}
+
+void where_am_i(interact@ arg0)
+{
+    string local_6;
+    local_6 = "What the heck?[/]How did I get here?[/]I've never seen this place before in my life.[/]And it's raining![/]Raining![/]This is more rain than I think I've ever seen in my entire life![/]Well, hopefully I can get a little more insight when I use my pocket cop--[/]No, no![/]Come on![/]Where is my Pocket Copter.[/]You've got to be kidding me.[/]Crap![/]It looks like my phone's busted, too.[/]Well, err, I guess I'll have to explore and find out where I am.[/]I need to find someone who can help me fly away from here or who can help me place a phone call.[/]Or, worse come to worse, I need to find my way back to somewhere more familiar.";
+    storyline_scroll(local_6, false, true, false);
+    arg0.add_mode(1);
+}
+
+void enable_glarie_detector(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    map@ local_13;
+    storyline_scroll("I've not seen your face before.[/]Please sir, I'm lost. I said.[/]Oh? He said curiously.[/]Where do you come from?[/]Lellapol Village originally, but I've been on a Manamon journey. I said.[/]Lellapol Village? He asked.[/]Never heard of it.[/]Well, can I use your phone or something? I asked.[/]Phone? He asked.[/]What makes you think I have a phone, I don't![/]Oh come on! I said.[/]Hey sorry kid. He said, stepping back.[/]Geeze.[/]Well then. I said, trying not to let my emotions take over.[/]Can you give me a Glarie Flower?", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Now there is something I may be able to help you with. He said.[/]If you can collect 4 Glarie spirits, I will trade you one of my Glarie Flowers for them.[/]The Glarie flit around invisibly here, though, so you'll need my Glariescope machine.[/]It is very large, so I'll set it up outside the tent.[/]Just interact with it to turn it on, and it will stay on for ten seconds.[/]You'll then be able to see the Glarie, and collect the Glarie Spirits they drop when you interact with them.[/]Just come back to me when you're done.", true, true, false);
+    arg0.add_mode(1);
+    global_interacts[glarie_detector_slot].set_active();
+    @local_13 = map_from_name("grotena_rainforest");
+    local_13.encounter_frequency = 35;
+    local_13.save_encounter_frequency = true;
+}
+
+void spirit_for_flower_exchange(interact@ arg0)
+{
+    inventory@ local_3;
+    collect@ local_6;
+    collect@ local_1;
+    int local_7;
+    string local_11;
+    string local_18;
+    item@ local_19;
+    @local_3 = player.get_bag();
+    @local_6 = local_3.find_item(100, false);
+    @local_1 = local_6;
+    local_7 = 0;
+    @local_6 = null;
+    if (local_1 !is local_6) {
+        local_7 = local_1.get_quantity();
+    }
+    if (local_7 < 4) {
+        storyline_scroll("When you have 4 Glarie Spirits, come back to me so we can make our exchange.", true, true, false);
+        return;
+    }
+    local_11 = (("Hello again.[/]Let's see how many spirits you've collected.[/]You have " + int64(local_7)) + " spirits![/]Nice!");
+    storyline_scroll(local_11, true, true, false);
+    if (multiple_choice("Would you like to exchange 4 Glarie Spirits for a Glarie Flower?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("I don't mean to sound rood, but why are you wasting my time then?[/]I am busy, and I'm, quite frankly, too busy to babysit![/]So I'll thank you to not waste any more of my time.", true, true, false);
+        return;
+    }
+    local_1.subtract_quantity(4);
+    local_18 = string("");
+    @local_19 = generate_item(101, 1);
+    get_item(local_19, false, local_18, true);
+    if (global_interacts[grotena_tree_blocker_slot].active) {
+        storyline_scroll("Thanks a lot.[/]I should hire you to collect those, I'm not as young as I once was.[/]But I suppose you'll be heading back on your adventure.", true, true, false);
+        return;
+    }
+    storyline_scroll("Thanks a lot![/]I'm overflowing with these flowers.", true, true, false);
+}
+
+void give_tree_blocker_glarie_flower(interact@ arg0)
+{
+    inventory@ local_3;
+    collect@ local_6;
+    collect@ local_1;
+    string local_10;
+    sound@ local_15;
+    @local_3 = player.get_bag();
+    @local_6 = local_3.find_item(101, false);
+    @local_1 = local_6;
+    @local_6 = null;
+    if (local_1 is local_6) {
+        storyline_scroll("Get on with it, get me that flower.", true, true, false);
+        return;
+    }
+    storyline_scroll("Sniff sniff.[/]I smell something sweet.", true, true, false);
+    local_10 = string("");
+    @local_15 = play_se("notice", true, 0.0, 0, local_10, false, 100.0);
+    storyline_scroll("The Glarie flower![/]You found it![/]Here, give it to me.", true, true, false);
+    rest(300);
+    storyline_scroll("You came through for me kid, I didn't think you would.", true, true, false);
+    local_1.subtract_quantity(1);
+    arg0.set_inactive();
+}
+
+void slothing_trade(interact@ arg0)
+{
+    character@ local_11;
+    character@ local_12;
+    trade_criteria@ local_15;
+    int local_14;
+    storyline_scroll("Michael: I captured a Slothing, but to be honest, it kind of creeps me out a little.[/]People say they're pretty rare so, urr, I was hoping perhaps you'd be interested in a trade?[/]I want something cute, like, uh, a Jiminite!", true, true, false);
+    if (multiple_choice("So what do you say, your Jiminite for my level 20 Slothing?", "Yes[nc]No", "question", false, true, true) == 1) {
+        @local_11 = create_manamon(247);
+        local_11.set_level(20, true, true, false);
+        local_11.learn_attack(389, true, false, -1);
+        local_11.learn_attack(382, true, false, -1);
+        @local_12 = local_11;
+        @local_15 = create_criteria(29, -1, -1);
+        local_14 = setup_trade(local_15, local_12, "Michael", false);
+        if (local_14 == 0) {
+            storyline_scroll("I hope you can get along with that lazy Manamon better than I was able to.[/]Here's for a happy future!", true, true, false);
+            arg0.add_mode(1);
+            return;
+        }
+        if (local_14 == 2) {
+            storyline_scroll("That's a nice Manamon, but, umm, that's not really what I'm looking for.", true, true, false);
+            return;
+        }
+    }
+    storyline_scroll("Oh.[/]Well I'm sure someone with a cute manamon like Jiminite will come along.", true, true, false);
+}
+
+void rena_wonders_about_player(interact@ arg0)
+{
+    sound@ local_14;
+    ambience.fade(9999.0, -60.0, 3000.0, true, false);
+    rest(1000);
+    change_music("familial_love", true);
+    rest(2000);
+    storyline_scroll("Rena sits alone in an armchair in a dimly lit room.[/]Could I ever forgive him. She says.[/]That's the question.[/]He's a different man now.[/]Holding a grudge at this point would be childish.[/]But I never got a chance to be a child, so perhaps he deserves a childish response![/]But is that really who you want to be Rena?[/]She argues with herself, her voice barely above a whisper.[/]I have to forgive him. She says after a moment.[/]I have to chase after that relationship we could never have before.", true, true, false);
+    @local_14 = music;
+    fade(local_14, music.get_volume(), -60.0, 1000.0, true);
+    arg0.add_mode(1);
+}
+
+void floating_in_the_shrine(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice2", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("There's no floor, but I'm not falling![/]I'm floating.[/]If this weren't so frightening, it might be fun.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void holes_in_the_floor(interact@ arg0)
+{
+    string local_6;
+    mode_container@ local_7;
+    local_6 = "Come on![/]There seem to be patches where I will stop floating, and will instead fall back to the beginning.[/]Since I can't see which areas will cause me to fall, I'll simply have to remember which areas I've fallen through.";
+    storyline_scroll(local_6, true, true, false);
+    @local_7 = arg0.get_current_mode();
+    local_7.complete_event();
+}
+
+void hathorilian_tells_all(interact@ arg0)
+{
+    string local_6;
+    sound@ local_1;
+    sound@ local_11;
+    map@ local_18;
+    string local_21;
+    int local_26;
+    int[]@ local_27;
+    int[]@ local_29;
+    string local_10;
+    string local_25;
+    map@ local_31;
+    local_6 = string("");
+    @local_1 = play_se("scene/hathorilian_distant_1", false, 0.0, 0, local_6, false, 100.0);
+    rest(2250);
+    @local_11 = music;
+    fade(local_11, 9999.0, -60.0, 25.0, true);
+    while (true) {
+        if (!local_1.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    storyline_scroll("A fierce noise, like that of a Manamon but not one I had heard in all my travels, assaulted my ears, first on one side, then on the other.[/]I felt a strange presence in the air, then reality itself wavered and dissolved like powder.", true, true, false);
+    ambience.fade(9999.0, -60.0, 3000.0, true, false);
+    local_6 = string("");
+    @local_11 = play_se("scene/psycho_projection_begin", true, 0.0, 0, local_6, false, 100.0);
+    ambience.let_all_conclude();
+    @local_18 = map_from_name("kiarre->requia_gallery");
+    local_18.play_map_ambience(-60.0, true);
+    ambience.fade(9999.0, 9998.0, 150.0, false, false);
+    change_music("living_art", false);
+    rest(1000);
+    storyline_scroll("This machine is a great work of art. Oghma praised.[/]Art? I questioned.[/]It's the ugliest piece of junk I've ever seen! I said.", true, true, false);
+    rest(750);
+    storyline_scroll("It was like how people describe out of body experiences.[/]I floated above the unfolding scene, watching myself and Oghma engage in verbal combat.[/]It was more than just a little unnerving.", true, true, false);
+    storyline_scroll("Oghma laughed knowingly.[/]The purpose the machine was built for, however, is the most amazing artistic achievement ever. He said, speaking to me in a rather condescending manner.[/]The issue with it, however. He began, clearing his throat.[/]Is that it requires a lot of energy, and it cannot be run off electricity.[/]It requires magic.[/]The manamon who have been falling ill. He said, starting to look a bit sad.[/]That is my doing.[/]Or was my doing, now I have the ring that will no longer be required.[/]You are responsible for all the sick Manamon? I gasped.[/]I was slowly seeing more and more that this externally friendly man was truly a monster, and that even was an under statement.[/]I had to power the machine. He, begged?[/]Was that the right word.[/]Why! I shouted.[/]Why do you have to hurt innocent Manamon![/]What is worth that!", true, true, false);
+    rest(250);
+    storyline_scroll("I, I, I... He said in a strained voice.[/]Now, Byron! He shouted suddenly.[/]I spun around quick enough to see the metal poll Byron was holding smash into my head.", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("scene/attack1", true, 0.0, 0, local_6, false, 100.0);
+    rest(500);
+    storyline_scroll("I was paralyzed and unable to do anything as Byron clobbered, err, me?[/]Clobbered me with the poll.", true, true, false);
+    rest(1000);
+    local_21 = (get_gendered("He'll", "She'll", player.gender()) + " be feeling that in the morning. Oghma chuckled.[/]You're gonna let ");
+    local_21 = ((local_21 + get_gendered("him", "her", player.gender())) + " live? Byron asked, prodding my side with his toe and sneering down at me.[/]I haven't decided yet. He admitted slowly.[/]But you said, you made it clear that. Byron stuttered.[/]I also made it clear that killing ");
+    local_21 = ((local_21 + get_gendered("him", "her", player.gender())) + " was not my desire! Oghma exploded.[/]Byron shrunk back.[/]Your love of death and destruction Byron, please![/]Control yourself![/]Sometimes I'm sorry I.[/]Oghma stopped himself.[/]Go on, say it. Byron glared.[/]It's not like I don't already know.[/]No Byron. Oghma said more subdued.[/]Destruction is a form of art in and of itself.[/]Destruction gives the opportunity to start from scratch, and to do things better the second time around.[/]But not with people.[/]Still Byron, you are right, ");
+    local_21 = ((local_21 + get_gendered("he", "she", player.gender())) + " can't live.[/]It's just, I really was quite fond of ");
+    local_21 = ((local_21 + player.name()) + ".");
+    storyline_scroll(local_21, true, true, false);
+    @local_11 = music;
+    fade(local_11, 9999.0, -60.0, 10.0, true);
+    local_26 = ambience.add_temporary("interact/alarm2", true, -15.0);
+    ambience.play_node(local_26, 0.0);
+    rest(750);
+    storyline_scroll("What's going on Oghma? Byron asked, standing poised, ready for action.[/]Something, something's wrong with the machine. Oghma said horrified.[/]His fingers danced across a small keypad on the side of the machine.[/]I didn't think this would happen any more once the ring was properly interfaced![/]What is happening. Byron said gruffly.", true, true, false);
+    change_music("big_panic", false);
+    int[] __nvgt_list_28_923 = {local_26};
+    @local_27 = __nvgt_list_28_923;
+    @local_29 = local_27;
+    ambience.fade(local_29, 9999.0, -60.0, 20000.0, true, false);
+    local_10 = string("");
+    @local_11 = play_se("scene/hathorilian", true, 0.0, 0, local_10, false, 100.0);
+    storyline_scroll("The machine split like an egg hatching, then a million sparkling bright lights obscured everyone's vision, including my own.[/]When it cleared, the computer was unharmed, but  a gargantuan monster now stood in the room with Oghma, Byron, and my conscious and unconscious self.", true, true, false);
+    rest(750);
+    storyline_scroll("That. Oghma said unnecessarily in reply to Byron's last question.[/]It just, just like, it's from? Byron spluttered.[/]Yes. Oghma said, it is.[/]Hathorilian. Byron said, his knees knocking together painfully.", true, true, false);
+    rest(800);
+    speak("Hathorilian looked, in a word, complex. It was part cow and part eagle, with some human characteristics here and there. The body was like a woman's up until the stomach, which then gracefully transitioned to an anthropomorphized cow's upper body. Two large eagle-like wings were located a little below its neck, as well as two smaller wings at the bottom of its back. Two large vaguely humanoid arms extended from the upper body. One of its more odd features was the red disk which was suspended between two dangerous looking horns. There was a strange star-like pattern etched into the disk.", true, true, false);
+    rest(800);
+    play_manamon_sfx(307, true, 0, 0);
+    local_21 = get_gendered("him", "her", player.gender());
+    local_25 = (("What do I do. Byron squeaked, his face satisfyingly transformed into one of pure terror.[/]Hathorilian! Oghma commanded.[/]You will not hurt me![/]You will not hurt Byron.[/]Hathorilian moved toward my unconscious body, away from the two of them.[/]It's going to go for " + local_21) + ", not us! Byron said, still squeaking a little.[/]Much less of a challenge.[/]They waited, holding their breath as they waited to see what would happen.");
+    storyline_scroll(local_25, true, true, false);
+    local_10 = string("");
+    @local_11 = play_se("scene/hathorilian_saves_you", true, 0.0, 0, local_10, false, 100.0);
+    @local_29 = pause_audio(7, false);
+    @local_11 = music;
+    fade(local_11, 9999.0, -60.0, 5.0, true);
+    ambience.destroy(local_26);
+    rest(2500);
+    audio.let_all_conclude();
+    @local_31 = map_from_name("quennsette->old_forest_cave");
+    local_31.play_map_ambience(0.0, true);
+    rest(1500);
+    local_31.play_map_music(false);
+    local_21 = ("Some how, Hathorilian transported itself and me out of the building where Oghma and Byron cowered.[/]I lay unconscious at the feet of this great beast, Hathorilian.[/]The creature sat down beside me for some time, looking at me.[/]It was difficult to get any idea as to why the creature was doing this, since I was unfamiliar with interpreting bovine expressions.[/]My unconscious body twitched, and Hathorilian stood up and glided toward the mouth of the cave.[/]Just as the tip of its disk disappeared, the me on the floor made a moaning noise and lifted " + get_gendered("his", "her", player.gender()));
+    local_6 = (local_21 + " head.");
+    storyline_scroll(local_6, true, true, false);
+    local_10 = string("");
+    @local_11 = play_se("scene/psycho_projection_end", true, 0.0, 0, local_10, false, 100.0);
+    current_map.play_map_ambience(0.0, true);
+    rest(1500);
+    current_map.play_map_music(false);
+    storyline_scroll("Just as suddenly as before, the world dissolved around me.[/]I was once again in the shrine, in full control of my locommotion, the world once again seen through the normal first person perspective, rather than the bizarre third person perspective.", true, true, false);
+    rest(1000);
+    storyline_scroll("Whatever that creature is, it saved my life. I said in awe.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void hathorilians_trial(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_7;
+    sound@ local_12;
+    soundsystem_object@ local_18;
+    string local_10;
+    string local_23;
+    player_object@ local_24;
+    map@ local_25;
+    map@ local_26;
+    location@ local_27;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000009, local_4, 30, false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(30);
+    @local_7 = normal_battle(false);
+    local_7.bgm = "big_battle_2";
+    local_7.battle_transition = "battlestart_big";
+    local_7.disallow_capture = true;
+    local_7.feral_text_override = "Hathorilian appears in front of you.";
+    local_7.set_big_victory_music();
+    local_7.set_resume_bgm_after(false);
+    local_7.make_whole_party_experience();
+    local_7.start();
+    rest(3000);
+    change_music("heros_heartbeat", true);
+    storyline_scroll("Hathorilian. I whispered, not exactly sure why I was whispering.[/]The creature was not angry with me, in fact I felt a sense of peace emanating from it.[/]I know, it sounds bizarre.[/]But being next to Hathorilian felt like being closed to a dear friend or a close family member perhaps.[/]I want some answers. I said, my voice sounding more demanding than I had intended.[/]You saved my life, why?[/]Of course Hathorilian didn't reply.[/]It didn't, in fact, make any kind of vocal response.[/]I sighed.[/]Well what do I do from here then.[/]I'm lost, filthy, hungry, and tired.[/]Hathorilian just continued to stare at me fixedly.[/]If you were testing me just now, why?", true, true, false);
+    @local_12 = music;
+    @local_18 = audio.fade(local_12, 9999.0, -60.0, 3000);
+    ambience.fade(9999.0, -60.0, 4000.0, true, false);
+    local_10 = string("");
+    local_23 = "scene/psycho_projection_begin";
+    @local_12 = play_se(local_23, true, 0.0, 0, local_10, false, 100.0);
+    audio.let_all_conclude();
+    @local_24 = player;
+    backup_player(0, local_24);
+    make_player(local_24, true);
+    player.tamer.name = "Unknown";
+    player.tamer.gender = 1;
+    @local_25 = map_from_name("requiem->requia");
+    local_25.play_map_ambience(0.0, true);
+    rest(500);
+    speak("A young girl, maybe twelve years old stands in a field. The view expands to show a primitive city.", true, true, false);
+    local_25.play_map_music(false);
+    arg0.add_mode(1);
+    local_10 = string("");
+    @local_26 = local_25;
+    @local_27 = location_2d(14, 38, -2, -2);
+    teleport(local_27, local_26, local_10);
+}
+
+void panic_with_no_cause(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    storyline_scroll("Ohwhat a lovely field. The girl comments as she walks through the grass.[/]I say, this looks like some sort of wonderful village.[/]But why is my heart racing?[/]I feel like I should be scared, or panicked, or perhaps that I was panicked or scared just a minute ago.[/]But I can't, err, I can't quite remember.[/]Your memory will come back in time. A male voice says.", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Oh hello, you scared me. The girl says jumping over a foot in the air.[/]Calm down, calm down. The young man says, stepping into her line of sight.[/]The name's Ridimond.[/]Oh, nice to make your acquaintance Ridimond. The girl replies shyly, sticking out her hand to shake his.[/]The master says you'll regain your memory in time. Says ridimond pleasantly.[/]The master? The girl asks puzzled.[/]That's right. Ridimond says, not offering to clarify.[/]I was sent to get you all settled in while your castle is under construction.[/]You are to stay with my father and elder sister.[/]They are here to serve you Princess.[/]Princess? The girl asks, her innocent face showing a blend of curiosity and childish excitement.[/]The master did not prepare me for how clueless you would be. He says, flinching after he finishes speaking.[/]Sorry Princess, poor choice of words.[/]I simply mean your memory loss.[/]I didn't take offense, I knew what you meant. She replies sweetly.[/]Run on to your temporary home, I'll meet you there a little later. Ridimond says, turning and heading back where the girl had walked from.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void this_is_my_castle(interact@ arg0)
+{
+    string local_6;
+    local_6 = "This must be where they are building my castle.[/]That's right maam. A worker says, lifting a large brick.[/]Don't look like much now but yev gotta start somewhere don't ya maam.[/]Your doing a great job, thank you. The girl replies.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void meeting_ondermore(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Princess! An old man leaning on a walking stick exclaims.[/]You must be Ridimond's father. The girl says smiling warmly.[/]I, that I am, you can call me Ondermore. The man says.[/]Make yourself comfortable, I've not got much but I'm happy enough.[/]And what's mine is yours as far as I'm concerned, least until they finish constructing your castle.[/]Thank you very much, I'll get settled in then, shall I? The girl asks receiving an enthusiastic nod as a reply.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void princess_ready_for_sleep(interact@ arg0)
+{
+    sound@ local_10;
+    soundsystem_object@ local_16;
+    int local_17;
+    string local_8;
+    location@ local_23;
+    location@ local_24;
+    move_scene@ local_22;
+    interact@[]@ local_29;
+    interact@[]@ local_27;
+    string local_6;
+    string local_7;
+    int[]@ local_30;
+    player_object@ local_31;
+    map@ local_33;
+    int __nvgt_out_26_669;
+    region@ __nvgt_ret_669;
+    region@ local_34;
+    map@ local_28;
+    if (multiple_choice("Are you ready to sleep?", "Yes[nc]No", "question", false, true, true) == 1) {
+        @local_10 = music;
+        @local_16 = audio.fade(local_10, 9999.0, -80.0, 1500);
+        rest(700);
+        local_17 = ambience.add_temporary("nighttime_indoor_perspective", true, -15.0);
+        ambience.play_node(local_17, -60.0);
+        ambience.fade(9999.0, 9998.0, 3000.0, true, false);
+        audio.let_all_conclude();
+        rest(1500);
+        local_8 = string("");
+        @local_10 = play_se("scene/hathorilian_distant", true, 0.0, 0, local_8, false, 100.0);
+        storyline_scroll("The princess jolts awake, cold sweat pouring from her body.[/]What was that? She squeaks.[/]I'm not sure. Ondermore says urgently.[/]You are safe with me princess, I will not allow any harm to come to you.", true, true, false);
+        @local_23 = location_2d(7, 1, -2, -2);
+        @local_24 = location_2d(13, 23, -2, -2);
+        @local_22 = move_scene(local_24, local_23, 85, 0);
+        local_22.set_sound_values(1.5, 1.5);
+        local_22.run();
+        @local_29 = current_map.get_interacts_on_map_of_type(13);
+        @local_27 = local_29;
+        local_6 = string("");
+        local_27[0].play_sound("exiting_house6", true, 1.0, 1.0, -2.0, local_6, false);
+        rest(2500);
+        speak("No! Ondermore screams. Help! I can't, it's too.", true, true, false);
+        ambience.fade(9999.0, -80.0, 2500.0, true, false);
+        local_7 = string("");
+        @local_10 = play_se("scene/ondermore_is_killed", true, 0.0, 0, local_7, false, 100.0);
+        speak("Ondermore! The girl screams as the world fades to black.", true, true, false);
+        ambience.destroy(local_17);
+        @local_30 = pause_audio(7, false);
+        local_8 = string("");
+        @local_10 = play_se("scene/psycho_projection_end", true, 0.0, 0, local_8, false, 100.0);
+        @local_31 = get_backup_player(0);
+        @local_33 = map_from_name("quennsette->abandoned_shrine_f2");
+        local_33.play_map_music(false);
+        local_33.play_map_ambience(0.0, true);
+        rest(1000);
+        storyline_scroll("Was that your idea of answers? I shouted at Hathorilian.[/]You call that answers?[/]I took a deep breath and tried to calm myself.[/]Who was that girl, the princess?[/]Where was that?[/]How does it connect to what's going on now![/]Hathorilian started to fade away.[/]What, are you, doing?[/]In a matter of seconds the Manamon had disappeared, leaving me alone in the shrine.[/]Well great, just great. I mumbled.[/]I guess I'm done here.[/]I'll have to backtrack and start looking for civilization again.", true, true, false);
+        @__nvgt_ret_669 = region_from_name("requiem", __nvgt_out_26_669);
+        @local_34 = __nvgt_ret_669;
+        remove_fly_destination(local_34, "requia");
+        arg0.add_mode(1);
+        global_interacts[meeting_benjamin_slot].set_mode(1);
+        local_7 = string("");
+        @local_28 = local_33;
+        @local_24 = local_31.get_location();
+        teleport(local_24, local_28, local_7);
+        restore_player(0, true);
+    }
+}
+
+void meeting_benjamin(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_15;
+    soundsystem_object@ local_19;
+    map@ local_20;
+    string local_9;
+    location@ local_21;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    local_15 = (("Hey there " + get_gendered("brother", "sister", player.gender())) + ". A man said.[/]You look rather beat up.[/]I'd imagine I would look rather beat up. I thought to myself.[/]You, cough, can say that again. I wheezed.[/]Let me take you back to our village. He offered.[/]Thanks. I mumbled.[/]That, that would be terrific.");
+    storyline_scroll(local_15, true, true, false);
+    @local_10 = music;
+    @local_19 = audio.fade(local_10, music.get_volume(), -60.0, 1000);
+    @local_20 = map_from_name("mamia");
+    local_20.crossfade_to_map_ambience(1000.0);
+    change_music("dance", true);
+    storyline_scroll("Welcome to Mamia! The gentleman said.[/]What's going on? I asked.[/]This? He said.[/]This is just our monthly celebration dance.[/]You can join in if you like.[/]No thanks. I said.[/]I'd certainly look out of place given how dirty I am.[/]Not really. He said.[/]All of these people have just finished a hard day's work.[/]They're more filthy than you are![/]All the same. I said.[/]I'm not really in a party mood to be honest.", true, true, false);
+    @local_10 = music;
+    @local_19 = audio.fade(local_10, music.get_volume(), -60.0, 10000);
+    speak("Aw. The man said. Looks like they're already done anyway.", true, true, false);
+    rest(500);
+    speak("Come on then, I'll take you back to my place.", true, true, true);
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    local_9 = string("");
+    @local_20 = map_from_name("benjamins_house");
+    @local_21 = location_2d(12, 6, -2, -2);
+    teleport(local_21, local_20, local_9);
+    arg0.add_mode(1);
+}
+
+void better_not_leave(interact@ arg0)
+{
+    string local_6;
+    local_6 = "I'd better get cleaned up before I head out there.";
+    storyline_scroll(local_6, true, true, false);
+    player.restore_position();
+}
+
+void washing_up(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    string local_10;
+    storyline_scroll("Hmmm, now where's the bathroom. I said to myself.[/]Excuse me. I said, realizing for the first time that I didn't so much as know the name of the person who had let me into their home.[/]What is it? He replied.[/]Sorry, its just, I can't find the shower. I said.[/]Well of course not. He laughed.[/]You use the washing bucket that your next to.[/]Oh. I said surprised.[/]Is your shower broken? I asked.[/]No, we don't use modern human inventions. He laughed.[/]No, we believe that Manamon are the only resources we need to live happily.[/]No electricity, no plumbing, no anything like that.[/]What about Manamon produced electricity.[/]What, I'm not sure I see what you mean. He said.[/]Do you mean hooking up a Manamon to our houses?[/]That's tantamount to Manamon abuse![/]No, that's not what I meant at all. I lied.[/]Never mind.", true, true, false);
+    rest(1000);
+    local_6 = string("");
+    @local_11 = play_se("scene/washing_up", false, 0.0, 0, local_6, false, 100.0);
+    rest(4000);
+    storyline_scroll("I take it that means you have no telephones. I observed, sighing a little as bad luck seemed to have become my new normal.[/]No, we absolutely do not. He said.[/]Nobody in our village does.[/]Right, then I'll be on my way if that's alright. I said.[/]Already? He asked.[/]I wouldn't mind if you stayed-- He said, but I cut him off.[/]No thanks, I'll be going.", true, true, false);
+    rest(1000);
+    storyline_scroll("And so, knowing very little about the community I was in, I ventured into the village to try to find some sort of assistance.", true, true, false);
+    local_10 = string("");
+    set_connection_lock(mamia_gate_slot, false, local_10, -1, false);
+    global_interacts[better_not_leave_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void keasha_the_idle(interact@ arg0)
+{
+    sound@ local_10;
+    string local_9;
+    @local_10 = play_se("bump_interact", false, 0.0, 0, "sounds/interacts/", false, 100.0);
+    rest(200);
+    local_9 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_9, false, 100.0);
+    storyline_scroll("Oh, so sorry for bumping into you! The woman said.[/]No, its my fault too. I said apologetically.[/]I'm in a rush, I'm so sorry. She said.[/]I'm Keasha Wikstrom.[/]The actress? I asked.[/]You've heard of me? She asked.[/]Yeah, you were in that documentary about the Shadow Warriors. I said smiling.[/]Yep, that's me. She said.[/]We're filming a movie about Mamish civilization, and I'm here for a preliminary filming.[/]The main set won't be here, but we don't have the set built yet so the film crew are filming auditions here.[/]Unfortunately though, I left my cellphone at the hotel.[/]Your cellphone? I asked hopefully.[/]Yeah. She replied looking at me funny.[/]Would you mind if I borrowed your cellphone, it is kind of urgent. I said, a feeling of relief washing over me.[/]Well, I'm pushed for time, but... She said, pausing to think.[/]Meet me at the hotel and I'll let you make a quick call.[/]Thanks! I said, but she was already walking away.", true, true, false);
+    rest(500);
+    storyline_scroll("Finally! I said happily as I started walking.", true, true, false);
+    arg0.add_mode(1);
+}
+
+int[]@ get_mamish_slots(bool arg0 = true, bool arg1 = true)
+{
+    int[]@ local_1;
+    int[] __nvgt_list_2_24 = {mamish_dale_slot, mamish_earl_slot, mamish_tristan_slot};
+    @local_1 = __nvgt_list_2_24;
+    if (arg1) {
+        local_1.insert_last(mamish_benjamin_slot);
+    }
+    if (arg0) {
+        local_1.insert_last(mamish_adam_slot);
+    }
+    return local_1;
+}
+
+void keasha_is_murdered(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    string local_12;
+    sound@ local_13;
+    map@ local_20;
+    string local_23;
+    string local_26;
+    int[]@ local_29;
+    int[]@ local_28;
+    int local_30;
+    string local_15;
+    map@ local_21;
+    location@ local_31;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 2500);
+    speak("Finally, some good luck! I said under my breath as I approached the door.", true, true, false);
+    local_12 = string("");
+    @local_13 = play_se("scene/assassinate", false, 0.0, 0, local_12, false, 100.0);
+    rest(1000);
+    ambience.fade(9999.0, -60.0, 4000.0, true, false);
+    change_music("big_panic", true);
+    while (true) {
+        if (!local_13.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    storyline_scroll("No! I yelled.[/]Someone, help her! I shouted.", true, true, false);
+    @local_1 = music;
+    fade(local_1, music.get_volume(), -60.0, 4000.0, true);
+    @local_20 = map_from_name("mamia_hotel");
+    local_20.set_bgm("unsolved_mystery");
+    local_20.play_map_music(false);
+    local_20.save_additional_info = true;
+    local_23 = (("Nope, obviously suicide. The police officer said for the third time.[/]I saw someone running off, and how do you explain the broken window? I asked.[/]She must have broken the window before she killed herself. The officer said.[/]What? I said.[/]That doesn't even make sense! I yelled.[/]For one thing, the window's broken, someone jumped through it after she died, and you don't scream like that when you kill yourself. I said.[/]You might scream when you kill yourself. The officer said.[/]Yes, maybe, but not the way she screamed. I growled.[/]Is there more than one way to scream? He asked skeptically.[/]Of course there is! I roared.[/]And what about the window! I shouted again.[/]Why would she break the window then kill herself![/]Besides, there's no glass on her body![/]There's a logical explanation. The officer said.[/]Yeah, that she didn't kill herself! I shouted.[/]Please calm down " + get_gendered("sir", "mam", player.gender())) + " or you will be taken to the police station where you can cool the hell off! He said, yelling back for the first time.[/]I'll prove she was killed, I'll prove she was! I said, lowering my voice, sounding quite intimidating if I do say so myself.[/]Whatever ");
+    local_23 = ((local_23 + get_gendered("sir", "mam", player.gender())) + ". The officer grunted.");
+    local_26 = local_23;
+    storyline_scroll(local_26, true, true, false);
+    global_interacts[mamish_officer_slot].set_active();
+    arg0.add_mode(1);
+    @local_29 = get_mamish_slots(true, true);
+    @local_28 = array<int>();
+    @local_28 = local_29;
+    for (local_30 = 0; local_30 < local_28.get_length(); local_30++) {
+        global_interacts[local_28[local_30]].set_mode(1);
+    }
+    local_15 = string("");
+    @local_21 = map_from_name("mamia_hotel");
+    @local_31 = location_2d(10, 3, -2, -2);
+    teleport(local_31, local_21, local_15);
+}
+
+void mamish_earl(interact@ arg0)
+{
+    battle@ local_8;
+    storyline_scroll("Earl: Well I don't talk to people who haven't proven themselves to be effective communicators with their Manamon.[/]You'll have to fight me to get me to talk.", true, true, false);
+    @local_8 = battle_tamer(6, "earl", 0, -1, true);
+    storyline_scroll("Earl: Well I'll answer your questions then.[/]I've never heard of that actress, and as someone who doesn't watch films, that isn't frigglin' surprisin'.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void mamish_adam(interact@ arg0)
+{
+    battle@ local_8;
+    string local_6;
+    storyline_scroll("Adam: I'd be happy to answer your questions, but in our culture it is proper to prove yourself to be an effective communicator with your Manamon before offering them assistance of any kind.[/]We don't always follow those rules, but its just better that we do, especially since we're in a pretty public place.[/]I'm kind of a high ranking Angel.[/]So we should really take care of that first.", true, true, false);
+    @local_8 = battle_tamer(6, "adam", 0, -1, true);
+    local_6 = (("Adam: Alright " + player.name()) + ", here's what I know.[/]I knew she was showing up for something motion picture related, and I know this was really agitating many people in the city, especially those in the political movement which I mentioned before our battle that I am a high ranking member in.[/]I don't know if my dad has told you about the Order of Angels or not, but we have a lot of influence.[/]My guess is that someone killed her in order to get on some Angel's good side.");
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void mamish_dale(interact@ arg0)
+{
+    battle@ local_8;
+    storyline_scroll("Dale: Your obviously woefully ignorant of our customs to ask me for help of any kind without first having a ritual battle.", true, true, false);
+    @local_8 = battle_tamer(6, "dale", 0, -1, true);
+    storyline_scroll("Dale: Alright now.[/]I was near the hotel a few minutes before the shooting.[/]I thought I saw Benjamin hanging out near the hotel, looking as if he was trying to be inconspicuous, but I only got a brief look.[/]It might not have been him at all.[/]He's a terrific citizen, I'd hate to think he'd do something like that.[/]I can't see it, honestly.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void mamish_tristan(interact@ arg0)
+{
+    battle@ local_8;
+    storyline_scroll("Tristan: Well, we should really battle first.", true, true, false);
+    @local_8 = battle_tamer(6, "tristan", 0, -1, true);
+    storyline_scroll("Tristan: I'll tell you what I know.[/]My sister Lizzy, who's married to Dale, told me that Benjamin was highly agitated about that actress coming to visit.[/]Personally, I was enthralled, but Benjamin seemed to think it was harmful for the village, and most of the Angels agreed with him.[/]I'm highly skeptical of the Angels, but I just can't see Benjamin doing something like that though, it really and truly doesn't fit his personality.[/]Maybe he'd beat her up or something, but he wouldn't kill her.[/]He's been known to be dishonest when the Angels are implicated in anything, he's very protective of them.[/]I couldn't see him engaging in such a scandal.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void mamish_benjamin(interact@ arg0)
+{
+    storyline_scroll("Benjamin: Right, before I go into the details of what I know, I need to educate you a little bit on our culture, OK?", true, true, false);
+    change_music("angels", true);
+    storyline_scroll("I am Benjamin Rutherton, leader of a political party called the Order of Angels.[/]The Angels maintain the beautiful balance and order of Mamia.[/]We make sure nobody is using electronic gadgetry, and we maintain a close watch on who is and isn't allowed in the village.[/]We believe the continued use of technology could lead to the extinction of many Manamon, which would end the developed world as we know it.[/]Even if it does not result in quite such an apocalyptic future in that way, it will do so because of the youth that grow up with nothing but the amazing gadgetry that has warped their minds, their beliefs, and their ability to survive independently of the so called tools.[/]Our party was originally a religious movement, hence the name.[/]We do our good work for ourselves, but also for the rest of the world where no one realizes the danger our world has been in for over a century.[/]Well, I was hesitant to allow Keasha to come to the town, but most of the other Angels were in favor.[/]Something about a film shedding light on our beautiful pure culture to the outside world.[/]It was even suggested this could be the big messaging moment we've been hoping for for years.[/]My son Adam finally convinced me that she should be allowed to come.[/]But now I know I should have never agreed to let her come here![/]She has caused one of our midst to commit an unforgivable crime![/]Not only did they murder an innocent woman, they did so with a weapon, a gun![/]But you need to stay the hell away from this.[/]The PR nightmare is going to be a disaster either way, but if they think she killed herself it works out better for everyone in the end.[/]So please, keep your nose out of things, OK?", true, true, false);
+    arg0.add_mode(1);
+}
+
+void you_play_detective(interact@ arg0)
+{
+    int local_1;
+    int[]@ local_5;
+    int[]@ local_3;
+    int local_6;
+    text_validator@ local_13;
+    string local_12;
+    int local_16;
+    string local_11;
+    string local_18;
+    string local_20;
+    interact@ local_9;
+    local_1 = 1;
+    @local_5 = get_mamish_slots(true, true);
+    @local_3 = array<int>();
+    @local_3 = local_5;
+    for (local_6 = 0; local_6 < local_3.get_length(); local_6++) {
+        if (int(global_interacts[local_3[local_6]].mode) < 2) {
+            local_1 = 0;
+        }
+    }
+    storyline_scroll("Right, so what proof does the great detective have for me.", true, true, false);
+    @local_13 = create_name_validator(false, -1);
+    local_12 = get_input("Go on, tell me who killed Keasha!", local_13);
+    local_12 = string_to_lower_case(local_12);
+    local_6 = 0;
+    if (((((((local_12 == "benjamin") || (local_12 == "earl")) || (local_12 == "adam")) || (local_12 == "dale")) || (local_12 == "tristan")) || (local_12 == "you")) || (local_12 == string_to_lower_case(player.name()))) {
+        local_6 = 1;
+    }
+    if (((local_12 == "rubin") || (local_12 == "sangora")) || (local_12 == "norman")) {
+        local_6 = 1;
+    }
+    if (local_6 == 0) {
+        storyline_scroll("I don't even know who that is!", true, true, false);
+        return;
+    }
+    if (local_1 == 0) {
+        storyline_scroll("And where's your evidence for that?[/]You've not got enough evidence to say anybody committed murder in my opinion.", true, true, false);
+    } else {
+        local_16 = ((local_12 == "adam") ? 1 : 0);
+        if (local_12 == string_to_lower_case(player.name())) {
+            storyline_scroll("What, is this a confession?[/]But no, you're just pulling my leg, aren't you?", true, true, false);
+            if (local_16 != 0) {
+                local_11 = (("Oh wait, you mean that " + player.name()) + ".[/]That's, that's...");
+                storyline_scroll(local_11, true, true, false);
+            }
+        } else {
+            if (local_12 == "you") {
+                storyline_scroll("Oh haha, very funny.[/]No, it wasn't me, how could you even think such a crazy thing.", true, true, false);
+            } else {
+                if (((local_12 == "rubin") || (local_12 == "sangora")) || (local_12 == "norman")) {
+                    local_18 = "little man";
+                    local_20 = (("I do not find you a funny " + get_gendered(local_18, "little girl", player.gender())) + ", you know.[/]That is just in bad taste.");
+                    storyline_scroll(local_20, true, true, false);
+                } else {
+                    if (local_16 == 0) {
+                        storyline_scroll("The evidence for that is shaky at best.", true, true, false);
+                    } else {
+                        storyline_scroll("Right.[/]I see.[/]So you think that Dale actually saw Adam, not Benjamin, since he didn't have a good look.[/]You think that Adam killed Keasha to try and earn points with his dad.[/]Yes, it all adds up.", true, true, false);
+                        @local_9 = arg0;
+                        benjamins_son(local_9);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void benjamins_son(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    battle@ local_15;
+    string local_21;
+    int[]@ local_23;
+    int local_25;
+    character@[]@ local_26;
+    map@ local_27;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 3000);
+    rest(500);
+    speak("A few minutes later...", true, true, false);
+    while (true) {
+        if (audio.all_concluded()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    speak("We found a bloody shirt in his backpack...", true, true, false);
+    rest(1000);
+    speak("Glass embedded in the shirt and trousers...", true, true, false);
+    rest(1000);
+    speak("Things, erm, things don't look too good for him in court.", true, true, false);
+    rest(1000);
+    change_music("angels", true);
+    storyline_scroll("I see. Benjamin said, glaring at me.[/]You couldn't leave this alone! He snarled at me.[/]You knew, didn't you. I said smugly.[/]You knew Adam killed her.[/]I knew no such thing! He growled.[/]But you've just injured the Order of Angel's credibility, possibly beyond repair![/]I'm not so sure that's a bad thing. I said.[/]With great power comes great responsibility, but you put politics above justice![/]It's true what they say, power corrupts, but absolute power corrupts absolutely.[/]There was a criminal scandal, it had to be uncovered.[/]Yeah? He leered.[/]Well you have personally insulted me with your actions.[/]Me![/]As the leader of the Angels, you've personally insulted me, and the only resolution that can be had is through a dual.[/]A dual? I murmured, rolling my eyes.[/]Let's do this! Benjamin shouted.[/]How did this guy get to be the leader of anything. I sighed.", true, true, false);
+    @local_15 = battle_tamer(6, "benjamin", 0, 1, false);
+    local_15.bgm = "intense_tamer_battle";
+    local_15.set_big_victory_music();
+    local_15.start();
+    rest(1000);
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, music.get_volume(), -60.0, 2000);
+    rest(1000);
+    storyline_scroll("He didn't speak to me after he was defeated, he just walked out of the room slowly but deliberately.", true, true, false);
+    audio.let_all_conclude();
+    change_music("mamia", true);
+    local_21 = (("To some Mamia citizens, I became their " + get_gendered("hero", "hero, or heroin if you prefer,", player.gender())) + " that day.[/]To others, I became public enemy number 1.[/]The angels were well beloved by most of the citizens, so many were bitter that I had single handedly destroyed much of their credibility.[/]But many other, and I like to think most, mamia citizens were happy that the scandal had not been covered up due to nepotism and blind obedience.[/]I slept in the hotel that night, even though I wanted to get back on the path to Kiarre.[/]One of the citizens, a man named Logan, informed me that I was in a country called Quennsette, which of course is the country Kiarre had recently been at war with.[/]He offered to take me to the Aimort Plateau, which was the nearest border between Kiarre and Quennsette, and I took him up on his offer.[/]He told me to meet him at his place and he would take me by wagon.");
+    storyline_scroll(local_21, true, true, false);
+    arg0.set_inactive();
+    global_interacts[mamish_adam_slot].set_inactive();
+    @local_23 = get_mamish_slots(false, true);
+    for (local_25 = 0; local_25 < local_23.get_length(); local_25++) {
+        global_interacts[local_23[local_25]].set_mode(3);
+    }
+    @local_26 = your_party;
+    heal_all(local_26);
+    @local_27 = map_from_name("mamia_hotel");
+    local_27.set_bgm("hotel");
+    local_27.play_map_music(false);
+    local_27.save_additional_info = false;
+    global_interacts[mamia_postmystery_block_slot].set_mode(1);
+}
+
+void post_washing_up(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Its a glass bucket full of water, used for washing.";
+    storyline_scroll(local_6, true, true, false);
+}
+
+void mamia_party_is_over(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("Hey, haven't you done enough partying, go home.", true, true, false);
+    player.restore_position();
+}
+
+void logans_wagon(interact@ arg0)
+{
+    string local_9;
+    string local_13;
+    sound@ local_15;
+    sound@ local_18;
+    soundsystem_object@ local_22;
+    int local_23;
+    map@ local_25;
+    map@ local_26;
+    location@ local_30;
+    local_9 = (("Hello " + player.name()) + "! Logan said.[/]The Feruddae are almost ready to make the journey?");
+    storyline_scroll(local_9, true, true, false);
+    local_13 = (("Are you ready to go, " + player.name()) + "?");
+    if (multiple_choice(local_13, "Ready![nc]Uh, not quite yet, just give me another minute please.", "question", false, true, true) == 2) {
+        storyline_scroll("Come let me know when you're ready to go.", true, true, false);
+        return;
+    }
+    storyline_scroll("OK then![/]Giddy up!", true, true, false);
+    local_9 = string("");
+    @local_15 = play_se("scene/horse_wagon_start", false, 0.0, 0, local_9, false, 100.0);
+    @local_18 = music;
+    @local_22 = audio.fade(local_18, 9999.0, -60.0, int(local_15.get_length()));
+    while (true) {
+        if (!local_15.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    local_13 = string("");
+    @local_18 = play_se("scene/horse_wagon_end", false, 0.0, 0, local_13, false, 100.0);
+    @local_15 = local_18;
+    local_23 = ((int(global_interacts[back_from_quennsette_slot].mode) == 0) ? 1 : 0);
+    @local_25 = map_from_name("aimort_plateau");
+    if (local_23 == 0) {
+        rest(2500);
+        local_25.play_map_ambience(0.0, true);
+        local_25.play_map_music(false);
+    }
+    if (local_23 != 0) {
+        load_bgm(local_25.bgm, false);
+        music.set_volume(-60.0);
+        local_25.play_map_ambience(-60.0, true);
+        ambience.fade(9999.0, 9998.0, local_15.get_length(), true, false);
+        @local_18 = music;
+        @local_22 = audio.fade(local_18, 9999.0, 9996.0, int(local_15.get_length()));
+        audio.let_all_conclude();
+        storyline_scroll("My mouth fell open in a mild shock as I took in the wasteland where we arrived.[/]Did I forget to tell you? Logan asked.[/]Aimort Plateau was where the most bloody battles between our two countries took place.[/]Kiarre took countless quennsettan lives, and we took many Kiarrian lives.[/]The devastation means not much grows here.[/]Or lives here.[/]I won't go with you any further.[/]You will have to get back to Kiarre on foot.[/]Best of luck to you.[/]We quennsettans wish your country no ill will.[/]I'll remember that. I said, followed under my breath by, \"I guess.\"", true, true, false);
+        global_interacts[back_from_quennsette_slot].set_mode(1);
+    }
+    while (true) {
+        if (!local_15.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    local_9 = string("");
+    @local_26 = local_25;
+    @local_30 = location_2d(150, 58, -2, -2);
+    teleport(local_30, local_26, local_9);
+}
+
+void back_from_quennsette(interact@ arg0)
+{
+    sound@ local_1;
+    string local_11;
+    @local_1 = music;
+    fade(local_1, 9999.0, -60.0, 5.0, true);
+    rest(250);
+    @local_1 = play_se("helicopter", true, 0.0, 0, "sounds/items/", false, 100.0);
+    local_11 = string("");
+    @local_1 = play_se("scene/land", true, 0.0, 0, local_11, false, 100.0);
+    local_11 = (player.name() + "! Rena said as she let go of her pocket copter.[/]I've been looking all over for you![/]What's the matter, you look, you look.[/]I'm OK. I said weakly.[/]I'll tell you all about it, just get me somewhere where I can sit down and have a drink of water and rest up.[/]Come with me then, we'll go to Madam Boveel's. Rena said gently, reassuringly.");
+    storyline_scroll(local_11, true, true, false);
+    global_interacts[rena_after_quennsette_slot].set_mode(1);
+    global_interacts[oghmas_evil_machine_slot].set_mode(1);
+    arg0.add_mode(1);
+    current_map.play_map_music(false);
+}
+
+void rena_after_quennsette(interact@ arg0)
+{
+    string local_6;
+    item@ local_7;
+    rest(1000);
+    storyline_scroll("Though my time away from Kiarre had been brief, it had felt like an eternity to me.[/]I had lost track of time, but it seemed that two full days had passed since I entered the secret hideout beneath Oghma's house.[/]It did not take long to catch Rena up.[/]I've never heard of Hathorilian! She said excitedly.[/]There aren't even any legends about that Manamon.[/]Maybe you've discovered a whole new species![/]No, I don't think so. I said hesitantly.[/]Whatever happened with you and Eshcon, erm, sorry Seinarus anyway?[/]Oh that. She said.[/]Well, it will take a lot of time to heal the wounds between us, but I think, I think we may be able to revive the friendship I always wanted to have with him.[/]The image of Seinarus in my head was one of a very manipulative and ruthless man, and I was tempted to say as much.[/]I know he's done a lot of really bad things. She said, as if reading my thoughts.[/]He's not done himself any favors.[/]I was terrified when I heard he was in Kiarre looking for me.\r\n[/]But he's just, a different man without the ring some how.[/]But enough about my dumb little problems, you still have to stop Oghma![/]Stop him from doing what? I asked.[/]Whatever he wanted that ring for, it can't be good. She said solemnly.[/]I didn't like the sound of that huge computer.[/]And he's willing to kill to protect his secret.[/]Somebody's got to bring justice to that man.[/]I want to confront him again anyway. I said seriously.[/]Whether he's doing something dangerous or not, we have a score to settle.[/]Besides, we only have his word that the Ring will solve his energy problem.[/]For all we know he'll go right back to draining the feral Manamon's energy and making them sick.[/]Do you need any help? She asked concernedly.[/]No thanks. I said.[/]Well here, at least take this. She said.", true, true, false);
+    local_6 = string("");
+    @local_7 = generate_item(68, 1);
+    get_item(local_7, false, local_6, true);
+    local_6 = (("If you run across a super rare Manamon, this net will catch them, a hundred percent of the time.[/]Good luck, " + player.name()) + ".[/]Thanks Rena! I said.[/]I owe you one.[/]But, umm, can I ask one more favor?[/]What's up? She asked.[/]I seem to have lost my pocket copter when I got knocked out, can you-- She interrupted me.[/]Here, take mine![/]I have a spare, you can keep it as far as I'm concerned.");
+    storyline_scroll(local_6, true, true, false);
+    @local_7 = generate_item(33, 1);
+    get_item(local_7, false, "Rena gave %playername% the %justitemname%", true);
+    storyline_scroll("A grin split my face.[/]This is how things were supposed to be, practically the entirety of Kiarre was once again in reach.", true, true, false);
+    global_interacts[oghmas_book_of_poems_slot].set_mode(1);
+    global_interacts[oghmas_other_evil_machine_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void oghmas_evil_machine_not_working(interact@ arg0)
+{
+    string local_6;
+    local_6 = "The machine displays a blank screen.[/]Looks like there's no way in from here.[/]I'll have to find another way.";
+    storyline_scroll(local_6, true, true, false);
+}
+
+void secret_poem(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("A poem catches your eye at the end of the book.", true, true, false);
+    rest(750);
+    storyline_scroll("Ambition roars like a brutal fire kills.[/]I kill not for pleasure, but god save the Dyeur Hills.[/]The Manamon are sickened, their thoughts thicken into an oozing mud.[/]Please forgive me for my sins, for every drop of blood.", true, true, false);
+    rest(500);
+    storyline_scroll("Oghma said that his computer had been causing the Manamon to fall ill.[/]This is obviously some kind of depraved lament for what he must see as a necessary evil.[/]Dyeur Hills though.[/]That must mean something.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void oghmas_other_evil_machine(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    string local_10;
+    string local_14;
+    character@[]@ local_17;
+    character@ local_16;
+    battle@ local_19;
+    ambience_container@ local_21;
+    map@ local_22;
+    location@ local_23;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, 9999.0, -60.0, 700);
+    local_10 = string("");
+    @local_1 = play_se("notice", true, 0.0, 0, local_10, false, 100.0);
+    audio.let_all_conclude();
+    change_music("living_art", false);
+    storyline_scroll("It looks identical to the one in Oghma's house.[/]Now, hopefully this one still works.", true, true, false);
+    local_14 = string("");
+    @local_1 = play_se("scene/computer1", true, 0.0, 0, local_14, false, 100.0);
+    rest(250);
+    local_14 = string("");
+    @local_1 = play_se("scene/computer2", true, 0.0, 0, local_14, false, 100.0);
+    local_14 = string("");
+    @local_1 = play_se("scene/computer1", true, 0.0, 0, local_14, false, 100.0);
+    rest(800);
+    local_14 = string("");
+    @local_1 = play_se("scene/computer_error", true, 0.0, 0, local_14, false, 100.0);
+    storyline_scroll("No good.[/]There's no way in.[/]But I wonder.", true, true, false);
+    @local_17 = enemy_party;
+    @local_16 = create_manamon(100000011, local_17, 50, false);
+    local_16.intellect = 100;
+    local_16.assign_flat_variation(30);
+    @local_19 = normal_battle(false);
+    local_19.bgm = current_bgm;
+    local_19.battle_transition = "";
+    local_19.disallow_capture = true;
+    local_19.feral_text_override = "%blank%";
+    player.tamer.allowed_creatures_on_field = 3;
+    @local_21 = @current_map.map_ambience;
+    local_19.set_ambience(local_21);
+    local_19.set_victory_bgm(local_19.bgm);
+    local_19.start();
+    rest(2500);
+    storyline_scroll("Oghma Studio Protection Gateway has encountered an error.[/]Error, error, error.", true, true, false);
+    arg0.add_mode(1);
+    @local_22 = map_from_name("eternity_studio");
+    @local_23 = location_2d(15, 15, -2, -2);
+    teleport(local_23, local_22, "interacts/warp");
+}
+
+void oghmas_other_evil_machine_2(interact@ arg0)
+{
+    string local_11;
+    map@ local_6;
+    location@ local_8;
+    speak("Error, error, error.", true, true, false);
+    local_11 = "interacts/warp";
+    @local_6 = map_from_name("eternity_studio");
+    @local_8 = location_2d(15, 15, -2, -2);
+    teleport(local_8, local_6, local_11);
+}
+
+void eternity_switch_1(interact@ arg0)
+{
+    interact@ local_1;
+    field_switch@ local_4;
+    string local_9;
+    sound@ local_14;
+    string local_13;
+    @local_1 = global_interacts[eternity_forcefield_1_slot];
+    @local_4 = cast<field_switch@>(arg0);
+    if (local_4.on) {
+        if (local_1.active) {
+            local_1.set_inactive();
+            local_9 = string("");
+            @local_14 = play_se("barrier_down", false, 0.0, 0, local_9, false, 100.0);
+        }
+        return;
+    }
+    if (!local_1.active) {
+        local_1.set_active();
+        local_13 = string("");
+        @local_14 = play_se("barrier_up", false, 0.0, 0, local_13, false, 100.0);
+    }
+}
+
+void math_door_unlock(interact@ arg0)
+{
+    player.set_new_position(arg0.get_location());
+    arg0.set_check_event_function(1, -1);
+    cast<connection@>(arg0).upon_unlock();
+    arg0.add_mode(1);
+}

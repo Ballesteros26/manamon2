@@ -1,0 +1,43 @@
+// includes/classes/jiminar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class jiminar_manamon : character {
+
+    jiminar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(28);
+        local_3 = string("");
+        this.set_name("Jiminar", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 40.0, 70.0, 40.0, 70.0, 0.0);
+        this.base_experience = 67.0;
+        this.base_gold = 10.0;
+        this.set_rareness(175);
+        this.set_height(0.31000000000000005);
+        this.set_weight(13.62);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " is a cat with a small metal box on its back. Its fur is bright yellow. Its eyes are a gold color. Its tail is straight and almost always points directly upward. Its ears are gray in contrast to its yellow fur elsewhere.");
+        this.set_description(local_4);
+        local_4 = (("It uses its tail to conduct electricity during thunderstorms. It can absorb lightning and recycle it into attack power. The metal box on its back is a generator which will generate electricity when none is stored up. The lifetime of a " + this.name) + " after removal of the generator box is approximately fifteen hours.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(57, -1);
+        this.add_skill(16, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(58, 21);
+        @local_24 = this.add_transformation(29, 0, 24, -1, -1);
+    }
+
+}

@@ -1,0 +1,1759 @@
+// includes/classes/rhythm_parser.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class parser {
+        string parsing_file;
+        string[] lines;
+        int current_object;
+        rhythm::macro[] macros;
+        rhythm::macro_placer@[] macro_placers;
+        int current_line;
+        rhythm::event@[] event_list;
+        rhythm::event@ current_event;
+        int special_build_mode;
+        string fx_prepend;
+        string fx_append;
+        bool include_defaults_file;
+        rhythm::song@ level;
+
+        parser() {
+            parsing_file = string();
+            fx_prepend = string();
+            fx_append = string();
+            current_line = 0;
+            special_build_mode = -1;
+            include_defaults_file = true;
+        }
+
+        void read_file(string arg0)
+        {
+            int local_1;
+            file@ local_4;
+            file@ local_5;
+            file@ local_3;
+            string local_11;
+            string local_12;
+            string[]@ local_15;
+            local_1 = (rhythm::should_read_from_pack() ? 1 : 0);
+            parsing_file = arg0;
+            if (local_1 == 0) {
+                @local_4 = file();
+                local_4.open(arg0, "rb");
+                @local_5 = local_4;
+                @local_3 = local_5;
+            }
+            if (local_1 != 0) {
+                @local_5 = rhythm::system.pack.get_file(arg0);
+                @local_3 = local_5;
+            }
+            @local_5 = null;
+            if ((local_3 is local_5) || !local_3.get_active()) {
+                local_11 = ((("Unable to open file '" + arg0) + "'.\r\nReason: ") + get_last_error_text());
+                this.fatal_error(local_11);
+            }
+            local_12 = local_3.read(0.0);
+            local_12 = string_replace(local_12, "\r\n\r\n", "\r\n \r\n", true);
+            local_12 = string_replace(local_12, "\n\n", "\n \n", true);
+            @local_15 = string_split(local_12, "\r\n", false);
+            lines = local_15;
+        }
+
+        void read_from_string(string arg0)
+        {
+            string[]@ local_2;
+            @local_2 = string_split(arg0, "\r\n", false);
+            lines = local_2;
+        }
+
+        song@ parse(bool arg0 = false, song@ arg1 = null)
+        {
+            int local_6;
+            rhythm::parser@ local_1;
+            rhythm::song@ local_2;
+            rhythm::song@ local_3;
+            rhythm::song@ local_5;
+            int local_7;
+            string local_8;
+            string local_10;
+            int local_11;
+            int local_13;
+            string local_15;
+            @local_1 = this;
+            @rhythm::global_parser = local_1;
+            @local_2 = arg1;
+            @local_3 = null;
+            if (local_2 !is local_3) {
+                @level = arg1;
+            } else {
+                @local_5 = rhythm::song();
+                @local_2 = local_5;
+                @level = local_2;
+            }
+            local_6 = lines.get_length();
+            local_7 = 0;
+            for (; local_7 < local_6; local_7++) {
+                local_8 = this.initialize_line(local_7, true);
+                if (local_8 == "") {
+                    continue;
+                }
+                if (local_8[0] != "\\") {
+                    continue;
+                }
+                local_10 = string_trim_left(local_8, 1);
+                if (local_10 == "nodefaults") {
+                    include_defaults_file = false;
+                }
+            }
+            local_6 = lines.get_length();
+            local_7 = 0;
+            for (; local_7 < local_6; local_7++) {
+                local_8 = this.initialize_line(local_7, false);
+                if (local_8 == "") {
+                    continue;
+                }
+                local_11 = rhythm::get_equals(local_8);
+                local_13 = string_contains(local_8, ":", 1);
+                if (local_13 == local_11) {
+                    this.syntax_error("Not a directive or macro.\r\nExpected '=' or ':' character.");
+                }
+                if (this.is_macro(local_13, local_11)) {
+                    if (arg0) {
+                        continue;
+                    }
+                    local_10 = this.get_option(local_8, local_13);
+                    local_15 = this.get_value(local_8, local_13);
+                    if (level.has_tutorial()) {
+                        @local_3 = level.last_tutorial();
+                        this.handle_macro(local_3, local_10, local_15);
+                    } else {
+                        @local_2 = level;
+                        this.handle_macro(local_2, local_10, local_15);
+                    }
+                    continue;
+                }
+                local_15 = this.get_option(local_8, local_11);
+                local_10 = this.get_value(local_8, local_11);
+                if (arg0 && !this.is_header_option(local_15)) {
+                    continue;
+                }
+                if (local_15 == "tutorial") {
+                    @local_5 = rhythm::song();
+                    local_5.set_tutorial();
+                    @local_3 = local_5;
+                    level.add_tutorial(local_3);
+                    local_15 = "song";
+                }
+                if (level.has_tutorial()) {
+                    @local_3 = level.last_tutorial();
+                    this.process_option(local_3, local_15, local_10);
+                    continue;
+                }
+                @local_2 = level;
+                this.process_option(local_2, local_15, local_10);
+            }
+            @local_3 = level;
+            this.cleanup_fakes(local_3);
+            @local_2 = level;
+            this.after_parse(local_2);
+            for (local_7 = 0; local_7 < level.tutorials.get_length(); local_7++) {
+                @local_2 = level.tutorials[local_7];
+                this.cleanup_fakes(local_2);
+                @local_3 = level.tutorials[local_7];
+                this.after_parse(local_3);
+            }
+            @local_2 = level;
+            return local_2;
+        }
+
+        macro@ last_macro()
+        {
+            rhythm::macro@ local_2;
+            if (macros.is_empty()) {
+                return null;
+            }
+            @local_2 = @macros[(macros.get_length() - 1)];
+            return local_2;
+        }
+
+        macro_placer@ last_macro_placer()
+        {
+            rhythm::macro_placer@ local_2;
+            if (macro_placers.is_empty()) {
+                return null;
+            }
+            @local_2 = macro_placers[(macro_placers.get_length() - 1)];
+            return local_2;
+        }
+
+        void process_option(song@ arg0, string arg1, string arg2)
+        {
+            int local_15;
+            string[]@ local_3;
+            string[]@ local_2;
+            int local_6;
+            rhythm::song@ local_7;
+            string local_8;
+            rhythm::parser@ local_9;
+            rhythm::macro@ local_16;
+            rhythm::bpm_interrupt@ local_17;
+            rhythm::macro_placer@ local_20;
+            double local_19;
+            double local_24;
+            rhythm::event@ local_25;
+            rhythm::event@ local_26;
+            rhythm::event@ local_27;
+            rhythm::macro@ local_28;
+            rhythm::event@ local_29;
+            string local_30;
+            rhythm::sound_group@ local_31;
+            int local_5;
+            rhythm::sound_controller@ local_35;
+            rhythm::action_item@ local_37;
+            rhythm::macro_placer@ local_38;
+            rhythm::macro_placer@ local_39;
+            rhythm::macro@ local_40;
+            string local_41;
+            rhythm::parser@ local_43;
+            rhythm::macro[]@ local_45;
+            rhythm::macro[]@ local_44;
+            rhythm::macro@ local_46;
+            rhythm::macro@ local_47;
+            rhythm::macro@ local_48;
+            string local_49;
+            int local_50;
+            int local_51;
+            rhythm::event@[]@ local_52;
+            string local_53;
+            rhythm::macro_addon@ local_54;
+            rhythm::macro_addon@ local_55;
+            int[]@ local_56;
+            int[]@ local_57;
+            int local_59;
+            int local_60;
+            int[]@ local_61;
+            int[]@ local_58;
+            int local_62;
+            int[]@ local_63;
+            double local_65;
+            if (arg1 == "song") {
+                current_object = 0;
+                @local_3 = string_split(arg2, ":", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (include_defaults_file) {
+                    local_2.insert_at(1, "defaults.txt");
+                }
+                if (local_2.get_length() > 1) {
+                    local_5 = local_2.get_length();
+                    for (local_6 = 1; local_6 < local_5; local_6++) {
+                        @local_7 = arg0;
+                        local_8 = local_2[local_6];
+                        @local_9 = this.get_song_to_import(local_8, true, local_7);
+                    }
+                }
+                arg0.music = local_2[0];
+            }
+            if (arg1 == "name") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                arg0.name = arg2;
+            }
+            if (arg1 == "description") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                arg0.description = arg2;
+            }
+            if (arg1 == "try_again_text") {
+                arg0.try_again_text = arg2;
+            }
+            if (arg1 == "ok_text") {
+                arg0.ok_text = arg2;
+            }
+            if (arg1 == "superb_text") {
+                arg0.superb_text = arg2;
+            }
+            if (arg1 == "volume") {
+                arg0.volume = string_to_number(arg2);
+            }
+            if (arg1 == "pitch") {
+                arg0.pitch = string_to_number(arg2);
+            }
+            if (arg1 == "quantize") {
+                if (arg2 == "macros") {
+                    arg0.quantize_strategy = 2;
+                }
+                if (arg2 == "events") {
+                    arg0.quantize_strategy = 1;
+                }
+                if (arg2 == "none") {
+                    arg0.quantize_strategy = 0;
+                }
+            }
+            if (arg1 == "quantize_beat_percent") {
+                arg0.quantize_beat_percent = int(string_to_number(arg2));
+            }
+            if (arg1 == "group") {
+                if (arg2 == "none") {
+                    arg0.current_group = "";
+                } else {
+                    arg0.current_group = arg2;
+                }
+            }
+            if (arg1 == "special_build_mode") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                special_build_mode = int(string_to_number(arg2));
+            }
+            if (arg1 == "bpm") {
+                if ((current_object != 0) && (current_object != 3)) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song or macro.");
+                    this.syntax_error(local_8);
+                }
+                if (current_object == 0) {
+                    arg0.initial_bpm = string_to_number(arg2);
+                }
+                if (current_object == 3) {
+                    @local_16 = this.last_macro();
+                    local_16.bpm = string_to_number(arg2);
+                }
+            }
+            if (arg1 == "firstbeat") {
+                arg0.first_beat = string_to_number(arg2);
+            }
+            if (arg1 == "fx_prepend") {
+                fx_prepend = arg2;
+            }
+            if (arg1 == "fx_append") {
+                fx_append = arg2;
+            }
+            if (arg1 == "interrupt") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                @local_17 = rhythm::bpm_interrupt();
+                local_17.start_ms = string_to_number(local_2[0]);
+                local_17.end_ms = string_to_number(local_2[1]);
+                arg0.bpm_interrupts.insert_last(local_17);
+            }
+            if (arg1 == "metranome") {
+                if (arg2 == "none") {
+                    arg0.metranome_mode = 0;
+                }
+                if (arg2 == "on") {
+                    arg0.metranome_mode = 1;
+                }
+                if (arg2 == "only") {
+                    arg0.metranome_mode = 2;
+                }
+            }
+            if (arg1 == "start") {
+                local_19 = string_to_number(arg2);
+                if (current_object == 4) {
+                    @local_20 = this.last_macro_placer();
+                    local_20.start = int(local_19);
+                } else {
+                    if (current_object != 0) {
+                        local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song or macro placer.");
+                        this.syntax_error(local_8);
+                    }
+                    arg0.start_position = local_19;
+                }
+            }
+            if (arg1 == "end") {
+                local_19 = string_to_number(arg2);
+                if (string_left(arg2, 8) == "song_end") {
+                    local_19 = this.get_end_position(arg2);
+                }
+                if (current_object == 4) {
+                    @local_20 = this.last_macro_placer();
+                    local_20.end = int(local_19);
+                } else {
+                    if (current_object != 0) {
+                        local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song or macro placer.");
+                        this.syntax_error(local_8);
+                    }
+                    if (special_build_mode >= 0) {
+                        local_19 *= (double(special_build_mode) / arg0.initial_bpm);
+                    }
+                    arg0.end_position = local_19;
+                }
+            }
+            if (arg1 == "intro") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                arg0.intro = arg2;
+            }
+            if (arg1 == "outro") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                arg0.outro = arg2;
+            }
+            if (arg1 == "computer") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                if (((arg2 == "yes") || (arg2 == "1")) || (arg2 == "true")) {
+                    arg0.computer_tutorial = true;
+                }
+                if (((arg2 == "no") || (arg2 == "0")) || (arg2 == "false")) {
+                    arg0.computer_tutorial = false;
+                }
+            }
+            if (arg1 == "practices") {
+                if (current_object != 0) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", not a song.");
+                    this.syntax_error(local_8);
+                }
+                arg0.practices = int(string_to_number(arg2));
+            }
+            if ((arg1 == "failure_margins") || (arg1 == "failure_margin")) {
+                if ((current_object != 0) && (current_object != 1)) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be a song or event.");
+                    this.syntax_error(local_8);
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_19 = string_to_number(local_2[0]);
+                local_24 = string_to_number(local_2[0]);
+                if (local_2.get_length() >= 2) {
+                    local_24 = string_to_number(local_2[1]);
+                }
+                if (current_object == 0) {
+                    arg0.margin_before_failure = local_19;
+                    arg0.margin_after_failure = local_24;
+                }
+                if (current_object == 1) {
+                    current_event.margin_before_failure = local_19;
+                    current_event.margin_after_failure = local_24;
+                }
+            }
+            if ((arg1 == "success_margins") || (arg1 == "success_margin")) {
+                if ((current_object != 0) && (current_object != 1)) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be a song or event.");
+                    this.syntax_error(local_8);
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_19 = string_to_number(local_2[0]);
+                local_24 = string_to_number(local_2[0]);
+                if (current_object == 0) {
+                    arg0.margin_before_success = local_19;
+                    arg0.margin_after_success = local_24;
+                }
+                if (current_object == 1) {
+                    current_event.margin_before_success = local_19;
+                    current_event.margin_after_success = local_24;
+                }
+            }
+            if (arg1 == "event") {
+                current_object = 1;
+                @local_25 = rhythm::event();
+                @local_3 = string_split(arg2, ":", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() >= 2) {
+                    local_8 = local_2[1];
+                    @local_26 = arg0.get_event_by_id(local_8);
+                    @local_7 = arg0;
+                    @local_27 = local_26.make_copy(local_7);
+                    local_25 = local_27;
+                }
+                local_25.id = local_2[0];
+                @local_27 = local_25;
+                arg0.add_event(local_27);
+                @local_27 = local_25;
+                event_list.insert_last(local_27);
+                @local_27 = arg0.last_event();
+                @current_event = local_27;
+            }
+            if (arg1 == "eventref") {
+                current_object = 1;
+                @local_3 = string_split(arg2, ".", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() == 1) {
+                    @local_27 = arg0.get_event_by_id(arg2);
+                    @current_event = local_27;
+                }
+                if (local_2.get_length() == 2) {
+                    local_8 = local_2[0];
+                    @local_28 = this.get_macro_by_name(local_8);
+                    local_8 = local_2[1];
+                    @local_27 = local_28.get_event_by_id(local_8);
+                    @current_event = local_27;
+                }
+            }
+            if (arg1 == "position") {
+                @local_27 = current_event;
+                @local_29 = null;
+                if ((current_object != 1) || (local_27 is local_29)) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an event.");
+                    this.syntax_error(local_8);
+                }
+                local_24 = string_to_number(arg2);
+                if (special_build_mode >= 0) {
+                    local_24 *= (double(special_build_mode) / arg0.initial_bpm);
+                }
+                current_event.set_position(local_24);
+            }
+            if (arg1 == "event.group") {
+                @local_27 = current_event;
+                @local_29 = null;
+                if (local_27 is local_29) {
+                    this.syntax_error("Not in event scope.");
+                }
+                if (arg2 == "none") {
+                    current_event.group = -1;
+                }
+                current_event.group = string_to_number(arg2);
+            }
+            if (arg1 == "play") {
+                if (current_object != 1) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an event.");
+                    this.syntax_error(local_8);
+                }
+                @local_29 = current_event;
+                this.handle_files(local_29, arg1, arg2);
+            }
+            if (arg1 == "success") {
+                if (current_object != 1) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an event.");
+                    this.syntax_error(local_8);
+                }
+                @local_29 = current_event;
+                this.handle_files(local_29, arg1, arg2);
+            }
+            if (arg1 == "setlooping") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 2) {
+                    local_30 = (("Invalid number of parameters to " + arg1) + ".");
+                    this.syntax_error(local_30);
+                }
+                local_30 = local_2[0];
+                @local_7 = arg0;
+                @local_31 = this.get_sound_from_syntax(local_7, local_30);
+                local_5 = 0;
+                if (local_2[1] != "0") {
+                    local_5 = 1;
+                }
+                local_31.set_looping((local_5 != 0));
+            }
+            if (arg1 == "slidepitch") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 4) {
+                    local_30 = (("Invalid number of parameters to " + arg1) + ".");
+                    this.syntax_error(local_30);
+                }
+                local_30 = local_2[0];
+                @local_7 = arg0;
+                @local_31 = this.get_sound_from_syntax(local_7, local_30);
+                local_30 = local_2[3];
+                local_31.add_pitch_slider(current_event.position, string_to_number(local_2[1]), string_to_number(local_2[2]), local_30);
+            }
+            if (arg1 == "slidevolume") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 4) {
+                    local_8 = (("Invalid number of parameters to " + arg1) + ".");
+                    this.syntax_error(local_8);
+                }
+                local_8 = local_2[0];
+                @local_7 = arg0;
+                @local_31 = this.get_sound_from_syntax(local_7, local_8);
+                local_8 = local_2[3];
+                local_31.add_volume_slider(current_event.position, string_to_number(local_2[1]), string_to_number(local_2[2]), local_8);
+            }
+            if (arg1 == "stopsound") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 2) {
+                    local_30 = (("Invalid number of parameters to " + arg1) + ".");
+                    this.syntax_error(local_30);
+                }
+                @local_3 = local_2;
+                @local_27 = current_event;
+                @local_7 = arg0;
+                @local_35 = this.handle_sound_control(local_7, local_27, local_3);
+                local_35.stop = true;
+            }
+            if (arg1 == "resolve") {
+                if (current_object != 1) {
+                    local_30 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an event.");
+                    this.syntax_error(local_30);
+                }
+                @local_29 = arg0.get_event_by_id(arg2);
+                @current_event.resolves = local_29;
+            }
+            if (arg1 == "trigger") {
+                local_6 = 1;
+                if (arg2[0] == "!") {
+                    local_6 = 0;
+                    arg2 = string_trim_left(arg2, 1);
+                }
+                @local_29 = arg0.get_event_by_id(arg2);
+                current_event.add_trigger(local_29, (local_6 != 0));
+            }
+            if (arg1 == "points") {
+                if (current_object != 1) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an event.");
+                    this.syntax_error(local_8);
+                }
+                current_event.set_points(int(string_to_number(arg2)));
+            }
+            if (arg1 == "companion") {
+                @local_27 = current_event;
+                @local_29 = null;
+                if (local_27 is local_29) {
+                    this.syntax_error("You can't create a companion before an event has been created.");
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_6 = local_2.get_length();
+                for (local_5 = 0; local_5 < local_6; local_5++) {
+                    local_8 = local_2[local_5];
+                    current_event.add_companion(local_8);
+                }
+            }
+            if (arg1 == "action") {
+                @local_27 = current_event;
+                @local_29 = null;
+                if (local_27 is local_29) {
+                    this.syntax_error("You can't create an action before an event has been created.");
+                }
+                current_object = 2;
+                @local_37 = rhythm::action_item();
+                local_37.action_type = rhythm::action_name_to_action_type(arg2);
+                current_event.action = local_37;
+                current_event.set_points(5);
+            }
+            if (arg1 == "key") {
+                if (current_object != 2) {
+                    local_8 = (((("Directive " + arg1) + " given as part of ") + rhythm::object_to_name(current_object)) + ", must be an action.");
+                    this.syntax_error(local_8);
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_5 = local_2.get_length();
+                for (local_6 = 0; local_6 < local_5; local_6++) {
+                    local_8 = local_2[local_6];
+                    current_event.action.keys.insert_last(rhythm::key_name_to_key_constant(local_8));
+                }
+            }
+            if (arg1 == "random") {
+                current_object = 4;
+                @local_38 = rhythm::macro_placer();
+                local_38.name = arg2;
+                @local_20 = local_38;
+                macro_placers.insert_last(local_20);
+            }
+            if (arg1 == "difficulty") {
+                if (current_object != 4) {
+                    this.syntax_error("This command must be used with macro_placer context.");
+                }
+                @local_20 = this.last_macro_placer();
+                @local_39 = null;
+                if (local_20 is local_39) {
+                    this.syntax_error("No macro placer available.");
+                }
+                @local_39 = this.last_macro_placer();
+                local_39.difficulty = int(string_to_number(arg2));
+            }
+            if (arg1 == "macro_list") {
+                if (current_object != 4) {
+                    this.syntax_error("This command must be used with macro_placer context.");
+                }
+                @local_39 = this.last_macro_placer();
+                @local_20 = null;
+                if (local_39 is local_20) {
+                    this.syntax_error("No macro placer available.");
+                }
+                if (arg2 == "add_all") {
+                    @local_20 = this.last_macro_placer();
+                    local_20.delete_all_macros();
+                    @local_9 = this;
+                    @local_39 = this.last_macro_placer();
+                    local_39.add_all_macros_from_parser(local_9);
+                } else {
+                    if (arg2 == "remove_all") {
+                        @local_39 = this.last_macro_placer();
+                        local_39.delete_all_macros();
+                    } else {
+                        local_30 = (("Unrecognized value " + arg2) + ", must either be add_all or remove_all.");
+                        this.syntax_error(local_30);
+                    }
+                }
+            }
+            if (arg1 == "macro") {
+                current_object = 3;
+                @local_40 = rhythm::macro();
+                @local_3 = string_split(arg2, ":", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() == 1) {
+                    local_40.name = arg2;
+                    local_40.bpm = arg0.initial_bpm;
+                } else {
+                    local_30 = local_2[1];
+                    @local_28 = this.get_macro_by_name(local_30);
+                    @local_7 = arg0;
+                    @local_16 = local_28.make_copy(local_7);
+                    local_40 = local_16;
+                }
+                macros.insert_last(local_40);
+            }
+            if (arg1 == "inject") {
+                if (arg2 == "none") {
+                    @local_16 = this.last_macro();
+                    local_16.injection_index = -1;
+                } else {
+                    local_30 = ((("Unrecognized value " + arg2) + " to option ") + arg1);
+                    this.syntax_error(local_30);
+                }
+            }
+            if (arg1 == "import") {
+                current_object = 3;
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if ((local_2.get_length() != 2) && (local_2.get_length() != 3)) {
+                    this.syntax_error("Invalid number of params to import.");
+                }
+                local_41 = local_2[0];
+                if (rhythm::system.get_data_filename(local_41) == parsing_file) {
+                    local_30 = (((("Recursive import. You are trying to import from " + rhythm::system.get_data_filename(local_41)) + " while parsing ") + parsing_file) + ". This is not allowed.");
+                    this.syntax_error(local_30);
+                }
+                @local_43 = this.get_song_to_import(local_41, false, local_7);
+                if (local_2[1] == "*") {
+                    @local_45 = local_43.macros;
+                    @local_44 = local_45;
+                    local_6 = local_44.get_length();
+                    for (local_5 = 0; local_5 < local_6; local_5++) {
+                        @local_3 = local_2;
+                        @local_16 = @local_44[local_5];
+                        @local_7 = arg0;
+                        this.import_macro_from_song(local_7, local_16, local_3);
+                    }
+                } else {
+                    local_8 = local_2[1];
+                    @local_28 = local_43.get_macro_by_name(local_8);
+                    @local_16 = null;
+                    if (local_28 is local_16) {
+                        local_30 = (((("Macro " + local_2[1]) + " does not exist in song ") + local_2[0]) + ".");
+                        this.syntax_error(local_30);
+                    }
+                    @local_3 = local_2;
+                    @local_16 = local_28;
+                    @local_7 = arg0;
+                    this.import_macro_from_song(local_7, local_16, local_3);
+                }
+            }
+            if (arg1 == "edit_bpm") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if ((local_2.get_length() != 2) && (local_2.get_length() != 3)) {
+                    this.syntax_error("Invalid number of params to edit_bpm.");
+                }
+                local_30 = local_2[0];
+                @local_28 = this.get_macro_by_name(local_30);
+                if (local_28.bpm < 1.0) {
+                    this.syntax_error("Unable to edit BPM of macro when a preexisting BPM is not present.");
+                }
+                @local_46 = local_28;
+                @local_16 = null;
+                if (local_46 is local_16) {
+                    local_8 = (("Macro " + local_2[0]) + " does not exist.");
+                    this.syntax_error(local_8);
+                }
+                if (local_2.get_length() == 3) {
+                    @local_7 = arg0;
+                    @local_47 = local_46.make_copy(local_7);
+                    macros.insert_last(local_47);
+                    @local_16 = this.last_macro();
+                    @local_46 = local_16;
+                }
+                @local_16 = local_28;
+                local_46.change_bpm(local_16, string_to_number(local_2[1]));
+            }
+            if (arg1 == "add") {
+                @local_16 = this.last_macro();
+                @local_48 = null;
+                if (local_16 is local_48) {
+                    this.syntax_error("You can't add an event before you've created the macro to add it to.");
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_41 = local_2[0];
+                local_5 = 0;
+                local_24 = -1.0;
+                local_6 = local_2.get_length();
+                local_50 = 0;
+                for (local_51 = 1; local_51 < local_6; local_51++) {
+                    if (local_2[local_51] == "position") {
+                        if (local_2.get_length() <= (local_51 + 1)) {
+                            this.syntax_error("A value must follow position specifier in macro add command.");
+                        }
+                        local_24 = string_to_number(local_2[(local_51 + 1)]);
+                    }
+                    if (local_2[local_51] == "nocompanions") {
+                        local_50 = 1;
+                    }
+                    if (local_2[local_51] == "inject") {
+                        local_5 = 1;
+                    }
+                    if (local_2[local_51] == "rename") {
+                        if (local_2.get_length() <= (local_51 + 1)) {
+                            this.syntax_error("A value must follow rename specifier in macro add command.");
+                        }
+                        local_49 = local_2[(local_51 + 1)];
+                    }
+                }
+                @local_52 = event_list;
+                local_51 = rhythm::find_event(local_52, local_41);
+                if (local_51 < 0) {
+                    local_8 = (("Event " + arg2) + " does not exist.");
+                    this.syntax_error(local_8);
+                }
+                @local_52 = event_list;
+                @local_7 = arg0;
+                @local_48 = this.last_macro();
+                local_48.add_event(local_7, local_52, local_51, (local_5 != 0), local_49, local_24, (local_50 != 0));
+            }
+            if (arg1 == "addon") {
+                @local_16 = this.last_macro();
+                @local_48 = null;
+                if (local_16 is local_48) {
+                    this.syntax_error("You can't set an addon for a macro you've not created yet.");
+                }
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 4) {
+                    this.syntax_error("Expected addon=macroname,condition,placement_phrase,offset");
+                }
+                local_49 = local_2[0];
+                local_41 = local_2[1];
+                local_53 = local_2[2];
+                local_5 = -1;
+                if (local_41 == "macros") {
+                    local_5 = 1;
+                } else {
+                    if (local_41 == "loops") {
+                        local_5 = 0;
+                    } else {
+                        if (local_41 == "both") {
+                            local_5 = 2;
+                        } else {
+                            local_30 = (("Unrecognized condition " + local_41) + ".");
+                            this.syntax_error(local_30);
+                        }
+                    }
+                }
+                local_6 = -1;
+                if (local_53 == "begin") {
+                    local_6 = 0;
+                } else {
+                    if (local_53 == "end") {
+                        local_6 = 1;
+                    } else {
+                        local_30 = (("Unrecognized position " + local_53) + ".");
+                        this.syntax_error(local_30);
+                    }
+                }
+                @local_54 = rhythm::macro_addon();
+                local_54.name = local_49;
+                local_54.position = local_6;
+                local_54.placement_condition = local_5;
+                local_54.offset = string_to_number(local_2[3]);
+                @local_55 = local_54;
+                @local_16 = this.last_macro();
+                local_16.addons.insert_last(local_55);
+            }
+            if (arg1 == "combine") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                local_24 = 0.0;
+                @local_48 = this.last_macro();
+                @local_16 = null;
+                if (local_48 is local_16) {
+                    this.syntax_error("You can't combine 2 macros when you have no macro to start from.");
+                }
+                local_49 = local_2[0];
+                if (local_2.get_length() >= 2) {
+                    local_24 = string_to_number(local_2[1]);
+                }
+                @local_56 = array<int>();
+                @local_57 = array<int>();
+                @local_45 = macros;
+                @local_16 = @macros[rhythm::find_macro(local_45, local_49)];
+                @local_46 = local_16;
+                local_6 = local_2.get_length();
+                for (local_51 = 2; local_51 < local_6; local_51++) {
+                    local_50 = -1;
+                    local_59 = (string_is_digits(local_2[local_51]) ? 1 : 0);
+                    local_60 = 1;
+                    if (local_2[local_51] == "except") {
+                        @local_61 = local_56;
+                        @local_58 = local_61;
+                        local_60 = 0;
+                    } else {
+                        if (local_2[local_51] == "only") {
+                            @local_61 = local_57;
+                            @local_58 = local_61;
+                            local_60 = 0;
+                        } else {
+                            local_15 = local_59;
+                            if (local_15 == 0) {
+                                local_30 = local_2[local_51];
+                                local_62 = local_46.get_event_index_by_id(local_30);
+                                if (local_62 >= 0) {
+                                    local_50 = local_62;
+                                } else {
+                                    local_30 = (((("Unexpected parameter " + local_2[local_51]) + " to combine. If ") + local_2[local_51]) + " is a macro, that macro could not be found.");
+                                    this.syntax_error(local_30);
+                                }
+                            }
+                        }
+                    }
+                    if (local_60 != 0) {
+                        local_62 = int(string_to_number(local_2[local_51]));
+                        if (local_50 >= 0) {
+                            local_62 = local_50;
+                        }
+                        @local_61 = null;
+                        if (local_58 is local_61) {
+                            this.syntax_error("You need to specify the keyword except or only as the value before an index to combine.");
+                        }
+                        local_58.insert_last(local_62);
+                    }
+                }
+                @local_61 = local_57;
+                @local_63 = local_56;
+                @local_7 = arg0;
+                this.combine_to_macro(local_7, local_49, local_24, local_63, local_61);
+            }
+            if (arg1 == "combine_multiple") {
+                @local_3 = string_split(arg2, ",", true);
+                @local_2 = array<string>();
+                @local_2 = local_3;
+                if (local_2.get_length() != 4) {
+                    this.syntax_error("Expected combine_multiple=macroname,start,increment_by,times.");
+                }
+                @local_16 = this.last_macro();
+                @local_48 = null;
+                if (local_16 is local_48) {
+                    this.syntax_error("You can't combine macros when you have no macro to start from.");
+                }
+                local_49 = local_2[0];
+                @local_57 = array<int>();
+                alert("data", local_2[1]);
+                if (local_2[1] == "list") {
+                    for (local_5 = 2; local_5 < local_2.get_length(); local_5++) {
+                        local_57.insert_last(int(string_to_number(string(local_57[local_5]))));
+                    }
+                    if (local_57.is_empty()) {
+                        this.syntax_error("Empty list provided.");
+                    }
+                    local_19 = double(local_57[0]);
+                    local_51 = local_57.get_length();
+                } else {
+                    local_19 = string_to_number(local_2[1]);
+                    local_24 = string_to_number(local_2[2]);
+                    local_51 = int(string_to_number(local_2[3]));
+                }
+                local_65 = local_19;
+                for (local_6 = 1; local_6 <= local_51; local_6++) {
+                    if (!local_57.is_empty()) {
+                        local_24 = double(local_57[local_6]);
+                    }
+                    @local_7 = arg0;
+                    this.combine_to_macro(local_7, local_49, local_65, local_61, local_63);
+                    local_65 += local_24;
+                }
+            }
+        }
+
+        void combine_to_macro(song@ arg0, string arg1, double arg2, int[]@ arg3 = null, int[]@ arg4 = null)
+        {
+            rhythm::macro[]@ local_2;
+            rhythm::macro@ local_6;
+            rhythm::macro@ local_5;
+            int local_7;
+            int local_8;
+            int local_9;
+            int[]@ local_10;
+            int[]@ local_11;
+            string local_3;
+            rhythm::event@[]@ local_14;
+            rhythm::song@ local_18;
+            rhythm::event@ local_20;
+            rhythm::event@ local_19;
+            @local_2 = macros;
+            @local_6 = @macros[rhythm::find_macro(local_2, arg1)];
+            @local_5 = local_6;
+            local_5.combine_count += 1;
+            local_7 = local_5.events.get_length();
+            for (local_8 = 0; local_8 < local_7; local_8++) {
+                local_9 = 0;
+                @local_10 = arg3;
+                @local_11 = null;
+                if (((local_10 !is local_11) && (arg3.get_length() > 0)) && (arg3.find(local_8) >= 0)) {
+                    local_9 = 1;
+                }
+                @local_10 = arg4;
+                @local_11 = null;
+                if (((local_10 !is local_11) && (arg4.get_length() > 0)) && (arg4.find(local_8) < 0)) {
+                    local_9 = 1;
+                }
+                local_3 = string("");
+                @local_14 = local_5.get_events_as_handles();
+                @local_18 = arg0;
+                @local_6 = this.last_macro();
+                local_6.add_event(local_18, local_14, local_8, false, local_3, -1.0, true);
+                @local_6 = this.last_macro();
+                @local_20 = local_6.last_event();
+                @local_19 = local_20;
+                if (local_9 != 0) {
+                    local_19.placeholder = (local_9 != 0);
+                }
+                local_19.set_position((local_19.get_position() + arg2));
+                local_3 = ((local_19.id + "~~") + int64(local_5.combine_count));
+                local_19.change_id(local_3);
+                local_3 = string("");
+                @local_6 = this.last_macro();
+                @local_18 = arg0;
+                local_19.update_references(local_18, local_6, local_5.combine_count, false, local_3);
+                local_19.fake = true;
+                @local_20 = local_19;
+                arg0.add_event(local_20);
+            }
+        }
+
+        macro@ get_macro_by_name(string arg0)
+        {
+            int local_1;
+            int local_3;
+            rhythm::macro@ local_5;
+            local_1 = macros.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (macros[local_3].name == arg0) {
+                    @local_5 = @macros[local_3];
+                    return local_5;
+                }
+            }
+            return null;
+        }
+
+        void handle_macro(song@ arg0, string arg1, string arg2)
+        {
+            double local_14;
+            string[]@ local_4;
+            string[]@ local_2;
+            string local_5;
+            string[]@ local_7;
+            double local_9;
+            int local_17;
+            string[]@ local_18;
+            string local_21;
+            string local_22;
+            rhythm::macro@ local_24;
+            rhythm::macro@ local_25;
+            rhythm::event@[]@ local_26;
+            int local_27;
+            double local_29;
+            double local_32;
+            int local_33;
+            rhythm::event@ local_34;
+            rhythm::event@ local_35;
+            int local_39;
+            rhythm::song@ local_40;
+            int local_41;
+            string[]@ local_42;
+            int[]@ local_45;
+            int local_46;
+            int local_44;
+            int local_43;
+            double local_38;
+            int local_47;
+            double local_49;
+            @local_4 = string_split(arg2, "::", true);
+            @local_2 = array<string>();
+            @local_2 = local_4;
+            arg2 = local_2[0];
+            if (local_2.get_length() > 1) {
+                local_5 = local_2[1];
+            }
+            @local_7 = string_split(arg2, ",", true);
+            local_9 = string_to_number(local_7[0]);
+            if (special_build_mode >= 0) {
+                if (local_9 > 0.0) {
+                    local_9 = (((local_9 + rhythm::get_beat_separation(double(special_build_mode))) * (double(special_build_mode) / arg0.initial_bpm)) - rhythm::get_beat_separation(arg0.initial_bpm));
+                }
+                local_9 += arg0.first_beat;
+            }
+            local_17 = 0;
+            if (local_7.get_length() >= 2) {
+                @local_4 = string_split(local_7[1], "=", true);
+                @local_18 = local_4;
+                if (local_18.get_length() < 2) {
+                    local_21 = ("Malformed subcommand " + local_7[1]);
+                    this.syntax_error(local_21);
+                }
+                local_22 = local_18[0];
+                if (local_22 == "skipinitial") {
+                    local_17 = int(string_to_number(local_18[1]));
+                }
+            }
+            @local_24 = this.get_macro_by_name(arg1);
+            @local_25 = null;
+            if (local_24 is local_25) {
+                local_21 = (("Macro '" + arg1) + "' does not exist. Maybe you declare it later in the file? You must create a macro before you can use it.");
+                this.syntax_error(local_21);
+            }
+            if (local_24.events.is_empty()) {
+                return;
+            }
+            local_24.usage_count += 1;
+            if (arg0.quantize_strategy == 2) {
+                local_9 = arg0.quantize_beat(local_9, -1.0);
+            }
+            @local_26 = array<rhythm::event@>();
+            local_27 = local_24.events.get_length();
+            local_29 = 0.0;
+            if (local_24.injection_index >= 0) {
+                local_29 = local_24.events[local_24.injection_index].pseudo_position;
+            }
+            local_14 = (local_9 - local_29);
+            local_32 = -1.0;
+            local_33 = 0;
+            for (; local_33 < local_27; local_33++) {
+                @local_34 = rhythm::event();
+                @local_35 = @local_24.events[local_33];
+                local_34 = local_35;
+                if (local_34.placeholder) {
+                    continue;
+                }
+                @local_35 = local_34;
+                local_24.events[local_33].copy_sounds_into_object(local_35);
+                local_38 = (local_34.pseudo_position + local_14);
+                if (local_38 > local_32) {
+                    local_32 = local_38;
+                }
+                local_34.set_position_from_macro(local_38);
+                local_21 = ((local_34.id + "~") + int64(local_24.usage_count));
+                local_34.change_id(local_21);
+                local_34.fake = false;
+                local_34.skip_initial_requests = local_17;
+                @local_35 = local_34;
+                arg0.add_event(local_35);
+                @local_35 = local_34;
+                local_26.insert_last(local_35);
+            }
+            local_33 = local_26.get_length();
+            for (local_39 = 0; local_39 < local_33; local_39++) {
+                local_21 = string("");
+                @local_25 = local_24;
+                @local_40 = arg0;
+                local_26[local_39].update_references(local_40, local_25, 0, false, local_21);
+                @local_25 = local_24;
+                @local_40 = arg0;
+                local_26[local_39].update_other_values(local_40, local_25);
+            }
+            local_39 = 0;
+            local_41 = 0;
+            if (!local_24.applying_addons) {
+                local_24.applying_addons = true;
+                local_41 = 1;
+            }
+            if (local_5 != "") {
+                local_39 = 1;
+                @local_4 = string_split(local_5, ",", true);
+                @local_42 = array<string>();
+                @local_42 = local_4;
+                if (local_42.get_length() < 2) {
+                    this.syntax_error("Loop syntax requires increment_by and count.");
+                }
+                @local_45 = array<int>();
+                if (local_42[0] == "list") {
+                    for (local_46 = 1; local_46 < local_42.get_length(); local_46++) {
+                        local_45.insert_last(int(string_to_number(local_42[local_46])));
+                    }
+                    local_44 = (local_45.get_length() + 1);
+                } else {
+                    local_43 = int(string_to_number(local_42[0]));
+                    local_44 = int(string_to_number(local_42[1]));
+                }
+                local_38 = string_to_number(local_7[0]);
+                if (local_7.get_length() > 1) {
+                    local_22 = ",";
+                }
+                local_46 = local_7.get_length();
+                for (local_47 = 1; local_47 < local_46; local_47++) {
+                    local_22 += local_7[local_47];
+                    if (local_47 < (local_46 - 1)) {
+                        local_22 += ",";
+                    }
+                }
+                local_49 = local_38;
+                for (local_47 = 1; local_47 <= (local_44 - 1); local_47++) {
+                    if (!local_45.is_empty()) {
+                        local_43 = local_45[(local_47 - 1)];
+                    }
+                    local_38 += double(local_43);
+                    local_21 = (local_38 + local_22);
+                    @local_40 = arg0;
+                    this.handle_macro(local_40, arg1, local_21);
+                }
+                if (local_41 != 0) {
+                    @local_40 = arg0;
+                    this.handle_macro_addons(local_40, arg1, local_9, local_32, local_49, local_38);
+                }
+            }
+            if (local_41 != 0) {
+                if (local_39 == 0) {
+                    @local_40 = arg0;
+                    this.handle_macro_addons(local_40, arg1, local_9, local_32, -1.0, -1.0);
+                }
+                local_24.applying_addons = false;
+            }
+        }
+
+        void handle_macro_addons(song@ arg0, string arg1, double arg2, double arg3, double arg4 = - 1, double arg5 = - 1)
+        {
+            this.handle_macro_addons(arg0, this.get_macro_by_name(arg1), arg2, arg3, arg4, arg5);
+        }
+
+        void handle_macro_addons(song@ arg0, macro@ arg1, double arg2, double arg3, double arg4 = - 1, double arg5 = - 1)
+        {
+            rhythm::macro_addon@[]@ local_2;
+            rhythm::macro_addon@[]@ local_1;
+            int local_3;
+            int local_7;
+            int local_8;
+            double local_13;
+            string local_20;
+            string local_21;
+            rhythm::song@ local_22;
+            @local_2 = arg1.addons;
+            @local_1 = local_2;
+            local_3 = 0;
+            if (arg4 >= 0.0) {
+                local_3 = 1;
+            }
+            local_7 = local_1.get_length();
+            local_8 = 0;
+            for (; local_8 < local_7; local_8++) {
+                if ((local_1[local_8].placement_condition == 0) && (local_3 == 0)) {
+                    continue;
+                }
+                if ((local_1[local_8].placement_condition == 1) && (local_3 != 0)) {
+                    continue;
+                }
+                local_13 = 0.0;
+                if (local_3 != 0) {
+                    if (local_1[local_8].position == 0) {
+                        local_13 = arg4;
+                    }
+                    if (local_1[local_8].position == 1) {
+                        local_13 = arg5;
+                    }
+                } else {
+                    if (local_1[local_8].position == 0) {
+                        local_13 = arg2;
+                    }
+                    if (local_1[local_8].position == 1) {
+                        local_13 = arg3;
+                    }
+                }
+                local_20 = string((local_13 + local_1[local_8].offset));
+                local_21 = local_1[local_8].name;
+                @local_22 = arg0;
+                this.handle_macro(local_22, local_21, local_20);
+            }
+        }
+
+        void handle_files(event@ arg0, string arg1, string arg2)
+        {
+            int local_1;
+            rhythm::parser@ local_4;
+            rhythm::sound_group@ local_6;
+            rhythm::sound_group@ local_3;
+            local_1 = -1;
+            if (arg1 == "play") {
+                @local_4 = this;
+                @local_6 = rhythm::create_sound_group(arg2, local_4);
+                @local_3 = local_6;
+                local_1 = 0;
+            }
+            if (arg1 == "success") {
+                @local_4 = this;
+                @local_6 = rhythm::create_sound_group(arg2, local_4);
+                @local_3 = local_6;
+                local_1 = 1;
+            }
+            @local_6 = local_3;
+            arg0.set_sound_group(local_6, local_1, true);
+        }
+
+        void syntax_error(string arg0)
+        {
+            string local_2;
+            string local_1;
+            string local_7;
+            local_2 = ("\r\nFile: '" + parsing_file);
+            local_1 = (local_2 + "'\r\nOn Line: ");
+            local_2 = (local_1 + int64((current_line + 1)));
+            local_1 = (local_2 + "\r\nLine: '");
+            local_2 = lines[current_line];
+            local_7 = (local_1 + local_2);
+            local_1 = (local_7 + "\r\nError: '");
+            local_2 = (local_1 + arg0);
+            local_7 = (local_2 + "'\r\n");
+            alert("Syntax Error", local_7);
+            exit();
+        }
+
+        void fatal_error(string arg0)
+        {
+            alert("Fatal Error", arg0);
+            exit();
+        }
+
+        string initialize_line(int arg0, bool arg1 = false)
+        {
+            string local_1;
+            string local_4;
+            string local_5;
+            current_line = arg0;
+            local_1 = lines[current_line];
+            local_4 = " \t\r\n";
+            local_5 = local_1;
+            local_1 = rhythm::trim_string(local_5, local_4, false);
+            if (local_1 == "") {
+                return "";
+            }
+            if (local_1[0] == "#") {
+                return "";
+            }
+            if (!arg1 && (local_1[0] == "\\")) {
+                return "";
+            }
+            return local_1;
+        }
+
+        world@[]@ parse_world()
+        {
+            rhythm::world@[]@ local_2;
+            int local_3;
+            int local_5;
+            string local_6;
+            int local_8;
+            string local_10;
+            string local_11;
+            rhythm::world@ local_12;
+            rhythm::world@ local_13;
+            rhythm::world@ local_1;
+            string local_9;
+            string local_16;
+            @local_2 = array<rhythm::world@>();
+            local_3 = lines.get_length();
+            local_5 = 0;
+            for (; local_5 < local_3; local_5++) {
+                local_6 = this.initialize_line(local_5, false);
+                if (local_6 == "") {
+                    continue;
+                }
+                local_8 = rhythm::get_equals(local_6);
+                if (local_8 < 0) {
+                    this.syntax_error("Missing '=' character.");
+                }
+                local_10 = this.get_option(local_6, local_8);
+                local_11 = this.get_value(local_6, local_8);
+                if (local_10 == "name") {
+                    @local_12 = rhythm::world();
+                    local_12.name = local_11;
+                    @local_13 = local_12;
+                    local_2.insert_last(local_13);
+                    local_12.world_index = (local_2.get_length() - 1);
+                    @local_13 = local_12;
+                    @local_1 = local_13;
+                }
+                if (local_10 == "game") {
+                    @local_13 = null;
+                    if (local_1 is local_13) {
+                        this.syntax_error("You must have started building a world first. To do so, specify 'name'.");
+                    }
+                    local_9 = (local_11 + ".txt");
+                    local_16 = rhythm::system.get_data_filename(local_9);
+                    local_1.add_game(local_16);
+                }
+            }
+            return local_2;
+        }
+
+        string get_option(string arg0, int arg1)
+        {
+            return string_left(arg0, arg1);
+        }
+
+        string get_value(string arg0, int arg1)
+        {
+            string local_2;
+            local_2 = string_trim_left(arg0, (arg1 + 1));
+            return local_2;
+        }
+
+        void after_parse(song@ arg0)
+        {
+            rhythm::song@ local_3;
+            rhythm::event@[]@ local_5;
+            rhythm::event@[]@ local_4;
+            int local_6;
+            int local_7;
+            rhythm::sound_group@[]@ local_9;
+            rhythm::sound_group@[]@ local_8;
+            int local_10;
+            int local_11;
+            int local_12;
+            int local_13;
+            this.activate_macro_placers();
+            if (arg0.metranome_mode == 1) {
+                @local_3 = arg0;
+                this.add_metra(local_3, false);
+            } else {
+                if (arg0.metranome_mode == 2) {
+                    @local_3 = arg0;
+                    this.add_metra(local_3, true);
+                }
+            }
+            @local_5 = arg0.events;
+            @local_4 = local_5;
+            local_6 = local_4.get_length();
+            for (local_7 = 0; local_7 < local_6; local_7++) {
+                @local_9 = local_4[local_7].sounds;
+                @local_8 = local_9;
+                local_10 = local_8.get_length();
+                for (local_11 = 0; local_11 < local_10; local_11++) {
+                    for (local_12 = 0; local_12 < local_8[local_11].group.get_length(); local_12++) {
+                        for (local_13 = 0; local_13 < local_8[local_11].group[local_12].slider_controls.get_length(); local_13++) {
+                            @local_3 = arg0;
+                            local_8[local_11].group[local_12].slider_controls[local_13].set_end_position(local_3);
+                        }
+                    }
+                }
+            }
+            local_13 = arg0.music_group.group.get_length();
+            for (local_7 = 0; local_7 < local_13; local_7++) {
+                @local_3 = arg0;
+                arg0.music_group.group[local_7].set_end_position_for_sliders(local_3);
+            }
+            @rhythm::global_parser = null;
+        }
+
+        campaign@[]@ parse_campaigns()
+        {
+            rhythm::campaign@[]@ local_2;
+            int local_3;
+            int local_5;
+            string local_6;
+            int local_8;
+            string local_10;
+            string local_11;
+            rhythm::campaign@ local_12;
+            rhythm::campaign@ local_13;
+            rhythm::campaign@ local_1;
+            string local_9;
+            string local_15;
+            rhythm::campaign_item@ local_16;
+            rhythm::campaign_item@ local_17;
+            @local_2 = array<rhythm::campaign@>();
+            local_3 = lines.get_length();
+            local_5 = 0;
+            for (; local_5 < local_3; local_5++) {
+                local_6 = this.initialize_line(local_5, false);
+                if (local_6 == "") {
+                    continue;
+                }
+                local_8 = rhythm::get_equals(local_6);
+                if (local_8 < 0) {
+                    this.syntax_error("Missing '=' character.");
+                }
+                local_10 = this.get_option(local_6, local_8);
+                local_11 = this.get_value(local_6, local_8);
+                if (local_10 == "name") {
+                    @local_12 = rhythm::campaign();
+                    local_12.name = local_11;
+                    @local_13 = local_12;
+                    local_2.insert_last(local_13);
+                    @local_13 = local_12;
+                    @local_1 = local_13;
+                }
+                if (local_10 == "game") {
+                    @local_13 = null;
+                    if (local_1 is local_13) {
+                        this.syntax_error("You must have started building a campaign first. To do so, specify 'name'.");
+                    }
+                    local_9 = (local_11 + ".txt");
+                    local_15 = rhythm::system.get_data_filename(local_9);
+                    local_1.add_campaign_item(local_15);
+                }
+                if (local_10 == "pitch") {
+                    @local_13 = null;
+                    if (local_1 is local_13) {
+                        this.syntax_error("You must have started building a campaign first. To do so, specify 'name'.");
+                    }
+                    @local_16 = local_1.last_item();
+                    @local_17 = null;
+                    if (local_16 is local_17) {
+                        this.syntax_error("No game specified.");
+                    }
+                    local_16.pitch = string_to_number(local_11);
+                }
+            }
+            return local_2;
+        }
+
+        void cleanup_fakes(song@ arg0)
+        {
+            int local_1;
+            for (local_1 = 0; local_1 < arg0.events.get_length(); local_1++) {
+                if (arg0.events[local_1].fake) {
+                    arg0.events.remove_at(local_1);
+                    local_1--;
+                }
+            }
+        }
+
+        void add_metra(song@ arg0, bool arg1)
+        {
+            double local_7;
+            rhythm::event@ local_8;
+            double local_10;
+            rhythm::event@ local_13;
+            rhythm::parser@ local_14;
+            string local_16;
+            rhythm::sound_group@ local_17;
+            if (arg0.initial_bpm < 1.0) {
+                return;
+            }
+            @local_8 = arg0.last_event();
+            local_7 = local_8.position;
+            if (arg1) {
+                arg0.events.resize(0);
+            }
+            for (local_10 = arg0.first_beat; local_10 <= local_7; local_10 += ((60.0 / arg0.initial_bpm) * 1000.0)) {
+                @local_13 = rhythm::event();
+                local_13.position = arg0.quantize_beat(local_10, -1.0);
+                @local_14 = this;
+                local_16 = "metranome_1.wav";
+                @local_17 = rhythm::create_sound_group(local_16, local_14);
+                local_13.set_sound_group(local_17, 0, true);
+                @local_8 = local_13;
+                arg0.add_event(local_8);
+            }
+        }
+
+        sound_group@ get_sound_from_syntax(song@ arg0, string arg1)
+        {
+            rhythm::sound_group@ local_2;
+            string[]@ local_4;
+            string[]@ local_3;
+            string local_7;
+            rhythm::event@ local_8;
+            rhythm::event@ local_9;
+            if (arg1 == "levelmusic") {
+                @local_2 = arg0.music_group;
+                return local_2;
+            }
+            @local_4 = string_split(arg1, ".", true);
+            @local_3 = array<string>();
+            @local_3 = local_4;
+            if (local_3.get_length() != 2) {
+                this.syntax_error("Expected audio reference in the form event.soundgroup E.G. myevent.success");
+            }
+            local_7 = local_3[0];
+            @local_8 = arg0.get_event_by_id(local_7);
+            @local_9 = null;
+            if (local_8 is local_9) {
+                local_7 = (("The event " + local_3[0]) + " doesn't exist.");
+                this.syntax_error(local_7);
+            }
+            local_7 = local_3[1];
+            @local_2 = local_8.get_sound_by_name(local_7);
+            return local_2;
+        }
+
+        sound_controller@ handle_sound_control(song@ arg0, event@ arg1, string[]@ arg2)
+        {
+            string[]@ local_5;
+            string[]@ local_1;
+            rhythm::sound_controller@ local_7;
+            string local_6;
+            rhythm::event@ local_8;
+            rhythm::sound_controller@ local_9;
+            @local_5 = string_split(arg2[0], ".", true);
+            @local_1 = array<string>();
+            @local_1 = local_5;
+            if (local_1.get_length() != 2) {
+                this.syntax_error("Unable to parse event.sound format.");
+            }
+            @local_7 = rhythm::sound_controller();
+            local_7.event_id = local_1[0];
+            local_6 = local_1[1];
+            local_7.sound_id = rhythm::name_to_state(local_6);
+            local_6 = arg2[1];
+            local_7.state = rhythm::name_to_state(local_6);
+            @local_8 = arg1;
+            @local_9 = local_7;
+            local_8.add_sound_controller(local_9);
+            @local_9 = @local_8.sound_controllers[(local_8.sound_controllers.get_length() - 1)];
+            return local_9;
+        }
+
+        bool is_macro(int arg0, int arg1)
+        {
+            if (arg1 < 0) {
+                return true;
+            }
+            if (arg0 < 0) {
+                return false;
+            }
+            if (arg1 < arg0) {
+                return false;
+            }
+            return true;
+        }
+
+        parser@ get_song_to_import(string arg0, bool arg1 = false, song@ arg2 = null)
+        {
+            rhythm::parser@ __nvgt_out_4_26;
+            bool __nvgt_ret_26;
+            rhythm::parser@ local_5;
+            rhythm::parser@ local_3;
+            rhythm::parser@ local_6;
+            string local_7;
+            string local_10;
+            rhythm::song@ local_11;
+            if (!arg1) {
+                if (rhythm::import_parsers.exists(arg0)) {
+                    __nvgt_ret_26 = rhythm::import_parsers.get(arg0, @__nvgt_out_4_26);
+                    @local_5 = __nvgt_out_4_26;
+                    @local_3 = local_5;
+                    return local_3;
+                }
+            }
+            @local_6 = rhythm::parser();
+            local_7 = arg0;
+            local_10 = rhythm::system.get_data_filename(local_7);
+            local_6.read_file(local_10);
+            @local_3 = rhythm::global_parser;
+            @local_11 = arg2;
+            @local_11 = local_6.parse(false, local_11);
+            @rhythm::global_parser = local_3;
+            if (!arg1) {
+                @local_5 = local_6;
+                rhythm::import_parsers.set(arg0, @local_5);
+            }
+            return local_6;
+        }
+
+        void import_macro_from_song(song@ arg0, macro@ arg1, string[]@ arg2)
+        {
+            int local_1;
+            rhythm::song@ local_4;
+            rhythm::event@ local_6;
+            rhythm::macro@ local_7;
+            string local_12;
+            for (local_1 = 0; local_1 < arg1.events.get_length(); local_1++) {
+                @local_4 = arg0;
+                @local_6 = arg1.events[local_1].make_copy(local_4);
+                arg0.add_event(local_6);
+                @local_6 = arg0.last_event();
+                local_6.fake = true;
+            }
+            @local_4 = arg0;
+            @local_7 = arg1.make_copy(local_4);
+            macros.insert_last(local_7);
+            @local_7 = this.last_macro();
+            @arg1 = local_7;
+            if (arg0.initial_bpm > 0.0) {
+                @local_7 = arg1;
+                arg1.change_bpm(local_7, arg0.initial_bpm);
+            }
+            if (arg2.get_length() >= 3) {
+                local_12 = arg2[2];
+            }
+            if (local_12 != "") {
+                arg1.name = local_12;
+            }
+        }
+
+        bool is_header_option(string arg0)
+        {
+            if ((arg0 == "name") || (arg0 == "description")) {
+                return true;
+            }
+            if (arg0 == "song") {
+                return true;
+            }
+            return false;
+        }
+
+        void activate_macro_placers()
+        {
+            int local_1;
+            int local_3;
+            rhythm::parser@ local_4;
+            local_1 = macro_placers.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                @local_4 = this;
+                macro_placers[local_3].place(local_4);
+            }
+        }
+
+        double get_end_position(string arg0)
+        {
+            string[]@ local_3;
+            string[]@ local_1;
+            double local_5;
+            string local_12;
+            @local_3 = string_split(arg0, "-", true);
+            @local_1 = array<string>();
+            @local_1 = local_3;
+            local_5 = ((double(level.get_song_length()) - level.first_beat) * (level.initial_bpm / double(special_build_mode)));
+            if (local_1.get_length() >= 2) {
+                local_12 = local_1[1];
+                local_5 -= string_to_number(local_12);
+            }
+            return local_5;
+        }
+
+    }
+}

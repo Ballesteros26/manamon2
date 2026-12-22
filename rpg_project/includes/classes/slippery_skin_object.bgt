@@ -1,0 +1,22 @@
+// includes/classes/slippery_skin_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slippery_skin_object : ability {
+
+    slippery_skin_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 13;
+        this.set_name("Slippery Skin");
+        this.description = "Its slippery skin prevents it from becoming trapped.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(7);
+    }
+
+}

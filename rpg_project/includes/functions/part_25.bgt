@@ -1,0 +1,1027 @@
+// includes/functions/part_25.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void record_tutor(character@ arg0)
+{
+    ability@ local_1;
+    ability@ local_3;
+    record_object@ local_14;
+    string[]@ local_17;
+    string[]@ local_16;
+    skill@[]@ local_18;
+    int local_19;
+    int local_20;
+    int64 __nvgt_out_7_132;
+    skill@ local_22;
+    int local_21;
+    string local_13;
+    skill@[]@ local_25;
+    @local_1 = arg0.get_ability(54);
+    @local_3 = null;
+    if (local_1 is local_3) {
+        return;
+    }
+    if (double(player.get_gold()) < 1000.0) {
+        storyline_scroll("I charge a flat rate of 1000 gold for this service, and you don't have that much.[/]I'd love to help you, maybe you can go earn some or visit a bank.", true, true, false);
+        return;
+    }
+    @local_14 = cast<record_object@>(local_1);
+    @local_17 = local_14.moves.get_keys();
+    @local_16 = array<string>();
+    @local_16 = local_17;
+    @local_18 = array<skill@>();
+    local_19 = local_16.get_length();
+    local_20 = 0;
+    for (; local_20 < local_19; local_20++) {
+        local_14.moves.get(local_16[local_20], __nvgt_out_7_132);
+        local_21 = int(__nvgt_out_7_132);
+        if (arg0.knows_skill(local_21, true)) {
+            continue;
+        }
+        @local_22 = create_skill(local_21);
+        local_18.insert_last(local_22);
+    }
+    menu_reset(false);
+    local_20 = local_18.get_length();
+    for (local_21 = 0; local_21 < local_20; local_21++) {
+        local_13 = string("");
+        menu_add_item(local_18[local_21].name, local_13, false);
+    }
+    if (menu.is_empty()) {
+        storyline_scroll("Your Manamon hasn't recorded any moves it doesn't already know.", true, true, false);
+        return;
+    }
+    @local_25 = local_18;
+    menu_properties.set_focus_skills(local_25);
+    local_21 = menu_run_extended("Please choose the skill you would like to learn.", true, 1, true, false, true);
+    if (local_21 == 0) {
+        storyline_scroll("If you record new sound type skills, I can offer you a better selection.", true, true, false);
+        return;
+    }
+    local_21--;
+    if (!arg0.learn_attack(local_18[local_21].type, false, false, -1)) {
+        storyline_scroll("Think a little more about it then.", true, true, false);
+        return;
+    }
+    take_gold(int(1000.0), false);
+    storyline_scroll("I'm an audiophile, I love my job.[/]Be sure to become a returning client.", true, true, false);
+}
+
+void artisoul_tutor(character@ arg0)
+{
+    // [decompiler error: UnstructuredSwitch('jump table at 0x246 claimed by neither switch matcher')]
+}
+
+void renamer(interact@ arg0)
+{
+    int local_7;
+    character@[]@ local_13;
+    character@ local_11;
+    character@ local_14;
+    string local_8;
+    storyline_scroll("Hello hello![/]My name is Alex, the Manamon renamer![/]Free of charge, I can help you change the nickname of one of your Manamon!", true, true, false);
+    if (multiple_choice("Want to rename a Manamon?", "I'm interested[nc]No, not right now", "question", false, true, true) == 2) {
+        storyline_scroll("Alright, but I'm here when ya need me!", true, true, false);
+        return;
+    }
+    @local_13 = your_party;
+    @local_11 = select_party_member(local_13, true, "Please select the creature who's nickname you wish to change.", 1, true);
+    @local_14 = null;
+    if (local_11 is local_14) {
+        storyline_scroll("Alright, I'll be here when your ready.", true, true, false);
+        return;
+    }
+    @local_14 = local_11;
+    if (!give_nickname(local_14)) {
+        local_7 = multiple_choice("I'm confused, what do you want me to do?", "Keep the old nickname[nc]I don't want it to have a nickname", "question", false, true, true);
+        if (local_7 == 1) {
+            storyline_scroll("Then why'd you bother me in the first place?", true, true, false);
+            return;
+        }
+        if (local_7 == 2) {
+            local_11.nickname = "";
+        }
+    }
+    storyline_scroll("Alright, its done![/]Make sure to come and see me again some time.", true, true, false);
+    local_8 = string("");
+    local_11.set_display_name(local_8);
+}
+
+void handle_variation_inheritance(character@ arg0, character@ arg1)
+{
+    int local_1;
+    item@ local_3;
+    item@ local_4;
+    int[]@ local_7;
+    int local_9;
+    int local_10;
+    int local_11;
+    local_1 = 1;
+    @local_3 = arg0.held_item;
+    @local_4 = null;
+    if ((local_3 !is local_4) && (arg0.held_item.type == 128)) {
+        local_1 = 3;
+    }
+    @local_3 = arg0.held_item;
+    @local_4 = null;
+    if ((local_3 !is local_4) && (arg0.held_item.type == 129)) {
+        local_1 = 4;
+    }
+    int[] __nvgt_list_8_128 = {0, 1, 2, 3, 4, 5};
+    @local_7 = __nvgt_list_8_128;
+    for (local_9 = 1; local_9 <= local_1; local_9++) {
+        local_10 = random(0, (local_7.get_length() - 1));
+        local_11 = local_7[local_10];
+        local_7.remove_at(local_10);
+        arg1.stat[local_11].variation = arg0.stat[local_11].variation;
+    }
+    arg1.upgrade_base_stats();
+    arg1.set_stats(true, false);
+}
+
+void prepare_audio()
+{
+    if (get_SCRIPT_COMPILED()) {
+        set_sound_decryption_key(get("\x00\x00able to\x00\x00learn\x00\x00unrecognized alphanumeric string\x00storyline\x000x80000000\x00tower\x000x00000000\x00irgjeoijeiorjgiojriorjegiore\x00\x00"), false);
+        set_sound_storage("data.dat");
+    }
+}
+
+string get(string arg0)
+{
+    string local_2;
+    string local_1;
+    string local_3;
+    int local_4;
+    int local_6;
+    int local_9;
+    int local_10;
+    local_2 = string_base64_decode(arg0);
+    local_1 = local_2;
+    local_4 = 0;
+    for (local_6 = 0; local_6 < 218; local_6++) {
+        local_2 = string_hash(local_1, 2, true);
+        local_1 = local_2;
+        if ((local_6 > 100) && ((local_6 % 84) == 0)) {
+            local_2 = string_reverse(local_1);
+            local_1 = local_2;
+        }
+        local_9 = 0;
+        for (local_10 = 0; local_10 < 64; local_10++) {
+            local_2 = local_1[local_10];
+            if (local_2 == "\x00") {
+                local_9++;
+            }
+        }
+        if (local_9 >= local_4) {
+            local_4 = local_9;
+            local_3 = local_1;
+        }
+    }
+    return local_3;
+}
+
+void elatia_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_6;
+    shop@ local_7;
+    @local_1 = shop();
+    if (int(global_interacts[alozza_slot].mode) > 1) {
+        local_1.add_item(10, -1);
+    }
+    local_1.add_item(2, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(0, -1);
+    local_6 = string("");
+    @local_7 = local_1;
+    launch_shop(local_7, local_6);
+}
+
+void konduan_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_6;
+    shop@ local_7;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(0, -1);
+    local_1.add_equipment(0, -1);
+    local_1.add_equipment(60, -1);
+    if ((your_starter == 1) || has_item(75)) {
+        local_1.add_equipment(117, -1);
+    }
+    local_6 = string("");
+    @local_7 = local_1;
+    launch_shop(local_7, local_6);
+}
+
+void vermechaw_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(0, -1);
+    local_1.add_equipment(0, -1);
+    local_1.add_equipment(60, -1);
+    local_1.add_equipment(8, -1);
+    local_1.add_equipment(63, -1);
+    local_1.add_equipment(64, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void solphoa_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(0, -1);
+    local_1.add_equipment(2, -1);
+    local_1.add_equipment(69, -1);
+    local_1.add_equipment(44, -1);
+    local_1.add_equipment(70, -1);
+    local_1.add_equipment(1, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void shadow_canyon_shop(interact@ arg0)
+{
+    shop_machine@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop_machine();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(0, -1);
+    local_1.add_equipment(32, -1);
+    local_1.add_equipment(12, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void brytanburg_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    interact@ local_7;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(35, -1);
+    local_1.add_equipment(26, -1);
+    local_1.add_equipment(73, -1);
+    local_1.add_equipment(66, -1);
+    local_1.add_equipment(7, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+    if (int(arg0.mode) == 1) {
+        @local_7 = arg0;
+        brytanburg_superstore_temp_shopkeeper(local_7);
+    }
+}
+
+void mechamo_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(3, -1);
+    local_1.add_item(4, -1);
+    local_1.add_item(5, -1);
+    local_1.add_item(15, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(35, -1);
+    local_1.add_equipment(9, -1);
+    local_1.add_equipment(78, -1);
+    local_1.add_equipment(33, -1);
+    local_1.add_equipment(120, -1);
+    local_1.add_equipment(68, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void local_marketplace(interact@ arg0)
+{
+    shop@ local_1;
+    interact@[]@ local_5;
+    interact@[]@ local_2;
+    int64 local_7;
+    gold_collector@ local_11;
+    string local_13;
+    shop@ local_14;
+    @local_1 = shop();
+    @local_5 = current_map.get_interacts_on_map_of_type(66);
+    @local_2 = local_5;
+    local_7 = 0;
+    if (local_2.get_length() > 0) {
+        @local_11 = cast<gold_collector@>(local_2[0]);
+        local_7 = local_11.get_gold();
+    }
+    if (local_7 >= 200) {
+        local_1.add_item(10, -1);
+        local_1.add_item(23, -1);
+        local_1.add_item(24, -1);
+    }
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    if (local_7 >= 500) {
+        local_1.add_item(37, -1);
+    }
+    local_1.add_item(35, -1);
+    local_1.add_equipment(83, -1);
+    if (local_7 >= 1000) {
+        local_1.add_equipment(52, -1);
+    }
+    if (local_7 >= 5000) {
+        local_1.add_item(94, -1);
+    }
+    if (local_7 >= 10000) {
+        local_1.add_item(95, -1);
+    }
+    if (local_7 >= 15000) {
+        local_1.add_item(115, -1);
+    }
+    if (local_7 >= 25000) {
+        local_1.add_item(76, 10000);
+    }
+    if (local_7 >= 50000) {
+        local_1.add_item(81, 20000);
+    }
+    if (local_7 >= 3000) {
+        local_1.add_equipment(4, -1);
+        local_1.add_equipment(5, -1);
+        local_1.add_equipment(6, -1);
+    }
+    if (local_7 >= 25000) {
+        local_1.add_equipment(25, -1);
+    }
+    if (local_7 >= 20000) {
+        local_1.add_equipment(79, -1);
+        local_1.add_equipment(80, -1);
+        local_1.add_equipment(81, -1);
+    }
+    if (local_7 >= 8000) {
+        local_1.add_equipment(76, -1);
+    }
+    if (beat_game && (local_7 >= 1000000)) {
+        local_1.add_item(122, -1);
+        local_1.add_item(123, -1);
+        local_1.add_item(124, -1);
+    }
+    local_13 = string("");
+    @local_14 = local_1;
+    launch_shop(local_14, local_13);
+}
+
+void local_marketplace_2(interact@ arg0)
+{
+    shop@ local_1;
+    interact@[]@ local_5;
+    interact@[]@ local_2;
+    int64 local_7;
+    gold_collector@ local_11;
+    string local_13;
+    shop@ local_14;
+    @local_1 = shop();
+    @local_5 = current_map.get_interacts_on_map_of_type(66);
+    @local_2 = local_5;
+    local_7 = 0;
+    if (local_2.get_length() > 0) {
+        @local_11 = cast<gold_collector@>(local_2[0]);
+        local_7 = local_11.get_gold();
+    }
+    local_1.add_item(13, -1);
+    local_1.add_item(14, -1);
+    local_1.add_item(21, -1);
+    local_1.add_item(32, -1);
+    local_1.add_item(79, -1);
+    local_1.add_item(80, -1);
+    local_1.add_item(87, -1);
+    if (local_7 >= 100000) {
+        local_1.add_item(12, -1);
+    }
+    if (local_7 >= 15000) {
+        local_1.add_item(34, -1);
+        local_1.add_item(42, -1);
+        local_1.add_item(47, -1);
+        local_1.add_item(48, -1);
+    }
+    local_13 = string("");
+    @local_14 = local_1;
+    launch_shop(local_14, local_13);
+}
+
+void brytanburg_net_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(83, -1);
+    local_1.add_item(82, -1);
+    local_1.add_item(77, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void brytanburg_status_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    if (has_item(97)) {
+        local_1.add_item(19, -1);
+    }
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void brytanburg_general_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(0, -1);
+    local_1.add_item(18, -1);
+    local_1.add_item(25, -1);
+    local_1.add_item(26, -1);
+    local_1.add_item(36, -1);
+    local_1.add_item(59, -1);
+    local_1.add_item(60, -1);
+    local_1.add_item(61, -1);
+    local_1.add_item(62, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void brytanburg_equipment_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_equipment(2, -1);
+    local_1.add_equipment(69, -1);
+    local_1.add_equipment(1, -1);
+    local_1.add_equipment(12, -1);
+    local_1.add_equipment(26, -1);
+    local_1.add_equipment(43, -1);
+    local_1.add_equipment(65, -1);
+    local_1.add_equipment(66, -1);
+    local_1.add_equipment(73, -1);
+    local_1.add_equipment(61, -1);
+    local_1.add_equipment(75, -1);
+    if (get_final_stadium_number() >= 1) {
+        local_1.add_equipment(83, -1);
+        local_1.add_equipment(98, -1);
+        local_1.add_equipment(30, -1);
+    }
+    local_1.add_equipment(84, -1);
+    local_1.add_equipment(89, -1);
+    local_1.add_equipment(92, -1);
+    local_1.add_equipment(114, -1);
+    local_1.add_equipment(7, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void grotena_essentials_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_7;
+    shop@ local_8;
+    @local_1 = shop();
+    local_1.continue_shopping_text = "Thanks! Anything else ya want?";
+    local_1.allow_sell = false;
+    local_1.add_item(23, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(35, -1);
+    storyline_scroll("Hey.[/]I'm trying to make some gold, help me out.", true, true, false);
+    local_7 = string("");
+    @local_8 = local_1;
+    launch_shop(local_8, local_7);
+}
+
+void mamia_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(23, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(35, -1);
+    local_1.add_equipment(37, -1);
+    local_1.add_equipment(85, -1);
+    local_1.add_equipment(64, -1);
+    local_1.add_equipment(10, -1);
+    local_1.add_equipment(29, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void chinkon_merchant(interact@ arg0)
+{
+    shop@ local_1;
+    string local_7;
+    shop@ local_8;
+    @local_1 = shop();
+    local_1.continue_shopping_text = "Most kind, is there anything further I can help you with?";
+    local_1.allow_sell = false;
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_equipment(31, -1);
+    local_1.add_equipment(40, -1);
+    local_1.add_equipment(58, -1);
+    local_1.add_equipment(35, -1);
+    storyline_scroll("Please stop by, I have many goods that may interest you.", true, true, false);
+    local_7 = string("");
+    @local_8 = local_1;
+    launch_shop(local_8, local_7);
+}
+
+void hinterland_merchant(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_12;
+    @local_1 = shop();
+    local_1.continue_shopping_text = (("Thank you " + get_gendered("sir", "madam", player.gender())) + ", would you like anything else?");
+    local_1.allow_sell = false;
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    storyline_scroll("Please stop by, I have many goods that may interest you.", true, true, false);
+    local_5 = string("");
+    @local_12 = local_1;
+    launch_shop(local_12, local_5);
+}
+
+void tradale_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_equipment(123, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void mordunt_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(18, -1);
+    local_1.add_equipment(122, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void sonasette_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(76, 9800);
+    local_1.add_item(81, 25800);
+    local_1.add_equipment(121, -1);
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void master_stadium_shop(interact@ arg0)
+{
+    shop@ local_1;
+    string local_5;
+    shop@ local_6;
+    @local_1 = shop();
+    local_1.add_item(10, -1);
+    local_1.add_item(23, -1);
+    local_1.add_item(24, -1);
+    local_1.add_item(2, -1);
+    local_1.add_item(16, -1);
+    local_1.add_item(37, -1);
+    local_1.add_item(43, -1);
+    local_1.add_item(35, -1);
+    local_1.add_item(45, -1);
+    local_1.add_item(19, -1);
+    local_1.add_item(29, -1);
+    local_1.add_item(40, -1);
+    local_1.add_item(44, -1);
+    local_1.add_item(76, 11000);
+    local_1.add_item(81, 25800);
+    local_1.add_equipment(138, -1);
+    local_1.add_equipment(34, -1);
+    local_1.add_equipment(91, -1);
+    local_1.add_equipment(134, -1);
+    local_1.add_equipment(132, -1);
+    if (beat_game) {
+        local_1.add_equipment(39, -1);
+        local_1.add_equipment(41, -1);
+    }
+    local_5 = string("");
+    @local_6 = local_1;
+    launch_shop(local_6, local_5);
+}
+
+void new_game()
+{
+    init_new();
+    start_adventure.reset();
+    create_the_world();
+    disable_drug_sequence();
+    intro_cutscene();
+}
+
+void init_game()
+{
+    sound_pool_hook@ local_1;
+    dictionary@ local_4;
+    rhythm::manamon_rhythm_system@ local_5;
+    initialize_tamer_classes();
+    @local_1 = @sound_pool_destroy_sound_callback;
+    @pool.destroy_sound_callback = local_1;
+    initialize_quick_items();
+    make_player(null, true);
+    @local_4 = transportal_data;
+    @manamon_storage.store = local_4;
+    @local_5 = rhythm::manamon_rhythm_system(false);
+    restore_pool_defaults();
+    game_loaded = true;
+}
+
+void make_player(player_object@ arg0 = null, bool arg1 = true)
+{
+    player_object@ local_1;
+    player_object@ local_2;
+    player_object@ local_4;
+    tamer@ local_5;
+    tamer@ local_6;
+    tamer@ local_7;
+    tamer_class@ local_8;
+    inventory@ local_9;
+    inventory@ local_10;
+    character@[]@ local_11;
+    character@[]@ local_12;
+    @local_1 = arg0;
+    @local_2 = null;
+    if (local_1 is local_2) {
+        @local_4 = player_object();
+        @local_1 = local_4;
+        @arg0 = local_1;
+    }
+    @local_5 = arg0.tamer;
+    @local_6 = null;
+    if (local_5 is local_6) {
+        @local_7 = tamer();
+        @local_8 = get_tamer_class(1);
+        local_7.set_tamer_type(local_8);
+        local_7.set_field_creatures(-1);
+        local_7.intellect = 50;
+        local_7.heal_after_battle = false;
+        local_7.controlled = true;
+        local_7.is_main_character = true;
+        @local_5 = local_7;
+        @arg0.tamer = local_5;
+    }
+    @local_9 = arg0.get_bag();
+    @local_10 = null;
+    if (local_9 is local_10) {
+        arg0.give_bag();
+    }
+    if (arg1) {
+        @player = arg0;
+    }
+    @local_11 = player.tamer.party;
+    @local_12 = null;
+    if (local_11 is local_12) {
+        player.tamer.give_party();
+    }
+    if (arg1) {
+        @local_11 = player.tamer.party;
+        @your_party = local_11;
+    }
+}
+
+void init_new()
+{
+    dictionary@ local_3;
+    tamer_class@ local_4;
+    has_saved = false;
+    reset_transportal_data();
+    gametime = 0;
+    manamon_storage.add_list();
+    @local_3 = save_data;
+    save_transportal_data(local_3);
+    @local_4 = create_tamer_class(1);
+    @player.tamer.tamer_type = local_4;
+    player.tamer.name = "Aaron";
+    player.set_gold(1500);
+}
+
+void initialize_menu_things()
+{
+    tts_voice_manager@ local_2;
+    string local_5;
+    menu_callback@ local_6;
+    pathfinder_callback@ local_7;
+    menu.enable_home_and_end = true;
+    @local_2 = @voice;
+    menu.set_tts_object(local_2);
+    local_5 = string("");
+    @local_6 = @rpg_callback;
+    menu.set_callback(local_6, local_5);
+    @local_7 = @tile_callback;
+    locator.set_callback_function(local_7);
+}
+
+void initialize_manamon_entries()
+{
+    int local_2;
+    character@ local_4;
+    character@ local_1;
+    for (local_2 = 1; local_2 < 308; local_2++) {
+        @local_4 = create_manamon(local_2);
+        @local_1 = local_4;
+        local_1.destroy();
+    }
+    for (local_2 = 50000001; local_2 < 50000008; local_2++) {
+        @local_4 = create_manamon(local_2);
+        @local_1 = local_4;
+        local_1.destroy();
+    }
+    for (local_2 = 100000001; local_2 < 100000031; local_2++) {
+        @local_4 = create_manamon(local_2);
+        @local_1 = local_4;
+        @local_4 = null;
+        if (local_1 !is local_4) {
+            local_1.destroy();
+        }
+    }
+    garbage_collect(0);
+}
+
+void initialize_skill_entries()
+{
+    int local_1;
+    skill@ local_3;
+    for (local_1 = 0; local_1 < 404; local_1++) {
+        @local_3 = create_skill(local_1);
+    }
+}
+
+void initialize_tamer_classes()
+{
+    int local_1;
+    tamer_class@ local_3;
+    for (local_1 = 1; local_1 < 64; local_1++) {
+        @local_3 = create_tamer_class(local_1);
+        tamer_class_list.insert_last(local_3);
+    }
+}
+
+void initialize_quick_items()
+{
+    int local_3;
+    quick_items.resize(10);
+    for (local_3 = 0; local_3 < 10; local_3++) {
+        quick_items[local_3] = -1;
+    }
+}
+
+void create_resources()
+{
+    initialize_tamer_classes();
+    create_tamers();
+    export_tamer_data();
+    create_type_effectiveness_file();
+}
+
+void start_tutorial()
+{
+    map@ local_2;
+    string local_4;
+    map@ local_5;
+    location@ local_17;
+    int local_19;
+    init_new();
+    create_tutorial_world();
+    allow_reset_game = true;
+    restore_pool_defaults();
+    show_save_option = false;
+    @local_2 = map_from_name("tut->tutorial_countryside");
+    local_2.play_map_ambience(-60.0, true);
+    ambience.fade(9999.0, 9998.0, 3000.0, true, false);
+    rest(1500);
+    storyline_scroll("Hello Manamon player, welcome to Tutorial Countryside.[/]No more boring manuals for you, we're going to teach you all the essential basics to get started with Manamon, though for a more thurrough introduction, and details on more in depth mechanics, definitely give the manual a read!", true, true, false);
+    rest(1000);
+    storyline_scroll("You're in a nice rural area, and I'm going to ask you to find your way through the area by using wall tones.[/]I'll explain more about those in a minute, for now, take a little walk around the area.[/]Some music will begin playing.[/]If its too loud for you, just knock it down a bit by tapping your page-down key.", true, true, false);
+    local_2.play_map_music(false);
+    local_4 = string("");
+    @local_5 = local_2;
+    @local_17 = location_2d(25, 1, -2, -2);
+    teleport(local_17, local_5, local_4);
+    for (local_19 = 0; local_19 < current_map.interacts.get_length(); local_19++) {
+        if (current_map.interacts[local_19].type == 6) {
+        }
+    }
+    current_map.play();
+}
+
+void create_tutorial_world()
+{
+    region@ local_1;
+    string local_3;
+    region@ local_5;
+    map@ local_6;
+    string local_4;
+    event@ local_17;
+    location@ local_13;
+    map@ local_18;
+    @local_1 = region();
+    local_3 = string("");
+    local_1.set_name("Tut", local_3);
+    @local_5 = local_1;
+    add_region(local_5);
+    @local_6 = map();
+    local_4 = string("");
+    local_6.set_name("Tutorial Countryside", local_4);
+    local_6.set_bgm("tutorial");
+    local_6.add_bgs("country", -15.0, true);
+    @local_17 = @wall_tone_tutorial;
+    @local_13 = location_2d(15, 19, 35, -2);
+    @local_18 = local_6;
+    add_event(local_18, local_13, local_17, 0, 0, true);
+    @local_17 = @wall_tone_tutorial_continued;
+    @local_13 = location_2d(12, 64, 32, 64);
+    @local_18 = local_6;
+    add_event(local_18, local_13, local_17, 0, 0, true);
+    @local_13 = location_2d(11, 81, -2, -2);
+    local_6.add_person(local_13, "Its a beautiful day today.[/]Don't mind me, I'm just standing here enjoying the breeze.");
+    @local_13 = location_2d(20, 84, -2, -2);
+    local_6.add_person(local_13, "Lovely to see you!");
+    @local_17 = @battle_tutorial;
+    @local_13 = location_2d(23, 94, 36, -2);
+    @local_18 = local_6;
+    add_event(local_18, local_13, local_17, 0, 0, true);
+    @local_18 = local_6;
+    local_1.add(local_18);
+}
+
+void wall_tone_tutorial(interact@ arg0)
+{
+    string local_6;
+    local_6 = "The wall tones can take a little getting used to.[/]Different tones are played when the wall is in front of you, behind you, to your left or to your right.[/]This system allows you to easily know if there is a wall keeping you from walking in that direction or whether you can walk in that direction.[/]Don't stress over memorizing the pitches of the wall tones, that isn't as important as it might seem.[/]If you follow a wall, and there is a tiny hole in it you have to go through, the tone will stop when you walk in front of that hole.[/]With that in mind, run left to right across the top wall, and try and locate the small hole.[/]When you've found it, simply go forward through it.[/]You'll then be faced with another north wall, and you'll need to repeat the process.[/]Go on, give it ago.[/]Remember, this game does not use rotation.[/]If you press up, you go forward.[/]If you press left, you move left.[/]Pressing right will make you go right, and pressing down makes you walk backward.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}

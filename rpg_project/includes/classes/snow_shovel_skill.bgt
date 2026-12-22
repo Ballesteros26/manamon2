@@ -1,0 +1,28 @@
+// includes/classes/snow_shovel_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snow_shovel_skill : skill {
+
+    snow_shovel_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(213);
+        this.add_stat_change(5, -2, 100, false);
+        this.add_element(12);
+        this.set_description("The user covers the foe in snow and ice. It lowers the opponent's speed by 2 stages.");
+        local_6 = string("");
+        local_7 = "Snow Shovel";
+        this.set_name(local_7, local_6);
+    }
+
+}

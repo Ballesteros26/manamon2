@@ -1,0 +1,47 @@
+// includes/classes/limewurm_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class limewurm_manamon : character {
+
+    limewurm_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(290);
+        local_3 = string("");
+        this.set_name("Limewurm", false, local_3);
+        this.set_initial_stats(50.0, 70.0, 70.0, 55.0, 70.0, 36.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 11.0;
+        this.set_rareness(90);
+        this.set_height(2.9);
+        this.set_weight(101.0);
+        this.add_elements(6, -1);
+        this.add_elements(19, -1);
+        local_4 = (((this.name + " is a long cylindrical stone set upon four broad scaly legs. The two front legs have retractable stone shards used as claws. When laying down, it resembles a snake made of rock, but when it stands up it looks more like a baby stone dragon, which is essentially what ") + this.name) + " is.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("It lives off of just about any type of sustenance, gulping large mouthfuls of dirt, clawing hungrily at edible vegetation, and is always up for a show of its carnivore instincts. Though it does not like watery terrain, it can survive comfortably in most environments.");
+        this.add_ability(62, -1);
+        this.add_skill(192, 1);
+        this.add_skill(22, 1);
+        this.add_skill(121, 7);
+        this.add_skill(36, 10);
+        this.add_skill(365, 15);
+        this.add_skill(255, 18);
+        this.add_skill(315, 20);
+        this.add_skill(239, 24);
+        this.add_skill(189, 27);
+        this.add_skill(122, 30);
+        this.add_skill(366, 34);
+        @local_24 = this.add_transformation(291, 0, 39, -1, -1);
+    }
+
+}

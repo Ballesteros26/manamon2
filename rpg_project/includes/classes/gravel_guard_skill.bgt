@@ -1,0 +1,30 @@
+// includes/classes/gravel_guard_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gravel_guard_skill : skill {
+
+    gravel_guard_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect_element_boost@ local_5;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(124);
+        this.target_self = true;
+        this.add_element(19);
+        this.set_description("The user puts up a wall of stone which reduces the damage dealt by earth and stone type moves for 10 turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Gravel Guard", local_3);
+        @local_5 = this.add_field_element_boost(15, 0.4, 2, 10, 10, "A rocky barrier surrounds the user.", "Gravel Guard's effect wore off.");
+        local_5.add_element(19, 0.4);
+    }
+
+}

@@ -1,0 +1,56 @@
+// includes/classes/soul_saber_ability_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class soul_saber_ability_object : ability {
+
+    soul_saber_ability_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 10000005;
+        this.add_runs(6);
+        local_3 = "Soul Saber Ability";
+        this.set_name(local_3);
+        this.run_if_battle_finished = true;
+        this.description = "Health is restored if the user deals damage to the foe.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        int local_4;
+        int local_11;
+        character@ local_14;
+        string local_16;
+        sound@ local_21;
+        secure_double@ local_23;
+        string local_20;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        local_4 = int(percentage(double(int(this.info.damage_dealt)), 10.0));
+        if (local_4 < 1) {
+            local_4 = 1;
+        }
+        local_11 = int(this.owner.stat[0].current);
+        @local_14 = this.owner;
+        heal(local_14, local_4);
+        if (this.owner.stat[0].current.opCmp(double(local_11)) != 0) {
+            local_16 = string("");
+            @local_21 = play_se("heal_evil", false, 0.0, 0, local_16, false, 100.0);
+            @local_23 = @this.owner.stat[0].current;
+            local_20 = (((this.owner.display_name + " restored ") + (local_23 - double(local_11))) + " health.");
+            battle_message(local_20, false, true);
+        }
+    }
+
+}

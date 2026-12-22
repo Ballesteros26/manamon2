@@ -1,0 +1,160 @@
+// includes/classes/last_resort_protocol_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class last_resort_protocol_behavior_object : ability {
+    bool fifty_percent;
+    int round_count;
+    int special_event_type;
+
+    last_resort_protocol_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 100000015;
+        this.add_runs(14);
+        this.add_runs(7);
+        this.add_runs(12);
+        this.add_runs(0);
+        fifty_percent = false;
+        round_count = 0;
+        special_event_type = 100000019;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        double local_4;
+        int local_18;
+        int local_19;
+        character@ local_16;
+        string local_21;
+        sound@ local_23;
+        secure_double@ local_25;
+        string local_22;
+        if (this.info.runs == 0) {
+            this.special_event();
+        }
+        if (this.info.runs == 7) {
+            if ((round_count >= 5) && this.allow_special_event()) {
+                round_count = 0;
+                this.special_event();
+            }
+        }
+        local_4 = get_percent(this.owner.stat[0].base, this.owner.stat[0].current);
+        if (!fifty_percent && (local_4 <= 50.0)) {
+            this.owner.learn_attack(414, true, true, -1);
+            fifty_percent = true;
+        }
+        if (this.info.runs == 14) {
+            round_count += 1;
+            if (local_4 <= 40.0) {
+                local_18 = int(round(percentage(this.owner.stat[0].base, 5.0), 0));
+                if (local_18 < 1) {
+                    local_18 = 1;
+                }
+                local_19 = int(this.owner.stat[0].current);
+                @local_16 = this.owner;
+                heal(local_16, local_18);
+                if (this.owner.stat[0].current.opCmp(double(local_19)) != 0) {
+                    local_21 = string("");
+                    @local_23 = play_se("heal", false, 0.0, 0, local_21, false, 100.0);
+                    @local_25 = @this.owner.stat[0].current;
+                    local_22 = (((this.owner.display_name + " restored ") + (local_25 - double(local_19))) + " health.");
+                    battle_message(local_22, false, true);
+                }
+            }
+        }
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        character@ local_2;
+        character@[]@ local_4;
+        character@[]@ local_1;
+        int local_5;
+        mirror_shield_manamon@ local_10;
+        double local_13;
+        int[]@ local_16;
+        int[]@ local_17;
+        double local_15;
+        int[]@ local_18;
+        @local_2 = this.owner;
+        @local_4 = fight.get_friendly_party(local_2);
+        @local_1 = local_4;
+        @local_4 = local_1;
+        local_5 = find_manamon_by_type(local_4, 100000019);
+        if (local_5 < 0) {
+            return -1.0;
+        }
+        @local_10 = cast<mirror_shield_manamon@>(local_1[local_5]);
+        local_13 = 0.0;
+        @local_16 = local_10.primed_elements;
+        @local_17 = null;
+        if (local_16 is local_17) {
+            local_15 = 0.0;
+        } else {
+            @local_17 = arg0.the_skill.elements;
+            @local_18 = local_16;
+            if (element_lists_equal(local_18, local_17)) {
+                @local_10.primed_elements = local_17;
+                local_15 = -1.0;
+            } else {
+                local_15 = 0.0;
+            }
+        }
+        if (local_15 == 0.0) {
+            local_13 = 15.0;
+        }
+        if (local_15 == -1.0) {
+            local_13 = 30.0;
+        }
+        local_10.hurt(int(percentage(local_10.stat[0].base, local_13)), local_2, false, 1.0);
+        return local_15;
+    }
+
+    bool allow_special_event()
+    {
+        if (fight.is_participating(100000019, true, true)) {
+            return false;
+        }
+        if (fight.is_participating(100000018, true, true)) {
+            return false;
+        }
+        return true;
+    }
+
+    void special_event()
+    {
+        string local_6;
+        sound@ local_10;
+        character@ local_11;
+        character@ local_12;
+        string local_14;
+        if (special_event_type == 100000019) {
+            local_6 = string("");
+            @local_10 = play_se("boss/create_mirror_shield", true, 0.0, 0, local_6, false, 100.0);
+        }
+        @local_11 = create_manamon(special_event_type);
+        local_11.set_level(50, true, true, false);
+        @local_12 = local_11;
+        heal_character(local_12);
+        local_11.say_intro(true, true);
+        @local_12 = local_11;
+        fight.summon_to_battle(local_12);
+        if (special_event_type == 100000019) {
+            local_14 = (this.owner.display_name + " creates a shield made of some sort of reflective surface.");
+            special_event_type = 100000018;
+        } else {
+            if (special_event_type == 100000018) {
+                local_14 = (this.owner.display_name + " places a bomb box on the field!");
+                special_event_type = 100000019;
+            }
+        }
+        battle_message(local_14, false, true);
+    }
+
+}

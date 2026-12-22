@@ -1,0 +1,997 @@
+// includes/functions/part_20.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void eternity_math_door_1(interact@ arg0)
+{
+    text_validator@ local_1;
+    allowed_characters@ local_8;
+    text_error_callback@ local_9;
+    text_validator@ local_5;
+    interact@ local_11;
+    string local_7;
+    sound@ local_16;
+    @local_1 = create_numeric_validator(false, -1, false);
+    @local_8 = create_allowed_characters(false, false, "01");
+    @local_1.allowed_characters = local_8;
+    @local_9 = @binary_input_error_handler;
+    @local_1.error_handler = local_9;
+    @local_5 = local_1;
+    if (get_numeric_input("Please enter the code to unlock the door.", local_5) == convert_decimal_to_base(76, 2)) {
+        @local_11 = arg0;
+        math_door_unlock(local_11);
+    } else {
+        local_7 = string("");
+        @local_16 = play_se("scene/door_disallow", true, 0.0, 0, local_7, false, 100.0);
+        speak("Incorrect.", false, true, true);
+    }
+    reset_binary_calculator_puzzle();
+}
+
+void eternity_switch_2(interact@ arg0)
+{
+    interact@ local_1;
+    int[]@ local_4;
+    int local_6;
+    int local_7;
+    field_switch@ local_8;
+    string local_14;
+    sound@ local_18;
+    string local_17;
+    @local_1 = global_interacts[eternity_forcefield_2_slot];
+    int[] __nvgt_list_5_34 = {eternity_forcefield_2_switch_1_slot, eternity_forcefield_2_switch_2_slot};
+    @local_4 = __nvgt_list_5_34;
+    local_6 = 1;
+    for (local_7 = 0; local_7 < local_4.get_length(); local_7++) {
+        @local_8 = cast<field_switch@>(global_interacts[local_4[local_7]]);
+        if (!local_8.on) {
+            local_6 = 0;
+        }
+    }
+    if (local_6 != 0) {
+        if (local_1.active) {
+            local_1.set_inactive();
+            local_14 = string("");
+            @local_18 = play_se("barrier_down", false, 0.0, 0, local_14, false, 100.0);
+        }
+        return;
+    }
+    if (!local_1.active) {
+        local_1.set_active();
+        local_17 = string("");
+        @local_18 = play_se("barrier_up", false, 0.0, 0, local_17, false, 100.0);
+    }
+}
+
+void reset_binary_calculator_puzzle()
+{
+    int[]@ local_4;
+    int local_6;
+    field_switch@ local_7;
+    global_interacts[eternity_forcefield_2_slot].set_active();
+    int[] __nvgt_list_5_37 = {eternity_forcefield_2_switch_1_slot, eternity_forcefield_2_switch_2_slot};
+    @local_4 = __nvgt_list_5_37;
+    for (local_6 = 0; local_6 < local_4.get_length(); local_6++) {
+        @local_7 = cast<field_switch@>(global_interacts[local_4[local_6]]);
+        if (local_7.on) {
+            local_7.flip_switch();
+        }
+    }
+}
+
+void binary_calculator(interact@ arg0)
+{
+    text_validator@ local_8;
+    string local_9;
+    string local_10;
+    int local_11;
+    int local_12;
+    storyline_scroll("This calculator will convert decimal numbers to binary.", true, true, false);
+    @local_8 = create_numeric_validator(false, -1, false);
+    local_9 = convert_decimal_to_base_str(get_numeric_input("Please enter a number to be calculated.", local_8), 2);
+    local_11 = local_9.length();
+    for (local_12 = 0; local_12 < local_11; local_12++) {
+        local_10 += local_9[local_12];
+        if (local_12 < (local_11 - 1)) {
+            local_10 += ", ";
+        }
+    }
+    storyline_scroll(local_10, true, true, false);
+}
+
+void eternity_math_door_2(interact@ arg0)
+{
+    text_validator@ local_1;
+    allowed_characters@ local_8;
+    text_error_callback@ local_9;
+    text_validator@ local_5;
+    interact@ local_11;
+    string local_7;
+    sound@ local_16;
+    @local_1 = create_numeric_validator(false, -1, false);
+    @local_8 = create_allowed_characters(false, false, "01");
+    @local_1.allowed_characters = local_8;
+    @local_9 = @binary_input_error_handler;
+    @local_1.error_handler = local_9;
+    @local_5 = local_1;
+    if (get_numeric_input("Please enter the code to unlock the door.", local_5) == convert_decimal_to_base(211, 2)) {
+        @local_11 = arg0;
+        math_door_unlock(local_11);
+    } else {
+        local_7 = string("");
+        @local_16 = play_se("scene/door_disallow", true, 0.0, 0, local_7, false, 100.0);
+        speak("Incorrect.", false, true, true);
+    }
+    reset_binary_calculator_puzzle();
+}
+
+void eternity_switch_3(interact@ arg0)
+{
+    interact@ local_1;
+    field_switch@ local_4;
+    string local_9;
+    sound@ local_14;
+    string local_13;
+    @local_1 = global_interacts[eternity_forcefield_3_slot];
+    @local_4 = cast<field_switch@>(arg0);
+    if (local_4.on) {
+        if (local_1.active) {
+            local_1.set_inactive();
+            local_9 = string("");
+            @local_14 = play_se("barrier_down", false, 0.0, 0, local_9, false, 100.0);
+        }
+        return;
+    }
+    if (!local_1.active) {
+        local_1.set_active();
+        local_13 = string("");
+        @local_14 = play_se("barrier_up", false, 0.0, 0, local_13, false, 100.0);
+    }
+}
+
+void eternity_race(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    string local_12;
+    void_callback@ local_17;
+    void_callback@ local_18;
+    event_timer@ local_16;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, 9999.0, -60.0, 400);
+    speak("Listen up.", true, true, false);
+    rest(1000);
+    local_12 = string("");
+    @local_1 = play_se("notice", true, 0.0, 0, local_12, false, 100.0);
+    storyline_scroll("Oghma's voice, but where is it coming from?[/]If you value your life, comrade, I suggest you listen carefully.[/]I must employ extreme measures to keep you away from my research.[/]I suggest you leave right now while you have a chance, because if you are still on this floor in roughly 40 seconds, I will never have to worry about you again.", true, true, false);
+    change_music("high_stakes", false);
+    storyline_scroll("You're crazy! I shouted.[/]Why, because I warned you? He snickered.[/]There is no beauty if you do not know you will be utterly destroyed![/]I'm warning you, this is not a drill!", true, true, false);
+    @local_17 = @cleanup_eternity_race;
+    @local_18 = @failed_eternity_race;
+    @local_16 = start_event_timer(40, local_18, local_17, true);
+    local_16.set_allowed_maps(current_map.internal_name);
+    arg0.add_mode(1);
+}
+
+void failed_eternity_race()
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    map@ local_11;
+    location@ local_12;
+    pause_game_from_interact();
+    local_5 = string("");
+    @local_10 = play_se("scene/oghma_energy_surge", true, 0.0, 0, local_5, false, 100.0);
+    speak("A surge of energy envelopes the entire room. You'll have to try again.", true, true, false);
+    resume_game_from_interact();
+    local_9 = string("");
+    @local_11 = map_from_name("eternity_studio_f4_3");
+    @local_12 = location_2d(34, 29, -2, -2);
+    teleport(local_12, local_11, local_9);
+}
+
+void cleanup_eternity_race()
+{
+    field_event@ local_1;
+    string local_8;
+    string local_6;
+    map@ local_7;
+    @local_1 = cast<field_event@>(global_interacts[eternity_race_slot]);
+    local_1.set_mode_no_act(0);
+    local_8 = string(0);
+    local_6 = "eternity_studio_f5";
+    @local_7 = map_from_name(local_6);
+    local_7.reactivate_interacts_in_group(local_8);
+    remove_global_items_of_type(52);
+}
+
+void gameover_on_eternity_boss(base_object@[]@ arg0)
+{
+    cleanup_eternity_race();
+}
+
+void succeed_eternity_race(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    string local_10;
+    character@[]@ local_13;
+    character@ local_12;
+    battle@ local_15;
+    gameover_callback@ local_18;
+    remove_global_items_of_type(52);
+    current_timer.success();
+    speak("I, think, I've, made it.", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("scene/8bit1", true, 0.0, 0, local_6, false, 100.0);
+    local_10 = string("");
+    @local_11 = play_se("scene/8bit1", true, 0.0, 0, local_10, false, 100.0);
+    rest(2000);
+    @local_13 = enemy_party;
+    @local_12 = create_manamon(100000012, local_13, 50, false);
+    @local_15 = normal_battle(false);
+    local_12.intellect = 100;
+    local_12.assign_flat_variation(40);
+    local_15.disallow_capture = true;
+    local_15.feral_text_override = "The mighty automaton blocks your way forward.";
+    player.tamer.allowed_creatures_on_field = 2;
+    local_15.bgm = current_bgm;
+    local_15.set_big_victory_music();
+    local_15.set_big_gameover_music();
+    local_15.make_whole_party_experience();
+    @local_18 = @gameover_on_eternity_boss;
+    add_gameover_callback(local_18);
+    local_15.set_resume_bgm_after(false);
+    local_15.start();
+    current_map.bgm = "unsolved_mystery";
+    current_map.save_additional_info = true;
+    local_10 = string(0);
+    current_map.deactivate_interacts_in_group(local_10);
+    current_map.play_map_music(false);
+    global_interacts[requia_gallery_showdown_2_preparation_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void second_requia_gallery_showdown(interact@ arg0)
+{
+    conveyor_belt@ local_3;
+    location@ local_8;
+    location@ local_10;
+    move_scene@ local_5;
+    interact@ local_13;
+    string local_15;
+    sound@ local_19;
+    soundsystem_object@ local_23;
+    string local_18;
+    location@ local_26;
+    string local_30;
+    @local_3 = cast<conveyor_belt@>(global_interacts[requia_gallery_special_conveyor_slot]);
+    local_3.lock_all_movement = false;
+    @local_8 = location_2d(190, 185, -2, -2);
+    @local_10 = player.get_location();
+    @local_5 = move_scene(local_10, local_8, 180, 0);
+    local_5.stationary = true;
+    @local_13 = player;
+    local_5.set_moving_object(local_13);
+    local_5.run();
+    change_music("oggy", false);
+    rest(1500);
+    local_15 = string("");
+    @local_19 = play_se("notice", true, 0.0, 0, local_15, false, 100.0);
+    rest(900);
+    storyline_scroll("You realize you'd be dead if it weren't for Hathorilian. Oghma said, looking right at me.[/]I nodded.", true, true, false, local_13);
+    rest(1000);
+    storyline_scroll("Why are you doing this Oghma? I asked seriously.[/]When I met you, I really liked you.[/]I didn't see this side of you.[/]Why are you being such a monster![/]For Andromeda! He howled.[/]Tears fell from his anger distorted face.[/]Huh? I asked.[/]Andromeda Masterson, my daughter. He sobbed.[/]Andromeda Masterson. I said slowly.[/]Hang on, Andromeda Masterson.[/]That's the stadium master who died, what, 10 years ago?[/]Oghma wiped the tears from his sodden cheeks and gazed at the supercomputer that dominated this room.", true, true, false, local_13);
+    @local_19 = music;
+    @local_23 = audio.fade(local_19, 9999.0, -60.0, 2500);
+    audio.let_all_conclude();
+    rest(1000);
+    change_music("chilling_motivation", false);
+    rest(1000);
+    storyline_scroll("Such a stupid way to die. He said darkly.[/]It should never have, never have happened.[/]The odds must have been a thousand to one.[/]And such a simple way to die, too.[/]She had just won the Master title and we were, we were.[/]I can't talk about it! He roared suddenly.[/]The past is in the past![/]This computer fixed everything![/]How could it possibly? I asked sharply.[/]Simple. He said, bitterly.[/]He brandished a painting.[/]The painting was clearly of Oghma and a young girl, Andromeda.[/]She was standing in a field, gazing curiously out at the world in front of her.[/]That's your daughter. I stated.[/]He doesn't acknowledge me, he doesn't so much as even nod.[/]I don't get it. I said after a while of him standing, transfixed looking at his daughter's admittedly beautiful face.[/]He put the artwork away and withdrew another picture.[/]This time Andromeda was sitting on a beautiful golden throne in a spectacularly portrayed castle, an intricately designed tiara on her head.", true, true, false, local_13);
+    @local_10 = player.get_location();
+    @local_8 = global_interacts[dark_supercomputer_slot].get_location();
+    @local_8 = location_2d((local_8.rx + 1), local_10.y, -2, -2);
+    @local_10 = location_2d_zeroed(-1, 0, 0, 0);
+    @local_10 = player.get_modified_location(local_10);
+    @local_5 = move_scene(local_10, local_8, 185, 0);
+    local_5.set_sound_values(2.0, 2.0);
+    local_5.run();
+    local_18 = string("");
+    @local_19 = play_se("scene/analyze_artwork", true, -15.0, -5, local_18, false, 100.0);
+    @local_8 = location_2d_zeroed(-1, 0, 0, 0);
+    @local_8 = player.get_modified_location(local_8);
+    @local_10 = player.get_location();
+    @local_26 = global_interacts[dark_supercomputer_slot].get_location();
+    @local_26 = location_2d((local_26.rx + 1), local_10.y, -2, -2);
+    local_5.set_path(local_26, local_8, 185, -1);
+    local_5.set_sound_values(2.0, 2.0);
+    local_5.run();
+    storyline_scroll("And now it is so. Oghma said triumphantly.[/]What? I asked.[/]The computer! He said maniacally.[/]She lives in the computer!", true, true, false, local_13);
+    rest(1000);
+    local_30 = (("It is simple.[/]The computer creates a pocket dimension based on the artwork you feed into it.[/]All I had to do was draw my daughter, and bam![/]She existed once more, if only in this dimension.[/]At first she was alone.[/]I had drawn only her, so there was no where for her to exist.[/]It was dark, empty, and lonely.[/]So I drew a picture of her in this wonderful little town.[/]I drew people for her to talk to.[/]Most importantly, I drew Hathorilian.[/]I have slowly been drawing the rest of her world, and I had to keep her from going beyond what I had created.[/]So I created Hathorilian, a Manamon who lives outside of the realities I had constructed.[/]Andromeda was never a fool.[/]She did not wish to be killed by Hathorilian, so she stayed in the little town.[/]Eventually I drew enough of the world to allow her a slightly larger habitat to move around in.[/]And that's when the trouble started.[/]I had designed powerful Manamon for her to capture or to challenge.[/]I created cities and\r\nplaces with folklore and strange creatures to keep her curious and fulfill her appetite for discovering new things.[/]But the creatures started coming out of this dimension into ours.[/]King Dyaz, of the Dyaz Royaume.[/]The Desert Dragon who protected the ruined castle of qikini.[/]And, of course, Hathorilian itself.[/]Hold on. I said.[/]You are responsible for the hyper forms![/]Of course I am you silly child! He blurted.\r\n[/]Do you still want to stop me?[/]You must appreciate art just as I do?[/]Can you really destroy something as beautiful as Requia?[/]You are not in control of this machine! I said desperately.[/]I am always in control! He said outraged.[/]No you aren't! I shot back.[/]You made the Manamon sick, you've allowed Manamon that should not exist to escape into this dimension![/]You can't do this Oghma, you have to stop![/]Make me, " + get_gendered("son of a bitch", "bitch", player.gender())) + "! He snarled.");
+    storyline_scroll(local_30, true, true, false, local_13);
+    @local_8 = player.get_location();
+    @local_26 = global_interacts[dark_supercomputer_slot].get_location();
+    @local_26 = location_2d((local_26.rx + 1), local_8.y, -2, -2);
+    @local_8 = location_2d_zeroed(-1, 0, 0, 0);
+    @local_8 = player.get_modified_location(local_8);
+    local_5.set_path(local_8, local_26, 155, -1);
+    local_5.set_sound_values(2.0, 2.0);
+    local_5.run();
+    local_15 = string("");
+    @local_19 = play_se("scene/oghma_warp_artwork", true, 0.0, 0, local_15, false, 100.0);
+    rest(1500);
+    storyline_scroll("Oghma smacked a button and disappeared, his body melting into the machine.[/]I watched the place where he had vanished, the concept and the implications of the advanced technology Oghma was using racing through my mind.[/]He must have entered this world he created.[/]What if I were to go over there and do the same thing?", true, true, false, local_13);
+    revamp_requia();
+    arg0.add_mode(1);
+    global_interacts[dark_supercomputer_slot].set_mode(2);
+    current_map.bgm = "chilling_motivation";
+    current_map.save_additional_info = true;
+    global_interacts[oghmas_evil_machine_slot].set_mode(0);
+}
+
+void warp_to_requia(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    int[]@ local_10;
+    map@ local_13;
+    string local_12;
+    connection@ local_17;
+    connection@ local_18;
+    string local_16;
+    location@ local_19;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, 9999.0, -60.0, 3000);
+    @local_10 = pause_audio(7, false);
+    @local_13 = map_from_name("requiem->greater_catacombs");
+    if (local_13.visits < 1) {
+        @local_1 = play_scene("full_player_warp", false, true, 0.0);
+    } else {
+        local_12 = string("");
+        @local_1 = play_se("scene/player_warp_artwork", true, 0.0, 0, local_12, false, 100.0);
+    }
+    @local_17 = connection();
+    local_17.speak_new_area = false;
+    @local_18 = local_17;
+    local_16 = string("");
+    @local_13 = map_from_name("requiem->greater_catacombs");
+    @local_19 = location_2d(300, 11, -2, -2);
+    teleport(local_19, local_13, local_16, local_18);
+}
+
+void requiem_palace_patrol(interact@ arg0)
+{
+    string local_8;
+    string local_3;
+    sound@ local_14;
+    tamer@ local_16;
+    tamer@ local_17;
+    battle@ local_18;
+    soundsystem_object@ local_22;
+    int[]@ local_26;
+    string local_13;
+    map@ local_27;
+    map@ local_28;
+    location@ local_29;
+    void_callback@ local_33;
+    event_timer@ local_31;
+    change_music("encounter_palace_guard", false);
+    speak("Don't move!", true, true, false);
+    local_8 = ("Who are you? A powerful looking man said.[/]You are unfamiliar to us.[/]My name is " + player.name());
+    local_3 = (local_8 + ". I said defiantly.");
+    storyline_scroll(local_3, true, true, false);
+    local_3 = string("");
+    @local_14 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+    local_8 = (("The man turned to his companion.[/]" + get_gendered("he", "she", player.gender())) + " said...[/]I think ");
+    local_8 = ((local_8 + get_gendered("he", "she", player.gender())) + " did. The companion affirmed.[/]The father told us about you. The first man said.[/]We are the palace guards, you will come with us.[/]Any attempt to resist will be seen as resisting arrest and a personal affront to the Princess.");
+    storyline_scroll(local_8, true, true, false);
+    @local_16 = get_tamer(61, "kason", 0, false);
+    local_16.set_partner(61, "syntrofos", 0);
+    @local_17 = local_16;
+    @local_18 = battle_tamer(local_17, -1, true, -1);
+    storyline_scroll("I looked around and felt a chill run through my body.[/]There were now 10 or 11 guards surrounding me.[/]As I said. Kason said.[/]Symbolic.", true, true, false);
+    @local_14 = music;
+    @local_22 = audio.fade(local_14, 9999.0, -60.0, 2500);
+    ambience.fade(9999.0, -60.0, 2500.0, true, false);
+    @local_26 = pause_audio(7, false);
+    audio.let_all_conclude();
+    local_13 = string("");
+    @local_14 = play_se("scene/dungeon_door_close", false, 0.0, 0, local_13, false, 100.0);
+    @local_27 = map_from_name("requiem_castle_dungeon");
+    local_27.play_map_music(false);
+    local_27.play_map_ambience(0.0, true);
+    rest(500);
+    storyline_scroll("You will stay here until the princess can be notified of your capture.", true, true, false);
+    local_13 = string("");
+    @local_28 = local_27;
+    @local_29 = location_2d(32, 15, -2, -2);
+    teleport(local_29, local_28, local_13);
+    @local_33 = @she_requests_your_presence;
+    @local_31 = start_event_timer(45, local_33, null, true);
+    local_31.set_allowed_maps(local_27.internal_name);
+    arg0.add_mode(1);
+}
+
+void she_requests_your_presence()
+{
+    string local_5;
+    sound@ local_10;
+    soundsystem_object@ local_15;
+    int[]@ local_19;
+    string local_9;
+    map@ local_20;
+    location@ local_21;
+    pause_game_from_interact();
+    local_5 = string("");
+    @local_10 = play_se("scene/dungeon_door_close", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("The guards reappeared and roughly grabbed a shoulder each, roughly marching me through the dungeon door and up the castle stairs.", true, true, false);
+    @local_10 = music;
+    @local_15 = audio.fade(local_10, 9999.0, -60.0, 2500);
+    ambience.fade(9999.0, -60.0, 2500.0, true, false);
+    @local_19 = pause_audio(7, false);
+    audio.let_all_conclude();
+    rest(2500);
+    local_9 = string("");
+    @local_20 = map_from_name("requiem_castle_royal_hall");
+    @local_21 = location_2d(30, 50, -2, -2);
+    teleport(local_21, local_20, local_9);
+}
+
+void go_into_the_throne_room(interact@ arg0)
+{
+    string local_6;
+    local_6 = "Oh no you don't![/]Go into the throne room!";
+    storyline_scroll(local_6, true, true, false);
+    player.restore_position();
+}
+
+void princess_andromeda(interact@ arg0)
+{
+    interact@ local_2;
+    location@ local_8;
+    location@ local_10;
+    move_scene@ local_4;
+    interact@ local_13;
+    sound@ local_16;
+    string local_30;
+    sound@ local_21;
+    soundsystem_object@ local_34;
+    int[]@ local_35;
+    string local_20;
+    map@ local_36;
+    void_callback@ local_39;
+    event_timer@ local_37;
+    string local_32;
+    map@ local_22;
+    arg0.add_mode(1);
+    @local_2 = global_interacts[princess_andromeda_slot];
+    @local_8 = location_2d_zeroed(0, -1, 0, 0);
+    @local_8 = local_2.get_modified_location(local_8);
+    @local_10 = player.get_location();
+    @local_4 = move_scene(local_10, local_8, 250, 0);
+    local_4.stationary = true;
+    @local_13 = player;
+    local_4.set_moving_object(local_13);
+    local_4.start();
+    local_4.base_speed = (30000 / local_4.path.get_length());
+    @local_16 = play_scene("royalty", false, false, 0.0);
+    rest(3000);
+    local_4.poll_until_completion();
+    while (true) {
+        if (!local_16.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    arg0.typical_pause();
+    current_map.bgm = "andromeda";
+    current_map.save_additional_info = true;
+    current_map.play_map_music(false);
+    ambience.nodes[0].volume = -15.0;
+    ambience.fade(9999.0, 9998.0, 1500.0, true, false);
+    rest(3000);
+    storyline_scroll("Hello.[/]I am Princess Andromeda.[/]And may I ask who you are?[/]The woman I was speaking with was the young girl from the vision Hathorilian had given me in his shrine.[/]She looked much less bedraggled, a fine dress flowing over her body and a beautiful golden crown atop her head.", true, true, false, local_13);
+    rest(500);
+    local_30 = (("Listen, Andromeda, erm, Princess, I've got to talk-- She interrupted my urgent rambling.[/]Please, calm down. She said gently.[/]You have nothing to fear.[/]Guards! She snapped.[/]Have you been hurting this poor " + get_gendered("lad", "girl", player.gender())) + "?[/]Only did what we had to princess. The gruff voice of a guard replied.[/]I see. She said, wrinkling her nose in disgust.[/]You've got to listen to me, think about it, something must seem wrong to you. I pleaded.[/]You are being vague. She said.[/]I'm not prepared to talk to you in such a state.[/]I, I, I. I spluttered.[/]We're not going to make any progress, are we? She said with a sigh and a sad look at me.[/]Please, send ");
+    local_30 = ((local_30 + get_gendered("him", "her", player.gender())) + " back to the dungeon. She addressed the guards.[/]I shall give our visitor a chance to calm down, and then I'll visit ");
+    local_30 = ((local_30 + get_gendered("him", "her", player.gender())) + " in ");
+    local_30 = ((local_30 + get_gendered("his", "her", player.gender())) + " room, perhaps ");
+    local_30 = ((local_30 + get_gendered("he'll", "she'll", player.gender())) + " feel more comfortable that way.");
+    storyline_scroll(local_30, true, true, false, local_13);
+    @local_21 = music;
+    @local_34 = audio.fade(local_21, 9999.0, -60.0, 2500);
+    ambience.fade(9999.0, -60.0, 2500.0, true, false);
+    @local_35 = pause_audio(7, false);
+    audio.let_all_conclude();
+    local_20 = string("");
+    @local_21 = play_se("scene/dungeon_door_close", false, 0.0, 0, local_20, false, 100.0);
+    @local_36 = map_from_name("requiem_castle_dungeon");
+    local_36.play_map_music(false);
+    local_36.play_map_ambience(0.0, true);
+    rest(500);
+    @local_39 = @the_princess_offers_her_help;
+    @local_37 = start_event_timer(60, local_39, null, true);
+    local_37.set_allowed_maps(local_36.internal_name);
+    local_32 = string("");
+    @local_22 = local_36;
+    @local_10 = location_2d(32, 15, -2, -2);
+    teleport(local_10, local_22, local_32);
+}
+
+void the_princess_offers_her_help()
+{
+    string local_5;
+    sound@ local_10;
+    soundsystem_object@ local_15;
+    string local_9;
+    item@ local_16;
+    pause_game_from_interact();
+    speak("Excuse me?", true, true, false);
+    rest(250);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    change_music("andromeda", false);
+    storyline_scroll("Oh, sorry for startling you, you nearly jumped 50 feet in the air. Andromeda giggled.[/]I didn't hear you come in. I said weakly.[/]I didn't come in the normal way. She laughed.[/]I came in by way of the catacombs.[/]There's another way out? I asked breathlessly.[/]There is, and you will use it to get out of this prison. She said.[/]What? I asked bewildered.[/]After you tell me what the hell you were blabbing about in the throne room, mind. She added quickly.[/]I've noticed something wasn't right the moment I got here, whenever and however that was.[/]For starters, I don't even remember coming here.[/]I have a hazy memory of another world, Kiarre I think, or was that a country?[/]Well anyway, my first solid memory is of standing out in the field, or a field I should say, in Requia.[/]I felt scared, and a little panicked, but then suddenly, everything felt better.[/]Peaceful.[/]I don't know that you'll believe me. I said timidly.[/]Try me. She grinned.[/]Well, I'm not sure how to tell this to you. I said.[/]You're dead.[/]Dead. She parroted in a dead sounding voice.[/]How, did I, die?[/]I don't know how exactly. I said grimly.[/]How do you know I am dead? She asked.[/]Oghma told me. I said.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("You mean daddy?[/]My father?[/]That oghma?[/]No, the Oghma that runs the supermarket across the street. I thought sarcastically, but maintained a level, and appropriately solemn tone.[/]Yes.[/]I see. She said in a monotone.[/]He won't answer me when I ask him about all the weird things that I notice about this world.[/]It feels artificial some how.[/]Too perfect sometimes I guess.[/]So, is it heaven I'm in?[/]No, not heaven. I said.[/]It's really a long story.", true, true, false);
+    rest(500);
+    @local_10 = music;
+    @local_15 = audio.fade(local_10, 9999.0, -60.0, 1000);
+    rest(250);
+    storyline_scroll("And so I told her about Oghma's art machine.[/]How the real her had no knowledge, no being any longer.[/]How she was the product of what, a computer simulation?[/]For all Oghma's assurance that this was an alternate dimension, it really didn't feel like it.[/]Rather it felt like an incredibly realistic simulation.[/]It was sad, watching her valiant effort to hold back her tears as she realized that whoever she thought she was was a lie, and that the real Andromeda was long since dead.[/]She swore softly under her breath.[/]I'm, sorry. I said hesitantly, not sure if this was the appropriate response or not.", true, true, false);
+    audio.let_all_conclude();
+    change_music("chilling_motivation", false);
+    rest(1510);
+    storyline_scroll("Why were you going to let me go free? I asked.[/]I wanted answers. She said.[/]You had them, and I knew you'd tell me what it was you knew.[/]But I was going to tell you anyway. I said.[/]She waved a hand dismissively and leaned toward me, placing an object in my hand.", true, true, false);
+    local_9 = string("");
+    @local_16 = generate_item(104, 1);
+    get_item(local_16, false, local_9, true);
+    storyline_scroll("This is the Catacomb key. She said.[/]It's shaped like a cube. I said.[/]Well look at who past first grade. She said sharply.[/]Sorry, sorry, I don't know where that came from.[/]I guess, I guess it is just hard hearing about one's own death.[/]She laughed quietly.[/]No, this cube will allow you to enter the catacombs from the dungeon of the castle, and from one or two other areas as well.[/]If you are in the Catacombs, activating the item also works as an automatic Daedalus Dust and takes you to where you first entered the catacombs.[/]Using this, you should be able to quite easily get out of this castle.[/]When you're out, will you keep trying to stop my father?[/]I don't like this, it isn't right.[/]You said he is hurting Manamon and people to make my world continue turning.[/]That's not right.[/]I know. I said consolingly.[/]Of course I will, of course I will.[/]Thank you. She said.[/]I'm going to go have a chat with him.[/]Are you sure that's such a good idea? I asked.[/]What do you mean? She asked.[/]He's got a lot of power in this manifestation , he's basically a god. I said.[/]He could do anything.[/]He could even Kill you. She said, a look of horror passing over her face.[/]He's already tried in the real world. I said.[/]I'd rather he not even know I'm here, but I guess that's probably too much to hope for.[/]But if he knows you know everything, he might lose what little sanity he still has.[/]OK. She said.[/]I won't talk to him.[/]But please, please stop him!", true, true, false);
+    global_interacts[go_into_the_throne_room_slot_1].add_mode(1);
+    global_interacts[go_into_the_throne_room_slot_2].add_mode(1);
+    global_interacts[go_into_the_throne_room_slot_3].add_mode(1);
+    resume_game_from_interact();
+}
+
+void care_for_a_wager(interact@ arg0)
+{
+    int local_12;
+    string local_9;
+    sound@ local_15;
+    string local_16;
+    if (player.get_gold() < 500) {
+        storyline_scroll("If I thought you had any kind of money on ya I'd challenge you to a friendly wager.", true, true, false);
+        return;
+    }
+    if (multiple_choice("Care for a wager?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("Just trying to pass the time.", true, true, false);
+        return;
+    }
+    local_12 = random(1, 2);
+    local_9 = string("");
+    @local_15 = play_se("scene/flip_coin", true, 0.0, 0, local_9, false, 100.0);
+    local_16 = "heads";
+    if (local_12 == 2) {
+        local_16 = "tails";
+    }
+    speak(local_16, true, true, false);
+    if (multiple_choice("Heads or tails?", "Heads[nc]Tails", "question", false, true, true) != local_12) {
+        storyline_scroll("Sorry, but that's just the way it goes sometimes.[/]Hand over 500 gold.", true, true, false);
+        take_gold(500, false);
+        play_gold_sound(500);
+    } else {
+        storyline_scroll("I'm rubbish at these luck things.", true, true, false);
+        get_gold(500, default_gold_text, false);
+    }
+    rest(500);
+    storyline_scroll("Guard: Albert, stop gambling in the throne room, it is terribly offensive![/]Albert: Sorry, just trying to pass the time.[/]Thanks a lot dummy.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void revamp_requia()
+{
+    string[]@ local_4;
+    int local_6;
+    string local_11;
+    map@ local_7;
+    global_interacts[requia_exit_slot].set_active();
+    global_interacts[requiem_castle_construction_site_slot].set_inactive();
+    global_interacts[requiem_castle_entrance_slot].set_active();
+    string[] __nvgt_list_5_103 = {"requia", "builders_quarters", "ondermores_house", "recveem_inn"};
+    @local_4 = __nvgt_list_5_103;
+    for (local_6 = 0; local_6 < local_4.get_length(); local_6++) {
+        local_11 = ("requiem->" + local_4[local_6]);
+        @local_7 = map_from_name(local_11);
+        local_7.add_mode_to_interacts_of_type(6, 1);
+    }
+}
+
+void blocking_some_of_chinkon_hill(interact@ arg0)
+{
+    location@ local_10;
+    location@ local_12;
+    move_scene@ local_8;
+    string local_15;
+    string local_18;
+    storyline_scroll("Please show your Requia ID.[/]Don't got any?[/]Didn't think so.[/]I'm not letting you past then.", true, true, false);
+    if (int(global_interacts[approaching_andromeda_event_slot].mode) == 0) {
+        storyline_scroll("You'll just have to deal with that now, want ya?[/]Cause who's in charge?[/]I am![/]I'm in charge![/]Me, me, moi!", true, true, false);
+        return;
+    }
+    global_interacts[princess_andromeda_slot].set_inactive();
+    @local_10 = location_2d_zeroed(1, 0, 0, 0);
+    @local_10 = player.get_modified_location(local_10);
+    @local_12 = location_2d_zeroed(6, -2, 0, 0);
+    @local_12 = player.get_modified_location(local_12);
+    @local_8 = move_scene(local_12, local_10, 185, 0);
+    local_8.set_sound_values(2.0, 2.0);
+    local_8.run();
+    local_15 = "him";
+    local_18 = (("Princess Andromeda ran up to us.[/]Let " + get_gendered(local_15, "her", player.gender())) + " through Laalmbera! She demanded.[/]Oh well jee, sorry, I mean if you've got the princess on your side, well then, erm, that's a different story. He grumbled to himself.");
+    storyline_scroll(local_18, true, true, false);
+    arg0.push_position(1, 3);
+    arg0.save_coordinates = true;
+    arg0.add_mode(1);
+}
+
+void princess_implores_you(interact@ arg0)
+{
+    string local_8;
+    sound@ local_13;
+    int[]@ local_19;
+    map@ local_22;
+    string local_24;
+    int[]@ local_20;
+    soundsystem_object@ local_27;
+    rest(1500);
+    local_8 = (player.name() + ", I'm begging you. The princess said desperately.");
+    storyline_scroll(local_8, true, true, false);
+    local_8 = string("");
+    @local_13 = play_se("notice", true, 0.0, 0, local_8, false, 100.0);
+    ambience.fade(9999.0, -60.0, 2500.0, true, false);
+    @local_19 = pause_audio(7, false);
+    rest(1500);
+    speak("Earlier", true, true, false);
+    rest(500);
+    change_music("oggy", false);
+    audio.let_all_conclude();
+    @local_22 = map_from_name("requiem_castle_throne_room");
+    local_22.play_map_ambience(0.0, true);
+    storyline_scroll("Father. Andromeda said to her father coldly.[/]Father? He said, hurt.[/]I'm your daddy, isn't father a little cold sweetheart?[/]You always call me daddy.[/]Why did you summon me to your throne room anyway?", true, true, false);
+    rest(500);
+    local_8 = string("");
+    @local_13 = play_se("notice", true, 0.0, 0, local_8, false, 100.0);
+    local_24 = (("It's " + get_gendered("him", "her", player.gender())) + ", isn't it? He said, no longer in his nurturing tone.[/]");
+    local_24 = ((local_24 + get_gendered("He's", "She's", player.gender())) + " got to you.[/]Is what ");
+    local_24 = ((local_24 + player.name()) + " said true! She demanded.[/]How can I say without knowing what that foolish child said to you? He said, his voice breaking with the angry words.[/]She just glared at him, and glared at him, and glared at him.[/]He stood there anxiously, staring adoringly at this young girl he had worked so hard to preserve, even after fate had decided to erase her future.[/]Yes. He spat finally, his voice screeching like a dying bird.[/]You're dead. He squealed, his face contorted in a manic sneer, tears and snot running down his face.");
+    storyline_scroll(local_24, true, true, false);
+    change_music("chilling_motivation", false);
+    local_24 = (("But father, that's, how could you have ever thought I would want this? She said, crying herself, looking at the person she had loved more than any other in the entire world, both this illusion and the real world, in shocked horror.[/]You said, just before your journey, that if something were to happen to you, that I'd, that I'd. Oghma stuttered, shoving the words through the sound of his blubbing.[/]Andromeda gaped at Oghma.[/]She remembered the scene all to well.[/]It had been one of the last conversations they had had before she had left Oghma to travel Kiarre.[/]She remembered it suddenly, with such clarity it could have happened 5 minutes ago.[/]This is what you thought I meant? She asked horrified.[/]When I asked you to remember me, to never forget me, and to always make the world a beautiful place like the art you paint, I didn't mean, this![/]What's so bad about keeping you alive! He asked furiously, rapidly rubbing the tears from his drenched face.[/]" + player.name()) + " told me what you've been\r\nsacrificing to make this world a reality.[/]The Hyper Manamon, they never existed outside of Requiem.[/]But now they are causing havoc in the real world, in Kiarre.[/]And the energy you are using to power the machine, ");
+    local_24 = ((local_24 + get_gendered("he", "she", player.gender())) + " said it is causing Manamon to become sick![/]And you don't think that sometimes art is worth some sacrifice? He barked.[/]You are not the Oggy I remember, that I thought I knew! She said, turning around and storming out of the room.");
+    storyline_scroll(local_24, true, true, false);
+    ambience.fade(9999.0, -60.0, 1500.0, true, false);
+    rest(1000);
+    current_map.play_map_music(false);
+    audio.let_all_conclude();
+    current_map.play_map_ambience(0.0, true);
+    @local_20 = local_19;
+    current_map.resume_audio_in_list(local_20, 7);
+    local_24 = (("I thought we agreed you shouldn't talk to him. I said, groaning slightly.[/]I'm sorry. She said apologetically.[/]I've put him in the dungeon where you were staying though.[/]If he has god-like powers, I doubt he can use them from the dungeon.[/]That's a huge risk you're taking. I said.[/]I told him that if he killed you I would hate him forever. She said.[/]Well, thanks. I said, not really reassured.[/]Why are you here now, though?[/]Ah, yes. She said.[/]Oghma won't shut down this simulation, so we've got to somehow dismantle it from the inside.[/]And, I think I might know how.[/]Go on? I prompted.[/]Father used to tell me a story about the far reaches of Requiem. She explained.[/]Across the Barren Underground and through the Frozen Hinterland, he said there was the heart of our world, the spirit of mother nature herself![/]A Manamon who makes reality itself possible.[/]Hathorilian? I thought to myself.[/]He said that we had to protect this Manamon, because if something were to happen to it, nothing would ever be the same again.[/]Well. I said.[/]Then across the Barren Underground and through the Frozen Hinterland it is, then. I said cheerily.[/]Please, take care " + player.name()) + ", I just get the feeling, the world as we know it, or, as I used to know it, could be resting on your shoulders. She warned gravely.[/]Though my initial impression of this doomsday proclamation was a feeling that she was being over dramatic, I was forced to think of how damaging it really could be if this out of control experiment were permitted to continue.[/]More hypers.[/]The real Manamon would become overpowered by these hyper forms, not simply because of the power differential, but if the ruby was not as effective as Oghma seemed to think, also because the normal, the real Manamon would be weakened by illness.[/]And what if someone with more immediately nefarious intent were to discover this technology.[/]\r\nYou could simply draw, imagine a weapon of mass destruction, and you'd have it in your hand, ready for use on the real world.[/]I knew all of this before of course, but I supposed it was the quiet panic of the princess that really brought these bleak perspectives to the forefront of my mind.[/]I'll do everything that I can to help. I said.[/]You know it will mean you will die again, right?[/]Of course. She said.[/]But this second life is false, and has been taken from other living creatures.[/]I'm not worth that.");
+    storyline_scroll(local_24, true, true, false);
+    @local_13 = music;
+    @local_27 = audio.fade(local_13, 9999.0, 1000.0, 50);
+    rest(1500);
+    current_map.play_map_music(false);
+    global_interacts[catacombs_for_later_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void all_royaum_chests_explode(interact@ arg0)
+{
+    int[]@ local_1;
+    int local_4;
+    interact@ local_5;
+    string local_8;
+    string local_13;
+    int[] __nvgt_list_2_24 = {royaum_exploding_chest_1_slot, royaum_exploding_chest_2_slot, royaum_exploding_chest_3_slot};
+    @local_1 = __nvgt_list_2_24;
+    for (local_4 = 0; local_4 < local_1.get_length(); local_4++) {
+        @local_5 = global_interacts[local_1[local_4]];
+        local_8 = se_dir;
+        local_13 = "scene/chest_explode";
+        local_5.play_sound(local_13, false, 0.5, 0.5, -2.0, local_8, false);
+        rest(1200);
+        local_5.set_inactive();
+    }
+    global_interacts[royaum_hole_slot].set_active();
+}
+
+void obtain_ghost_lonar(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    character@ local_12;
+    character@ local_13;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    play_manamon_sfx(50000001, true, 0, 0);
+    storyline_scroll("The ghostly Lonar seems more scared than confrontational.", true, true, false);
+    @local_12 = create_manamon(50000001);
+    local_12.set_level(20, true, true, false);
+    if (can_obtain_manamon()) {
+        @local_13 = local_12;
+        obtain_creature(local_13, false, "Rescued from the Dyaz Royaum Ruins in Requiem.", "%playername% received %manamonname%", false);
+        arg0.set_inactive();
+    }
+}
+
+void preserve_restrictions(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    inventory@ local_14;
+    collect@ local_15;
+    collect@ local_12;
+    storyline_scroll("I'll thank yee to stop there.", true, true, false);
+    rest(500);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Well thank god you're a tamer anyway.[/]I get so many people coming in here to peek at the ice types, it just i'n't right.[/]This preserve was setup cause of the changing world around us.[/]Ice types just have no place in Kiarre with the current climate, but we want all stadium challengers to have all the normal variety of Manamon other tamers in other countries expect.[/]So we've set up this ice Manamon preserve.[/]Since you're a tamer, I can let you in, just as long as you have the Solphoa Stadium Key.", true, true, false);
+    @local_14 = player.get_bag();
+    @local_15 = local_14.open_menu(true, true, true);
+    @local_12 = local_15;
+    @local_15 = null;
+    if (((local_12 !is local_15) && !local_12.is_equipment()) && (local_12.get_item_type() == 86)) {
+        local_6 = string("");
+        @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+        storyline_scroll("Great![/]I'll let you through.", true, true, false);
+        arg0.add_mode(1);
+        return;
+    }
+    @local_15 = null;
+    if (local_12 is local_15) {
+        storyline_scroll("Not got one, how sad.", true, true, false);
+    } else {
+        storyline_scroll("Aren't you a bit old for dumb jokes like that then?", true, true, false);
+    }
+    player.restore_position();
+}
+
+void barren_underground_switch_1(interact@ arg0)
+{
+    interact@ local_1;
+    string local_7;
+    string local_11;
+    sound@ local_12;
+    @local_1 = global_interacts[barren_underground_forcefield_1_slot];
+    local_1.set_inactive();
+    local_7 = string("");
+    local_11 = "barrier_down";
+    @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+}
+
+void barren_underground_get_out(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    map@ local_12;
+    location@ local_13;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("You aren't allowed here, no one is!", true, true, false);
+    local_9 = string("");
+    @local_12 = map_from_name("barren_underground_2");
+    @local_13 = location_2d(18, 2, -2, -2);
+    teleport(local_13, local_12, local_9);
+}
+
+void barren_underground_switch_2(interact@ arg0)
+{
+    rest(500);
+    global_interacts[barren_underground_hole_1_slot].set_active();
+    rest(500);
+    global_interacts[stuck_in_barren_underground_3_slot].set_mode(0);
+}
+
+void stuck_in_barren_underground_3(interact@ arg0)
+{
+    string local_6;
+    local_6 = "The statue has resumed its place over head.[/]No getting back out.";
+    storyline_scroll(local_6, true, true, false);
+    barren_underground_restore_statue_puzzle();
+    arg0.add_mode(1);
+}
+
+void barren_underground_restore_statue_puzzle(interact@ arg0)
+{
+    barren_underground_restore_statue_puzzle();
+    arg0.set_inactive();
+}
+
+void barren_underground_restore_statue_puzzle()
+{
+    global_interacts[barren_underground_hole_1_slot].set_inactive();
+    global_interacts[barren_underground_statue_impact_slot].set_active();
+}
+
+void chiroperta_warpback(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    int local_11;
+    string local_9;
+    map@ local_13;
+    location@ local_14;
+    arg0.pause_on_act();
+    local_5 = string("");
+    @local_10 = play_se("chirpwarp", true, 0.0, 0, local_5, false, 100.0);
+    for (local_11 = -30; local_11 < 30; local_11 += 5) {
+        play_manamon_sfx(112, false, local_11, 0);
+        rest(50);
+    }
+    storyline_scroll("The Chiroperta use their combined ghostly energy to remove you from the room.", true, true, false);
+    local_9 = string("");
+    @local_13 = map_from_name("barren_underground");
+    @local_14 = location_2d(48, 26, -2, -2);
+    teleport(local_14, local_13, local_9);
+    arg0.resume_on_act();
+}
+
+void those_spikes_look_dangerous(interact@ arg0)
+{
+    string local_6;
+    local_6 = "There are some spikes scattered around the floor.[/]They look very dangerous![/]I'll need to try not to touch them.";
+    storyline_scroll(local_6, true, true, false);
+    arg0.add_mode(1);
+}
+
+void barren_battle_bulderdash(interact@ arg0)
+{
+    battle@ local_5;
+    play_manamon_sfx(299, true, 0, 0);
+    create_enemy(299, 50, 1);
+    @local_5 = normal_battle(false);
+    local_5.disallow_capture = true;
+    local_5.start();
+    arg0.set_inactive();
+}
+
+void barren_battle_volanteral(interact@ arg0)
+{
+    battle@ local_5;
+    play_manamon_sfx(292, true, 0, 0);
+    create_enemy(292, 50, 1);
+    @local_5 = normal_battle(false);
+    local_5.disallow_capture = true;
+    local_5.start();
+    arg0.set_inactive();
+}
+
+void barren_battle_mightauras(interact@ arg0)
+{
+    battle@ local_5;
+    play_manamon_sfx(280, true, 0, 0);
+    create_enemy(280, 50, 1);
+    @local_5 = normal_battle(false);
+    local_5.disallow_capture = true;
+    local_5.start();
+    arg0.set_inactive();
+}
+
+void the_truth_about_byron(interact@ arg0)
+{
+    location@ local_6;
+    location@ local_10;
+    move_scene@ local_4;
+    string local_3;
+    sound@ local_14;
+    sound@ local_18;
+    soundsystem_object@ local_22;
+    character@[]@ local_24;
+    character@ local_23;
+    status@ local_26;
+    battle@ local_27;
+    battle_event_callback@ local_29;
+    change_music("true_antagonist", false);
+    @local_6 = player.get_location();
+    @local_10 = location_2d_zeroed(0, 6, 0, 0);
+    @local_10 = player.get_modified_location(local_10);
+    @local_4 = move_scene(local_10, local_6, 750, 0);
+    local_4.set_sound_values(2.0, 2.0);
+    local_4.run();
+    storyline_scroll("My little spiked floors didn't dissect you. His voice said darkly.[/]You look shocked, and perplexed.[/]I thought it was obvious.[/]Barren, byron, don't they sound so similar?", true, true, false);
+    storyline_scroll("What do you mean? I managed to say.[/]Byron snickered, moving his left hand through his hair, grimly grinning at me.[/]I'd have gotten the pleasure of killing you much sooner if the father's stupid machine hadn't malfunctioned, spitting that beast out into Kiarre.[/]His eyes were dark, emotionless.[/]He had always seemed arrogant, but never psychotic.[/]Psychopathic was the only word I could think of to describe the boy who stood in front of me now.[/]Well, boy didn't even seem right any more.[/]He still looked like that young boy I had met in Konduan, but some how he seemed much more than a child.[/]The soul staring out from behind those hate flooded eyes just, didn't seem human.", true, true, false);
+    rest(1000);
+    change_music("heros_heartbeat", false);
+    storyline_scroll("Who are you Byron? I asked, still not quite piecing everything together.[/]I am Byron! He said powerfully, exuding the strong belief of his authority in this interaction.[/]I'm just like Hathorilian, just like the princess, just like every Manamon you've seen here today![/]We're all artistic expressions of the father, Oghma![/]You, you aren't real. I gasped.[/]No. He said condescendingly, stretching out the o and lowering his voice.[/]Not at all.[/]Not by your definition, but thanks to Oghma's brilliant machine, I'm as real as anyone.[/]And I'm also one other thing.[/]Oh? I said, my voice shaking a little.", true, true, false);
+    local_3 = string("");
+    @local_14 = play_se("scene/yucky_transform", false, 0.0, 0, local_3, false, 100.0);
+    rest(500);
+    speak("I'm not even human.", false, true, true);
+    change_music("big_panic", true);
+    while (true) {
+        if (!local_14.get_playing()) {
+            break;
+        }
+        waiting(true, true, 5, true);
+    }
+    rest(100);
+    storyline_scroll("Byron disappeared, melting in front of my very eyes.[/]The ooze created by his melting form coalesced into a grotesque monster.[/]", true, true, false);
+    @local_18 = music;
+    @local_22 = audio.fade(local_18, 9999.0, -60.0, 2500);
+    storyline_scroll("What you see now before you is my true form.[/]A shape shifting killer, a devil in human form.[/]And now, I finish what I started!", true, true, false);
+    @local_24 = enemy_party;
+    @local_23 = create_manamon(100000014, local_24, 50, false);
+    local_23.intellect = 100;
+    local_23.assign_flat_variation(20);
+    @local_26 = local_23.give_status(null, 15000003, true);
+    @local_27 = normal_battle(false);
+    local_27.bgm = "barren_byron_battle";
+    local_27.battle_transition = "battlestart_big";
+    local_27.disallow_capture = true;
+    local_27.feral_text_override = "The monstrous hulk of Byron's true form looms above you, ready to strike!";
+    local_27.set_big_victory_music();
+    local_27.set_big_gameover_music();
+    local_27.set_resume_bgm_after(false);
+    player.tamer.allowed_creatures_on_field = 6;
+    local_27.make_whole_party_experience();
+    @local_29 = @calling_byrons_manamon;
+    local_27.add_battle_event_callback(local_29, 0);
+    local_27.start();
+    change_music("no_sympathy", false);
+    rest(1000);
+    storyline_scroll("The beast lay on its side, sides heaving as it laboriously drew breath.[/]I did not feel sorry for the being before me.[/]God, what had I become?[/]I had always been a very sympathetic person.[/]I could hardly swat a fly without feeling a pang of regret.[/]Then again, none of the flies I'd dealt with before had attempted to kill me.", true, true, false);
+    rest(1000);
+    storyline_scroll("The times you defeated me before, as a tamer, I just new that if I could transform in your world, I could tear you apart. The mangled beast wheezed.[/]But you still defeated me.[/]My lust for control has been fatal for me.[/]I always thought you were an arrogant stuck up kid. I said, still bewildered to find out that everything I had perceived through my journey had been false in some way.[/]Oghma was evil, Eshcon wasn't, not really anyway, Byron wasn't just an over excited Manamon tamer, but a powerful beast from a pretend world who could take on a human form.[/]And then I was struck with another thought.[/]Oghma created you. I said.[/]To a certain extent, you have no choice but to enact your cruel actions.[/]But these artistic creations have shown themselves capable of independent thought and action, I mean, look at Princess Andromeda, locking Oghma away in the dungeon.[/]But Oghma created Byron, at very least, with a propensity for mindless killing.[/]His physiology, being he wasn't even human, was fundamentally different to my own.[/]Should I feel sympathy for this monster, dying before me on the floor?[/]You wanted to be human. I said, playing off a theory.[/]That's why you were so arrogant.[/]You knew you could only be close to a real human![/]No. It shrilly denied, but I suspected it was lying.[/]Your arrogance was componsating for the fact you could never be a proper human, you could never have what we have![/]Human love, caring, kindness.[/]Those attributes aren't uniquely human, but you sure as hell don't have them![/]And then, when Oghma sent you on a mission, to accompany him to the real world to help him find the Omilis Ruby, you discovered you weren't even real![/]It's vocal assertions were becoming unintelligible gurgles.[/]I stepped over its nearly dead maimed body.[/]With its last breath, it snarled at me, anger filled its eyes.[/]It wanted to take me with it.[/]But it twitched its head forward, and the last drop of life exited its\r\nbody.", true, true, false);
+    @local_18 = music;
+    fade(local_18, 9999.0, -60.0, 2500.0, true);
+    current_map.play_map_music(false);
+    storyline_scroll("Oghma's words came rushing back to me.", true, true, false);
+    rest(250);
+    storyline_scroll("Most importantly, I drew Hathorilian.[/]I have slowly been drawing the rest of her world, and I had to keep her from going beyond what I had created.[/]So I created Hathorilian, a Manamon who lives outside of the realities I had constructed.[/]Andromeda was never a fool.[/]She did not wish to be killed by Hathorilian, so she stayed in the little town.", true, true, false);
+    rest(500);
+    storyline_scroll("So Hathorilian was supposed to be your little beast of terrific horror, so why did you need to create Byron? I asked the stale air.[/]For kicks?[/]As a horror author writes stories of terrifying monsters killing the characters one by one, do you similarly get pleasure from watching the panic of your creations as they try to avoid being killed?[/]I can still end this, I'm closer than ever.[/]That's the Barren Underground taken care of.[/]Let's keep going!", true, true, false);
+    @local_24 = your_party;
+    heal_all(local_24);
+    arg0.add_mode(1);
+}
+
+void warping_away_from_requiem(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    map@ local_11;
+    location@ local_12;
+    local_5 = string("");
+    @local_10 = play_se("scene/exit_requiem", true, 0.0, 0, local_5, false, 100.0);
+    local_5 = string("");
+    @local_11 = map_from_name("kiarre->requia_gallery");
+    @local_12 = location_2d(15, 5, -2, -2);
+    teleport(local_12, local_11, local_5);
+}
+
+void ms_drive_new_features(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("protip", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("The MS Drive is now capable of performing a few very useful actions for you.[/]For one, it once again works on the machine in Oghma's house.[/]It can also be used to return to the Requia Gallery from any point in the secret hideout beneath Oghma's house.[/]It can also be used to warp out of that hideout, back to Oghma's house.[/]So, if you need to leave and come back, you should find it very easy to do so.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("protip_end", true, 0.0, 0, local_5, false, 100.0);
+    arg0.add_mode(1);
+}
+
+void hinterland_pandourbit(interact@ arg0)
+{
+    battle@ local_4;
+    create_enemy(39, 55, 1);
+    @local_4 = normal_battle(true);
+    arg0.set_inactive();
+}

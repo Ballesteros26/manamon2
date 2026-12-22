@@ -1,0 +1,90 @@
+// includes/classes/preload_manager.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class preload_manager {
+    string prepend;
+    string append;
+    dictionary preloads;
+    string[] internal_list;
+
+    preload_manager() {
+        prepend = string();
+        append = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        prepend = "sounds/";
+        append = ".wav";
+        this.remove_all();
+    }
+
+    bool add(string arg0)
+    {
+        string local_1;
+        int64 __nvgt_out_7_51;
+        bool __nvgt_ret_51;
+        string local_10;
+        int local_9;
+        local_1 = ((prepend + arg0) + append);
+        if (preloads.exists(local_1)) {
+            __nvgt_ret_51 = preloads.get(local_1, __nvgt_out_7_51);
+            preloads.set(local_1, int64((int(__nvgt_out_7_51) + 1)));
+        } else {
+            local_10 = local_1;
+            local_9 = (preload_add(local_10) ? 1 : 0);
+            if (local_9 != 0) {
+                preloads.set(local_1, 1);
+            }
+            return local_9 != 0;
+        }
+        return true;
+    }
+
+    void remove(string arg0)
+    {
+        int local_1;
+        int64 __nvgt_out_4_18;
+        string local_6;
+        if (preloads.exists(arg0)) {
+            preloads.get(arg0, __nvgt_out_4_18);
+            local_1 = int(__nvgt_out_4_18);
+            local_1--;
+            if (local_1 > 0) {
+                preloads.set(arg0, int64(local_1));
+                return;
+            }
+            local_6 = arg0;
+            remove_preload(local_6);
+            preloads.delete(arg0);
+        }
+    }
+
+    void remove_all()
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = internal_list.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = internal_list[local_3];
+            this.remove(local_4);
+        }
+        internal_list.resize(0);
+        preloads.delete_all();
+    }
+
+    bool has_preload(string arg0)
+    {
+        return preloads.exists(arg0);
+    }
+
+    bool global_has_preload(string arg0)
+    {
+        return ::preloads.exists(((prepend + arg0) + append));
+    }
+
+}

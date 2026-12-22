@@ -1,0 +1,50 @@
+// includes/classes/penguilum_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class penguilum_manamon : character {
+
+    penguilum_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(289);
+        local_3 = string("");
+        this.set_name("Penguilum", false, local_3);
+        this.set_initial_stats(53.0, 77.0, 56.0, 100.0, 95.0, 105.0, 0.0);
+        this.base_experience = 146.0;
+        this.base_gold = 29.0;
+        this.add_elements(12, -1);
+        this.add_elements(7, -1);
+        local_3 = (((("Resembling a dark blue penguin, " + this.name) + " has an ice white belly and yellow bill and feet. Crowning its brow are two yellow, whisker-like feathers that are slicked back into the air over its head. Its smooth body merges into a relatively long neck. ") + get_possessive(this.name)) + " tail feather lengthens considerably until it forms into a semi-circle at the bottom.");
+        this.set_description(local_3);
+        local_3 = (((("More practiced at flying, " + this.name) + " can gain more air than Swinguin and keeps its balance much easier. ") + this.name) + " will swing its tail at attackers like a scything blade. If surrounded, this Manamon can spin on its stomach, becoming a sharp spinning top as its tail sweeps in continuous circles.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(70);
+        this.set_height(1.1);
+        this.set_weight(38.4);
+        this.add_ability(73, -1);
+        this.add_skill(85, 1);
+        this.add_skill(213, 1);
+        this.add_skill(363, 7);
+        this.add_skill(360, 11);
+        this.add_skill(339, 16);
+        this.add_skill(222, 20);
+        this.add_skill(30, 23);
+        this.add_skill(364, 25);
+        this.add_skill(202, 30);
+        this.add_skill(167, 33);
+        this.add_skill(221, 35);
+        this.add_skill(66, 40);
+        this.add_skill(340, 43);
+        this.add_skill(63, 47);
+        this.add_skill(160, 50);
+        this.add_skill(159, 62);
+    }
+
+}

@@ -1,0 +1,27 @@
+// includes/classes/placebot_armor_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class placebot_armor_equipment : equipment, collect {
+
+    placebot_armor_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 46;
+        this.set_stat_boost(2, 0, 2.25);
+        this.set_stat_boost(4, 0, 2.25);
+        this.add_required_species(144);
+        local_6 = "Placebot Armor";
+        this.set_name(local_6);
+        this.cost = 5000;
+        this.description = "An armor designed especially for Placebot. Although Placebot is the only Manamon who can use the armor, the armor increases the defenses significantly with no penalty.";
+    }
+
+}

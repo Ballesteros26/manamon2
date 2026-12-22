@@ -1,0 +1,26 @@
+// includes/classes/rhythm_event_trigger.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class event_trigger {
+        rhythm::event@ trigger;
+        bool require_success;
+
+        event_trigger() {
+        }
+
+        bool fulfilled()
+        {
+            if (!trigger.triggered) {
+                return false;
+            }
+            if ((!trigger.success ? 1 : 0) == (!require_success ? 1 : 0)) {
+                return true;
+            }
+            return false;
+        }
+
+    }
+}

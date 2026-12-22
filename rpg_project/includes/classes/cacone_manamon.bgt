@@ -1,0 +1,40 @@
+// includes/classes/cacone_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cacone_manamon : character {
+
+    cacone_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(95);
+        local_3 = string("");
+        this.set_name("Cacone", false, local_3);
+        this.set_initial_stats(30.0, 45.0, 75.0, 45.0, 50.0, 65.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 7.0;
+        this.set_rareness(180);
+        this.set_height(0.8500000000000001);
+        this.set_weight(40.0);
+        this.add_elements(8, -1);
+        local_3 = (((this.name + " is a large cylindrical cocoon that is housing an unformed wasp-like creature. ") + get_possessive(this.name)) + " outer shell is light green and even though it shares the texture of bark, it is much stronger. The unformed creature can move by rolling the cocoon. Due to the shape, the creature inside can cause the entire cocoon to jump upward.");
+        this.set_description(local_3);
+        this.set_manapedia_entry("When it feels threatened, it releases an unpleasant smelling gas which is largely harmless. It is designed to scare enemies away, and it usually works. It is not known for having a variety of attacks at its disposal due to its limited movement. It continuously grows throughout its existence and dyes when it reaches a certain size. Something odd is said to happen at this point.");
+        this.add_ability(102, -1);
+        this.add_alternate_ability(78, -1);
+        this.add_skill(15, 1);
+        this.add_skill(6, 4);
+        this.add_skill(264, 8);
+        this.add_skill(74, 11);
+        this.add_skill(50, 16);
+        @local_25 = this.add_transformation(96, 0, 20, -1, -1);
+    }
+
+}

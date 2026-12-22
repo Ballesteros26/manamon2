@@ -1,0 +1,25 @@
+// includes/classes/kindergartner_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kindergartner_class : tamer_class {
+
+    kindergartner_class() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        tamer_class::reset();
+        this.id = 43;
+        local_3 = string("");
+        local_4 = "Kindergartner";
+        this.set_name(local_4, local_3);
+        this.intellect = 25;
+        this.bgm = "encounter_kindergartner";
+    }
+
+}

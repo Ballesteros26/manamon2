@@ -1,0 +1,35 @@
+// includes/classes/manapedia_evaluator.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manapedia_evaluator {
+    int seen_count;
+    int caught_count;
+    collect@ reward;
+    bool obtained;
+
+    manapedia_evaluator() {
+        seen_count = 0;
+        caught_count = 0;
+        @reward = null;
+        obtained = false;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        arg0.set((arg1 + "obtained"), obtained);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        bool __nvgt_out_2_31;
+        if (arg0.exists((arg1 + "obtained"))) {
+            arg0.get((arg1 + "obtained"), __nvgt_out_2_31);
+            obtained = __nvgt_out_2_31;
+            return;
+        }
+        obtained = false;
+    }
+
+}

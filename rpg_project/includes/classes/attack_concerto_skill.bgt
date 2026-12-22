@@ -1,0 +1,32 @@
+// includes/classes/attack_concerto_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class attack_concerto_skill : skill {
+
+    attack_concerto_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 120;
+        this.set_max_up(10);
+        this.set_type(301);
+        this.accuracy = 100;
+        this.add_element(17);
+        this.set_special(true, true);
+        this.add_stat_change(3, -1, 100, true);
+        this.add_stat_change(4, -1, 100, true);
+        this.set_description("A magnificent concerto is played, followed by a blast of energy. The move deals significant damage, but lowers the user's magic attack and magic defense stats.");
+        local_6 = string("");
+        local_7 = "Attack Concerto";
+        this.set_name(local_7, local_6);
+    }
+
+}

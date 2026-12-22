@@ -1,0 +1,32 @@
+// includes/classes/libation_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class libation_skill : skill {
+
+    libation_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 75;
+        this.set_max_up(15);
+        this.set_type(353);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.add_stat_change(3, -2, 10, false);
+        this.add_element(13);
+        this.add_element(2);
+        this.set_description("The user calls upon the gods to bless the water it is about to expel. It then launches the water at the foe. In addition to dealing damage, it may decrease the opponent's magic attack by two stages.");
+        local_6 = string("");
+        local_7 = "Libation";
+        this.set_name(local_7, local_6);
+    }
+
+}

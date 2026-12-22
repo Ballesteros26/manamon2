@@ -1,0 +1,82 @@
+// includes/classes/monster_party.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class monster_party {
+    monster_party_item[] contents;
+    int fitness;
+    int[] on_tiles;
+
+    monster_party() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        contents.resize(0);
+        fitness = 1;
+        on_tiles.resize(0);
+    }
+
+    void add_monster(int arg0, int arg1, int arg2 = - 1, int arg3 = 1)
+    {
+        int local_2;
+        monster_party_item@ local_3;
+        if (arg2 < 0) {
+            arg2 = arg1;
+        }
+        for (local_2 = 1; local_2 <= arg3; local_2++) {
+            @local_3 = monster_party_item();
+            local_3.id = arg0;
+            local_3.min_level = arg1;
+            local_3.max_level = arg2;
+            contents.insert_last(local_3);
+        }
+    }
+
+    void add_tiles(int[]@ arg0)
+    {
+        int local_3;
+        int local_4;
+        on_tiles.reserve((on_tiles.get_length() + arg0.get_length()));
+        local_3 = arg0.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            on_tiles.insert_last(arg0[local_4]);
+        }
+    }
+
+    void add_tiles(int arg0, int arg1, int arg2)
+    {
+        on_tiles.insert_last(arg0);
+        on_tiles.insert_last(arg1);
+        on_tiles.insert_last(arg2);
+    }
+
+    bool appears_on_tile(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = on_tiles.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (on_tiles[local_3] == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool has_random_encounter(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = contents.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (contents[local_3].id == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

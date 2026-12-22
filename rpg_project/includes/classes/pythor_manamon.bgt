@@ -1,0 +1,48 @@
+// includes/classes/pythor_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pythor_manamon : character {
+
+    pythor_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(97);
+        local_3 = string("");
+        this.set_name("Pythor", false, local_3);
+        this.set_initial_stats(56.0, 74.0, 75.0, 74.0, 74.0, 35.0, 0.0);
+        this.base_experience = 88.0;
+        this.base_gold = 9.0;
+        this.set_rareness(130);
+        this.set_height(0.8700000000000001);
+        this.set_weight(4.3);
+        this.add_elements(16, -1);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " has the appearance of a common snake, though its skin is very thick and acts like armor. Its coloration resembles that of tree bark, as it often mimics a tree branch to stay hidden. Its poisonous fangs are 2 inches long it's able to see in the dark.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("When hunting, they typically remain motionless in a camouflaged position and then strike suddenly at passing prey. Their fangs contain a non-fatal poison that renders its victim completely motionless. It is believed to have evolved from the same Manamon as Vipesla.");
+        this.add_ability(18, -1);
+        this.add_alternate_ability(99, -1);
+        this.add_skill(140, 1);
+        this.add_skill(2, 1);
+        this.add_skill(76, 7);
+        this.add_skill(163, 11);
+        this.add_skill(345, 15);
+        this.add_skill(79, 19);
+        this.add_skill(381, 22);
+        this.add_skill(24, 25);
+        this.add_skill(344, 28);
+        this.add_skill(144, 31);
+        this.add_skill(84, 36);
+        @local_24 = this.add_transformation(98, 0, 38, -1, -1);
+    }
+
+}

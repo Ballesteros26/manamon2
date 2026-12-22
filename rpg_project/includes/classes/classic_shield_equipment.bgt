@@ -1,0 +1,26 @@
+// includes/classes/classic_shield_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class classic_shield_equipment : equipment, collect {
+
+    classic_shield_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 15;
+        this.add_element_modifier(14, 0.9, false);
+        this.set_stat_boost(2, 5, -1.0);
+        local_6 = "Classic Shield";
+        this.set_name(local_6);
+        this.cost = 3000;
+        this.description = "This shield gives a defense boost. It also cuts the damage from standard type attacks by a bit. It has no penalty.";
+    }
+
+}

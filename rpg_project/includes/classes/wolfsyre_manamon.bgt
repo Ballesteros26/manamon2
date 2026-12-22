@@ -1,0 +1,51 @@
+// includes/classes/wolfsyre_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wolfsyre_manamon : character {
+
+    wolfsyre_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(169);
+        local_3 = string("");
+        this.set_name("Wolfsyre", false, local_3);
+        this.set_initial_stats(80.0, 90.0, 73.0, 74.0, 80.0, 88.0, 0.0);
+        this.base_experience = 119.0;
+        this.base_gold = 15.0;
+        this.set_rareness(100);
+        this.set_height(1.23);
+        this.set_weight(59.949999999999996);
+        this.add_elements(14, -1);
+        this.add_elements(11, -1);
+        local_3 = (((((this.name + " stands with a permanent prowl and its face seems to be stuck glaring. ") + get_possessive(this.name)) + " stomach, legs, and paws are completely black. Its face and all the fur on its back is the same creamy white color that was so dominant on its prior form, Picsor. Most of its fur is much shorter than Picsor's, but the fur behind its head and neck is still very long, almost like a mane. Its teeth are very pronounced in its mouth with its canine teeth always visible.  ") + this.name) + " also has very sharp claws coming out of its front two paws.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " has just as much energy as Picsor, but it exerts this energy in different, usually more dominant or violent ways. Instead of running around, ") + this.name) + " will compulsively sharpen its front claws. This creature can often be found scratching against trees or rocks for hours making sure that its claws are as sharp as they possibly can be.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(68, -1);
+        this.add_alternate_ability(97, -1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(94, 5);
+        this.add_skill(198, 10);
+        this.add_skill(22, 15);
+        this.add_skill(222, 21);
+        this.add_skill(231, 25);
+        this.add_skill(317, 29);
+        this.add_skill(119, 33);
+        this.add_skill(36, 35);
+        this.add_skill(165, 38);
+        this.add_skill(233, 43);
+        this.add_skill(178, 50);
+        this.add_skill(382, 55);
+        @local_25 = this.add_transformation(170, 1, 13, -1, -1);
+    }
+
+}

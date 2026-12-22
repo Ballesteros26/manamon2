@@ -1,0 +1,78 @@
+// includes/classes/disappearing_spike.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class disappearing_spike : trap {
+    int exist_ms;
+
+    disappearing_spike() {
+        super();
+    }
+
+    void reset()
+    {
+        trap::reset();
+        this.type = 77;
+        this.percent_damage = 70.0;
+        this.sound_file = "spike";
+        exist_ms = random(1500, 3000);
+    }
+
+    void act_always()
+    {
+        disappearing_spike@ local_6;
+        location@ local_8;
+        if (this.action_timer.get_elapsed() >= double(exist_ms)) {
+            @local_6 = this;
+            completely_destroy_interact(local_6);
+            return;
+        }
+        @local_8 = player.get_location();
+        if (this.is_inside(local_8)) {
+            trap::act_always();
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        int64 local_6;
+        string local_3;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::serialize(local_2, local_1);
+        local_6 = int64(exist_ms);
+        local_3 = (arg1 + "exist_ms");
+        arg0.set(local_3, local_6);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        int64 __nvgt_out_5_27;
+        bool __nvgt_ret_27;
+        int local_7;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::deserialize(local_2, local_1);
+        local_3 = (arg1 + "exist_ms");
+        __nvgt_ret_27 = arg0.get(local_3, __nvgt_out_5_27);
+        local_7 = int(__nvgt_out_5_27);
+        exist_ms = local_7;
+    }
+
+    void exit_area(map@ arg0)
+    {
+        completely_destroy_interact(this);
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+}

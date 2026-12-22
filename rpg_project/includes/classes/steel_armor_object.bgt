@@ -1,0 +1,30 @@
+// includes/classes/steel_armor_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class steel_armor_object : ability {
+
+    steel_armor_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 20;
+        local_3 = "Steel Armor";
+        this.set_name(local_3);
+        this.description = "The foe suffers less damage from physical attacks, but suffers more from special attacks.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (!arg1.special_defense) {
+            return 0.8;
+        }
+        return 1.25;
+    }
+
+}

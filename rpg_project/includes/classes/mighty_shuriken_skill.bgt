@@ -1,0 +1,30 @@
+// includes/classes/mighty_shuriken_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mighty_shuriken_skill : skill {
+
+    mighty_shuriken_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 90;
+        this.set_max_up(12);
+        this.set_type(310);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(18);
+        this.set_description("The user launches a star shaped blade into the air. It then splits into a beautiful array of stars which together slash the opponent.");
+        local_4 = string("");
+        local_5 = "Mighty Shuriken";
+        this.set_name(local_5, local_4);
+    }
+
+}

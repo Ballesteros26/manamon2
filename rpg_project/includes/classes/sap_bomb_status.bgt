@@ -1,0 +1,56 @@
+// includes/classes/sap_bomb_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sap_bomb_status : status {
+
+    sap_bomb_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 31;
+        this.add_runs(5);
+        this.set_pseudo();
+        this.length = 5;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is covered in tree sap!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.creating_skill.name;
+        local_6 = (get_possessive(local_1) + " effect wore off.");
+        battle_message(local_6, false, true);
+    }
+
+    double override_defending_advantage_multiplier(double arg0, character@ arg1, turn@ arg2)
+    {
+        if (arg2.the_skill is null) {
+            return arg0;
+        }
+        if (arg2.get_skill().has_element(3)) {
+            return 1.0;
+        }
+        return arg0;
+    }
+
+}

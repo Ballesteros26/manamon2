@@ -1,0 +1,49 @@
+// includes/classes/grizzlord_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class grizzlord_manamon : character {
+
+    grizzlord_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(147);
+        local_3 = string("");
+        this.set_name("Grizzlord", false, local_3);
+        this.set_initial_stats(86.0, 100.0, 76.0, 70.0, 110.0, 70.0, 0.0);
+        this.base_experience = 173.0;
+        this.base_gold = 25.0;
+        this.set_rareness(50);
+        this.set_height(2.68);
+        this.set_weight(161.0);
+        this.add_elements(14, -1);
+        local_4 = (this.name + " has the body structure of a Grizzly bear. It has two odd lumps on its shoulders. The fur around and on these lumps is thinner than the fur elsewhere. Its paws are padded soft and contain dagger like claws. It has long floppy ears which have been compared to those of rabbits.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is comfortable walking on either two or four legs. It is faster on all fours but stronger in an upright position. Its massive body is rippling with muscles. It can generate a large amount of power in a short period of time. It is thought its ability to generate power is linked to the odd lumps on its shoulders, but this has not been empirically proven.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(50, -1);
+        this.add_alternate_ability(85, -1);
+        this.add_skill(0, 1);
+        this.add_skill(132, 1);
+        this.add_skill(92, 10);
+        this.add_skill(381, 13);
+        this.add_skill(68, 17);
+        this.add_skill(222, 20);
+        this.add_skill(43, 23);
+        this.add_skill(26, 28);
+        this.add_skill(122, 32);
+        this.add_skill(205, 35);
+        this.add_skill(221, 38);
+        this.add_skill(108, 41);
+        this.add_skill(332, 45);
+        this.add_skill(206, 49);
+    }
+
+}

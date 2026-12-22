@@ -1,0 +1,33 @@
+// includes/classes/armor_clench_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class armor_clench_object : ability {
+
+    armor_clench_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 70;
+        local_3 = "Armor Clench";
+        this.set_name(local_3);
+        this.description = "The manamon's defense and magic defense cannot be reduced by the foe.";
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        if (arg0 is this.owner) {
+            return true;
+        }
+        if (((int(arg1.stat) == 2) || (int(arg1.stat) == 4)) && (int(arg1.modifier) < 0)) {
+            return false;
+        }
+        return true;
+    }
+
+}

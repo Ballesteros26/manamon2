@@ -1,0 +1,31 @@
+// includes/classes/sturdy_stone_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sturdy_stone_skill : skill {
+
+    sturdy_stone_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        status@ local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(10);
+        this.set_type(126);
+        this.target_self = true;
+        this.add_element(19);
+        this.set_description("The user hardens its body to protect itself. Until the user's next turn, they cannot be killed by most enemy attacks.");
+        local_3 = string("");
+        local_4 = "Sturdy Stone";
+        this.set_name(local_4, local_3);
+        @local_9 = this.add_status(41, 100, false, -1, -1);
+        @local_9 = this.add_status(42, 100, false, -1, -1);
+    }
+
+}

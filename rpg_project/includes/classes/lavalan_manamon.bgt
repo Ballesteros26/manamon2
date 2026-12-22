@@ -1,0 +1,48 @@
+// includes/classes/lavalan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lavalan_manamon : character {
+
+    lavalan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(49);
+        local_3 = string("");
+        this.set_name("Lavalan", false, local_3);
+        this.set_initial_stats(62.0, 65.0, 68.0, 65.0, 75.0, 50.0, 0.0);
+        this.base_experience = 116.0;
+        this.base_gold = 9.0;
+        this.set_rareness(130);
+        this.set_height(1.86);
+        this.set_weight(102.5);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a reptile shaped monster. It has two fins at the front of its body and two tiny legs at the rear. It is bright red with blotchy black spots located randomly around its skin. It has no teeth and five eyes that completely circle its head.");
+        this.set_description(local_4);
+        local_4 = (this.name + " drinks lava and eats molten rock. It lives in volcanoes and loves swimming in lava. Its fins are more developed than its two legs so it is more efficient in moving in lava and water. It has the ability to control the temperature of its skin - it ranges from -10 degrees to over 1000 degrees celsius. It can survive in water for up to 5 minutes, allowing it to cross small bodies of water.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(15, -1);
+        this.add_skill(1, 1);
+        this.add_skill(29, 1);
+        this.add_skill(112, 8);
+        this.add_skill(336, 11);
+        this.add_skill(74, 14);
+        this.add_skill(381, 17);
+        this.add_skill(20, 21);
+        this.add_skill(250, 25);
+        this.add_skill(113, 30);
+        this.add_skill(34, 36);
+        this.add_skill(196, 40);
+        this.add_skill(37, 45);
+        @local_24 = this.add_transformation(50, 1, 21, -1, -1);
+    }
+
+}

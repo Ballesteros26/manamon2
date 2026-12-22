@@ -1,0 +1,45 @@
+// includes/classes/ampheakub_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ampheakub_manamon : character {
+
+    ampheakub_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(145);
+        local_3 = string("");
+        this.set_name("Ampheakub", false, local_3);
+        this.set_initial_stats(58.0, 69.0, 50.0, 50.0, 70.0, 50.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 9.0;
+        this.set_rareness(133);
+        this.set_height(1.9);
+        this.set_weight(115.0);
+        this.add_elements(14, -1);
+        local_4 = (this.name + " is a bear like Manamon with dark brown fur. Its tail is short and not easily seen among its fur. It has white spots all over its body.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is a playful Manamon, often chasing animals around for hours before it tires. Its fur is very thick so, in summer, it often takes naps in shallow rivers. Its tail shrinks the older it gets.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(50, -1);
+        this.add_alternate_ability(85, -1);
+        this.add_skill(0, 1);
+        this.add_skill(132, 1);
+        this.add_skill(92, 10);
+        this.add_skill(381, 13);
+        this.add_skill(68, 17);
+        this.add_skill(222, 20);
+        this.add_skill(43, 23);
+        this.add_skill(26, 28);
+        @local_24 = this.add_transformation(146, 0, 30, -1, -1);
+    }
+
+}

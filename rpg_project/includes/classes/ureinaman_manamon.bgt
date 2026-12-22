@@ -1,0 +1,53 @@
+// includes/classes/ureinaman_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ureinaman_manamon : character {
+
+    ureinaman_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(283);
+        local_3 = string("");
+        this.set_name("Ureinaman", false, local_3);
+        this.set_initial_stats(60.0, 112.0, 56.0, 123.0, 60.0, 84.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 34.0;
+        this.set_rareness(20);
+        this.set_height(1.6);
+        this.set_weight(2.3099999999999996);
+        this.add_elements(3, -1);
+        this.add_elements(9, -1);
+        local_3 = (get_possessive(this.name) + " body is humanoid. It has hollow transparent legs with wisps of smoke where hair used to be in its prior form. The compressed tree trunk which makes up its torso is hollow with 4 small holes, one on the left side around where the rib cage would be, a corresponding hole on the right, and a hole on the back and front near where the chest would begin on a human. It has vines twisted into rib-like shapes hanging from nothing. It is wearing a hat-like object on its head which is covered with prickly thorns and green growths. This headwear glows eerily.");
+        this.set_description(local_3);
+        local_4 = (((((((((("Its earliest form was thought to be the spirit of a dead tree. Perhaps another reason for this myth is how some " + this.name) + " are formed. At one point in a ") + get_possessive(this.name)) + " life, most ") + this.name) + " will perform a ritual and turn a dead tree into a fully grown ") + this.name) + ". Therefore, ") + this.name) + " come into existence through two methods. One is of course the normal means of reproduction, the other is this mysterious ritual. Scientists are bewildered by this strange deviance, but a few competing theories exist.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(79, -1);
+        this.add_skill(107, 1);
+        this.add_skill(294, 1);
+        this.add_skill(264, 5);
+        this.add_skill(235, 9);
+        this.add_skill(276, 13);
+        this.add_skill(173, 16);
+        this.add_skill(98, 21);
+        this.add_skill(234, 25);
+        this.add_skill(87, 28);
+        this.add_skill(266, 30);
+        this.add_skill(174, 35);
+        this.add_skill(236, 38);
+        this.add_skill(184, 42);
+        this.add_skill(171, 45);
+        this.add_skill(295, 49);
+        this.add_skill(188, 55);
+        this.add_skill(258, 60);
+        this.add_skill(290, 67);
+    }
+
+}

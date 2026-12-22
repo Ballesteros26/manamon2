@@ -1,0 +1,47 @@
+// includes/classes/protect_one_health_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class protect_one_health_status : status {
+
+    protect_one_health_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 41;
+        this.add_runs(5);
+        this.set_pseudo();
+        this.length = 0;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        int local_1;
+        local_1 = int(this.owner.stat[0].current);
+        if (arg1 >= double(local_1)) {
+            arg1 = double((local_1 - 1));
+        }
+        return arg1;
+    }
+
+}

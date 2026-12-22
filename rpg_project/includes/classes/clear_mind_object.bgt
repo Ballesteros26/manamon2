@@ -1,0 +1,24 @@
+// includes/classes/clear_mind_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class clear_mind_object : ability {
+
+    clear_mind_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 16;
+        this.set_name("Clear Mind");
+        this.description = "Its clear head prevents it from becoming confused, berserk, or horrified.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(5);
+        this.add_status_immunity(6);
+        this.add_status_immunity(11);
+    }
+
+}

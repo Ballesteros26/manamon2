@@ -1,0 +1,26 @@
+// includes/classes/hard_shell_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hard_shell_equipment : equipment, collect {
+
+    hard_shell_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 62;
+        this.add_element_modifier(7, 0.5, false);
+        this.add_required_element(8);
+        local_6 = "Hard Shell";
+        this.set_name(local_6);
+        this.cost = 5000;
+        this.description = "This shell once belonged to a Turrubble. It cuts the damage inflicted by air type moves in half. It can only be worn by insect type Manamon.";
+    }
+
+}

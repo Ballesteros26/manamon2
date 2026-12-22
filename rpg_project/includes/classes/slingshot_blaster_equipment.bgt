@@ -1,0 +1,26 @@
+// includes/classes/slingshot_blaster_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slingshot_blaster_equipment : equipment, collect {
+
+    slingshot_blaster_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 66;
+        this.set_stat_boost(2, -5, -1.0);
+        this.add_skill(189);
+        local_6 = "Slingshot Blaster";
+        this.set_name(local_6);
+        this.cost = 7500;
+        this.description = "A futuristic slingshot. When equipped, the user may use the move Rock Barrage.";
+    }
+
+}

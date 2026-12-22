@@ -1,0 +1,13 @@
+// includes/classes/status_weaken_helper.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class status_weaken_helper {
+    int element;
+    int amount;
+
+    status_weaken_helper() {
+    }
+
+}

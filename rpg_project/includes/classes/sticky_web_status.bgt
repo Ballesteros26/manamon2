@@ -1,0 +1,63 @@
+// includes/classes/sticky_web_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sticky_web_status : status {
+
+    sticky_web_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 30;
+        this.add_runs(6);
+        this.add_runs(7);
+        this.length = 4;
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_3;
+        skill@ local_4;
+        int local_6;
+        string local_18;
+        if (this.info.runs == 7) {
+            return this.standard_status_handler();
+        }
+        if (this.info.runs == 6) {
+            @local_3 = this.info.move.the_skill;
+            @local_4 = null;
+            @local_3 = this.info.move.get_skill();
+            if ((local_3 !is local_4) && local_3.special_attack) {
+                return false;
+            }
+            local_6 = int(percentage(double(int(this.info.damage_dealt)), 50.0));
+            if (local_6 < 1) {
+                local_6 = 1;
+            }
+            this.owner.hurt(local_6, null, false, 1.0);
+            local_18 = (((((this.owner.display_name + " suffered ") + int64(local_6)) + " damage from ") + this.creating_skill.name) + "!");
+            battle_message(local_18, false, true);
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is caught in a sticky web!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " riggled free of the sticky web.");
+        battle_message(local_5, false, true);
+    }
+
+}

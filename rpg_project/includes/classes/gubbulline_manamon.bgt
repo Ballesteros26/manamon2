@@ -1,0 +1,51 @@
+// includes/classes/gubbulline_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gubbulline_manamon : character {
+
+    gubbulline_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(197);
+        local_3 = string("");
+        this.set_name("Gubbulline", false, local_3);
+        this.set_initial_stats(85.0, 69.0, 121.0, 65.0, 121.0, 64.0, 0.0);
+        this.base_experience = 148.0;
+        this.base_gold = 23.0;
+        this.add_elements(16, -1);
+        local_4 = (((this.name + " is a large bull with two very long horns, one that is black, and one that is dark red. The suit illusion from its prior form is still mostly the same, resembling a business man's suit. The areas of its body that can be seen are purple and infected looking. Its ears are oddly shaped, and though they are incapable of hearing, they can actually fire poisonous missiles. ") + this.name) + " is entirely deaf.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " and its female counterpart Kamadeir make good companions. ") + this.name) + " is deaf, Kamadeir is blind. They often rely heavily on their mate when in very difficult survival scenarios. ") + this.name) + " is a herbivore. When it wants to feed, it will spit up poison on to the plant which catches its eye in order to kill and flavor it before eating.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(1.31);
+        this.set_weight(533.13);
+        this.set_male_rate(100);
+        this.add_ability(70, -1);
+        this.add_ability(7, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(264, 5);
+        this.add_skill(4, 11);
+        this.add_skill(186, 14);
+        this.add_skill(270, 19);
+        this.add_skill(358, 21);
+        this.add_skill(93, 25);
+        this.add_skill(122, 28);
+        this.add_skill(95, 32);
+        this.add_skill(221, 35);
+        this.add_skill(211, 40);
+        this.add_skill(110, 46);
+        this.add_skill(259, 50);
+        this.add_skill(230, 55);
+    }
+
+}

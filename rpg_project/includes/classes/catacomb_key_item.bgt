@@ -1,0 +1,47 @@
+// includes/classes/catacomb_key_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class catacomb_key_item : key_item, collect {
+
+    catacomb_key_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 104;
+        local_3 = "Catacomb Key";
+        this.set_name(local_3);
+        this.description = "A strange cube-like object used to interact in special ways with the Catacombs of Requia.";
+        this.field_item = true;
+    }
+
+    bool use()
+    {
+        string local_12;
+        map@ local_5;
+        location@ local_9;
+        item@ local_13;
+        if (current_map.internal_name == "requiem_castle_dungeon") {
+            local_12 = string("");
+            @local_5 = map_from_name("catacombs_dungeon_entrance");
+            @local_9 = location_2d(40, 40, -2, -2);
+            teleport(local_9, local_5, local_12);
+            this.exit_bag = true;
+            return true;
+        }
+        if (!current_map.has_id(4)) {
+            speak("The key seems to serve no purpose here.", true, true, false);
+            return false;
+        }
+        @local_13 = create_item(18);
+        local_13.use();
+        this.exit_bag = true;
+        return true;
+    }
+
+}

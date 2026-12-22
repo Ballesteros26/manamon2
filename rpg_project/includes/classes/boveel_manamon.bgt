@@ -1,0 +1,43 @@
+// includes/classes/boveel_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boveel_manamon : character {
+
+    boveel_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(192);
+        local_3 = string("");
+        this.set_name("Boveel", false, local_3);
+        this.set_initial_stats(75.0, 80.0, 45.0, 50.0, 40.0, 44.0, 0.0);
+        this.base_experience = 70.0;
+        this.base_gold = 6.0;
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a quadrupedal calf with a maturing horn beginning to poke out of its forehead. It has small cloven hooves. It has an almost exclusively white body except for its horn which is pink. Its grayish eyes are always shut, as this creature is totally blind.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("This Manamon is fully capable of taking care of itself from the second it has been born. Though it is capable of combat, it usually tries to avoid fighting as it has a size disadvantage against many other Manamon. Its horn is still developing so it avoids using it as a weapon whenever possible.");
+        this.set_rareness(150);
+        this.set_height(0.7600000000000001);
+        this.set_weight(19.01);
+        this.set_male_rate(0);
+        this.add_ability(69, -1);
+        this.add_ability(46, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(264, 5);
+        this.add_skill(4, 11);
+        this.add_skill(265, 14);
+        this.add_skill(266, 19);
+        @local_24 = this.add_transformation(193, 0, 20, -1, -1);
+    }
+
+}

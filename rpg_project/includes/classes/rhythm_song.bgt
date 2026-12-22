@@ -1,0 +1,829 @@
+// includes/classes/rhythm_song.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class song {
+        string music;
+        double volume;
+        rhythm::event@[] events;
+        double start_position;
+        double end_position;
+        int quantize_strategy;
+        int quantize_beat_percent;
+        double margin_before_success;
+        double margin_after_success;
+        double margin_before_failure;
+        double margin_after_failure;
+        bool is_tutorial;
+        rhythm::song@[] tutorials;
+        bool looping;
+        bool completed_this_loop;
+        string name;
+        string description;
+        string intro;
+        string outro;
+        int success_counter;
+        double pitch;
+        string try_again_text;
+        string ok_text;
+        string superb_text;
+        bool perfect_challenge;
+        bool skip_tutorial;
+        bool quit;
+        rhythm::song@ owner;
+        int practices;
+        double initial_bpm;
+        double first_beat;
+        rhythm::key_state_container key_states;
+        string current_group;
+        sound audio;
+        rhythm::bpm_interrupt[] bpm_interrupts;
+        dictionary event_lookup;
+        rhythm::sound_group@ music_group;
+        int metranome_mode;
+        bool computer_tutorial;
+        int minimum_relevant_event;
+
+        song() {
+            music = string();
+            name = string();
+            description = string();
+            intro = string();
+            outro = string();
+            try_again_text = string();
+            ok_text = string();
+            superb_text = string();
+            current_group = string();
+            volume = 0.0;
+            pitch = 100.0;
+            this.reset();
+        }
+
+        void reset()
+        {
+            rhythm::sound_group@ local_5;
+            rhythm::sound_group@ local_6;
+            sound@ local_7;
+            music = "";
+            volume = 0.0;
+            events.resize(0);
+            margin_before_success = 75.0;
+            margin_after_success = 75.0;
+            margin_before_failure = 250.0;
+            margin_after_failure = 250.0;
+            start_position = 0.0;
+            end_position = -1.0;
+            name = "";
+            description = "";
+            tutorials.resize(0);
+            is_tutorial = false;
+            looping = false;
+            completed_this_loop = false;
+            success_counter = 0;
+            intro = "";
+            outro = "";
+            pitch = 100.0;
+            try_again_text = "";
+            ok_text = "";
+            superb_text = "";
+            perfect_challenge = false;
+            skip_tutorial = false;
+            quit = false;
+            @owner = null;
+            practices = 4;
+            initial_bpm = 0.0;
+            first_beat = 0.0;
+            key_states.reset();
+            current_group = "";
+            audio.close();
+            quantize_strategy = 2;
+            quantize_beat_percent = 50;
+            bpm_interrupts.resize(0);
+            @local_5 = rhythm::sound_group();
+            @local_6 = local_5;
+            @music_group = local_6;
+            @local_7 = audio;
+            music_group.add_sound(local_7);
+            metranome_mode = 0;
+            computer_tutorial = false;
+            minimum_relevant_event = 0;
+        }
+
+        void add_event(event@ arg0)
+        {
+            rhythm::parser@ local_6;
+            rhythm::parser@ local_7;
+            rhythm::event@ local_12;
+            if (arg0.margin_before_failure < 0.0) {
+                arg0.margin_before_failure = margin_before_failure;
+            }
+            if (arg0.margin_after_failure < 0.0) {
+                arg0.margin_after_failure = margin_after_failure;
+            }
+            if (arg0.margin_before_success < 0.0) {
+                arg0.margin_before_success = margin_before_success;
+            }
+            if (arg0.margin_after_success < 0.0) {
+                arg0.margin_after_success = margin_after_success;
+            }
+            @local_6 = rhythm::global_parser;
+            @local_7 = null;
+            if (local_6 is local_7) {
+                alert("get", get_call_stack());
+            }
+            arg0.group = current_group;
+            if (arg0.position >= 0.0) {
+                if (quantize_strategy == 1) {
+                    arg0.position = this.quantize_beat(arg0.position, -1.0);
+                }
+            }
+            @local_12 = arg0;
+            events.insert_last(local_12);
+            event_lookup.set(arg0.id, @arg0);
+        }
+
+        event@ last_event()
+        {
+            rhythm::event@ local_2;
+            if (events.is_empty()) {
+                return null;
+            }
+            @local_2 = events[(events.get_length() - 1)];
+            return local_2;
+        }
+
+        void begin()
+        {
+            rhythm::song@ local_1;
+            int local_5;
+            int local_7;
+            sound@ local_11;
+            int local_17;
+            timer@ local_18;
+            string local_14;
+            string local_20;
+            int local_19;
+            int local_22;
+            int[]@ local_25;
+            rhythm::event@[]@ local_27;
+            rhythm::event@[]@ local_26;
+            @local_1 = this;
+            rhythm::system.set_current_song(local_1);
+            this.preload();
+            if (computer_tutorial) {
+                rhythm::system.computer_controlled = true;
+            }
+            if (this.has_tutorial() && !skip_tutorial) {
+                for (local_5 = 0; local_5 < tutorials.get_length(); local_5++) {
+                    tutorials[local_5].begin();
+                    if (tutorials[local_5].quit) {
+                        break;
+                    }
+                }
+            }
+            if (quit) {
+                rhythm::system.computer_controlled = false;
+                rhythm::system.set_current_song(local_1);
+                return;
+            }
+            if ((rhythm::system.debug_keys && key_down(KEY_LCONTROL)) && key_down(KEY_R)) {
+                rhythm::system.computer_controlled = true;
+            }
+            events.sort_ascending();
+            local_5 = events.get_length();
+            for (local_7 = 0; local_7 < local_5; local_7++) {
+                events[local_7].set_pitch(pitch);
+                @local_1 = this;
+                events[local_7].owner.opHndlAssign(local_1);
+                @local_11 = audio;
+                events[local_7].set_audio_for_sliders(local_11);
+            }
+            @local_11 = audio;
+            music_group.set_audio_for_sliders(local_11);
+            music_group.run_sliders();
+            if (intro != "") {
+                rhythm::speak(intro, true, true, true);
+            }
+            audio.close();
+            this.load_audio();
+            audio.set_volume(volume);
+            audio.set_pitch(pitch);
+            if (start_position > 0.0) {
+                audio.seek(start_position);
+            }
+            if (!looping) {
+                audio.play();
+            } else {
+                for (local_7 = 0; local_7 < local_5; local_7++) {
+                    if (events[local_7].points > 0) {
+                        events[local_7].set_loop_crossover();
+                    }
+                }
+                audio.play_looped();
+            }
+            local_17 = -1;
+            @local_18 = timer();
+            while (true) {
+                @local_11 = audio;
+                if (!this.song_is_in_progress(local_11)) {
+                    break;
+                }
+                local_14 = string(local_18.get_elapsed());
+                clipboard_copy_text(local_14);
+                local_18.restart();
+                if (is_tutorial) {
+                    local_19 = (this.tutorial_loop(double(local_17), audio.get_position()) ? 1 : 0);
+                    local_17 = int(audio.get_position());
+                    if (local_19 != 0) {
+                        rhythm::rest(1000);
+                        audio.stop();
+                    }
+                }
+                rhythm::system.waiting();
+                @local_11 = audio;
+                this.handle_pause(local_11);
+                if (quit) {
+                    break;
+                }
+                if (rhythm::system.debug_keys && key_down(KEY_TAB)) {
+                    local_20 = "";
+                    for (local_19 = 0; local_19 < local_5; local_19++) {
+                        local_20 += (((events[local_19].id + " - ") + events[local_19].position) + "\r\n");
+                    }
+                    clipboard_copy_text(local_20);
+                    audio.pause();
+                    alert("data", ("position is " + audio.get_position()));
+                    if (is_tutorial) {
+                        audio.play_looped();
+                    } else {
+                        audio.play();
+                    }
+                }
+                local_19 = rhythm::global_sliders.get_length();
+                for (local_22 = 0; local_22 < local_19; local_22++) {
+                    rhythm::global_sliders[local_22].act();
+                    if (rhythm::global_sliders.get_length() != local_19) {
+                        local_19--;
+                        local_22--;
+                    }
+                }
+                @local_25 = keys_down();
+                this.register_keys_down(local_25);
+                @local_25 = keys_pressed();
+                this.register_keys_pressed(local_25);
+                @local_25 = keys_released();
+                this.register_keys_released(local_25);
+                if (is_tutorial) {
+                    @local_27 = events;
+                    @local_26 = local_27;
+                } else {
+                    @local_27 = this.get_relevant_events(audio.get_position());
+                    @local_26 = local_27;
+                }
+                @local_11 = audio;
+                @local_27 = local_26;
+                this.monitor_events(local_27, true, local_11);
+                @local_11 = audio;
+                @local_27 = local_26;
+                if (this.monitor_events(local_27, false, local_11) == 1) {
+                }
+                if ((key_down(KEY_LMENU) && key_down(KEY_LCONTROL)) && key_down(KEY_D)) {
+                    alert("time", string(local_18.get_elapsed()));
+                }
+            }
+            audio.close();
+            rhythm::system.computer_controlled = false;
+            if (quit) {
+                rhythm::system.set_current_song(local_1);
+                return;
+            }
+            if (outro != "") {
+                rhythm::speak(outro, true, true, true);
+            }
+            rhythm::system.set_current_song(local_1);
+        }
+
+        int monitor_events(event@[]@ arg0, bool arg1, sound@ arg2)
+        {
+            int local_11;
+            int local_1;
+            double local_4;
+            int local_7;
+            rhythm::event@[]@ local_8;
+            int local_9;
+            rhythm::event@ local_10;
+            int local_13;
+            local_1 = arg0.get_length();
+            local_4 = arg2.get_position();
+            local_7 = 1;
+            @local_8 = array<rhythm::event@>();
+            local_9 = 0;
+            for (; local_9 < local_1; local_9++) {
+                if (arg0[local_9].performed_loop_crossover) {
+                    @local_10 = arg0[local_9];
+                    local_8.insert_last(local_10);
+                    continue;
+                }
+                @local_10 = arg0[local_9];
+                local_11 = this.process_single_event(local_10, arg1, local_4);
+                if (local_11 == -1) {
+                    continue;
+                }
+                if (local_11 == -2) {
+                    return -1;
+                }
+                if (arg0[local_9].triggered) {
+                    continue;
+                }
+                local_7 = 0;
+            }
+            local_11 = local_8.get_length();
+            local_9 = 0;
+            for (; local_9 < local_11; local_9++) {
+                @local_10 = local_8[local_9];
+                local_13 = this.process_single_event(local_10, arg1, local_4);
+                if (local_13 == -1) {
+                    continue;
+                }
+                if (local_13 == -2) {
+                    return -1;
+                }
+                if (local_8[local_9].triggered) {
+                    continue;
+                }
+                local_7 = 0;
+            }
+            if (local_7 != 0) {
+                return 1;
+            }
+            return 0;
+        }
+
+        int process_single_event(event@ arg0, bool arg1, double arg2)
+        {
+            int local_8;
+            rhythm::key_state_container@ local_9;
+            string local_13;
+            string local_16;
+            sound@ local_17;
+            if (absolute((arg2 - arg0.position)) >= 8000.0) {
+                return 0;
+            }
+            if (arg0.ignore_event()) {
+                return -1;
+            }
+            local_8 = (arg0.is_in_success_margin(arg2) ? 1 : 0);
+            if (arg1 && (local_8 != 0)) {
+                @local_9 = @key_states;
+                arg0.monitor(arg2, local_9);
+            }
+            if (!arg1 && (local_8 == 0)) {
+                @local_9 = @key_states;
+                arg0.monitor(arg2, local_9);
+            }
+            if (perfect_challenge) {
+                if (arg0.perminantly_failed(arg2)) {
+                    audio.stop();
+                    rhythm::pool.destroy_all();
+                    local_13 = string("");
+                    local_16 = "challenge_fail";
+                    @local_17 = rhythm::play_se(local_16, true, 0.0, 0, local_13, false);
+                    return -2;
+                }
+            }
+            return 0;
+        }
+
+        void preload()
+        {
+            int local_1;
+            int local_3;
+            local_1 = events.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                events[local_3].preload();
+            }
+        }
+
+        event@ get_event_by_id(string arg0)
+        {
+            bool __nvgt_ret_9;
+            rhythm::event@ local_4;
+            rhythm::event@ local_1;
+            rhythm::event@ local_2;
+            string local_5;
+            int local_6;
+            string local_9;
+            __nvgt_ret_9 = event_lookup.get(arg0, @local_2);
+            @local_4 = null;
+            @local_1 = local_4;
+            @local_2 = null;
+            if (local_1 is local_2) {
+                for (local_6 = 0; local_6 < events.get_length(); local_6++) {
+                    local_5 += (events[local_6].id + "\r\n");
+                }
+                local_9 = local_5;
+                clipboard_copy_text(local_9);
+                alert("Nullzers", ((("Unable to find id " + arg0) + "\n\n") + get_call_stack()));
+            }
+            return local_1;
+        }
+
+        double calculate_score()
+        {
+            int local_1;
+            double local_4;
+            double local_8;
+            double local_10;
+            int local_11;
+            int local_12;
+            int local_15;
+            local_1 = events.get_length();
+            local_4 = 0.0;
+            local_8 = 0.0;
+            local_10 = 0.0;
+            local_11 = 0;
+            for (local_12 = 0; local_12 < local_1; local_12++) {
+                local_4 += double(events[local_12].points);
+                if (events[local_12].success) {
+                    if (!events[local_12].completed_as_computer) {
+                        local_10 += double(events[local_12].award_points());
+                    }
+                } else {
+                    if (events[local_12].points > 0) {
+                        local_11 = 1;
+                    }
+                }
+                local_15 = 0;
+                if (events[local_12].group == "") {
+                    local_15 = 1;
+                }
+                if (local_12 == (local_1 - 1)) {
+                    local_15 = 1;
+                }
+                if ((local_12 < (local_1 - 1)) && (events[local_12].group != events[(local_12 + 1)].group)) {
+                    local_15 = 1;
+                }
+                if (local_15 != 0) {
+                    if (local_11 == 0) {
+                        local_8 += local_10;
+                    }
+                    local_10 = 0.0;
+                    local_11 = 0;
+                }
+            }
+            return (local_8 / local_4) * 100.0;
+        }
+
+        bool got_perfect()
+        {
+            int local_1;
+            int local_3;
+            local_1 = events.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if ((events[local_3].points > 0) && !events[local_3].success) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        void set_tutorial()
+        {
+            is_tutorial = true;
+            looping = true;
+        }
+
+        void reset_event_statuses()
+        {
+            int local_1;
+            int local_3;
+            local_1 = events.get_length();
+            local_3 = 0;
+            for (; local_3 < local_1; local_3++) {
+                if (events[local_3].loop_crossover == 0.0) {
+                    events[local_3].reset_status();
+                    continue;
+                }
+                events[local_3].success_before_crossover = events[local_3].success;
+                events[local_3].performed_loop_crossover = false;
+            }
+        }
+
+        bool tutorial_loop(double arg0, double arg1)
+        {
+            int local_4;
+            int local_5;
+            double local_7;
+            int local_10;
+            int local_13;
+            int local_16;
+            string local_21;
+            if (arg1 < arg0) {
+                this.reset_event_statuses();
+                completed_this_loop = false;
+            }
+            if (key_states.key_pressed(KEY_F1, false)) {
+                if (!computer_tutorial) {
+                    if (!rhythm::system.computer_controlled) {
+                        rhythm::system.computer_controlled = true;
+                    } else {
+                        rhythm::system.computer_controlled = false;
+                    }
+                }
+            }
+            local_4 = events.get_length();
+            local_5 = 1;
+            local_7 = audio.get_length();
+            local_10 = 0;
+            for (; local_10 < local_4; local_10++) {
+                if (events[local_10].loop_crossover != 0.0) {
+                    if (!events[local_10].performed_loop_crossover && ((arg1 + events[local_10].loop_crossover) >= local_7)) {
+                        local_13 = (events[local_10].success ? 1 : 0);
+                        events[local_10].reset_status();
+                        events[local_10].performed_loop_crossover = true;
+                        events[local_10].success_before_crossover = (local_13 != 0);
+                    }
+                }
+                if (completed_this_loop) {
+                    continue;
+                }
+                if ((events[local_10].points <= 0) || events[local_10].ignored) {
+                    continue;
+                }
+                local_13 = 1;
+                if (events[local_10].performed_loop_crossover) {
+                    if (!events[local_10].success_before_crossover) {
+                        local_13 = 0;
+                    }
+                } else {
+                    local_13 = 0;
+                }
+                local_16 = 1;
+                if (!events[local_10].success || (events[local_10].completed_as_computer && !computer_tutorial)) {
+                    local_16 = 0;
+                }
+                if ((local_13 != 0) && (computer_tutorial || !events[local_10].completed_as_computer)) {
+                    local_16 = 1;
+                }
+                if (local_16 != 0) {
+                    continue;
+                }
+                local_5 = 0;
+                break;
+            }
+            if (!completed_this_loop && (local_5 != 0)) {
+                success_counter += 1;
+                completed_this_loop = true;
+                if (success_counter >= practices) {
+                    if (!rhythm::system.computer_controlled) {
+                        local_21 = rhythm::system.get_audio_filename("general/tut_final.wav");
+                        rhythm::pool.play_stationary(local_21, false, false);
+                    }
+                    return true;
+                }
+                if (!rhythm::system.computer_controlled) {
+                    local_21 = rhythm::system.get_audio_filename("general/tut_success.wav");
+                    rhythm::pool.play_stationary(local_21, false, false);
+                }
+            }
+            return false;
+        }
+
+        bool has_tutorial()
+        {
+            return tutorials.get_length() > 0;
+        }
+
+        void add_tutorial(song@ arg0)
+        {
+            @arg0.owner = this;
+            tutorials.insert_last(arg0);
+        }
+
+        song@ last_tutorial()
+        {
+            rhythm::song@ local_3;
+            @local_3 = tutorials[(tutorials.get_length() - 1)];
+            return local_3;
+        }
+
+        void set_perfect_challenge(bool arg0)
+        {
+            perfect_challenge = arg0;
+        }
+
+        void handle_pause(sound@ arg0)
+        {
+            string local_4;
+            int local_5;
+            string local_10;
+            sound@ local_11;
+            if (key_pressed(KEY_ESCAPE) || key_pressed(KEY_BACK)) {
+                for (local_5 = 0; local_5 < events.get_length(); local_5++) {
+                    local_4 += (((events[local_5].id + " ") + events[local_5].position) + "\r\n");
+                }
+                local_10 = local_4;
+                clipboard_copy_text(local_10);
+                @local_11 = arg0;
+                this.pause_menu(local_11);
+            }
+        }
+
+        void pause_menu(sound@ arg0)
+        {
+            int local_7;
+            string local_12;
+            rhythm::song@ local_13;
+            rhythm::song@ local_14;
+            arg0.pause();
+            rhythm::pool.pause_all();
+            rhythm::menu_reset();
+            rhythm::system.set_menu("pause");
+            rhythm::menu_add_item("Resume", "resume");
+            if (is_tutorial) {
+                rhythm::menu_add_item("Skip Tutorial", "skip");
+            }
+            rhythm::menu_add_item("Quit", "quit");
+            local_7 = rhythm::menu_run_extended("Paused", true, 1, true);
+            rhythm::voice.stop();
+            local_12 = rhythm::menu_get_item_name(local_7);
+            if ((local_7 == 0) || (local_12 == "resume")) {
+            }
+            if (local_12 == "skip") {
+                quit = true;
+            }
+            if (local_12 == "quit") {
+                quit = true;
+                @local_13 = owner;
+                @local_14 = null;
+                if (local_13 !is local_14) {
+                    owner.quit = true;
+                }
+            }
+            if (!quit) {
+                if (looping) {
+                    arg0.play_looped();
+                } else {
+                    arg0.play();
+                }
+                rhythm::pool.resume_all();
+            }
+        }
+
+        double quantize_beat(double arg0, double arg1 = - 1)
+        {
+            double local_13;
+            double local_5;
+            double local_7;
+            int local_8;
+            int local_9;
+            double local_17;
+            double local_19;
+            if (arg1 < 0.0) {
+                arg1 = double(quantize_beat_percent);
+            }
+            local_5 = first_beat;
+            local_7 = initial_bpm;
+            local_8 = bpm_interrupts.get_length();
+            for (local_9 = 0; local_9 < local_8; local_9++) {
+                if (arg0 >= bpm_interrupts[local_9].start_ms) {
+                    if (arg0 < bpm_interrupts[local_9].end_ms) {
+                        local_7 = 0.0;
+                        break;
+                    }
+                    local_5 += (bpm_interrupts[local_9].end_ms - bpm_interrupts[local_9].start_ms);
+                    if (bpm_interrupts[local_9].new_bpm >= 0.0) {
+                        local_7 = bpm_interrupts[local_9].new_bpm;
+                    }
+                }
+            }
+            if (local_7 <= 0.0) {
+                return arg0;
+            }
+            local_13 = rhythm::percentage(((60.0 / local_7) * 1000.0), arg1);
+            arg0 -= local_5;
+            local_9 = int((arg0 % local_13));
+            if (local_9 == 0) {
+                return arg0 + local_5;
+            }
+            local_17 = (arg0 - double(local_9));
+            local_19 = (local_17 + local_13);
+            if (int(absolute((local_19 - arg0))) < int(absolute((local_17 - arg0)))) {
+                arg0 = local_19;
+            } else {
+                arg0 = local_17;
+            }
+            arg0 += local_5;
+            return arg0;
+        }
+
+        void register_keys_pressed(int[]@ arg0)
+        {
+            @key_states.keys_pressed = arg0;
+        }
+
+        void register_keys_down(int[]@ arg0)
+        {
+            @key_states.keys_down = arg0;
+        }
+
+        void register_keys_released(int[]@ arg0)
+        {
+            @key_states.keys_released = arg0;
+        }
+
+        bool song_is_in_progress(sound@ arg0)
+        {
+            if (!arg0.get_playing()) {
+                return false;
+            }
+            if ((end_position >= 0.0) && (arg0.get_position() >= end_position)) {
+                return false;
+            }
+            return true;
+        }
+
+        void load_audio()
+        {
+            string local_5;
+            local_5 = (rhythm::system.get_bgm_dir() + music);
+            if (!audio.load(rhythm::system.get_audio_filename(local_5))) {
+                alert("Error", ((("Couldn't load audio resource " + music) + ". ") + get_last_error_text()));
+                exit();
+            }
+        }
+
+        void stream_audio()
+        {
+            string local_5;
+            local_5 = (rhythm::system.get_bgm_dir() + music);
+            if (!audio.stream(rhythm::system.get_audio_filename(local_5))) {
+                alert("Error", ((("Couldn't load audio resource " + music) + ". ") + get_last_error_text()));
+                exit();
+            }
+        }
+
+        int get_song_length()
+        {
+            int local_3;
+            this.stream_audio();
+            local_3 = int(audio.get_length());
+            return local_3;
+        }
+
+        void reset_song_to_state(double arg0)
+        {
+            int local_2;
+            int local_3;
+            int local_4;
+            minimum_relevant_event = 0;
+            local_2 = events.get_length();
+            local_3 = 0;
+            local_4 = 0;
+            for (; local_4 < local_2; local_4++) {
+                if (events[local_4].position < arg0) {
+                    continue;
+                }
+                if ((local_3 == 0) && (((events[local_4].action.action_type == 0) || (events[local_4].action.action_type == 2)) || (events[local_4].action.action_type == 1))) {
+                    continue;
+                }
+                events[local_4].reset_status();
+                local_3 = 1;
+            }
+            audio.seek(arg0);
+        }
+
+        event@[]@ get_relevant_events(double arg0)
+        {
+            double local_2;
+            rhythm::event@[]@ local_5;
+            int local_7;
+            int local_8;
+            int local_9;
+            rhythm::event@ local_10;
+            local_2 = (arg0 + 10000.0);
+            arg0 -= 10000.0;
+            @local_5 = array<rhythm::event@>();
+            local_5.reserve(10);
+            local_7 = events.get_length();
+            local_8 = 0;
+            for (local_9 = minimum_relevant_event; local_9 < local_7; local_9++) {
+                if (events[local_9].position >= arg0) {
+                    if (local_8 == 0) {
+                        minimum_relevant_event = local_9;
+                    }
+                    if (events[local_9].position > local_2) {
+                        break;
+                    }
+                    @local_10 = events[local_9];
+                    local_5.insert_last(local_10);
+                    local_8 = 1;
+                }
+            }
+            return local_5;
+        }
+
+    }
+}

@@ -1,0 +1,43 @@
+// includes/classes/hilimer_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hilimer_manamon : character {
+
+    hilimer_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(198);
+        local_3 = string("");
+        this.set_name("Hilimer", false, local_3);
+        this.set_initial_stats(55.0, 70.0, 90.0, 50.0, 30.0, 38.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 7.0;
+        this.set_rareness(140);
+        this.set_height(0.21000000000000002);
+        this.set_weight(1.81);
+        this.add_elements(15, -1);
+        local_3 = (("The color of " + get_possessive(this.name)) + " skin is light pink. It scarcely has any hair on its entire body. It has a long tail, similar looking to that of a rat. Its ears are large semi circles. This creature has two long teeth that stick right out of the front of its mouth.");
+        this.set_description(local_3);
+        local_4 = (((((("It seldom ever surfaces from the ground. Its eyes are very weak and essentially useless, so it relies a lot on its other senses. " + this.name) + " will build quite complex catacombs under the hill they consider to be their property. Sometimes a ") + this.name) + " will accidentally burrow into another ") + get_possessive(this.name)) + " property, in which case a fierce battle will occur.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(48, -1);
+        this.add_alternate_ability(90, -1);
+        this.add_skill(0, 1);
+        this.add_skill(20, 1);
+        this.add_skill(58, 8);
+        this.add_skill(271, 11);
+        this.add_skill(103, 18);
+        this.add_skill(232, 22);
+        @local_25 = this.add_transformation(199, 0, 24, -1, -1);
+    }
+
+}

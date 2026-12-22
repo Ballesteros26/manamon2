@@ -1,0 +1,35 @@
+// includes/classes/roulette_node.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class roulette_node {
+    private int item_type;
+    private uint fitness;
+
+    roulette_node() {
+        fitness = 0;
+        item_type = -1;
+    }
+
+    void set_fitness(uint arg0)
+    {
+        fitness = arg0;
+    }
+
+    uint get_fitness()
+    {
+        return fitness;
+    }
+
+    void set_item_type(int arg0)
+    {
+        item_type = arg0;
+    }
+
+    int get_item_type()
+    {
+        return item_type;
+    }
+
+}

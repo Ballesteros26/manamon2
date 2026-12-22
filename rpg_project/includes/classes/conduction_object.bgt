@@ -1,0 +1,42 @@
+// includes/classes/conduction_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class conduction_object : ability {
+
+    conduction_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 88;
+        local_3 = "Conduction";
+        this.set_name(local_3);
+        this.description = "The accuracy of its electric moves is increased in rainy weather.";
+    }
+
+    double modify_accuracy(skill@ arg0, double arg1)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        double local_10;
+        @local_1 = arg0;
+        @local_2 = null;
+        if ((((local_1 !is local_2) && arg0.is_damaging_move()) && arg0.has_element(4)) && fight.battlefield.has_effect(4)) {
+            if (arg0.type == 106) {
+                return 100.0;
+            }
+            local_10 = (arg1 + 10.0);
+            if (local_10 > 100.0) {
+                local_10 = 100.0;
+            }
+            return local_10;
+        }
+        return arg1;
+    }
+
+}

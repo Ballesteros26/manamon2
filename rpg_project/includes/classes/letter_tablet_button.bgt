@@ -1,0 +1,101 @@
+// includes/classes/letter_tablet_button.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class letter_tablet_button : interact {
+    int direction;
+
+    letter_tablet_button() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 87;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.0999999046325684;
+        this.sound_file = "letter_tablet_button";
+        this.solid = false;
+        direction = -1;
+    }
+
+    void act_step(location@ arg0 = null)
+    {
+        map@ local_1;
+        map@ local_2;
+        location@ local_5;
+        int local_8;
+        interact@[]@ local_10;
+        interact@[]@ local_9;
+        int local_11;
+        int local_12;
+        heavy_letter_tablet@ local_13;
+        string local_17;
+        sound@ local_20;
+        string local_21;
+        heavy_letter_tablet@ local_22;
+        @local_1 = prior_map;
+        @local_2 = null;
+        @local_5 = player.get_location();
+        if ((local_1 is local_2) && arg0.equals(local_5, true)) {
+            return;
+        }
+        @local_5 = player.get_location();
+        if (!this.is_inside(local_5)) {
+            return;
+        }
+        local_8 = -1;
+        @local_10 = current_map.interacts;
+        @local_9 = local_10;
+        local_11 = local_9.get_length();
+        local_12 = 0;
+        for (; local_12 < local_11; local_12++) {
+            if (local_9[local_12].type != 86) {
+                continue;
+            }
+            @local_13 = cast<heavy_letter_tablet@>(local_9[local_12]);
+            if (!local_13.selected) {
+                continue;
+            }
+            local_8 = local_12;
+            break;
+        }
+        if (local_8 < 0) {
+            local_17 = string("");
+            @local_20 = play_se("error", false, 0.0, 0, local_17, false, 100.0);
+            return;
+        }
+        @local_20 = play_interact_se("letter_tablet_button_push", false, 0.0, 0, false, 100.0);
+        if (direction == 0) {
+            local_21 = "forward";
+        } else {
+            if (direction == 1) {
+                local_21 = "backward";
+            } else {
+                if (direction == 2) {
+                    local_21 = "left";
+                } else {
+                    local_21 = "right";
+                }
+            }
+        }
+        speak(local_21, false, true, true);
+        rest(500);
+        @local_22 = cast<heavy_letter_tablet@>(local_9[local_8]);
+        @local_5 = local_22.get_location();
+        player.set_perspective(local_5);
+        rest(500);
+        local_22.push_object(direction);
+        local_22.on_push();
+        rest(1000);
+        player.set_perspective(local_5);
+    }
+
+    void set_permissions()
+    {
+        this.set_act_step(true, -9999999);
+    }
+
+}

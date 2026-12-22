@@ -1,0 +1,30 @@
+// includes/classes/hone_mind_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hone_mind_skill : skill {
+
+    hone_mind_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(5);
+        this.set_type(355);
+        this.target_self = true;
+        this.add_stat_change(3, 2, 100, false);
+        this.add_element(5);
+        this.set_description("The user's head pulsates with energy. It raises the user's magic attack by 2 stages.");
+        local_6 = string("");
+        local_7 = "Hone Mind";
+        this.set_name(local_7, local_6);
+        this.set_delay(3000);
+    }
+
+}

@@ -1,0 +1,75 @@
+// includes/classes/snowman_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snowman_status : status {
+
+    snowman_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 36;
+        this.add_runs(13);
+        this.set_pseudo();
+        this.length = -1;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        turn@ local_1;
+        turn@ local_2;
+        skill@ local_4;
+        skill@ local_5;
+        skill@ local_7;
+        @local_1 = this.info.move;
+        @local_2 = null;
+        @local_4 = this.info.move.the_skill;
+        @local_5 = null;
+        if ((local_1 is local_2) || (local_4 is local_5)) {
+            return false;
+        }
+        @local_7 = this.info.move.the_skill;
+        if (local_7.has_element(1)) {
+            this.uninfect();
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " built a snowman!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " snowman has melted.");
+        battle_message(local_6, false, true);
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        if (arg0 is this.owner) {
+            return true;
+        }
+        return false;
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.has_element(1)) {
+            return 0.5;
+        }
+        return 1.0;
+    }
+
+}

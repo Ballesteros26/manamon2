@@ -1,0 +1,55 @@
+// includes/classes/counter_attack.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class counter_attack : status {
+    int counter_type;
+
+    counter_attack() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 34;
+        this.add_runs(13);
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_2;
+        character@ local_4;
+        character@ local_5;
+        turn@ local_6;
+        turn@ local_7;
+        @local_2 = this.owner;
+        if (this.info.move.target != local_2) {
+            return false;
+        }
+        @local_4 = this.info.move.user.opImplCast();
+        @local_5 = this.owner;
+        @local_6 = create_counter_turn(counter_type, local_5);
+        @local_5 = local_4;
+        @local_7 = local_6;
+        this.set_targets(local_7, local_5);
+        @local_7 = local_6;
+        handle_counter_move(local_7);
+        return false;
+    }
+
+    void set_targets(turn@ arg0, character@ arg1)
+    {
+        character@[]@ local_1;
+        int local_5;
+        @local_1 = fight.get_friendly_party(arg1);
+        local_5 = find_manamon_in_party(local_1, arg1);
+        if (local_5 < 0) {
+            alert("error", " counter attack with invalid target index");
+        }
+        arg0.auto_set_targets(local_5, local_1, -1, -1, true);
+    }
+
+}

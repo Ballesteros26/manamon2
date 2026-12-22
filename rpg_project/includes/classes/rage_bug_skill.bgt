@@ -1,0 +1,30 @@
+// includes/classes/rage_bug_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rage_bug_skill : skill {
+
+    rage_bug_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 105;
+        this.set_max_up(10);
+        this.set_type(69);
+        this.accuracy = 90;
+        this.add_element(8);
+        this.set_ongoing_effect(2, 3, 6, -1);
+        this.set_description("The user furiously bites and claws at the opponent, doing as much damage as it can. The move must be used repeatedly for 2 to 3 of the user's turns, after which the user will become berserk.");
+        local_6 = string("");
+        local_7 = "Rage Bug";
+        this.set_name(local_7, local_6);
+    }
+
+}

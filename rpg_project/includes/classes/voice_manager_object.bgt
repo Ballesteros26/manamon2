@@ -1,0 +1,96 @@
+// includes/classes/voice_manager_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class voice_manager_object {
+    sqlite3_legacy voice_db;
+
+    voice_manager_object() {
+    }
+
+    void initialize()
+    {
+        if (!voice_db.load_library("sqlite3.dll")) {
+            error("Unable to locate sqlite3.dll.");
+        }
+        if (!voice_db.open_database("data/voices.db")) {
+            error("Unable to locate Manamon voice information.");
+        }
+    }
+
+    void say(int arg0, int arg1, bool arg2, int arg3, int arg4 = 0, double arg5 = 100)
+    {
+        voice_info@ local_2;
+        voice_info@ local_3;
+        string local_14;
+        int local_11;
+        if (silent_mode) {
+            return;
+        }
+        @local_2 = this.get_voice_info(arg0, arg1);
+        @local_3 = null;
+        if (local_2 is local_3) {
+            return;
+        }
+        local_14 = ((local_2.filename + int64(random(1, local_2.count))) + ".wav");
+        local_11 = pool.play_stationary_extended(local_14, false, 0.0, float(arg3), float(arg4), float(arg5), false);
+        while (true) {
+            if (!(arg2 && pool.sound_is_playing(local_11))) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    voice_info@ get_voice_info(int arg0, int arg1)
+    {
+        string local_1;
+        string[][]@ local_7;
+        string[][]@ local_10;
+        string local_11;
+        string local_15;
+        voice_info@ local_16;
+        local_1 = "";
+        if (arg1 != -5) {
+            local_1 = (" and saying_type=" + int64(arg1));
+        }
+        @local_7 = array<string[]>();
+        @local_10 = local_7;
+        local_11 = ((("select filename, count from saying inner join voice_assoc on saying.rowid=voice_assoc.saying_rowid where manamon_id=" + int64(arg0)) + local_1) + ";");
+        if (!voice_db.execute(local_11, local_10)) {
+            error("Unable to successfully query voice data.");
+        }
+        if (local_7.get_length() >= 1) {
+            local_15 = local_7[0][0];
+            local_15 = string_base64_decode(local_15);
+            local_15 = string_decrypt(local_15, "Elatia City\x00elatia_city\x00current_region().kiarre=!_AS_COMPILE[3]");
+            @local_16 = voice_info(local_15, int(string_to_number(local_7[0][1])));
+            return local_16;
+        }
+        return local_16;
+    }
+
+    bool has_voice_for_type(int arg0)
+    {
+        voice_info@ local_2;
+        voice_info@ local_3;
+        @local_2 = this.get_voice_info(arg0, -5);
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            return true;
+        }
+        return false;
+    }
+
+    bool voice_has_saying(int arg0, int arg1)
+    {
+        voice_info@ local_1;
+        @local_1 = this.get_voice_info(arg0, arg1);
+        if (local_1 is null) {
+            return false;
+        }
+        return true;
+    }
+
+}

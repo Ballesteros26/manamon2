@@ -1,0 +1,40 @@
+// includes/classes/wormar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wormar_manamon : character {
+
+    wormar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(18);
+        local_3 = string("");
+        this.set_name("Wormar", false, local_3);
+        this.set_initial_stats(45.0, 30.0, 40.0, 30.0, 40.0, 30.0, 0.0);
+        this.base_experience = 50.0;
+        this.base_gold = 3.0;
+        this.set_rareness(255);
+        this.set_height(0.18000000000000002);
+        this.set_weight(1.36);
+        this.add_elements(8, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + ", apart from its size, is hardly distinguishable from a common caterpillar. It is longer and heavier than a normal caterpillar, and it has a web-like strand protruding from the left side of its mouth. Its body is green and brown.");
+        this.set_description(local_4);
+        local_4 = (("Soon after they are born, " + this.name) + " begin to generate poison in their body which they can expel through their mouth. This allows them to hunt pray many times larger than themselves.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(13, -1);
+        this.add_skill(10, 1);
+        this.add_skill(29, 1);
+        this.add_skill(12, 5);
+        @local_24 = this.add_transformation(19, 0, 9, -1, -1);
+    }
+
+}

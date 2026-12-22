@@ -1,0 +1,31 @@
+// includes/classes/daze_spray_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class daze_spray_skill : skill {
+
+    daze_spray_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(389);
+        this.accuracy = 85;
+        this.add_element(3);
+        @local_6 = this.add_status(5, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user produces a chemical substance which causes disorientation and forgetfulness. The move confuses the foe.");
+        local_8 = string("");
+        local_9 = "Daze Spray";
+        this.set_name(local_9, local_8);
+    }
+
+}

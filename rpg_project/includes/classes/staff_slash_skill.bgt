@@ -1,0 +1,30 @@
+// includes/classes/staff_slash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class staff_slash_skill : skill {
+
+    staff_slash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 75;
+        this.set_max_up(15);
+        this.set_type(268);
+        this.accuracy = 100;
+        this.add_element(13);
+        this.add_stat_change(2, -1, 10, false);
+        this.set_description("The user forms a staff in the air in front of it. White rings then form around the staff and pulsate as the staff is slashed into the foe. The foe's defense may be lowered.");
+        local_6 = string("");
+        local_7 = "Staff Slash";
+        this.set_name(local_7, local_6);
+    }
+
+}

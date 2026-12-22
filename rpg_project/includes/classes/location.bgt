@@ -1,0 +1,386 @@
+// includes/classes/location.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class location {
+    int x;
+    int y;
+    int z;
+    int rx;
+    int by;
+    int hz;
+    int dimensions;
+
+    location() {
+        this.fill(0);
+    }
+
+    location(int arg0 = 0, int arg1 = 0, int arg2 = 0, int arg3 = - 2, int arg4 = - 2, int arg5 = - 2, int arg6 = 3) {
+        this.make_dimensions(arg6, arg0, arg1, arg2, arg3, arg4, arg5);
+    }
+
+    bool overlaps(location@ arg0)
+    {
+        int local_1;
+        int local_3;
+        int local_5;
+        int local_6;
+        int local_7;
+        local_1 = this.get_resolved_rx();
+        local_3 = this.get_resolved_by();
+        local_5 = arg0.get_resolved_rx();
+        local_6 = arg0.get_resolved_by();
+        local_7 = arg0.get_resolved_hz();
+        if ((arg0.x >= x) && (arg0.x <= local_1)) {
+        } else {
+            if (local_5 < x) {
+            } else {
+            }
+        }
+        if (local_5 > local_1) {
+            return false;
+        }
+        if ((arg0.y <= y) && (arg0.y >= local_3)) {
+        } else {
+            if (local_6 > y) {
+            } else {
+            }
+        }
+        if (local_6 < local_3) {
+            return false;
+        }
+        if ((arg0.z >= z) && (arg0.z <= this.get_resolved_hz())) {
+        } else {
+            if (local_7 < z) {
+            } else {
+            }
+        }
+        return local_7 <= local_7;
+    }
+
+    void make_dimensions(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+    {
+        dimensions = arg0;
+        x = arg1;
+        y = arg2;
+        z = arg3;
+        rx = arg4;
+        by = arg5;
+        hz = arg6;
+    }
+
+    uint get_width()
+    {
+        return get_delta(rx, x);
+    }
+
+    uint get_height()
+    {
+        return get_delta(y, by);
+    }
+
+    uint get_depth()
+    {
+        return get_delta(hz, z);
+    }
+
+    location@ copy()
+    {
+        this.copy_to(location());
+        return location();
+    }
+
+    void copy_to(location@ arg0)
+    {
+        this.copy_base_values_to(arg0);
+        arg0.rx = rx;
+        arg0.by = by;
+        arg0.hz = hz;
+        arg0.dimensions = dimensions;
+    }
+
+    void copy_base_values_to(location@ arg0)
+    {
+        arg0.x = x;
+        arg0.y = y;
+        arg0.z = z;
+    }
+
+    location@ copy_with_changes(location@ arg0)
+    {
+        this.copy_to_with_changes(location(), arg0);
+        return location();
+    }
+
+    location@ copy_to_with_changes(location@ arg0, location@ arg1)
+    {
+        this.copy_to(arg0);
+        arg0.modify_from(arg1);
+        return arg0;
+    }
+
+    void modify_from(location@ arg0)
+    {
+        x += arg0.x;
+        y += arg0.y;
+        z += arg0.z;
+        rx += arg0.rx;
+        by += arg0.by;
+        hz += arg0.hz;
+    }
+
+    location@ get_facing_copy(int arg0)
+    {
+        location@ local_1;
+        @local_1 = this.copy();
+        if (arg0 <= 3) {
+            if (arg0 >= 0) {
+                switch (arg0) {
+                    case 2:
+                        local_1.x -= 1;
+                        break;
+                    case 0:
+                        local_1.y += 1;
+                        break;
+                    case 1:
+                        local_1.y -= 1;
+                }
+            }
+        }
+        return local_1;
+    }
+
+    bool is_touching(location@ arg0)
+    {
+        if ((x >= (arg0.x - 1)) && (x <= (arg0.rx + 1))) {
+            if ((y >= (arg0.by - 1)) && (y <= (arg0.y + 1))) {
+                if ((z >= (arg0.z - 1)) && (z <= (arg0.hz + 1))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    int is_touching_side(location@ arg0)
+    {
+        if (x < arg0.x) {
+        } else {
+        }
+        if ((y >= arg0.by) && (y <= arg0.y)) {
+            if (x == (arg0.x - 1)) {
+                return 2;
+            }
+            if (x == (arg0.x + 1)) {
+                return 3;
+            }
+        }
+        if (x <= arg0.rx) {
+            if (y == (arg0.y + 1)) {
+                return 0;
+            }
+            if (y == (arg0.by - 1)) {
+                return 1;
+            }
+        }
+        return -1;
+    }
+
+    location@ get_destination_location(location@ arg0)
+    {
+        location@ local_1;
+        @local_1 = location_2d(x, y, -2, -2);
+        if (arg0.x != arg0.rx) {
+            local_1.x -= (arg0.x - player.get_x());
+        }
+        if (arg0.y != arg0.by) {
+            local_1.y -= (arg0.y - player.get_y());
+        }
+        return local_1;
+    }
+
+    void fill(int arg0)
+    {
+        x = arg0;
+        y = arg0;
+        rx = arg0;
+        by = arg0;
+        z = arg0;
+        hz = arg0;
+    }
+
+    bool is_in_x_range(location@ arg0, int arg1, int arg2)
+    {
+        if ((arg0.x >= (x - arg1)) && (arg0.x <= (rx + arg2))) {
+            return true;
+        }
+        return false;
+    }
+
+    bool is_in_y_range(location@ arg0, int arg1, int arg2)
+    {
+        if ((arg0.y >= (by - arg1)) && (arg0.y <= (y + arg2))) {
+            return true;
+        }
+        return false;
+    }
+
+    bool is_in_z_range(location@ arg0, int arg1, int arg2)
+    {
+        if ((arg0.z >= (z - arg1)) && (arg0.z <= (hz + arg2))) {
+            return true;
+        }
+        return false;
+    }
+
+    bool basic_equals(const location@ arg0)
+    {
+        location@ local_2;
+        @local_2 = arg0;
+        return this.equals(local_2, false);
+    }
+
+    bool equals(const location@ arg0, bool arg1 = true)
+    {
+        int local_1;
+        local_1 = 0;
+        if (((x == arg0.x) && (y == arg0.y)) && (z == arg0.z)) {
+            if (!arg1 || (((rx == arg0.rx) && (by == arg0.by)) && (hz == arg0.hz))) {
+                local_1 = 1;
+            }
+        }
+        return local_1 != 0;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "x");
+        arg0.set(local_1, int64(x));
+        local_1 = (arg1 + "y");
+        arg0.set(local_1, int64(y));
+        local_1 = (arg1 + "z");
+        arg0.set(local_1, int64(z));
+        local_1 = (arg1 + "rx");
+        arg0.set(local_1, int64(rx));
+        local_1 = (arg1 + "by");
+        arg0.set(local_1, int64(by));
+        local_1 = (arg1 + "hz");
+        arg0.set(local_1, int64(hz));
+        local_1 = (arg1 + "dimensions");
+        arg0.set(local_1, int64(dimensions));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_5_36;
+        int64 __nvgt_out_5_57;
+        int64 __nvgt_out_5_78;
+        int64 __nvgt_out_5_99;
+        int64 __nvgt_out_5_120;
+        int64 __nvgt_out_5_141;
+        int64 __nvgt_out_5_162;
+        if (!arg0.exists((arg1 + "x"))) {
+            return;
+        }
+        arg0.get((arg1 + "x"), __nvgt_out_5_36);
+        x = int(__nvgt_out_5_36);
+        arg0.get((arg1 + "y"), __nvgt_out_5_57);
+        y = int(__nvgt_out_5_57);
+        arg0.get((arg1 + "z"), __nvgt_out_5_78);
+        z = int(__nvgt_out_5_78);
+        arg0.get((arg1 + "rx"), __nvgt_out_5_99);
+        rx = int(__nvgt_out_5_99);
+        arg0.get((arg1 + "by"), __nvgt_out_5_120);
+        by = int(__nvgt_out_5_120);
+        arg0.get((arg1 + "hz"), __nvgt_out_5_141);
+        hz = int(__nvgt_out_5_141);
+        arg0.get((arg1 + "dimensions"), __nvgt_out_5_162);
+        dimensions = int(__nvgt_out_5_162);
+    }
+
+    bool is_set()
+    {
+        if ((((((x == -2) && (y == -2)) && (z == -2)) && (rx == -2)) && (by == -2)) && (hz == -2)) {
+            return false;
+        }
+        return true;
+    }
+
+    void unset(int arg0 = 0, int arg1 = - 2)
+    {
+        this.make_dimensions(dimensions, arg0, arg0, arg0, arg1, arg1, arg1);
+    }
+
+    int get_resolved_rx()
+    {
+        if (rx >= 0) {
+            return rx;
+        }
+        if (rx == -2) {
+            return x;
+        }
+        if (rx == -4) {
+            return current_map.level_width;
+        }
+        return rx;
+    }
+
+    int get_resolved_by()
+    {
+        if (by >= 0) {
+            return by;
+        }
+        if (by == -2) {
+            return y;
+        }
+        if (by == -3) {
+            return current_map.level_width;
+        }
+        return by;
+    }
+
+    int get_resolved_hz()
+    {
+        if (hz >= 0) {
+            return hz;
+        }
+        if (hz == -2) {
+            return z;
+        }
+        return hz;
+    }
+
+    string to_string()
+    {
+        string local_5;
+        string local_1;
+        local_5 = ("x " + int64(x));
+        local_1 = (local_5 + " y ");
+        local_5 = (local_1 + int64(y));
+        local_1 = (local_5 + " z ");
+        local_5 = (local_1 + int64(z));
+        local_1 = (local_5 + " rx ");
+        local_5 = (local_1 + int64(rx));
+        local_1 = (local_5 + " by ");
+        local_5 = (local_1 + int64(by));
+        local_1 = (local_5 + " hz ");
+        local_5 = (local_1 + int64(hz));
+        return local_5;
+    }
+
+    void resolve_extended_range()
+    {
+        if (rx < 0) {
+            rx = x;
+        }
+        if (by < 0) {
+            by = y;
+        }
+        if (hz < 0) {
+            hz = z;
+        }
+    }
+
+}

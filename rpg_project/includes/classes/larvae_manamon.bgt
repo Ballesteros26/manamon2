@@ -1,0 +1,44 @@
+// includes/classes/larvae_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class larvae_manamon : character {
+
+    larvae_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(48);
+        local_3 = string("");
+        this.set_name("Larvae", false, local_3);
+        this.set_initial_stats(50.0, 50.0, 55.0, 50.0, 60.0, 35.0, 0.0);
+        this.base_experience = 62.0;
+        this.base_gold = 3.0;
+        this.set_rareness(200);
+        this.set_height(0.5700000000000001);
+        this.set_weight(39.6);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a fire slug. It is covered in a thin slimy skin that pulsates bright red. It has no legs or arms. Its eyes are underdeveloped and do not work. If it wasn't for five small eyes on one side of its body, it would be hard to distinguish which side was its head.");
+        this.set_description(local_4);
+        local_4 = (("It lives around intense heat sources, specifically volcanic edges. " + get_possessive(this.name)) + " body is extremely hot and most organic things that touch it will burst into flames instantly. It is a relatively docile monster, spending its time eating lava rock and sleeping.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(15, -1);
+        this.add_skill(1, 1);
+        this.add_skill(29, 1);
+        this.add_skill(112, 8);
+        this.add_skill(336, 11);
+        this.add_skill(74, 14);
+        this.add_skill(381, 17);
+        this.add_skill(20, 21);
+        this.add_skill(250, 25);
+        @local_25 = this.add_transformation(49, 0, 27, -1, -1);
+    }
+
+}

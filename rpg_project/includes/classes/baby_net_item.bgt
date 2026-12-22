@@ -1,0 +1,45 @@
+// includes/classes/baby_net_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class baby_net_item : capture_item, collect {
+
+    baby_net_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        capture_item::reset();
+        this.type = 77;
+        local_3 = "Baby Net";
+        this.set_name(local_3);
+        this.cost = 500;
+        this.description = "An oddly designed net compressed to a ball of string. When thrown, it will ensnare the opponent and it may be captured. It has a higher chance of capturing manamon that transform, but that have not yet ever done so.";
+        this.multiplier = 3.0;
+    }
+
+    double get_multiplier()
+    {
+        character@ local_1;
+        double local_3;
+        transformation_entry@ local_7;
+        transformation_entry@ local_8;
+        @local_1 = this.user;
+        local_3 = this.multiplier;
+        @local_7 = get_transformation_parent(local_1.type);
+        @local_8 = null;
+        if (local_7 !is local_8) {
+            return 1.0;
+        }
+        @local_7 = get_transformation(local_1.type);
+        @local_8 = null;
+        if (local_7 is local_8) {
+            return 1.0;
+        }
+        return local_3;
+    }
+
+}

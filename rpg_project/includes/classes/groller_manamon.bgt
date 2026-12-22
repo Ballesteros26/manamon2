@@ -1,0 +1,48 @@
+// includes/classes/groller_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class groller_manamon : character {
+
+    groller_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(81);
+        local_3 = string("");
+        this.set_name("Groller", false, local_3);
+        this.set_initial_stats(63.0, 81.0, 76.0, 56.0, 81.0, 71.0, 0.0);
+        this.base_experience = 130.0;
+        this.base_gold = 16.0;
+        this.add_elements(15, -1);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " is a stone spirit that takes form as a brightly colored short biped. It is able to use large stones and rocks to build any shape around itself. Its ears are oddly elongated, and it has an overlarge nose.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " are best known for their acute senses. In addition to having good sense of touch, smell, taste, sight, and hearing, they also possess a sixth sense which allows them to sense magical energy. ") + this.name) + " can add on to their body by attaching stones or other earthy material. This allows ") + this.name) + " to use a variety of attacks. ") + this.name) + ", as a result, usually have a varied and unusual set of moves.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(80);
+        this.set_height(0.8900000000000001);
+        this.set_weight(70.0);
+        this.add_ability(63, -1);
+        this.add_skill(42, 1);
+        this.add_skill(3, 1);
+        this.add_skill(0, 7);
+        this.add_skill(64, 11);
+        this.add_skill(27, 15);
+        this.add_skill(272, 19);
+        this.add_skill(18, 22);
+        this.add_skill(33, 26);
+        this.add_skill(362, 30);
+        this.add_skill(157, 33);
+        this.add_skill(19, 37);
+        @local_24 = this.add_transformation(82, 0, 40, -1, -1);
+    }
+
+}

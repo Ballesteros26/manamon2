@@ -1,0 +1,19 @@
+// includes/classes/house_connection.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class house_connection : connection {
+
+    house_connection() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.sound_file = "house_connection";
+        this.type = 29;
+    }
+
+}

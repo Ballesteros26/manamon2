@@ -1,0 +1,42 @@
+// includes/classes/coaleer_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class coaleer_manamon : character {
+
+    coaleer_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(230);
+        local_3 = string("");
+        this.set_name("Coaleer", false, local_3);
+        this.set_initial_stats(30.0, 80.0, 30.0, 80.0, 30.0, 60.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 10.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + ", as the name suggests, is similar in appearance to a koala bear. Its fur is a light red though this color is often obscured by a dusting of dark gray soot. Inside the pouch on its belly, this Manamon stores small lumps of coal which it scavenges from its habitat if available.");
+        this.set_description(local_4);
+        local_4 = (this.name + " eats the coal it collects in its pouch, absorbing the minerals contained within for sustenance while also burning the fuel to power its fire-based attacks. Burning this fuel also helps to keep the normally sleepy Manamon awake.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(120);
+        this.set_height(0.5700000000000001);
+        this.set_weight(33.4);
+        this.add_ability(5, -1);
+        this.add_alternate_ability(15, -1);
+        this.add_skill(93, 1);
+        this.add_skill(26, 6);
+        this.add_skill(34, 10);
+        this.add_skill(312, 15);
+        this.add_skill(20, 21);
+        @local_24 = this.add_transformation(231, 0, 22, -1, -1);
+    }
+
+}

@@ -1,0 +1,13 @@
+// includes/classes/block_path.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class block_path {
+    int x;
+    int y;
+
+    block_path() {
+    }
+
+}

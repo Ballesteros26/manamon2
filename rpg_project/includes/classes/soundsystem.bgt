@@ -1,0 +1,295 @@
+// includes/classes/soundsystem.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class soundsystem {
+    soundsystem_object@[] sounds;
+    int fade_mode;
+
+    soundsystem() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        int local_1;
+        int local_3;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            sounds[local_3].reset(true);
+        }
+        sounds.resize(0);
+        fade_mode = 0;
+    }
+
+    soundsystem_object@ fade(sound@ arg0, double arg1 = original_sound_volume, double arg2 = audio_cut_off_offset, int arg3 = 50)
+    {
+        sound@ local_3;
+        sound@ local_4;
+        tweener@ local_9;
+        soundsystem_object@ local_11;
+        tweener@ local_12;
+        soundsystem_object@ local_2;
+        if (silent_mode) {
+            return null;
+        }
+        @local_3 = arg0;
+        @local_4 = null;
+        if (local_3 is local_4) {
+            return null;
+        }
+        @local_3 = arg0;
+        audio.remove_volume_operation(local_3);
+        if (!arg0.get_playing()) {
+            arg0.play_looped();
+        }
+        if (arg1 == 9999.0) {
+            arg1 = arg0.get_volume();
+        }
+        if (arg2 == 9999.0) {
+            arg2 = arg0.get_volume();
+        }
+        if (arg1 == 9996.0) {
+            arg1 = get_volume_for_current_track();
+        }
+        if (arg2 == 9996.0) {
+            arg2 = get_volume_for_current_track();
+        }
+        @local_9 = tweener();
+        local_9.start(arg1, arg2, double(arg3), true, this.get_crossfade());
+        @local_11 = soundsystem_object();
+        @local_11.the_sound = arg0;
+        @local_12 = local_9;
+        @local_11.volume_slider = local_12;
+        @local_2 = local_11;
+        sounds.insert_last(local_2);
+        return local_11;
+    }
+
+    soundsystem_object@ fade_pool(int arg0, int arg1 = current_sound_volume, int arg2 = audio_cut_off_offset, int arg3 = 50)
+    {
+        tweener@ local_8;
+        soundsystem_object@ local_13;
+        tweener@ local_15;
+        soundsystem_object@ local_2;
+        if (silent_mode) {
+            return null;
+        }
+        if (arg0 < 0) {
+            return null;
+        }
+        if (arg1 == 9999) {
+            arg1 = int(pool.get_start_volume(arg0));
+        }
+        if (double(arg1) == 9996.0) {
+            arg1 = int(get_volume_for_current_track());
+        }
+        if (double(arg2) == 9996.0) {
+            arg2 = int(get_volume_for_current_track());
+        }
+        @local_8 = tweener();
+        local_8.start(double(arg1), double(arg2), double(arg3), true, this.get_crossfade());
+        @local_13 = soundsystem_object();
+        local_13.pool_slot = arg0;
+        local_13.pool_filename = pool.items[arg0].filename;
+        @local_15 = local_8;
+        @local_13.volume_slider = local_15;
+        @local_2 = local_13;
+        sounds.insert_last(local_2);
+        return local_13;
+    }
+
+    void slide_pitch(sound@ arg0, int arg1 = - 1, int arg2 = audio_cut_off_offset, int arg3 = 50)
+    {
+        sound@ local_1;
+        sound@ local_2;
+        tweener@ local_6;
+        soundsystem_object@ local_13;
+        tweener@ local_14;
+        soundsystem_object@ local_15;
+        @local_1 = arg0;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (arg1 < 0) {
+            arg1 = int(arg0.get_pitch());
+        }
+        @local_6 = tweener();
+        local_6.start(double(arg1), double(arg2), double(arg3), true, false);
+        @local_13 = soundsystem_object();
+        @local_13.the_sound = arg0;
+        @local_14 = local_6;
+        @local_13.pitch_slider = local_14;
+        @local_15 = local_13;
+        sounds.insert_last(local_15);
+    }
+
+    void monitor()
+    {
+        int local_3;
+        int local_4;
+        local_3 = sounds.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            if (sounds[local_4].update()) {
+                sounds[local_4].reset(false);
+                sounds.remove_at(local_4);
+                local_4--;
+                local_3--;
+            }
+        }
+    }
+
+    bool allow_volume_change()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        tweener@ local_5;
+        tweener@ local_6;
+        sound@ local_7;
+        sound@ local_8;
+        local_1 = 1;
+        local_3 = sounds.get_length();
+        local_4 = 0;
+        for (; local_4 < local_3; local_4++) {
+            @local_5 = sounds[local_4].volume_slider;
+            @local_6 = null;
+            if (local_5 is local_6) {
+                continue;
+            }
+            @local_7 = sounds[local_4].the_sound;
+            @local_8 = current_sound;
+            if (!((local_7 is local_8) && !sounds[local_4].volume_concluded())) {
+                continue;
+            }
+            local_1 = 0;
+        }
+        return local_1 != 0;
+    }
+
+    bool all_concluded()
+    {
+        int local_1;
+        int local_3;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (!sounds[local_3].concluded()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void let_all_conclude()
+    {
+        while (true) {
+            if (this.all_concluded()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    void remove_volume_operation(sound@ arg0)
+    {
+        int local_1;
+        int local_3;
+        sound@ local_4;
+        sound@ local_5;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = sounds[local_3].the_sound;
+            @local_5 = arg0;
+            if (local_4 is local_5) {
+                @sounds[local_3].volume_slider = null;
+            }
+        }
+    }
+
+    bool get_crossfade()
+    {
+        if (fade_mode == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    void abort_fades_on_slot(int arg0)
+    {
+        int local_2;
+        int local_3;
+        if (arg0 < 0) {
+            return;
+        }
+        local_2 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            if (sounds[local_3].pool_slot == arg0) {
+                sounds.remove_at(local_3);
+                local_3--;
+                local_2--;
+            }
+        }
+    }
+
+    void abort_fades_on_sound(sound@ arg0)
+    {
+        sound@ local_1;
+        sound@ local_2;
+        int local_4;
+        int local_5;
+        sound@ local_6;
+        sound@ local_7;
+        @local_1 = arg0;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        local_4 = sounds.get_length();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            @local_6 = sounds[local_5].the_sound;
+            @local_7 = arg0;
+            if (local_6 is local_7) {
+                sounds.remove_at(local_5);
+                local_5--;
+                local_4--;
+            }
+        }
+    }
+
+    void destroy_all_pool_sliders()
+    {
+        int local_1;
+        int local_3;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (sounds[local_3].pool_slot >= 0) {
+                sounds.remove_at(local_3);
+                local_3--;
+                local_1--;
+            }
+        }
+    }
+
+    void pause_fades()
+    {
+        int local_1;
+        int local_3;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            sounds[local_3].pause_fades();
+        }
+    }
+
+    void resume_fades()
+    {
+        int local_1;
+        int local_3;
+        local_1 = sounds.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            sounds[local_3].resume_fades();
+        }
+    }
+
+}

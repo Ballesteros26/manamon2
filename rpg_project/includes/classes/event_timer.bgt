@@ -1,0 +1,137 @@
+// includes/classes/event_timer.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class event_timer {
+    uint start_seconds;
+    uint duration;
+    bool pause_for_battles;
+    string[] allowed_maps;
+    void_callback@ failure_function;
+    void_callback@ cleanup_function;
+    timer pause_timer;
+
+    event_timer() {
+    }
+
+    void reset()
+    {
+        start_seconds = 0;
+        duration = 0;
+        @failure_function = null;
+        @cleanup_function = null;
+        pause_timer.pause();
+        pause_for_battles = false;
+        allowed_maps.resize(0);
+    }
+
+    void destroy()
+    {
+        @current_timer = null;
+    }
+
+    void time_up()
+    {
+        if (failure_function !is null) {
+            failure_function();
+        }
+        this.cleanup();
+    }
+
+    void success()
+    {
+        this.destroy();
+    }
+
+    void cleanup()
+    {
+        this.destroy();
+        if (cleanup_function !is null) {
+            cleanup_function();
+        }
+    }
+
+    void poll()
+    {
+        if ((this.get_duration() > 0) && (this.get_elapsed() >= this.get_duration())) {
+            this.time_up();
+        }
+    }
+
+    void pause()
+    {
+        pause_timer.restart();
+    }
+
+    void resume()
+    {
+        start_seconds = uint((double(start_seconds) + round((pause_timer.get_elapsed() / 1000.0), 0)));
+    }
+
+    uint get_elapsed()
+    {
+        return gametime - start_seconds;
+    }
+
+    uint get_duration()
+    {
+        return duration;
+    }
+
+    uint get_time_remaining()
+    {
+        return this.get_duration() - this.get_elapsed();
+    }
+
+    void set_allowed_maps(string arg0)
+    {
+        string[]@ local_1;
+        @local_1 = array<string>();
+        local_1.insert_last(arg0);
+        this.set_allowed_maps(local_1);
+    }
+
+    void set_allowed_maps(string[]@ arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        local_1 = arg0.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = arg0[local_3];
+            allowed_maps.insert_last(local_4);
+        }
+    }
+
+    void enter_new_map(string arg0)
+    {
+        int local_2;
+        int local_3;
+        int local_4;
+        string local_5;
+        if (!this.can_terminate_on_map_change()) {
+            return;
+        }
+        local_2 = 0;
+        local_3 = allowed_maps.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            local_5 = allowed_maps[local_4];
+            if (arg0 == local_5) {
+                local_2 = 1;
+            }
+        }
+        if (local_2 == 0) {
+            this.cleanup();
+        }
+    }
+
+    bool can_terminate_on_map_change()
+    {
+        if (!allowed_maps.is_empty()) {
+            return true;
+        }
+        return true;
+    }
+
+}

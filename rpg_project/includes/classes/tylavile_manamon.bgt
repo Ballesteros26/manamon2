@@ -1,0 +1,50 @@
+// includes/classes/tylavile_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tylavile_manamon : character {
+
+    tylavile_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(3);
+        local_3 = string("");
+        this.set_name("Tylavile", false, local_3);
+        this.set_initial_stats(68.0, 84.0, 72.0, 87.0, 77.0, 95.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 30.0;
+        this.add_elements(1, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " has a scaly, reptilian body. It stands on two legs and wields too powerful looking claws. Midway along its back is a black pentagram. Its body is gray with darker patches of black. Its eyes are red and small. It's mouth is full of razor sharp teeth.");
+        this.set_description(local_4);
+        local_4 = (("As legends tell it, " + this.name) + " is a senior demon from hell. This is, of course, inaccurate, but many still believe it is a demon. Tylavile often live in deserts and live out their entire life cycle without seeing any humans.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(2.5);
+        this.set_weight(93.8);
+        this.add_ability(26, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(13, 7);
+        this.add_skill(24, 12);
+        this.add_skill(327, 15);
+        this.add_skill(25, 18);
+        this.add_skill(264, 22);
+        this.add_skill(32, 24);
+        this.add_skill(33, 28);
+        this.add_skill(34, 33);
+        this.add_skill(35, 36);
+        this.add_skill(36, 41);
+        this.add_skill(196, 45);
+        this.add_skill(37, 49);
+        this.add_skill(38, 58);
+    }
+
+}

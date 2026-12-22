@@ -1,0 +1,56 @@
+// includes/classes/field_tamer_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_tamer_container {
+    int class_id;
+    string internal_name;
+    int battle_count;
+    int creatures_on_field;
+    tamer@ the_tamer;
+    partner_tamer_helper[] force_field_partners;
+
+    field_tamer_container() {
+        internal_name = string();
+    }
+
+    void reset()
+    {
+        class_id = 0;
+        internal_name = "";
+        battle_count = 0;
+        creatures_on_field = 1;
+        @the_tamer = null;
+        force_field_partners.resize(0);
+    }
+
+    bool is_forced_partner(int arg0, string arg1, int arg2)
+    {
+        int local_1;
+        int local_3;
+        local_1 = force_field_partners.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (((force_field_partners[local_3].class_id == arg0) && (force_field_partners[local_3].internal_name == arg1)) && (force_field_partners[local_3].battle_count == arg2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void set_tamer()
+    {
+        string local_3;
+        tamer@ local_5;
+        local_3 = internal_name;
+        @local_5 = get_tamer(class_id, local_3, battle_count, false);
+        @the_tamer = local_5;
+    }
+
+    void clear_tamer()
+    {
+        the_tamer.reset(true);
+        @the_tamer = null;
+    }
+
+}

@@ -1,0 +1,46 @@
+// includes/classes/cloritus_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cloritus_manamon : character {
+
+    cloritus_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(284);
+        local_3 = string("");
+        this.set_name("Cloritus", false, local_3);
+        this.set_initial_stats(50.0, 70.0, 90.0, 70.0, 49.0, 60.0, 0.0);
+        this.base_experience = 76.0;
+        this.base_gold = 5.0;
+        this.set_rareness(200);
+        this.set_height(0.6000000000000001);
+        this.set_weight(33.7);
+        this.add_elements(13, -1);
+        local_3 = (((("For all intents and purposes, " + this.name) + " looks like an average tortoise, albeit white in color. Its shell is quite large and marked with glowing gold glyphs. ") + get_possessive(this.name)) + " neck is long and its golden eyes are set sleepily in its small head.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " is almost always in a good mood, its mouth open wide, holding an expression like it has just awoken from a pleasant dream. Perhaps it has, given that ") + this.name) + " likes to spend a great deal of time tucked away inside its shell, meditating. It will withdraw into its shell at the slightest provocation.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(45, -1);
+        this.add_skill(15, 1);
+        this.add_skill(266, 5);
+        this.add_skill(356, 10);
+        this.add_skill(64, 14);
+        this.add_skill(108, 17);
+        this.add_skill(257, 23);
+        this.add_skill(54, 26);
+        this.add_skill(357, 30);
+        this.add_skill(358, 30);
+        this.add_skill(229, 37);
+        this.add_skill(248, 42);
+        @local_25 = this.add_transformation(285, 5, 30, 54, -1);
+    }
+
+}

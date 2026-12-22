@@ -1,0 +1,64 @@
+// includes/classes/death_cry_generator_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class death_cry_generator_manamon : character {
+
+    death_cry_generator_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000023);
+        local_3 = string("");
+        this.set_name("Death Cry Generator", false, local_3);
+        this.set_initial_stats(400.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(1.0);
+        this.set_description("It is a machine with a speaker on it. It is smoking slightly.");
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        this.add_skill(99, 1);
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        int local_1;
+        skill@ local_6;
+        int local_7;
+        int local_8;
+        character@ local_11;
+        string __nvgt_out_10_61;
+        string __nvgt_out_9_61;
+        character@[]@ local_12;
+        character@[]@ local_13;
+        turn@ local_14;
+        local_1 = 0;
+        @local_6 = this.skills[this.get_skill_index(99, null)];
+        local_7 = arg2.get_length();
+        for (local_8 = 0; local_8 < local_7; local_8++) {
+            @local_11 = arg2[local_8];
+            if (!local_6.will_fail(local_11, __nvgt_out_10_61, __nvgt_out_9_61)) {
+                local_1 = 1;
+                break;
+            }
+        }
+        if (local_1 != 0) {
+            @local_12 = arg2;
+            @local_13 = arg1;
+            @local_14 = arg0;
+            character::act(local_14, local_13, local_12);
+            return;
+        }
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+}

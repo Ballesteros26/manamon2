@@ -1,0 +1,19 @@
+// includes/classes/rhythm_bpm_interrupt.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class bpm_interrupt {
+        double start_ms;
+        double end_ms;
+        double new_bpm;
+
+        bpm_interrupt() {
+            start_ms = -1.0;
+            end_ms = -1.0;
+            new_bpm = -1.0;
+        }
+
+    }
+}

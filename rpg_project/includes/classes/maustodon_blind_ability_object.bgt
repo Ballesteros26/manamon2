@@ -1,0 +1,60 @@
+// includes/classes/maustodon_blind_ability_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class maustodon_blind_ability_object : ability {
+
+    maustodon_blind_ability_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 100000013;
+        this.add_runs(5);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        roulette_wheel_selector@ local_1;
+        character@[]@ local_2;
+        int local_3;
+        int local_5;
+        stat_change_helper@ local_6;
+        stat_change_helper@ local_9;
+        character@ local_10;
+        roulette_node@ local_11;
+        roulette_node@ local_12;
+        string local_16;
+        sound@ local_20;
+        string local_19;
+        @local_1 = roulette_wheel_selector();
+        @local_2 = arg1;
+        local_3 = local_2.get_length();
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            @local_6 = stat_change_helper();
+            local_6.stat = 7;
+            local_6.modifier = -100;
+            @local_9 = local_6;
+            @local_10 = this.owner;
+            if ((int(local_2[local_5].stat[7].stage) > -5) && local_2[local_5].allow_stat_change(local_10, local_9)) {
+                local_1.add_item(local_5, 1);
+            }
+        }
+        @local_11 = local_1.spin_wheel();
+        @local_12 = null;
+        if (local_11 is local_12) {
+            return;
+        }
+        local_16 = string("");
+        @local_20 = play_se("boss/maustodon_blind", false, 0.0, 0, local_16, false, 100.0);
+        play_manamon_sfx(this.owner.type, true, 0, 0);
+        local_19 = string("");
+        local_16 = (this.owner.display_name + " %statphrase% by covering its eyes with snow and ice.");
+        @local_10 = local_2[local_11.get_item_type()];
+        this.change_stat(7, -100, local_10, false, local_16, local_19, false);
+    }
+
+}

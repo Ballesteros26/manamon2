@@ -1,0 +1,53 @@
+// includes/classes/giganatan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class giganatan_manamon : character {
+
+    giganatan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(257);
+        local_3 = string("");
+        this.set_name("Giganatan", false, local_3);
+        this.set_initial_stats(120.0, 90.0, 68.0, 45.0, 58.0, 100.0, 0.0);
+        this.base_experience = 155.0;
+        this.base_gold = 33.0;
+        this.set_rareness(120);
+        this.set_height(3.6);
+        this.set_weight(196.8);
+        this.add_elements(14, -1);
+        this.add_elements(18, -1);
+        local_4 = (("Resembling an enormous yellow and red orangutan, this Manamon is a fearsome sight to behold. Though its round belly makes " + this.name) + " look sluggish, it can leap and swing frighteningly fast for a creature of its size. The parts of their body not covered in fur are gray and often covered in battle scars.");
+        this.set_description(local_4);
+        local_4 = (((("A single " + this.name) + " rules over an entire community of Impanzees and Normammals, chosen because they are the greatest fighter. The position of champion is highly coveted and respected amongst a tribe. When different tribes meet to hold contests of speed, strength and technique, the battle of two ") + this.name) + " chieftains is always the main event.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(77, -1);
+        this.add_alternate_ability(94, -1);
+        this.add_skill(114, 1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 6);
+        this.add_skill(304, 10);
+        this.add_skill(36, 14);
+        this.add_skill(58, 17);
+        this.add_skill(80, 20);
+        this.add_skill(331, 20);
+        this.add_skill(209, 24);
+        this.add_skill(71, 27);
+        this.add_skill(332, 30);
+        this.add_skill(204, 34);
+        this.add_skill(240, 39);
+        this.add_skill(119, 45);
+        this.add_skill(117, 48);
+        this.add_skill(42, 53);
+        this.add_skill(314, 65);
+    }
+
+}

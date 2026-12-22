@@ -1,0 +1,65 @@
+// includes/classes/advanced_boss_stat_regulator_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class advanced_boss_stat_regulator_object : ability {
+
+    advanced_boss_stat_regulator_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000020;
+        local_3 = "advanced_boss_stat_regulator";
+        this.set_name(local_3);
+        this.description = "The Manamon's accuracy cannot be decreased.";
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        character@ local_1;
+        character@ local_2;
+        @local_1 = arg0;
+        @local_2 = this.owner;
+        if (local_1 is local_2) {
+            return true;
+        }
+        if (int(arg1.modifier) >= 0) {
+            return true;
+        }
+        if ((int(arg1.stat) == 7) && (int(arg1.modifier) < 0)) {
+            return false;
+        }
+        if (int(this.owner.stat[int(arg1.stat)].stage) <= -1) {
+            return false;
+        }
+        return true;
+    }
+
+    int edit_stat_change(character@ arg0, int arg1, int arg2)
+    {
+        character@ local_1;
+        character@ local_2;
+        int local_5;
+        int local_7;
+        @local_1 = this.owner;
+        @local_2 = arg0;
+        if (local_1 is local_2) {
+            return arg2;
+        }
+        if (arg2 >= 0) {
+            return arg2;
+        }
+        local_5 = int(this.owner.stat[arg1].stage);
+        local_7 = (local_5 + arg2);
+        if (local_7 < -1) {
+            return int(-(absolute(double((-1 - local_5)))));
+        }
+        return arg2;
+    }
+
+}

@@ -1,0 +1,49 @@
+// includes/classes/fyngon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fyngon_manamon : character {
+
+    fyngon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(94);
+        local_3 = string("");
+        this.set_name("Fyngon", false, local_3);
+        this.set_initial_stats(66.0, 70.0, 88.0, 92.0, 110.0, 80.0, 0.0);
+        this.base_experience = 130.0;
+        this.base_gold = 23.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks like a large trout with ape-like arms and legs. It has a growth of black skin over one of its bulging eyes, and its forked tail is abnormally large. It has large claws on its left arm ends in a large set of claws, where as the right arm ends in an ape-like hand.");
+        this.set_description(local_4);
+        local_4 = (((((("Though " + this.name) + " has developed more of a body for dry land, it still prefers the water when it is feral. Like turtles, ") + this.name) + " usually lay their eggs on dry land. A mother usually lays fifteen eggs, and on average only three of the babies successfully manage to reach the water. This is a brutal example of Survival of the Fittest. ") + this.name) + " can be taught to use tools such as hammers and screwdrivers, as well as weapons like knives and pistols.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(70);
+        this.set_height(2.0);
+        this.set_weight(59.86);
+        this.add_ability(17, -1);
+        this.add_alternate_ability(52, -1);
+        this.add_skill(6, 1);
+        this.add_skill(104, 1);
+        this.add_skill(132, 5);
+        this.add_skill(318, 9);
+        this.add_skill(386, 9);
+        this.add_skill(14, 13);
+        this.add_skill(155, 18);
+        this.add_skill(274, 23);
+        this.add_skill(140, 25);
+        this.add_skill(151, 30);
+        this.add_skill(66, 34);
+        this.add_skill(224, 39);
+        this.add_skill(46, 43);
+        this.add_skill(152, 56);
+    }
+
+}

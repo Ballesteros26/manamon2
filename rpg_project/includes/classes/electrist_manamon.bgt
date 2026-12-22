@@ -1,0 +1,45 @@
+// includes/classes/electrist_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class electrist_manamon : character {
+
+    electrist_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(109);
+        local_3 = string("");
+        this.set_name("Electrist", false, local_3);
+        this.set_initial_stats(70.0, 55.0, 60.0, 59.0, 65.0, 47.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 16.0;
+        this.set_rareness(150);
+        this.set_height(1.6);
+        this.set_weight(70.0);
+        this.add_elements(18, -1);
+        this.add_elements(4, -1);
+        local_4 = (this.name + " looks like a hammer. It has two legs, a thick torso, a tail, and a massive hammer shaped head. It has no arms so relies on its tail for a lot of things. It whole body is the color silver and its head is made of unbreakable steel.");
+        this.set_description(local_4);
+        local_4 = (((get_possessive(this.name) + " head is an extremely powerful weapon. It flings itself at things using its feet and tail to catapult itself. Its tail is quite valuable as if ") + this.name) + " falls over; it needs its tail to stand up.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(21, -1);
+        this.add_skill(16, 1);
+        this.add_skill(76, 1);
+        this.add_skill(180, 5);
+        this.add_skill(18, 10);
+        this.add_skill(263, 13);
+        this.add_skill(133, 18);
+        this.add_skill(371, 23);
+        this.add_skill(145, 26);
+        @local_24 = this.add_transformation(110, 0, 26, -1, -1);
+    }
+
+}

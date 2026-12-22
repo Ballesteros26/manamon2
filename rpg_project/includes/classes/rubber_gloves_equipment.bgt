@@ -1,0 +1,35 @@
+// includes/classes/rubber_gloves_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rubber_gloves_equipment : equipment, collect {
+
+    rubber_gloves_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 30;
+        this.add_element_modifier(4, 0.0, false);
+        local_6 = "Rubber Gloves";
+        this.set_name(local_6);
+        this.cost = 6000;
+        this.description = "A pair of lumpy rubber gloves. A bit uncomfortable, but they make the wearer immune to electric attacks.";
+    }
+
+    string get_quantity_adjective()
+    {
+        return "a pair of";
+    }
+
+    string get_has_or_have()
+    {
+        return "have";
+    }
+
+}

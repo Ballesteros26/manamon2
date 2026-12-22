@@ -1,0 +1,45 @@
+// includes/classes/monoddo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class monoddo_manamon : character {
+
+    monoddo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(236);
+        local_3 = string("");
+        this.set_name("Monoddo", false, local_3);
+        this.set_initial_stats(75.0, 80.0, 56.0, 35.0, 45.0, 70.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 8.0;
+        this.set_rareness(145);
+        this.add_elements(17, -1);
+        local_3 = (("This gray Manamon resembles a small rhinoceros with a single horn. This horn has many different sized holes along its surface. " + get_possessive(this.name)) + " four legs are stumpy and its torso very rotund. While its head is large for its body, its ears are very small by comparison.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " can use its hollow horn to play a tune, utilizing the different holes to produce different sounds. However, it is not very practiced with this skill and hits a bum note more often than not. Lucky for ") + this.name) + ", these loud, off-key crescendos are quite good at driving off attackers.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(1.12);
+        this.set_weight(64.4);
+        this.add_ability(18, -1);
+        this.add_alternate_ability(93, -1);
+        this.add_skill(1, 1);
+        this.add_skill(4, 1);
+        this.add_skill(23, 9);
+        this.add_skill(58, 9);
+        this.add_skill(91, 15);
+        this.add_skill(244, 19);
+        this.add_skill(201, 23);
+        this.add_skill(86, 28);
+        this.add_skill(176, 34);
+        @local_25 = this.add_transformation(150, 0, 37, -1, -1);
+    }
+
+}

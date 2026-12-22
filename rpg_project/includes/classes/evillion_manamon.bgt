@@ -1,0 +1,47 @@
+// includes/classes/evillion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class evillion_manamon : character {
+
+    evillion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(13);
+        local_3 = string("");
+        this.set_name("Evillion", false, local_3);
+        this.set_initial_stats(57.0, 78.0, 50.0, 70.0, 53.0, 70.0, 0.0);
+        this.base_experience = 131.0;
+        this.base_gold = 18.0;
+        this.set_rareness(160);
+        this.set_height(1.5);
+        this.set_weight(68.1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " has black fur all over its body except the brown fur around its paws. It has characteristics of a lion cub however it is the size of a small fully grown lion.");
+        this.set_description(local_4);
+        local_4 = (("Although not unheard of, " + this.name) + " do not typically live in jungles because they are not as strong as most of the jungle predators. They often live in rural mountain ranges or valleys, where the pray is much weaker than themselves. Evillion are dangerous to humans who do not have a means to protect themselves.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(56, -1);
+        this.add_skill(6, 1);
+        this.add_skill(2, 4);
+        this.add_skill(381, 7);
+        this.add_skill(164, 10);
+        this.add_skill(28, 13);
+        this.add_skill(198, 16);
+        this.add_skill(26, 20);
+        this.add_skill(393, 24);
+        this.add_skill(58, 27);
+        this.add_skill(317, 30);
+        this.add_skill(59, 34);
+        @local_24 = this.add_transformation(14, 0, 35, -1, -1);
+    }
+
+}

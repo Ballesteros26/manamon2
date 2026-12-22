@@ -1,0 +1,24 @@
+// includes/classes/wooden_stairs.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wooden_stairs : connection {
+
+    wooden_stairs() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 2.5;
+        this.pan_step = 2.746999979019165;
+        this.sound_file = "wooden_stairs";
+        this.action_file = "wooden_stairs";
+        this.type = 37;
+        this.door_state = 4;
+        this.pause_entering_transition = 900;
+    }
+
+}

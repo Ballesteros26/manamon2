@@ -1,0 +1,38 @@
+// includes/classes/barren_byron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class barren_byron_manamon : character {
+
+    barren_byron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000014);
+        local_3 = string("");
+        this.set_name("Barren Byron", false, local_3);
+        this.set_initial_stats(650.0, 120.0, 200.0, 120.0, 200.0, 150.0, 0.0);
+        this.base_experience = 2000.0;
+        this.base_gold = 5000.0;
+        this.set_rareness(0);
+        this.set_height(3.3);
+        this.set_weight(504.0);
+        this.set_description("Byron's true form resembles a terrifying beast. It is four legged, hairless, and it has a snout with jagged teeth easily visible. Its skin is stretched taut over powerful muscles. Its legs are the only parts that have hair, and they have thick, wirey hair. Its body temperature rests at 100 degrees celcius, and its skin is covered in angry red blotches.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_skill(338, 1);
+        this.add_skill(337, 1);
+        this.add_skill(290, 1);
+        this.add_skill(154, 1);
+        this.add_skill(410, 1);
+        this.add_skill(411, 1);
+        this.add_skill(412, 1);
+    }
+
+}

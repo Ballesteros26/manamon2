@@ -1,0 +1,44 @@
+// includes/classes/squirmunk_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class squirmunk_manamon : character {
+
+    squirmunk_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(10);
+        local_3 = string("");
+        this.set_name("Squirmunk", false, local_3);
+        this.set_initial_stats(30.0, 40.0, 45.0, 35.0, 58.0, 50.0, 0.0);
+        this.base_experience = 57.0;
+        this.base_gold = 3.0;
+        this.set_rareness(250);
+        this.set_height(0.13);
+        this.set_weight(0.41000000000000003);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is squirrel-like. The fur around its lower body is a darker color of brown from its upper body fur. The lower body fur is also twice the length of the upper body fur. Although most of its fur is brown, the fur on its head is white and thick.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " have been observed bowing their head in some form of prayer before hunting their prey, leading researchers to the conclusion ") + this.name) + " are highly religious creatures.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(0, -1);
+        this.add_skill(6, 1);
+        this.add_skill(7, 4);
+        this.add_skill(266, 7);
+        this.add_skill(9, 10);
+        this.add_skill(345, 13);
+        this.add_skill(54, 16);
+        this.add_skill(318, 20);
+        this.add_skill(55, 23);
+        @local_24 = this.add_transformation(11, 0, 25, -1, -1);
+    }
+
+}

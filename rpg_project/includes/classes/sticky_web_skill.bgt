@@ -1,0 +1,30 @@
+// includes/classes/sticky_web_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sticky_web_skill : skill {
+
+    sticky_web_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(298);
+        this.accuracy = 100;
+        this.add_element(8);
+        @local_6 = this.add_status(30, 100, false, -1, -1);
+        this.set_description("The user binds the foe with ropes of sticky web. The opponent will suffer damage every time they attack another Manamon with a physical move.");
+        local_8 = string("");
+        local_9 = "Sticky Web";
+        this.set_name(local_9, local_8);
+    }
+
+}

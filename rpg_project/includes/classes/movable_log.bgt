@@ -1,0 +1,24 @@
+// includes/classes/movable_log.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class movable_log : movable_interact {
+
+    movable_log() {
+        super();
+    }
+
+    void reset()
+    {
+        movable_interact::reset();
+        this.sound_file = "log";
+        this.type = 58;
+        this.pan_step = 3.0;
+        this.volume_step = 3.0;
+        this.move_sound = "move_log";
+        this.required_item = 89;
+        this.no_item_text = "Hmmm, the log seems too heavy to move.[/]If you only had something that could act as a lever?";
+    }
+
+}

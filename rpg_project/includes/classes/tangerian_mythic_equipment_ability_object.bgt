@@ -1,0 +1,46 @@
+// includes/classes/tangerian_mythic_equipment_ability_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tangerian_mythic_equipment_ability_object : ability {
+
+    tangerian_mythic_equipment_ability_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 10000004;
+        this.add_runs(6);
+        local_3 = "Tangerian Mythic Ability";
+        this.set_name(local_3);
+        this.run_if_battle_finished = true;
+        this.description = "Damage is suffered if the user deals damage to the foe.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        int local_4;
+        equipment@ local_12;
+        string local_18;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        local_4 = int(percentage(double(int(this.info.damage_dealt)), 10.0));
+        if (local_4 < 1) {
+            local_4 = 1;
+        }
+        this.owner.hurt(local_4, null, false, 1.0);
+        @local_12 = this.get_owning_equipment();
+        local_18 = (((((("The " + local_12.name) + " dealt ") + int64(local_4)) + " damage to ") + this.owner.display_name) + ".");
+        battle_message(local_18, false, true);
+    }
+
+}

@@ -1,0 +1,23 @@
+// includes/classes/glarie_flower_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class glarie_flower_item : key_item, collect {
+
+    glarie_flower_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 101;
+        local_3 = "Glarie Flower";
+        this.set_name(local_3);
+        this.description = "This small flower is a strange supernatural artifact that is said to be brought to our natural physical realm by the manamon who is both natural and supernatural, the insect ghost Glarie.";
+        this.static_quantity = false;
+    }
+
+}

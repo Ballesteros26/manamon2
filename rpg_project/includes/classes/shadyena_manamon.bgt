@@ -1,0 +1,46 @@
+// includes/classes/shadyena_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shadyena_manamon : character {
+
+    shadyena_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(180);
+        local_3 = string("");
+        this.set_name("Shadyena", false, local_3);
+        this.set_initial_stats(67.0, 105.0, 83.0, 95.0, 95.0, 77.0, 0.0);
+        this.base_experience = 157.0;
+        this.base_gold = 23.0;
+        this.add_elements(17, -1);
+        this.add_elements(11, -1);
+        this.set_description("This creature's fur is the same dark gray color that once belonged to the young Fennebel's spots. The fur is no longer  fluffy, but now coarse with a sleek look to it. The ears on this creature are black and they have black circles around their eyes. Its ears are still large, but are now proportional to its head. Its tail is long, bushy, and black as well.  They have very strong back legs and their paws are the same black color.");
+        local_3 = (("This creature prefers to hunt at night. The females of the pack will go out and hunt animals while they are sleeping and bring it back for the rest to eat. This creature is merciless toward enemies and sometimes does not know when to stop during a fight. " + this.name) + ", however, are extremely protective and affectionate toward their families.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(60);
+        this.set_height(1.34);
+        this.set_weight(35.05);
+        this.add_ability(43, -1);
+        this.add_skill(0, 1);
+        this.add_skill(94, 1);
+        this.add_skill(23, 6);
+        this.add_skill(28, 10);
+        this.add_skill(244, 15);
+        this.add_skill(139, 19);
+        this.add_skill(67, 24);
+        this.add_skill(178, 27);
+        this.add_skill(219, 31);
+        this.add_skill(245, 36);
+        this.add_skill(246, 40);
+        this.add_skill(227, 45);
+        this.add_skill(232, 53);
+    }
+
+}

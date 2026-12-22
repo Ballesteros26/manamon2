@@ -1,0 +1,46 @@
+// includes/classes/boss_weather_negator_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boss_weather_negator_object : ability {
+
+    boss_weather_negator_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000014;
+        local_3 = "Boss Weather Negator";
+        this.set_name(local_3);
+        this.description = "The Manamon is protected against a variety of weather conditions.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (!fuck_off) {
+            return 1.0;
+        }
+        return 36.0;
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (!fuck_off) {
+            return 1.0;
+        }
+        return 0.010000000000000002;
+    }
+
+    bool immune_to_field_effect(field_effect@ arg0)
+    {
+        if (arg0.is_weather()) {
+            return true;
+        }
+        return false;
+    }
+
+}

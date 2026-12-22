@@ -1,0 +1,86 @@
+// includes/classes/thermos_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thermos_item : key_item, collect {
+    int sips;
+    int max_sips;
+
+    thermos_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 93;
+        this.field_item = true;
+        local_3 = "Thermos";
+        this.set_name(local_3);
+        this.description = "This thermos boasts the ability to keep hot water hot and cold water cold for several days on end, in extreme temperatures. It is an absolute must have for frequent travelers.";
+        max_sips = 5;
+        sips = max_sips;
+    }
+
+    bool use()
+    {
+        string local_9;
+        if (sips != 1) {
+            local_9 = (("There are " + int64(sips)) + " sips remaining in your thermos.");
+            speak(local_9, true, true, false);
+        } else {
+            local_9 = (("There is " + int64(sips)) + " sip remaining in your thermos.");
+            speak(local_9, true, true, false);
+        }
+        return false;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::serialize(local_2, local_1);
+        local_3 = (arg1 + "max_sips");
+        arg0.set(local_3, int64(max_sips));
+        local_3 = (arg1 + "sips");
+        arg0.set(local_3, int64(sips));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        int64 __nvgt_out_6_45;
+        bool __nvgt_ret_45;
+        int local_7;
+        int64 __nvgt_out_6_84;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::deserialize(local_2, local_1);
+        local_3 = (arg1 + "max_sips");
+        if (arg0.exists(local_3)) {
+            local_3 = (arg1 + "max_sips");
+            __nvgt_ret_45 = arg0.get(local_3, __nvgt_out_6_45);
+            local_7 = int(__nvgt_out_6_45);
+            max_sips = local_7;
+        }
+        local_3 = (arg1 + "sips");
+        if (arg0.exists(local_3)) {
+            local_3 = (arg1 + "sips");
+            arg0.get(local_3, __nvgt_out_6_84);
+            sips = int(__nvgt_out_6_84);
+        }
+    }
+
+    void refill()
+    {
+        sips = max_sips;
+    }
+
+}

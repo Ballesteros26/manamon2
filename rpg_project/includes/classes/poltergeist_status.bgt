@@ -1,0 +1,54 @@
+// includes/classes/poltergeist_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class poltergeist_status : status {
+
+    poltergeist_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 29;
+        this.add_runs(5);
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " ghost attacks are being suppressed.");
+        battle_message(local_6, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " ghost attacks are no longer suppressed.");
+        battle_message(local_6, false, true);
+    }
+
+    bool restricts_skill(skill@ arg0)
+    {
+        if (arg0.has_element(9)) {
+            return true;
+        }
+        return false;
+    }
+
+}

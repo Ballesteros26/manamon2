@@ -1,0 +1,48 @@
+// includes/classes/magmizire_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magmizire_manamon : character {
+
+    magmizire_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(50);
+        local_3 = string("");
+        this.set_name("Magmizire", false, local_3);
+        this.set_initial_stats(88.0, 88.0, 90.0, 90.0, 101.0, 60.0, 0.0);
+        this.base_experience = 151.0;
+        this.base_gold = 18.0;
+        this.set_rareness(70);
+        this.set_height(4.72);
+        this.set_weight(402.6);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a four legged monster that is shaped like a large lizard. It is dark red and has bright yellow spikes all down its back. It has five eyes covering the circumference of its head, allowing it to see everything around it. Its jaws are filled with sharp teeth. It has a long tail with flames licking along it.");
+        this.set_description(local_4);
+        local_4 = (((get_possessive(this.name) + " tail flames never go out. ") + this.name) + " is also able to shoot fire and flames out of its mouth. Its feet have flipper paws enabling it to still swim effectively.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(15, -1);
+        this.add_skill(1, 1);
+        this.add_skill(29, 1);
+        this.add_skill(112, 8);
+        this.add_skill(336, 11);
+        this.add_skill(74, 14);
+        this.add_skill(381, 17);
+        this.add_skill(20, 21);
+        this.add_skill(250, 25);
+        this.add_skill(113, 30);
+        this.add_skill(34, 36);
+        this.add_skill(37, 41);
+        this.add_skill(196, 47);
+        this.add_skill(251, 54);
+        this.add_skill(93, 62);
+    }
+
+}

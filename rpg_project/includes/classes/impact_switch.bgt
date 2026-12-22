@@ -1,0 +1,72 @@
+// includes/classes/impact_switch.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class impact_switch : interact_collision {
+    int[] allowed_impact_slots;
+
+    impact_switch() {
+        super();
+    }
+
+    void reset()
+    {
+        interact_collision::reset();
+        this.type = 32;
+        this.sound_file = "switch";
+        this.default_check_event_function = 1;
+    }
+
+    void act()
+    {
+    }
+
+    void get_examine_information()
+    {
+    }
+
+    void impact(interact@ arg0)
+    {
+        int[]@ local_2;
+        int[]@ local_1;
+        int local_3;
+        int local_5;
+        int local_6;
+        interact@ local_9;
+        interact@ local_10;
+        interact@ local_11;
+        string local_13;
+        string local_18;
+        @local_2 = allowed_impact_slots;
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        local_5 = 0;
+        if (local_3 == 0) {
+            local_5 = 1;
+        }
+        for (local_6 = 0; local_6 < local_3; local_6++) {
+            @local_9 = arg0;
+            @local_10 = global_interacts[local_1[local_6]];
+            if (local_9 is local_10) {
+                local_5 = 1;
+            }
+        }
+        if (local_5 == 0) {
+            return;
+        }
+        @local_11 = arg0;
+        this.impact_initialize(local_11);
+        local_13 = "sounds/sfx/";
+        local_18 = "impact_switch";
+        this.play_sound(local_18, false, 1.100000023841858, 1.75, -2.0, local_13, false);
+        rest(50);
+        if (this.manage_events()) {
+            return;
+        }
+        this.set_inactive();
+        @local_11 = arg0;
+        this.impact_deinitialize(local_11);
+    }
+
+}

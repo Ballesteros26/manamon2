@@ -1,0 +1,40 @@
+// includes/classes/rootle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rootle_manamon : character {
+
+    rootle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(227);
+        local_3 = string("");
+        this.set_name("Rootle", false, local_3);
+        this.set_initial_stats(70.0, 55.0, 45.0, 60.0, 45.0, 60.0, 0.0);
+        this.base_experience = 78.0;
+        this.base_gold = 8.0;
+        this.set_rareness(160);
+        this.set_height(0.8);
+        this.set_weight(13.239999999999998);
+        this.add_elements(18, -1);
+        this.set_description("This little kangaroo-like Manamon has soft, dark gray fur. One of its distinguishing characteristics is the bright yellow patch of fur on its belly. Its ears are floppy like a dog. Its front paws are incredibly tiny as are its feet, but its tail is very large and nearly the same size as the whole length of its body.");
+        local_3 = (("This little creature is adorable and its fur is incredibly soft. This leads to many humans approaching them and trying to pet them. Unfortunately, " + this.name) + " hate being touched by people that they do not trust and will quickly whip that large tail around and knock out the human offender.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(74, -1);
+        this.add_skill(304, 1);
+        this.add_skill(1, 1);
+        this.add_skill(305, 5);
+        this.add_skill(191, 11);
+        this.add_skill(204, 16);
+        this.add_skill(36, 20);
+        @local_24 = this.add_transformation(228, 0, 26, -1, -1);
+    }
+
+}

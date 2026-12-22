@@ -1,0 +1,36 @@
+// includes/classes/pierre_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pierre_manamon : character {
+
+    pierre_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000030);
+        local_3 = string("");
+        this.set_name("Pierre", false, local_3);
+        this.set_initial_stats(2500.0, 120.0, 150.0, 120.0, 150.0, 0.0, 0.0);
+        this.base_experience = 50000.0;
+        this.base_gold = 1000000.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.set_description("The low resolution image of a middle aged, bierded fellow in a business suit. Whatever its worth, he has in the past been described as a shady frenchman.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_ability(100000028, -1);
+        this.add_skill(324, 1);
+        this.add_skill(81, 1);
+        this.add_skill(260, 1);
+        this.add_skill(258, 1);
+    }
+
+}

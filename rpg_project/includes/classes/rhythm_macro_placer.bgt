@@ -1,0 +1,80 @@
+// includes/classes/rhythm_macro_placer.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class macro_placer {
+        string name;
+        int start;
+        int end;
+        int difficulty;
+        int[] macro_indices;
+
+        macro_placer() {
+            name = string();
+            difficulty = 100;
+        }
+
+        void place(parser@ arg0)
+        {
+            rhythm::song@ local_1;
+            int local_10;
+            int local_11;
+            int local_12;
+            int local_15;
+            string local_4;
+            string local_17;
+            rhythm::song@ local_18;
+            @local_1 = arg0.level;
+            if (macro_indices.is_empty()) {
+                arg0.syntax_error("No macros for randomization!");
+                return;
+            }
+            local_10 = (rhythm::get_percent_of_range(4, 1, difficulty, true) * 1000);
+            local_11 = rhythm::get_percent_of_range(1, 90, difficulty, true);
+            for (local_12 = start; local_12 < end; local_12 += local_10) {
+                if (local_11 > 90) {
+                    local_11 = 90;
+                }
+                if (random(1, 100) > local_11) {
+                    local_11 += rhythm::get_percent_of_range(1, 25, difficulty, true);
+                } else {
+                    local_15 = this.get_random_macro();
+                    local_4 = string(local_12);
+                    local_17 = arg0.macros[local_15].name;
+                    @local_18 = local_1;
+                    arg0.handle_macro(local_18, local_17, local_4);
+                    local_12 = ((int((double(local_12) + round((arg0.macros[local_15].get_duration() * (local_1.initial_bpm / double(arg0.special_build_mode))), 0))) / 1000) * 1000);
+                    local_11 = rhythm::get_percent_of_range(10, 70, difficulty, true);
+                }
+            }
+        }
+
+        void add_macro(int arg0)
+        {
+            macro_indices.insert_last(arg0);
+        }
+
+        int get_random_macro()
+        {
+            return macro_indices[random(0, (macro_indices.get_length() - 1))];
+        }
+
+        void delete_all_macros()
+        {
+            macro_indices.resize(0);
+        }
+
+        void add_all_macros_from_parser(parser@ arg0)
+        {
+            int local_1;
+            int local_3;
+            local_1 = arg0.macros.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                this.add_macro(local_3);
+            }
+        }
+
+    }
+}

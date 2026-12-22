@@ -1,0 +1,93 @@
+// includes/classes/evil_machine_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class evil_machine_behavior_object : ability {
+    int[][] element_combinations;
+    int fail_count;
+
+    evil_machine_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000011;
+        this.add_runs(13);
+        this.add_runs(14);
+        local_3 = "Evil Machine Behavior";
+        this.set_name(local_3);
+        fail_count = 0;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int[][]@ local_4;
+        string local_8;
+        sound@ local_14;
+        character@ local_17;
+        int[]@ local_19;
+        if (this.info.runs == 14) {
+            @local_4 = element_combinations;
+            if (this.get_unique_element_combinations(local_4) < 3) {
+                local_8 = (("The " + this.owner.display_name) + " seems to be regenerating itself.");
+                battle_message(local_8, false, true);
+                local_8 = string("");
+                @local_14 = play_se("heal", true, 0.0, 0, local_8, false, 100.0);
+                @local_17 = this.owner;
+                heal(local_17, int(this.owner.stat[0].base));
+                fail_count += 1;
+                if (fail_count == 2) {
+                    storyline_scroll("Perhaps I should try varying my attacks up a bit.", true, true, false);
+                }
+            }
+            element_combinations.resize(0);
+        }
+        if (this.info.runs != 13) {
+            return;
+        }
+        @local_19 = this.info.move.the_skill.elements;
+        element_combinations.insert_last(local_19);
+        element_combinations[(element_combinations.get_length() - 1)].sort_ascending();
+    }
+
+    int get_unique_element_combinations(int[][]@ arg0)
+    {
+        string[]@ local_1;
+        int local_2;
+        int local_4;
+        int local_5;
+        int[]@ local_7;
+        string local_6;
+        @local_1 = array<string>();
+        local_2 = 0;
+        local_4 = arg0.get_length();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            @local_7 = arg0[local_5];
+            local_6 = this.elements_to_string(local_7);
+            if (local_1.find(local_6) < 0) {
+                local_2++;
+                local_1.insert_last(local_6);
+            }
+        }
+        return local_2;
+    }
+
+    string elements_to_string(int[]@ arg0)
+    {
+        int local_1;
+        string local_3;
+        int local_4;
+        string local_7;
+        local_1 = arg0.get_length();
+        for (local_4 = 0; local_4 < local_1; local_4++) {
+            local_7 = (int64(arg0[local_4]) + "-");
+            local_3 += local_7;
+        }
+        return local_3;
+    }
+
+}

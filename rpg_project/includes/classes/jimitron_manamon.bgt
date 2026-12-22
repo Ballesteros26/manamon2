@@ -1,0 +1,49 @@
+// includes/classes/jimitron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class jimitron_manamon : character {
+
+    jimitron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(30);
+        local_3 = string("");
+        this.set_name("Jimitron", false, local_3);
+        this.set_initial_stats(67.0, 105.0, 50.0, 111.0, 53.0, 109.0, 0.0);
+        this.base_experience = 168.0;
+        this.base_gold = 35.0;
+        this.set_rareness(30);
+        this.set_height(2.3299999999999996);
+        this.set_weight(185.5);
+        this.add_elements(4, -1);
+        local_3 = (((this.name + " is a large cat, large enough to be compared with other big cat creatures such as lions and tigers. Its claws and teeth are not as sharp as on other similarly sized cats. Its fur is glowing and sparks with an electric current. Its nose is blood red but the rest of its fur is orange-ish yellow. It has a comparatively small metal box on its back which glows brighter than ") + get_possessive(this.name)) + " fur and also sparks with an electric current.");
+        this.set_description(local_3);
+        local_3 = (("Unlike most big cats, " + this.name) + " very rarely captures food with teeth and claws. It prefers instead to paralyze its victims and then eat them. Although it is a bit smaller than some other big cats, its electric powers make it superior to most other big cats.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(57, -1);
+        this.add_skill(16, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(58, 21);
+        this.add_skill(305, 24);
+        this.add_skill(77, 27);
+        this.add_skill(155, 31);
+        this.add_skill(82, 36);
+        this.add_skill(335, 40);
+        this.add_skill(26, 45);
+        this.add_skill(372, 48);
+        this.add_skill(83, 52);
+        this.add_skill(84, 58);
+    }
+
+}

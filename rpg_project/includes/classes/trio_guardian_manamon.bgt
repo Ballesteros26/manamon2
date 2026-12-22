@@ -1,0 +1,40 @@
+// includes/classes/trio_guardian_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class trio_guardian_manamon : character {
+
+    trio_guardian_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000027);
+        local_3 = string("");
+        this.set_name("Trio Guardian", false, local_3);
+        this.set_initial_stats(1000.0, 100.0, 140.0, 100.0, 140.0, 8000.0, 0.0);
+        this.base_experience = 5036.0;
+        this.base_gold = 15000.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.add_elements(19, -1);
+        this.add_elements(6, -1);
+        this.add_elements(7, -1);
+        this.add_elements(18, -1);
+        this.set_description("The Trio guardian has various features belonging to the mythic stone guardians of Kiarre. It has 3 heads, dragon's wings, rocky muscles, and little holes all over its body.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_ability(100000003, -1);
+        this.add_ability(100000026, -1);
+        this.add_skill(375, 1);
+        this.add_skill(256, 1);
+        this.add_skill(366, 1);
+    }
+
+}

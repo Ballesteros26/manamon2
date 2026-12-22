@@ -1,0 +1,46 @@
+// includes/classes/echoplasm_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class echoplasm_manamon : character {
+
+    echoplasm_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(276);
+        local_3 = string("");
+        this.set_name("Echoplasm", false, local_3);
+        this.set_initial_stats(64.0, 70.0, 70.0, 70.0, 75.0, 54.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 9.0;
+        this.set_rareness(160);
+        this.set_height(1.56);
+        this.set_weight(0.010000000000000002);
+        this.add_elements(17, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " is made of a slimy, bright green substance. Its body is little more than a large head with two short horns and a gargantuan mouth. At least, the vague outline of these things. The mouth is simply a split in its stout green body where the upper and lower halves part in two zig-zag lines. Inside is pure black. Two similar black hollows form what look like eyes.");
+        this.set_description(local_4);
+        local_4 = (get_possessive(this.name) + " body is a kind of condensed sonic energy. This green slime absorbs all sound and stores it for later use as a weapon. It will sometimes regurgitate the moans and wails of those who have long sense departed.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(54, -1);
+        this.add_skill(235, 1);
+        this.add_skill(237, 1);
+        this.add_skill(299, 8);
+        this.add_skill(134, 13);
+        this.add_skill(67, 17);
+        this.add_skill(92, 20);
+        this.add_skill(355, 24);
+        this.add_skill(101, 27);
+        this.add_skill(293, 32);
+        @local_24 = this.add_transformation(277, 0, 34, -1, -1);
+    }
+
+}

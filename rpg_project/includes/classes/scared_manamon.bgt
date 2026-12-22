@@ -1,0 +1,49 @@
+// includes/classes/scared_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class scared_manamon : field_manamon {
+    string disappear_sound;
+    int scared_factor;
+
+    scared_manamon() {
+        disappear_sound = string();
+        super();
+    }
+
+    void reset()
+    {
+        field_manamon::reset();
+        this.type = 51;
+        this.pan_step = 3.950000047683716;
+        this.volume_step = 4.199999809265137;
+        this.restore_active_on_exit = true;
+        disappear_sound = "fly_away";
+        scared_factor = 2;
+    }
+
+    void act_always()
+    {
+        location@ local_3;
+        location@ local_1;
+        string local_12;
+        string local_13;
+        sound@ local_14;
+        @local_3 = player.get_location();
+        @local_1 = local_3;
+        if ((get_delta(local_1.x, this.position.x) <= scared_factor) && (get_delta(local_1.y, this.position.y) <= scared_factor)) {
+            local_12 = string("");
+            local_13 = disappear_sound;
+            @local_14 = play_se(local_13, false, 0.0, 0, local_12, false, 100.0);
+            this.set_inactive();
+            this.manage_events();
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+}

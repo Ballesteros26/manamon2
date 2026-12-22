@@ -1,0 +1,39 @@
+// includes/classes/lavrog_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lavrog_manamon : character {
+
+    lavrog_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(159);
+        local_3 = string("");
+        this.set_name("Lavrog", false, local_3);
+        this.set_initial_stats(59.0, 49.0, 50.0, 53.0, 50.0, 60.0, 0.0);
+        this.base_experience = 66.0;
+        this.base_gold = 4.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a small orange frog. When it opens its mouth, you can see a tongue shaped flame where its tongue should be. Little dribbles of fire fall from the sides of its mouth sometimes. It has red blotches on its face.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("It can jump 5 meters in the air, and land again with no scratch on its body. It uses this tactic to reach high places. It is unable to climb due to the absence of arms, but it can typically bounce anywhere it wants to. It can make minor alterations to its skin-color in order to blend in.");
+        this.set_rareness(50);
+        this.set_height(0.6200000000000001);
+        this.set_weight(11.0);
+        this.add_ability(26, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(219, 7);
+        this.add_skill(13, 12);
+        @local_24 = this.add_transformation(160, 0, 15, -1, -1);
+    }
+
+}

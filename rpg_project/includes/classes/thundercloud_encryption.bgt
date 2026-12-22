@@ -1,0 +1,155 @@
+// includes/classes/thundercloud_encryption.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thundercloud_encryption {
+    decryption_key@ secret;
+    algorithms algorithm;
+
+    thundercloud_encryption() {
+        algorithm = algorithms(2);
+    }
+
+    ecdh@ establish_keys()
+    {
+        ecdh@ local_1;
+        @local_1 = ecdh(curves(2));
+        local_1.generate_keys();
+        return local_1;
+    }
+
+    void establish_secret(ecdh@ arg0, string arg1)
+    {
+        decryption_key@ local_1;
+        decryption_key@ local_4;
+        decryption_key@ local_5;
+        @local_1 = decryption_key(arg1, data_formats(2));
+        @local_4 = local_1;
+        @local_4 = arg0.agree(local_4);
+        @secret = local_4;
+        @local_4 = secret;
+        @local_5 = null;
+        if (local_4 is local_5) {
+            error("Failed to reach shared secret.");
+            return;
+        }
+    }
+
+    string encrypt_message(string arg0, decryption_key@ arg1)
+    {
+        decryption_key@ local_1;
+        decryption_key@ local_2;
+        decryption_key@ local_4;
+        encryption@ local_5;
+        string local_8;
+        string local_9;
+        bool __nvgt_ret_76;
+        string local_10;
+        string local_11;
+        @local_1 = arg1;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = this.get_master_key_object();
+            @arg1 = local_1;
+        }
+        @local_4 = decryption_key(16);
+        local_4.randomize();
+        @local_5 = encryption(algorithm);
+        @local_1 = local_4;
+        @local_2 = arg1;
+        local_5.set_key(local_2, local_1);
+        local_5.set_output_format(data_formats(0));
+        __nvgt_ret_76 = local_5.process(arg0, local_9);
+        local_8 = local_9;
+        local_10 = local_4.to_string(data_formats(0));
+        local_9 = (local_10 + local_8);
+        local_11 = local_9;
+        local_10 = string_base64_encode(local_11);
+        local_11 = local_10;
+        return local_11;
+    }
+
+    string decrypt_message(string arg0, decryption_key@ arg1)
+    {
+        decryption_key@ local_1;
+        decryption_key@ local_2;
+        decryption@ local_4;
+        string local_11;
+        decryption_key@ local_9;
+        string local_12;
+        string __nvgt_out_8_111;
+        bool __nvgt_ret_111;
+        int local_13;
+        decryption_key@ local_15;
+        decryption_key@ local_16;
+        string __nvgt_out_14_190;
+        @local_1 = arg1;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = this.get_master_key_object();
+            @arg1 = local_1;
+        }
+        @local_4 = decryption(algorithm);
+        arg0 = string_trim_left(arg0, 16);
+        local_11 = string_left(arg0, 16);
+        @local_9 = decryption_key(local_11, data_formats(0));
+        @local_2 = local_9;
+        @local_1 = arg1;
+        local_4.set_key(local_1, local_2);
+        local_4.set_input_format(data_formats(0));
+        __nvgt_ret_111 = local_4.process(arg0, __nvgt_out_8_111);
+        local_12 = __nvgt_out_8_111;
+        local_13 = (__nvgt_ret_111 ? 1 : 0);
+        @local_15 = arg1;
+        @local_16 = secret;
+        if ((local_13 == 0) && (local_15 is local_16)) {
+            @local_2 = local_9;
+            @local_1 = this.get_master_key_object();
+            local_4.set_key(local_1, local_2);
+            local_4.process(arg0, __nvgt_out_14_190);
+            if (__nvgt_ret_190) {
+                local_12 = __nvgt_out_14_190;
+            } else {
+                this.decrypt_failed(arg0);
+                return "";
+            }
+        } else {
+            @local_16 = arg1;
+            @local_15 = secret;
+            if ((local_13 == 0) && (local_16 !is local_15)) {
+                this.decrypt_failed(arg0);
+                return "";
+            }
+        }
+        return local_12;
+    }
+
+    string get_master_key()
+    {
+        return "583d4af10c5c302f685c90d98cf965eed2896dcf69cd20045607fdfc5a7c3e94";
+    }
+
+    decryption_key@ get_master_key_object()
+    {
+        string local_4;
+        decryption_key@ local_1;
+        local_4 = this.get_master_key();
+        @local_1 = decryption_key(local_4, data_formats(1));
+        return local_1;
+    }
+
+    void decrypt_failed(string arg0)
+    {
+        string local_1;
+        decryption_key@ local_2;
+        decryption_key@ local_3;
+        @local_2 = secret;
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            local_1 = secret.to_string(data_formats(0));
+        }
+        ((("Error!\r\nThis is the blasted endbound failed to decrypt error.\r\n\r\nSecret was \"" + local_1) + "\"\r\n\r\nMessage that failed to decrypt was ") + arg0);
+    }
+
+}

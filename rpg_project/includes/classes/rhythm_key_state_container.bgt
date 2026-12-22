@@ -1,0 +1,72 @@
+// includes/classes/rhythm_key_state_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class key_state_container {
+        int[]@ keys_pressed;
+        int[]@ keys_down;
+        int[]@ keys_released;
+
+        key_state_container() {
+            this.reset();
+        }
+
+        void reset()
+        {
+            @keys_pressed = null;
+            @keys_down = null;
+            @keys_released = null;
+        }
+
+        int get_key_in_state(int[]@ arg0, int arg1)
+        {
+            if (arg0 is null) {
+                return -1;
+            }
+            return arg0.find(arg1);
+        }
+
+        bool key_in_state(int[]@ arg0, int arg1)
+        {
+            return this.get_key_in_state(arg0, arg1) >= 0;
+        }
+
+        bool key_pressed(int arg0, bool arg1 = true)
+        {
+            int[]@ local_2;
+            int local_1;
+            @local_2 = keys_pressed;
+            local_1 = this.get_key_in_state(local_2, arg0);
+            if (local_1 < 0) {
+                return false;
+            }
+            if (arg1) {
+                keys_pressed.remove_at(local_1);
+            }
+            return true;
+        }
+
+        bool key_down(int arg0)
+        {
+            return this.key_in_state(keys_down, arg0);
+        }
+
+        bool key_released(int arg0, bool arg1 = true)
+        {
+            int[]@ local_2;
+            int local_1;
+            @local_2 = keys_released;
+            local_1 = this.get_key_in_state(local_2, arg0);
+            if (local_1 < 0) {
+                return false;
+            }
+            if (arg1) {
+                keys_released.remove_at(local_1);
+            }
+            return true;
+        }
+
+    }
+}

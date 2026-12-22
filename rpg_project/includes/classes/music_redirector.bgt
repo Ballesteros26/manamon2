@@ -1,0 +1,102 @@
+// includes/classes/music_redirector.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class music_redirector {
+    string id;
+    string[] songs;
+    string substitution;
+    bool temporary;
+
+    music_redirector() {
+        id = string();
+        substitution = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        id = "";
+        songs.resize(0);
+        substitution = "";
+        temporary = false;
+    }
+
+    void add_song(string arg0)
+    {
+        songs.insert_last(arg0);
+    }
+
+    void set_substitution(string arg0)
+    {
+        substitution = arg0;
+    }
+
+    bool effects_track(string arg0)
+    {
+        if (songs.is_empty()) {
+            return true;
+        }
+        return songs.find(arg0) >= 0;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int local_2;
+        int local_6;
+        string local_8;
+        string local_7;
+        local_1 = (arg1 + "id");
+        arg0.set(local_1, id);
+        local_2 = songs.get_length();
+        local_1 = (arg1 + "songs");
+        arg0.set(local_1, int64(local_2));
+        for (local_6 = 0; local_6 < local_2; local_6++) {
+            local_8 = songs[local_6];
+            local_1 = (arg1 + "_song");
+            local_7 = (local_1 + int64(local_6));
+            arg0.set(local_7, local_8);
+        }
+        local_1 = (arg1 + "substitution");
+        arg0.set(local_1, substitution);
+        local_8 = (arg1 + "temporary");
+        arg0.set(local_8, temporary);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_4;
+        string local_2;
+        string local_1;
+        bool __nvgt_ret_16;
+        int64 __nvgt_out_6_52;
+        bool __nvgt_ret_52;
+        int local_8;
+        string local_9;
+        bool __nvgt_ret_142;
+        bool __nvgt_out_7_171;
+        local_1 = (arg1 + "id");
+        __nvgt_ret_16 = arg0.get(local_1, local_2);
+        id = local_2;
+        local_1 = (arg1 + "songs");
+        __nvgt_ret_52 = arg0.get(local_1, __nvgt_out_6_52);
+        local_4 = int(__nvgt_out_6_52);
+        songs.resize(int(__nvgt_out_6_52));
+        for (local_8 = 0; local_8 < local_4; local_8++) {
+            local_9 = "";
+            local_2 = (arg1 + "_song");
+            local_1 = (local_2 + int64(local_8));
+            arg0.get(local_1, local_9);
+            songs[local_8] = local_9;
+        }
+        local_2 = (arg1 + "substitution");
+        __nvgt_ret_142 = arg0.get(local_2, local_1);
+        substitution = local_1;
+        local_9 = (arg1 + "temporary");
+        arg0.get(local_9, __nvgt_out_7_171);
+        temporary = __nvgt_out_7_171;
+    }
+
+}

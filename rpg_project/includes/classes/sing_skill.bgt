@@ -1,0 +1,31 @@
+// includes/classes/sing_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sing_skill : skill {
+
+    sing_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(20);
+        this.set_type(87);
+        this.accuracy = 60;
+        this.add_element(17);
+        @local_6 = this.add_status(9, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user produces a sweet melody sure to cause the opponents to fall into a deep sleep.");
+        local_8 = string("");
+        local_9 = "Sing";
+        this.set_name(local_9, local_8);
+    }
+
+}

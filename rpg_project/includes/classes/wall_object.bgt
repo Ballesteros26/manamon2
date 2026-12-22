@@ -1,0 +1,29 @@
+// includes/classes/wall_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wall_object : interact {
+
+    wall_object() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 56;
+        this.can_override_tiles = true;
+    }
+
+    tile@ get_tile_override(location@ arg0)
+    {
+        tile@ local_3;
+        if (this.is_inside(arg0)) {
+            @local_3 = get_tile_by_id(0);
+            return local_3;
+        }
+        return null;
+    }
+
+}

@@ -1,0 +1,51 @@
+// includes/classes/zintrabat_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class zintrabat_manamon : character {
+
+    zintrabat_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(26);
+        local_3 = string("");
+        this.set_name("Zintrabat", false, local_3);
+        this.set_initial_stats(49.0, 70.0, 45.0, 65.0, 55.0, 70.0, 0.0);
+        this.base_experience = 113.0;
+        this.base_gold = 14.0;
+        this.set_rareness(150);
+        this.set_height(0.79);
+        this.set_weight(13.629999999999999);
+        this.add_elements(5, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a long, brightly colored bat. It has a star pattern on its back. Its fangs glow with a magical energy.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " have developed an ability to see. ") + this.name) + " can create glowing orbs of light to help it explore caves more effectively.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(43, -1);
+        this.add_skill(22, 1);
+        this.add_skill(20, 1);
+        this.add_skill(74, 6);
+        this.add_skill(386, 10);
+        this.add_skill(21, 13);
+        this.add_skill(8, 16);
+        this.add_skill(19, 18);
+        this.add_skill(372, 23);
+        this.add_skill(320, 25);
+        this.add_skill(194, 28);
+        this.add_skill(79, 33);
+        this.add_skill(303, 36);
+        this.add_skill(80, 39);
+        this.add_skill(64, 45);
+        @local_24 = this.add_transformation(27, 1, 13, -1, -1);
+    }
+
+}

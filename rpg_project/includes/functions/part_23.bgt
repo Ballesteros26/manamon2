@@ -1,0 +1,1148 @@
+// includes/functions/part_23.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void struttal_cave_wos(interact@ arg0)
+{
+    character@[]@ local_7;
+    string local_6;
+    sound@ local_12;
+    item@ local_13;
+    storyline_scroll("Oh no![/]I'm sorry tamer, but you've hit a dead end.[/]You see, you can't get any further from this section of Struttal Cave F4, you need to go to F3 and find another way up to F4.[/]Still, you did come all this way, I'll heal you up.", true, true, false);
+    @local_7 = your_party;
+    heal_all(local_7);
+    local_6 = string("");
+    @local_12 = play_se("heal", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("And you can also take this to help you on your journey.", true, true, false);
+    local_6 = string("");
+    @local_13 = generate_item(35, 1);
+    get_item(local_13, false, local_6, true);
+    arg0.add_mode(1);
+}
+
+void found_all_girls_coins(interact@ arg0)
+{
+    inventory@ local_3;
+    collect@ local_6;
+    collect@ local_1;
+    item@ local_11;
+    string local_10;
+    sound@ local_16;
+    string local_15;
+    @local_3 = player.get_bag();
+    @local_6 = local_3.find_item(78, false);
+    @local_1 = local_6;
+    @local_6 = null;
+    if (local_1 is local_6) {
+        storyline_scroll("Oh please let me know when you find my coins!", true, true, false);
+        return;
+    }
+    if (local_1.get_quantity() >= 8) {
+        local_1.subtract_quantity(local_1.get_quantity());
+        storyline_scroll("Thanks so much for finding the coins![/]Oh, I've been looking for you incidentally, I found this weird thing while exploring a cave the other day and thought, huh, maybe a tamer could use this.[/]Here, throw it away if you don't want it.", true, true, false);
+        @local_11 = generate_item(105, 1);
+        get_item(local_11, false, "The girl timidly hands you a %justitemname%", true);
+        local_10 = string("");
+        @local_16 = play_se("notice", true, 0.0, 0, local_10, false, 100.0);
+        storyline_scroll("Oh, I also wanted to give you this as thanks for finding my coins.", true, true, false);
+        local_10 = string("");
+        @local_11 = generate_item(70, 1);
+        get_item(local_11, true, local_10, true);
+        storyline_scroll("You may think this is a pretty good reward for helping me find 8 coins, but these coins are rather valuable, he-he.", true, true, false);
+        arg0.add_mode(1);
+        return;
+    }
+    local_15 = (("You've found " + int64(local_1.get_quantity())) + " coins?[/]That's excellent![/]I believe you can find them all!");
+    storyline_scroll(local_15, true, true, false);
+}
+
+void berried_treasure(interact@ arg0)
+{
+    character@[]@ local_9;
+    character@ local_8;
+    character@ local_10;
+    string local_16;
+    sound@ local_18;
+    string local_15;
+    map@ local_19;
+    location@ local_20;
+    storyline_scroll("There is an unusual symbol carved into the trunk of this tree, just about at eye level.", true, true, false);
+    if (int(global_interacts[parranoid_brytanburg_guy_slot].mode) >= 3) {
+        @local_9 = player.tamer.party;
+        @local_8 = get_manamon_in_party_with_move(157, local_9);
+        @local_10 = null;
+        if (local_8 !is local_10) {
+            local_16 = (("Would you like " + local_8.display_name) + " to use Tunnel?");
+            if (multiple_choice(local_16, "Yes[nc]No", "question", false, true, true) == 2) {
+                return;
+            }
+            @local_18 = play_move(157, true, 0, 0, "charge_1");
+            local_15 = string("");
+            @local_19 = map_from_name("berried_treasure_hole");
+            @local_20 = location_2d(0, 0, -2, -2);
+            teleport(local_20, local_19, local_15);
+        }
+    }
+}
+
+void exit_berried_treasure(interact@ arg0)
+{
+    sound@ local_7;
+    string local_12;
+    map@ local_8;
+    location@ local_9;
+    @local_7 = play_move(157, true, 0, 0, "move");
+    local_12 = string("");
+    @local_8 = map_from_name("thunder_prairie");
+    @local_9 = location_2d(75, 15, -2, -2);
+    teleport(local_9, local_8, local_12);
+}
+
+void upon_item_detector_obtained(interact@ arg0)
+{
+    string local_7;
+    global_interacts[item_detector_hidden_treasure_chest_key_slot].set_active();
+    local_7 = "Wow![/]This will allow me to check the area closed to me for hidden items.[/]If I remember the advertisement correctly, the initial model will allow me to search the field 5 steps in each direction, so in all, it would cover 10 squares from left to right, and 10 squares from forward to backward.[/]That is so cool!";
+    storyline_scroll(local_7, true, true, false);
+    arg0.set_inactive();
+}
+
+void akkennau(interact@ arg0)
+{
+    inventory@ local_9;
+    collect@ local_10;
+    collect@ local_7;
+    collect@ local_11;
+    int local_16;
+    string local_13;
+    equipment@ local_17;
+    storyline_scroll("Akkennau: Hello![/]I'm researching blackmatter weaponry.[/]Blackmatter is a strange substance associated with the three stone mythical beasts of Kiarre.[/]Blackmatter weaponry allows you to penetrate certain impenetrable surfaces, though the wielder does become quite weak.", true, true, false);
+    @local_9 = player.get_bag();
+    @local_10 = local_9.find_item(117, false);
+    @local_7 = local_10;
+    @local_9 = player.get_bag();
+    @local_10 = local_9.find_item(105, false);
+    @local_11 = local_10;
+    @local_10 = null;
+    @local_10 = null;
+    if ((local_7 !is local_10) && (local_11 !is local_10)) {
+        storyline_scroll("Ah![/]You have blackmatter goo and blackmatter husks?[/]Brilliant!", true, true, false);
+        if (multiple_choice("Would you like me to turn them into a Blackmatter Blade?", "Yes[nc]No", "question", false, true, true) == 2) {
+            storyline_scroll("I mean they are rather useless as anything else, but OK.", true, true, false);
+            return;
+        }
+        for (local_16 = 1; local_16 <= local_11.get_quantity(); local_16++) {
+            local_13 = string("");
+            @local_17 = create_equipment(118);
+            get_item(local_17, false, local_13, true);
+        }
+        used_husks += local_11.get_quantity();
+        @local_10 = local_11;
+        player.bag.remove_item(local_10, local_11.get_quantity());
+        if (used_husks >= 3) {
+            @local_10 = local_7;
+            player.bag.remove_item(local_10, 1);
+        }
+        storyline_scroll("I'm sure you will find some use for the blackmatter weaponry.", true, true, false);
+        if (used_husks >= 3) {
+            storyline_scroll("You've used up all the Blackmatter Goo.", true, true, false);
+        }
+    }
+}
+
+void warp_to_ancient_crypt_2(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    map@ local_11;
+    location@ local_12;
+    local_5 = string("");
+    @local_10 = play_se("scene/ancient_crypt_warp", false, 0.0, 0, local_5, false, 100.0);
+    rest(1000);
+    local_5 = string("");
+    @local_11 = map_from_name("ancient_crypt_2");
+    @local_12 = location_2d(50, 20, -2, -2);
+    teleport(local_12, local_11, local_5);
+}
+
+void you_must_commune_with_our_god(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    if (has_global_item(119)) {
+        speak("Your communion with our deity is most pleasing, you may pass.", true, true, false);
+        arg0.set_inactive();
+        return;
+    }
+    storyline_scroll("You must commune with our god to pass.", true, true, false);
+    player.restore_position();
+}
+
+void commune_with_drug_god(interact@ arg0)
+{
+    item@ local_11;
+    item@ local_12;
+    if (has_global_item(119)) {
+        speak("It is an experience, is it not?", true, true, false);
+        return;
+    }
+    storyline_scroll("You must consume the worship tablet to commune with our god.", true, true, false);
+    if (multiple_choice("Take the worship tablet?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("Heretic!", true, true, false);
+        return;
+    }
+    @local_11 = generate_item(119, 1);
+    @local_12 = local_11;
+    add_action_item(local_12);
+    arg0.play_stationary_sound("speed_booster_get", false, "sounds/interacts/");
+    change_music("cave2_on_drugs", false);
+}
+
+void requia_gallery_showdown_2_preparation(interact@ arg0)
+{
+    string local_4;
+    interact@[]@ local_6;
+    interact@[]@ local_1;
+    int local_7;
+    int local_8;
+    conveyor_belt@ local_9;
+    conveyor_belt@ local_10;
+    local_4 = string(0);
+    @local_6 = current_map.get_interacts_in_group(local_4);
+    @local_1 = local_6;
+    local_7 = local_1.get_length();
+    for (local_8 = 0; local_8 < local_7; local_8++) {
+        @local_9 = cast<conveyor_belt@>(local_1[local_8]);
+        if (local_9.direction != local_9.original_direction) {
+            local_9.change_direction(local_9.original_direction);
+        }
+    }
+    @local_10 = cast<conveyor_belt@>(global_interacts[requia_gallery_special_conveyor_slot]);
+    local_10.lock_all_movement = true;
+    global_interacts[second_requia_gallery_showdown_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void desert_dragon_lair_first_gate(interact@ arg0)
+{
+    string local_6;
+    if (int(global_interacts[back_from_brainscape_slot].mode) >= 2) {
+        arg0.set_check_event_function(1, -1);
+        arg0.add_mode(1);
+        return;
+    }
+    local_6 = "The door has refused you.";
+    speak(local_6, true, true, false);
+    arg0.set_check_event_function(0, -1);
+    player.restore_position();
+}
+
+void desert_dragon_lair_reset(interact@ arg0)
+{
+    global_interacts[desert_dragon_lair_quartantula_slot].set_active();
+}
+
+void desert_dragon_lair_second_gate(interact@ arg0)
+{
+    string local_5;
+    if (beat_game) {
+        arg0.set_check_event_function(1, -1);
+        arg0.add_mode(1);
+        return;
+    }
+    local_5 = "The door has refused you.";
+    speak(local_5, true, true, false);
+    arg0.set_check_event_function(0, -1);
+    player.restore_position();
+}
+
+void need_for_your_speed(interact@ arg0)
+{
+    double local_25;
+    string local_8;
+    int local_13;
+    int local_14;
+    int local_15;
+    string local_28;
+    string local_6;
+    equipment@ local_30;
+    storyline_scroll("Goody goody good to see you my friendly young tamer, or old tamer as it seems today.[/]Your off to a slow slow slow start if you're still on a journey at your age![/]Well hey hey, I can speedy dippidy doo you up in a hurry-hoo!", true, true, false);
+    if (multiple_choice("Can I examine your Manamon?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("Hey, they don't call me the speed coach for nothing you know.[/]I mean they do, but those accusations are unhounded founded![/]Come back later and I'll give your Manamon the old look over!", true, true, false);
+        return;
+    }
+    if (your_party.get_length() < 6) {
+        local_8 = (int64(your_party.get_length()) + " Manamon?[/]No, you aren't worth judging, sorry slowpoke![/]Come back when you've got an actual team for me to look at.");
+        storyline_scroll(local_8, true, true, false);
+        return;
+    }
+    storyline_scroll("Well, as a licensed Manamon speed coach, these are my findings!", true, true, false);
+    local_13 = 1;
+    local_14 = your_party.get_length();
+    for (local_15 = 0; local_15 < local_14; local_15++) {
+        local_25 = ((((your_party[local_15].stat[5].base / 5.0) + your_party[local_15].stat[5].variation) + (your_party[local_15].stat[5].initial / 10.0)) + (your_party[local_15].stat[5].trained / 10.0));
+        local_28 = (your_party[local_15].display_name + " ");
+        if (local_25 < 15.0) {
+            local_28 += "is unbelievably slow, like, ridiculously so!";
+        } else {
+            if (local_25 < 25.0) {
+                local_28 += "is slower than a torto stuck in a mud puddle!";
+            } else {
+                if (local_25 < 35.0) {
+                    local_28 += "is a little slow for my liking, think you could bring that up a bit?";
+                } else {
+                    if (local_25 < 45.0) {
+                        local_28 += "needs a bit more attention to its speed.";
+                    } else {
+                    }
+                }
+            }
+        }
+        if (false) {
+            storyline_scroll(local_28, true, true, false);
+        }
+        if (false) {
+            local_13 = 0;
+        }
+    }
+    if (local_13 != 0) {
+        storyline_scroll("They're fast, so fast![/]I love how fast all your Manamon are.[/]Here, have this equipment to help you out.", true, true, false);
+        local_6 = string("");
+        @local_30 = create_equipment(129);
+        get_item(local_30, false, local_6, true);
+        arg0.add_mode(1);
+        return;
+    }
+    storyline_scroll("Bring your Manamon up to speed.[/]Haha haha haha.[/]Anyway, bring them up to speed and I'll reward you for it.", true, true, false);
+}
+
+void mutmo_gift(interact@ arg0)
+{
+    string local_6;
+    sound@ local_11;
+    character@ local_14;
+    character@ local_15;
+    string local_10;
+    storyline_scroll("Kiarre is known for its focus on Transformation research.[/]We're Manamon Transformation specialists, and I guarantee we aren't the only ones you'll meet, no way.", true, true, false);
+    play_manamon_sfx(123, true, 0, 0);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Oh not again.[/]How exasperating.[/]Oh sorry, this Mutmo is a hyperactive little fella, and I never have time to play with it like it deserves.", true, true, false);
+    local_6 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    storyline_scroll("Oh wait, hang on, you're a Manamon tamer![/]Would you take this Mutmo off my hands?[/]I'm sure you can offer it the love and appreciation it deserves.", true, true, false);
+    if (multiple_choice("Will you?", "Absolutely, I'd love to![nc]No thanks.", "question", false, true, true) == 2) {
+        storyline_scroll("Is it too weak for you?", true, true, false);
+        return;
+    }
+    @local_14 = create_manamon(123);
+    local_14.set_level(20, true, true, false);
+    if (can_obtain_manamon()) {
+        @local_15 = local_14;
+        obtain_creature(local_15, false, "Received by a woman in a house in Qweugum Swamp.", "%playername% received %manamonname%", false);
+        storyline_scroll("Let me know what you end up transforming Mutmo into, or if you just decide to keep it as a Mutmo.", true, true, false);
+        arg0.add_mode(1);
+        return;
+    }
+    local_10 = string("");
+    @local_11 = play_se("notice", true, 0.0, 0, local_10, false, 100.0);
+    storyline_scroll("Oh no![/]You can't store this Mutmo anywhere![/]Free up some space and come back.", true, true, false);
+}
+
+void submarine_danger(interact@ arg0)
+{
+    string local_6;
+    sound@ local_10;
+    character@[]@ local_12;
+    if (!arg0.keys_were_down) {
+        local_6 = string("");
+        @local_10 = play_se("notice", true, 0.0, 0, local_6, false, 100.0);
+    }
+    storyline_scroll("Shake shake, gulp gulp.[/]Hey traveler.[/]I can't let you by I'm afraid, there's err, been reports of an incredibly strong Manamon hanging around here.[/]You need to show me that you have at least 5 keys and a level 60 Manamon if you want to proceed.[/]Personally I'd recommend you stay away from here regardless, but you know, not my call.", true, true, false);
+    if (get_final_stadium_number() > 0) {
+        storyline_scroll("Your keys seem to be in order.", true, true, false);
+        @local_12 = player.tamer.party;
+        if (get_highest_level_in_party(local_12, true) >= 60) {
+            storyline_scroll("It seems you're Manamon are powerful enough as well.[/]So I'm going to let you go through, but your fate must rest on your own shoulders.", true, true, false);
+            arg0.set_inactive();
+            return;
+        }
+        storyline_scroll("You're gonna need to train a bit more though before I can let you through.", true, true, false);
+    } else {
+        storyline_scroll("You'll have to earn more keys to pass.", true, true, false);
+    }
+    if (!arg0.keys_were_down) {
+        player.restore_position();
+    }
+}
+
+void hyper_tarboo_battle(interact@ arg0)
+{
+    sound@ local_1;
+    soundsystem_object@ local_8;
+    string local_10;
+    string local_14;
+    character@[]@ local_16;
+    character@ local_15;
+    battle@ local_18;
+    battle_event_callback@ local_20;
+    @local_1 = music;
+    @local_8 = audio.fade(local_1, 9999.0, -100.0, 5000);
+    local_10 = string("");
+    local_14 = "scene/hyper_tarboo_attack";
+    @local_1 = play_se(local_14, true, 0.0, 0, local_10, false, 100.0);
+    @local_16 = enemy_party;
+    @local_15 = create_manamon(100000022, local_16, 65, false);
+    local_15.intellect = 100;
+    local_15.assign_flat_variation(40);
+    @local_18 = normal_battle(false);
+    local_18.bgm = "requiem_boss";
+    local_18.battle_transition = "battlestart_big";
+    local_18.disallow_capture = true;
+    local_18.feral_text_override = "A gigantic whale creature is waiting for you underneath the water!";
+    local_18.set_big_victory_music();
+    local_18.set_resume_bgm_after(false);
+    local_18.make_whole_party_experience();
+    player.tamer.allowed_creatures_on_field = 3;
+    @local_20 = @hyper_tarboo_setup;
+    local_18.add_battle_event_callback(local_20, 0);
+    local_18.start();
+    arg0.add_mode(1);
+}
+
+void glarie_flower_exchange(interact@ arg0)
+{
+    int local_17;
+    string local_24;
+    int local_1;
+    inventory@ local_10;
+    collect@ local_11;
+    collect@ local_8;
+    string local_7;
+    sound@ local_16;
+    character@[]@ local_22;
+    character@ local_20;
+    character@ local_23;
+    int local_28;
+    internal_stat@ local_29;
+    text_validator@ local_34;
+    int local_33;
+    int local_35;
+    string local_15;
+    double local_39;
+    local_1 = 100;
+    storyline_scroll("People call my gift unnatural, but I assure you it is completely natural.", true, true, false);
+    @local_10 = player.get_bag();
+    @local_11 = local_10.find_item(101, false);
+    @local_8 = local_11;
+    @local_11 = null;
+    if (local_8 !is local_11) {
+        local_7 = string("");
+        @local_16 = play_se("notice", true, 0.0, 0, local_7, false, 100.0);
+        storyline_scroll("Ah, but you have a Glarie Flower![/]That's just what I need to empower my unique gift!", true, true, false);
+        while (true) {
+            local_17 = multiple_choice("Do you want to use my power?", "Yes[nc]More Info[nc]No", "question", false, true, true);
+            if (local_17 == 2) {
+                local_7 = (("For the cost of one glarie flower, plus a little gold, I can deallocate any number of training points from a single Manamon's stat and restore half of that number of training points to the unallocated training points.[/]The others can be recovered by battling or the usage of Tonic items.[/]The cost in gold is " + int64(local_1)) + " gold times the number of training points you want me to deallocate.");
+                storyline_scroll(local_7, true, true, false);
+                continue;
+            }
+            if (local_17 == 3) {
+                storyline_scroll("The delicious smell of that Glarie Flower.[/]Sigh.[/]Another time?", true, true, false);
+                return;
+            }
+            break;
+        }
+        @local_22 = your_party;
+        @local_20 = select_party_member(local_22, true, "OK, so we begin by selecting the Manamon you want me to work with, so go ahead and pick.", 1, true);
+        local_24 = "You are teasing me with that delectable glarie flowery goodness.[/]I won't lie and say I'm not disappointed you backed out.";
+        @local_23 = null;
+        if (local_20 is local_23) {
+            storyline_scroll("You are teasing me with that delectable glarie flowery goodness.[/]I won't lie and say I'm not disappointed you backed out.", true, true, false);
+            return;
+        }
+        while (true) {
+            if (false) {
+                break;
+            }
+            menu_reset(false);
+            @local_23 = local_20;
+            add_stats_to_menu(local_23);
+            local_17 = menu_run_extended("Now you need to select the stat you want me to deallocate.", true, 1, true, false, true);
+            if (local_17 <= 0) {
+                storyline_scroll(local_24, true, true, false);
+                return;
+            }
+            local_28 = int(string_to_number(menu_get_item_name(local_17)));
+            @local_29 = local_20.stat[local_28];
+            if (local_29.trained <= 0.0) {
+                storyline_scroll("This stat has no allocated points, so there's nothing I can do.", true, true, false);
+                continue;
+            }
+            @local_34 = create_numeric_validator(0, int(local_29.trained), false, -1, false);
+            local_33 = get_numeric_input("Please enter the percent of training points you would like to allocate to this stat.", local_34);
+            if (local_33 <= 0) {
+                speak("Cancelled.", true, true, false);
+                continue;
+            }
+            local_35 = (local_1 * local_33);
+            if (local_35 > player.get_gold()) {
+                storyline_scroll("You don't have enough gold for this.", true, true, false);
+                continue;
+            }
+            local_15 = (("That will be " + int64(local_35)) + " gold, do you want to continue?");
+            if (multiple_choice(local_15, "Yes[nc]No", "question", false, true, true) == 2) {
+                continue;
+            }
+            take_gold(local_35, false);
+            play_gold_sound(local_35);
+            local_8.subtract_quantity(1);
+            local_29.trained -= double(local_33);
+            local_39 = (double(local_33) / 2.0);
+            if (local_39 < 1.0) {
+                local_39 = 0.0;
+            }
+            local_20.training_points += floor(local_39);
+            local_20.upgrade_base_stats();
+            if ((int(local_20.stat[local_28].base) - int(local_20.stat[local_28].base)) < 0) {
+                local_7 = ((get_stat_name(local_28) + " has decreased by ") + absolute(double((int(local_20.stat[local_28].base) - int(local_20.stat[local_28].base)))));
+                speak(local_7, true, true, false);
+                local_20.set_stats(false, false);
+            }
+            if (local_8.get_quantity() <= 0) {
+                speak("No more Glarie flowers?[/]How disappointing.", true, true, true);
+                return;
+            }
+            storyline_scroll("That money does wonderful things for my feeling of security in the world.", true, true, false);
+        }
+    }
+}
+
+void cave_of_fates_sullorb_monitor(interact@ arg0)
+{
+    string local_4;
+    interact@[]@ local_6;
+    interact@[]@ local_1;
+    int local_7;
+    int local_8;
+    int local_9;
+    string local_16;
+    sound@ local_17;
+    local_4 = string(0);
+    @local_6 = current_map.get_interacts_in_group(local_4);
+    @local_1 = local_6;
+    local_7 = 1;
+    local_8 = local_1.get_length();
+    for (local_9 = 0; local_9 < local_8; local_9++) {
+        if (local_1[local_9].is_active()) {
+            local_7 = 0;
+            break;
+        }
+    }
+    if (local_7 != 0) {
+        local_4 = string("");
+        local_16 = "scene/stone_pillar_descend";
+        @local_17 = play_se(local_16, true, 0.0, 0, local_4, false, 100.0);
+        global_interacts[cave_of_fates_stone_pillar_1_slot].set_active();
+        arg0.set_inactive();
+    }
+}
+
+void fateful_underground_stones(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("scene/stone_pillar_descend", true, 0.0, 0, local_5, false, 100.0);
+    global_interacts[cave_of_fates_stone_pillar_2_slot].set_active();
+    arg0.pause_on_act();
+    speak("A stone pillar has descended somewhere else in the cave.", true, true, false);
+    arg0.resume_on_act();
+    arg0.add_mode(1);
+}
+
+void guardian_chamber_sullorb_banish(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    int local_11;
+    string local_9;
+    map@ local_13;
+    location@ local_14;
+    arg0.pause_on_act();
+    local_5 = string("");
+    @local_10 = play_se("chirpwarp", true, 0.0, 0, local_5, false, 100.0);
+    for (local_11 = -30; local_11 < 30; local_11 += 5) {
+        play_manamon_sfx(117, false, local_11, 0);
+        rest(50);
+    }
+    rest(1000);
+    storyline_scroll("The Sullorb use their combined energy to remove you from this ancient chamber.", true, true, false);
+    local_9 = string("");
+    @local_13 = map_from_name("cave_of_fates");
+    @local_14 = location_2d(12, 2, -2, -2);
+    teleport(local_14, local_13, local_9);
+}
+
+void trio_guardian_encounter(interact@ arg0)
+{
+    sound@ local_1;
+    sound@ local_8;
+    character@[]@ local_10;
+    int local_9;
+    character@ local_11;
+    battle@ local_13;
+    int[]@ local_15;
+    int local_17;
+    @local_1 = play_scene("trio_guardian_forms", false, false, 0.0);
+    @local_8 = local_1;
+    pause_until_complete(local_8, 56000.0);
+    @local_10 = your_party;
+    local_9 = (get_highest_level_in_party(local_10, true) - 5);
+    if (local_9 < 60) {
+        local_9 = 60;
+    }
+    if (local_9 > 80) {
+        local_9 -= 2;
+    } else {
+        if (local_9 >= 90) {
+            local_9 -= 2;
+        }
+    }
+    @local_10 = enemy_party;
+    @local_11 = create_manamon(100000027, local_10, local_9, false);
+    @local_13 = normal_battle(false);
+    local_11.intellect = 100;
+    local_11.assign_flat_variation(40);
+    local_13.disallow_capture = true;
+    local_13.feral_text_override = "The terrified mythics have coalesced into one single monstrous being.";
+    local_13.bgm = "requiem_boss";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_13.set_big_victory_music();
+    local_13.set_big_gameover_music();
+    local_13.make_whole_party_experience();
+    local_13.start();
+    int[] __nvgt_list_16_187 = {draakgard_chamber_slot, karugard_chamber_slot, brezgard_chamber_slot};
+    @local_15 = __nvgt_list_16_187;
+    for (local_17 = 0; local_17 < local_15.get_length(); local_17++) {
+        global_interacts[local_15[local_17]].set_active();
+    }
+    @local_8 = play_scene("guardian_split", false, true, 0.0);
+    speak("The trio guardian split back into the three Manamon which comprised it. The Manamon each fled in different directions.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void draakgard_battle(interact@ arg0)
+{
+    character@[]@ local_6;
+    character@ local_5;
+    battle@ local_8;
+    play_manamon_sfx(306, true, 0, 0);
+    @local_6 = enemy_party;
+    @local_5 = create_manamon(306, local_6, 50, false);
+    local_5.intellect = 100;
+    @local_8 = normal_battle(false);
+    local_8.bgm = "mythic_battle";
+    local_8.set_feral_victory_music();
+    local_8.start();
+    arg0.set_inactive();
+}
+
+void karugard_battle(interact@ arg0)
+{
+    character@[]@ local_6;
+    character@ local_5;
+    battle@ local_8;
+    play_manamon_sfx(305, true, 0, 0);
+    @local_6 = enemy_party;
+    @local_5 = create_manamon(305, local_6, 50, false);
+    local_5.intellect = 100;
+    @local_8 = normal_battle(false);
+    local_8.bgm = "mythic_battle";
+    local_8.set_feral_victory_music();
+    local_8.start();
+    arg0.set_inactive();
+}
+
+void brezgard_battle(interact@ arg0)
+{
+    character@[]@ local_6;
+    character@ local_5;
+    battle@ local_8;
+    play_manamon_sfx(304, true, 0, 0);
+    @local_6 = enemy_party;
+    @local_5 = create_manamon(304, local_6, 50, false);
+    local_5.intellect = 100;
+    @local_8 = normal_battle(false);
+    local_8.bgm = "mythic_battle";
+    local_8.set_feral_victory_music();
+    local_8.start();
+    arg0.set_inactive();
+}
+
+void protector_battle(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_7;
+    string local_11;
+    equipment@ local_9;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000028, local_4, 70, false);
+    @local_7 = normal_battle(false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    local_7.disallow_capture = true;
+    local_7.feral_text_override = "Suddenly, a strange low resolution woman appears in front of you and begins to attack.";
+    local_7.bgm = "paladin_boss3";
+    player.tamer.allowed_creatures_on_field = 4;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.make_whole_party_experience();
+    local_7.start();
+    local_11 = string("");
+    @local_9 = create_equipment(132);
+    get_item(local_9, true, local_11, true);
+    global_interacts[death_dimension_slot].set_active();
+    arg0.add_mode(1);
+}
+
+void rinzina_essence_battle(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_7;
+    character@ local_10;
+    character@ local_6;
+    gameover_callback@ local_12;
+    battle_event_callback@ local_13;
+    character@ local_14;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000029, local_4, 70, false);
+    @local_7 = normal_battle(false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    local_7.disallow_capture = true;
+    local_7.feral_text_override = "As you enter this strange new reality, a constantly shape shifting woman starts to attack you.";
+    local_7.bgm = "paladin_boss3";
+    player.tamer.allowed_creatures_on_field = 1;
+    local_7.set_big_victory_music();
+    local_7.set_big_gameover_music();
+    local_7.make_whole_party_experience();
+    @local_4 = your_party;
+    backup_party(0, local_4);
+    @local_4 = your_party;
+    int __nvgt_held_4_109 = get_first_alive(local_4, 1);
+    @local_4 = your_party;
+    @local_10 = your_party[__nvgt_held_4_109];
+    player.tamer.party.resize(0);
+    @local_6 = local_10;
+    player.tamer.party.insert_last(local_6);
+    @local_12 = @rinzina_gameover_callback;
+    add_gameover_callback(local_12);
+    @local_13 = @rinzina_battle_callback;
+    local_7.add_battle_event_callback(local_13, 0);
+    local_7.start();
+    @local_4 = your_party;
+    @local_14 = your_party[0];
+    restore_party(0, true);
+    @local_4 = your_party;
+    @your_party[0] = local_14;
+    arg0.add_mode(1);
+}
+
+void rinzina_gameover_callback(base_object@[]@ arg0)
+{
+    restore_party(0, true);
+}
+
+void pierre_battle(interact@ arg0)
+{
+    sound@ local_7;
+    character@[]@ local_15;
+    character@ local_14;
+    battle@ local_17;
+    string local_3;
+    equipment@ local_19;
+    item@ local_20;
+    string local_27;
+    map@ local_23;
+    location@ local_24;
+    change_music("pierre", false);
+    rest(1000);
+    storyline_scroll("There was once, whether it be many thousands of years ago or, more likely, in an entirely separate dimension, there lived a frenchman named Pierre.[/]In this universe, Pierre was a member of a new world order known as the Global Society.[/]The Global Society was formed after the two dominant species on the planet went to war against one another.[/]The human dragon war lasted several years, but in the end, the humans became the supreme species, whiping out the dragon species entirely.[/]There were however halfbreeds, half human, half dragon beings that were much harder to track down, as they looked just like normal humans.[/]They did, however, have many special abilities that made them, at least in theory, superior to their fully human counterparts.[/]They were persecuted, and sought a life where they would be free from the tribulations humans put them through.", true, true, false);
+    storyline_scroll("Of course not every human was on bored with the genocide committed against the dragon population, and even some people who were OK with that particular genocide did not want the same fate to also be visited upon the halflings.[/]These descenters from popular opinion tried to help the halflings escape from their persecution.[/]But that's a story for another time.[/]Suffice it to say Pierre, the frenchman mentioned at the beginning of this tale, was in charge of subverting the subversives, and though was not completely successful, managed to subvert one of the largest operations that had ever been performed by the rebels.[/]This is all backdrop however.", true, true, false);
+    storyline_scroll("There was also a legend that on board the Paladin, a ship involved in the rebel operations, there was a strange liquid called the Essence of Resurrection.[/]Oghma believed the story that has just been conveyed to you, and tried to rip a hole into the other dimension in order to recover this rare artifact.[/]This was one of many leads he was following.[/]It seems he wasn't entirely content with his lifelike simulation, he still wanted to resurrect the actual Andromeda from the real world.[/]He was never even closed to this goal when you put an end to his project, however he had ripped a hole into the correct dimension, and a few entities spilled into the neutral zone, the Death Dimension.", true, true, false);
+    @local_7 = music;
+    fade(local_7, 9999.0, -60.0, 1000.0, true);
+    @local_7 = play_scene("pierre", false, true, 0.0);
+    @local_15 = enemy_party;
+    @local_14 = create_manamon(100000030, local_15, 80, false);
+    @local_17 = normal_battle(false);
+    local_14.intellect = 100;
+    local_14.assign_flat_variation(40);
+    local_17.disallow_capture = true;
+    local_17.feral_text_override = "Pierre has challenged you to a battle.";
+    local_17.bgm = "paladin_final";
+    player.tamer.allowed_creatures_on_field = 1;
+    local_17.set_big_victory_music();
+    local_17.set_big_gameover_music();
+    local_17.set_resume_bgm_after(false);
+    local_17.make_whole_party_experience();
+    local_17.start();
+    local_3 = string("");
+    @local_19 = create_equipment(133);
+    get_item(local_19, true, local_3, true);
+    rest(1000);
+    local_3 = string("");
+    @local_20 = generate_item(68, 1);
+    get_item(local_20, true, local_3, true);
+    global_interacts[death_dimension_slot].set_inactive();
+    local_27 = string("");
+    @local_23 = map_from_name("desert_dragon_lair_4");
+    @local_24 = location_2d(23, 23, -2, -2);
+    teleport(local_24, local_23, local_27);
+    arg0.add_mode(1);
+}
+
+int[]@ get_rematch_slots()
+{
+    int[] __nvgt_list_2_30 = {dyaz_rematch_slot, hyper_symphonid_rematch_slot, eternity_angel_rematch_slot, barren_byron_rematch_slot};
+    return __nvgt_list_2_30;
+}
+
+void dyaz_rematch(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_11;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000003, local_4, 90, false);
+    local_1.base_experience *= 4.0;
+    @local_11 = normal_battle(false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The tormented ghost advances, glaring meaningfully at you.";
+    local_11.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    local_11.make_whole_party_experience();
+    local_11.start();
+    arg0.set_inactive();
+}
+
+void hyper_symphonid_rematch(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_11;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000004, local_4, 90, false);
+    local_1.base_experience *= 4.0;
+    @local_11 = normal_battle(false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The angry Symphonid slowly approaches, intent on eliminating this threat.";
+    local_11.bgm = "big_battle";
+    player.tamer.allowed_creatures_on_field = 3;
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    local_11.make_whole_party_experience();
+    local_11.start();
+    arg0.set_inactive();
+}
+
+void eternity_angel_rematch(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    battle@ local_11;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000012, local_4, 80, false);
+    local_1.base_experience *= 3.0;
+    @local_11 = normal_battle(false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    local_11.disallow_capture = true;
+    local_11.feral_text_override = "The mighty automaton stands in wait.";
+    player.tamer.allowed_creatures_on_field = 2;
+    local_11.bgm = "high_stakes";
+    local_11.set_big_victory_music();
+    local_11.set_big_gameover_music();
+    local_11.make_whole_party_experience();
+    local_11.start();
+    arg0.set_inactive();
+}
+
+void barren_byron_rematch(interact@ arg0)
+{
+    character@[]@ local_4;
+    character@ local_1;
+    status@ local_7;
+    battle@ local_12;
+    battle_event_callback@ local_14;
+    @local_4 = enemy_party;
+    @local_1 = create_manamon(100000014, local_4, 70, false);
+    local_1.intellect = 100;
+    local_1.assign_flat_variation(40);
+    @local_7 = local_1.give_status(null, 15000003, true);
+    local_1.base_experience *= 2.0;
+    @local_12 = normal_battle(false);
+    local_12.bgm = "barren_byron_battle";
+    local_12.battle_transition = "battlestart_big";
+    local_12.disallow_capture = true;
+    local_12.feral_text_override = "The monstrous hulk of Byron's true form looms above you, ready to strike!";
+    local_12.set_big_victory_music();
+    local_12.set_big_gameover_music();
+    player.tamer.allowed_creatures_on_field = 6;
+    local_12.make_whole_party_experience();
+    @local_14 = @calling_byrons_manamon_2;
+    local_12.add_battle_event_callback(local_14, 0);
+    local_12.start();
+    arg0.set_inactive();
+}
+
+void andromeda_in_her_tower(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    battle@ local_15;
+    ambience_container@ local_17;
+    item@ local_18;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    rest(1500);
+    local_9 = (((player.name() + ", it's you.[/]Hi Andromeda. I replied.[/]You, you look so different, what happened? She asked.[/]It's a long story. I said.[/]Where I'm from your dead again but hey, everyone else is happy. I thought bitterly.[/]") + player.name()) + "? She asked suddenly.[/]Yeah? I replied.[/]I am doing the right thing? She said timidly.[/]I am doing the right thing, aren't I?[/]I'm afraid so. I said.[/]You cheated death.[/]She looked indignant.[/]I don't mean you did anything wrong. I added hastily.[/]She glanced down at her feet.[/]Will it hurt? She asked.[/]I don't know. I said, trying to banish the feeling when I had almost been whiped out with the Requiem world.[/]It might hurt a little at first.");
+    storyline_scroll(local_9, true, true, false);
+    rest(1000);
+    storyline_scroll("Will I ever battle again, before I die? She asked.[/]Yes. I replied, remembering how she valiantly fought alongside me to defeat her father at the end, allowing me to escape from the computer just in time.[/]Will you battle me? She asked.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("I hadn't considered the possibility.[/]But hell, what could it hurt?[/]OK. I said.[/]Are you sure we have time? She asked.[/]Plenty. I grinned.", true, true, false);
+    @local_15 = battle_tamer(1, "andromeda", 1, 1, false);
+    local_15.bgm = "andromeda_battle";
+    @local_17 = @current_map.map_ambience;
+    local_15.set_ambience(local_17);
+    local_15.set_tamer_victory_music();
+    local_15.start();
+    storyline_scroll("Thanks. She said.[/]You should go now.[/]I know. I said softly.[/]I will, in just a second.[/]I of course was in no rush.[/]This was time travel, I didn't have to hurry to defeat Oghma this time.[/]We looked deeply into each other's eyes, the pain, the excitement, the glory of a manamon journey and all the emotions that go with it seemed to pass between us.[/]I hugged her and gave her a kiss on the cheek, before turning to go.", true, true, false);
+    local_9 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_9, false, 100.0);
+    storyline_scroll("Hmmm? I asked.[/]Wait, before you go, I, I want to give you something to remember me by.[/]She started to hand me her Life Crystal.", true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("No! I said, suddenly panicked.[/]What if I needed it in the battle with Last Resort Protocol.[/]And who knows what I had changed by coming back here.[/]No, sorry, I can't take that, keep it for now, I think you can give it to me later.[/]There might not be a later. She said.[/]I want to give you something anyway.[/]Here, have this.[/]It was on Ondermore's body when they brought his mangled remains back from when Hathorilian attacked him.", true, true, false);
+    local_9 = string("");
+    @local_18 = generate_item(121, 1);
+    get_item(local_18, false, local_9, true);
+    storyline_scroll("Hopefully you can find a use for it.[/]But regardless, at least it is something for you to remember me by anyway.", true, true, false);
+    arg0.add_mode(1);
+}
+
+bool eternity_abyss(interact@ arg0, item@ arg1)
+{
+    sound@ local_3;
+    soundsystem_object@ local_9;
+    int local_12;
+    int[]@ local_16;
+    int[]@ local_20;
+    string local_25;
+    map@ local_21;
+    location@ local_22;
+    if (!arg0.player_is_touching()) {
+        return false;
+    }
+    if (arg1.type != 121) {
+        return false;
+    }
+    @local_3 = music;
+    @local_9 = audio.fade(local_3, 9999.0, -60.0, 1000);
+    rest(250);
+    play_manamon_sfx(307, true, 0, 0);
+    local_12 = ambience.add_temporary("interact/alarm2", true, -15.0);
+    ambience.play_node(local_12, 0.0);
+    rest(750);
+    speak("dimension breach error.", true, true, false);
+    rest(500);
+    speak("dimension breach error.", true, true, false);
+    int[] __nvgt_list_17_183 = {local_12};
+    @local_16 = __nvgt_list_17_183;
+    @local_20 = local_16;
+    ambience.fade(local_20, 9999.0, -60.0, 1000.0, true, false);
+    ambience.let_all_conclude();
+    ambience.destroy(local_12);
+    force_back_to_field();
+    local_25 = string("");
+    @local_21 = map_from_name("past_quennsette->abandoned_shrine");
+    @local_22 = location_2d(15, 15, -2, -2);
+    teleport(local_22, local_21, local_25);
+    return true;
+}
+
+void hathorilian_overload(interact@ arg0)
+{
+    string local_5;
+    sound@ local_11;
+    int local_12;
+    character@[]@ local_14;
+    character@ local_13;
+    battle@ local_16;
+    interact@ local_7;
+    speak("So this is the nexus through which Hathorilian and the hyper forms escaped from Requiem.", true, true, false);
+    rest(1000);
+    speak("or at least one of the nexuses.", true, true, false);
+    rest(300);
+    play_manamon_sfx(307, true, 0, 0);
+    storyline_scroll("Oh right, Hathorilian.[/]I've taken you down once, I really don't think you will be able to stop me this time.[/]I'm a lot stronger.", true, true, false);
+    local_5 = string("");
+    @local_11 = play_se("scene/hathorilian_split", true, 0.0, 0, local_5, false, 100.0);
+    for (local_12 = -40; local_12 <= 40; local_12 += 20) {
+        if (local_12 == 0) {
+        } else {
+            play_manamon_sfx(307, false, local_12, 0);
+            rest(400);
+        }
+    }
+    rest(2500);
+    speak("Hathorilian split itself into 4 smaller, but otherwise identical, Hathorilian.", true, true, false);
+    for (local_12 = 1; local_12 <= 4; local_12++) {
+        @local_14 = enemy_party;
+        @local_13 = create_manamon(100000009, local_14, 60, false);
+        local_13.intellect = 100;
+        local_13.assign_flat_variation(40);
+    }
+    @local_16 = normal_battle(false);
+    local_16.bgm = "requiem_boss";
+    local_16.battle_transition = "battlestart_big";
+    local_16.disallow_capture = true;
+    local_16.feral_text_override = "The four hathorilian are ready for battle.";
+    local_16.set_big_victory_music();
+    local_16.set_resume_bgm_after(false);
+    local_16.make_whole_party_experience();
+    local_16.start();
+    rest(1000);
+    speak("A single Hathorilian stood before me.", true, true, false);
+    storyline_scroll("Do you want to become my Manamon? I whispered to the weakened beast.", true, true, false);
+    rest(200);
+    @local_7 = arg0;
+    capture_hathorilian(local_7);
+}
+
+void capture_hathorilian(interact@ arg0)
+{
+    character@[]@ local_6;
+    character@ local_5;
+    battle@ local_8;
+    string local_16;
+    string local_11;
+    map@ local_12;
+    location@ local_13;
+    play_manamon_sfx(307, true, 0, 0);
+    @local_6 = enemy_party;
+    @local_5 = create_manamon(307, local_6, 70, false);
+    local_5.intellect = 100;
+    @local_8 = normal_battle(false);
+    local_8.bgm = "hyper_hathorilian_battle";
+    local_8.set_feral_victory_music();
+    local_8.start();
+    arg0.set_inactive();
+    local_16 = string("");
+    local_11 = "requiem->edge_of_the_world";
+    @local_12 = map_from_name(local_11);
+    @local_13 = location_2d(20, 28, -2, -2);
+    teleport(local_13, local_12, local_16);
+}
+
+void rubin_regret(interact@ arg0)
+{
+    int local_7;
+    location@ local_1;
+    location@ local_4;
+    location@ local_3;
+    int local_10;
+    move_scene@ local_11;
+    interact@ local_14;
+    sound@ local_15;
+    battle@ local_26;
+    move_scene@ local_28;
+    @local_1 = location();
+    @local_4 = local_1;
+    @local_3 = player.get_original_location();
+    local_3.copy_to(local_4);
+    rest(200);
+    speak("How do you make something so wrong right again.", true, true, false);
+    rest(250);
+    local_10 = -1;
+    @local_4 = player.get_location();
+    local_7 = local_4.x;
+    @local_3 = arg0.get_location();
+    if (local_7 < local_3.x) {
+        local_10 = 1;
+    }
+    @local_3 = location_2d_zeroed(local_10, 0, 0, 0);
+    @local_4 = arg0.get_modified_location(local_3);
+    @local_3 = player.get_location();
+    @local_11 = move_scene(local_3, local_4, 725, 0);
+    local_11.stationary = true;
+    @local_14 = player;
+    local_11.set_moving_object(local_14);
+    local_11.run();
+    storyline_scroll("You might be the only person who could possibly understand the way I feel.", true, true, false, local_14);
+    rest(500);
+    storyline_scroll("The man turned toward me, and I recognized the former Stadium Master for who he was.[/]You know, I faced some backlash since I became master, but never before did I feel such profound guilt. Rubin said solemnly.[/]I've never felt like resigning, in fact, you tell me from a month ago what the world would look like now, and I wouldn't believe you.[/]Supplanted by not one, but two masters.[/]That I would miss out on the chance to fight for the Master's Trophy against someone who may go down in Kiarre legend for stopping the necromantic father of a former stadium master.[/]Well that's life for you eh?", true, true, false, local_14);
+    @local_15 = music;
+    fade(local_15, 9999.0, -60.0, 2000.0, true);
+    change_music("main_menu", false);
+    storyline_scroll("How do you make something so wrong right again?[/]What do I do.[/]I thought resigning would be enough, but, but, but...[/]What the hell could I have done kid![/]I didn't know that would happen, I.[/]I just, I can't figure it out![/]I felt bad too. I said gently.[/]I wondered, was it because we moved venues?[/]If the battle had been at the Master's Stadium, would things have been different?[/]But I guess what I realized is, we could talk about what ifs the rest of our lives.[/]But it won't change anything, and it will bog us down with regret.[/]We have to live with our choices and not dwell on maybes.", true, true, false, local_14);
+    rest(1000);
+    storyline_scroll("Those are some pretty deep thoughts. Rubin said.[/]How old did you say you were again?[/]Well I suppose, I mean, you're the master now. You don't get to be the master if your just an average kid.", true, true, false, local_14);
+    rest(1000);
+    storyline_scroll("Perhaps its silly, I've barely been able to battle since the Norman incident, but, would you have a battle with me?", true, true, false, local_14);
+    if (multiple_choice("What do you say to putting the past behind us and having a battle?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("Ah yes of course.[/]Stupid idea anyway, I know.[/]I just thought, maybe if we had a battle maybe I could, I don't know, I guess I thought it would be theroputic.", true, true, false, local_14);
+        current_map.play_map_music(false);
+        @local_4 = local_1;
+        player.restore_original_position(local_4);
+        return;
+    }
+    storyline_scroll("Deep breath, you can do this Rubin! The prior master said through gritted teeth.[/]What happened then happened, nobody was to blame.[/]You can battle again, so let's just battle!", true, true, false, local_14);
+    @local_26 = battle_tamer(37, "rubin", 1, 1, false);
+    local_26.bgm = "rubin_battle";
+    local_26.set_big_victory_music();
+    local_26.resume_bgm_after = false;
+    local_26.start();
+    rest(2500);
+    speak("Before Norman, I had engaged in thousands of Manamon battles.", true, true, false);
+    rest(1234);
+    speak("But nothing had come close to going that wrong before.", true, true, false);
+    rest(1300);
+    speak("Norman must have a family somewhere.", true, true, false);
+    rest(300);
+    speak("A family just like Andromeda had.", true, true, false);
+    rest(400);
+    speak("I just can't deal with feeling so damned responsible, that responsible for doing something like that to his parents.", true, true, false);
+    rest(900);
+    speak("But thanks for the battle. It is one of the first matches I've had since then.", true, true, false);
+    @local_4 = location_2d(15, 2, -2, -2);
+    @local_3 = arg0.get_location();
+    @local_28 = move_scene(local_3, local_4, 185, 0);
+    local_28.set_sound_values(2.0, 2.0);
+    local_28.run();
+    current_map.play_map_music(false);
+    arg0.add_mode(1);
+}
+
+void end_demo_event(interact@ arg0)
+{
+    string local_6;
+    end_demo();
+    local_6 = "The third stadium is just through this door.[/]But I won't move until you have purchased the full version.";
+    storyline_scroll(local_6, true, true, false);
+}

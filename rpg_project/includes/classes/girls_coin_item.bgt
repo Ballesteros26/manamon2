@@ -1,0 +1,30 @@
+// includes/classes/girls_coin_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class girls_coin_item : key_item, collect {
+
+    girls_coin_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 78;
+        local_3 = "Girl's Coin";
+        this.set_name(local_3);
+        this.description = "One of the little girl's lost coins.";
+        this.obtain_sound = "get_coin";
+        this.include_pocket_message = false;
+        this.static_quantity = false;
+    }
+
+    string get_item_me()
+    {
+        return "";
+    }
+
+}

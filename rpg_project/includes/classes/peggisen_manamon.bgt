@@ -1,0 +1,52 @@
+// includes/classes/peggisen_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class peggisen_manamon : character {
+
+    peggisen_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(158);
+        local_3 = string("");
+        this.set_name("Peggisen", false, local_3);
+        this.set_initial_stats(100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 50.0;
+        this.set_rareness(10);
+        this.set_height(2.98);
+        this.set_weight(300.0);
+        this.add_elements(7, -1);
+        this.add_elements(1, -1);
+        this.add_elements(12, -1);
+        this.add_elements(4, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is a large horse with three sets of wings. One set of wings is covered in yellow feathers, one set in blue feathers and one set in orange feathers. Its thick mane is aqua blue with yellow and red spots dotting it. Its legs are very long.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is the leader of three sacred Tangerian legends known as Galvana, Kinidul, and Polosses. All four of these manamon have great intellect and have been sighted engaging in what must have been extremely complex communication. It has believed for centuries that these four Manamon are related in some way to the three religious legends of Tangeria Zeognioss, Irroadium, and Tabalus, but no link has been discovered.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(33, -1);
+        this.add_skill(150, 1);
+        this.add_skill(3, 1);
+        this.add_skill(16, 1);
+        this.add_skill(13, 1);
+        this.add_skill(158, 10);
+        this.add_skill(5, 20);
+        this.add_skill(144, 30);
+        this.add_skill(35, 40);
+        this.add_skill(203, 55);
+        this.add_skill(194, 60);
+        this.add_skill(399, 65);
+        this.add_skill(195, 70);
+        this.add_skill(398, 75);
+        this.add_skill(65, 85);
+    }
+
+}

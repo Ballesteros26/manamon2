@@ -1,0 +1,29 @@
+// includes/classes/sharpen_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sharpen_skill : skill {
+
+    sharpen_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(26);
+        this.target_self = true;
+        this.add_stat_change(1, 1, 100, false);
+        this.add_element(15);
+        this.set_description("The user sharpens its claw, tooth, or other body part in order to increase its strength by one stage.");
+        local_6 = string("");
+        local_7 = "Sharpen";
+        this.set_name(local_7, local_6);
+    }
+
+}

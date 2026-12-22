@@ -1,0 +1,28 @@
+// includes/classes/shadow_dagger_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shadow_dagger_equipment : equipment, collect {
+
+    shadow_dagger_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 14;
+        this.set_stat_boost(1, 0, 1.1300000000000001);
+        this.set_stat_boost(3, 0, 1.12);
+        this.add_element_modifier(11, 0.8500000000000001, true);
+        this.add_required_element(11);
+        local_6 = "Shadow Dagger";
+        this.set_name(local_6);
+        this.cost = 4000;
+        this.description = "This black dagger can only be held by shadow type Manamon. It gives a decent boost to both strength and magic attack, but cuts the power of shadow type moves by fifteen percent.";
+    }
+
+}

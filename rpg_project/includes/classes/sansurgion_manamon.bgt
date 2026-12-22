@@ -1,0 +1,48 @@
+// includes/classes/sansurgion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sansurgion_manamon : character {
+
+    sansurgion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(115);
+        local_3 = string("");
+        this.set_name("Sansurgion", false, local_3);
+        this.set_initial_stats(77.0, 75.0, 100.0, 87.0, 100.0, 70.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 18.0;
+        this.set_rareness(70);
+        this.set_height(0.99);
+        this.set_weight(28.18);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " looks like a pile of dark purple sludge, forming an odd pyramid shape with a wide circular base. It has odd bulgy eyes, two looking vertically above it, two looking in front of it, two looking behind it, and two looking to either side of it. All but the side and front eyes are hidden beneath bulgy sludge patches. It has several slot like openings on its body which it uses to collect mud and other sludge to reinforce its body.");
+        this.set_description(local_4);
+        local_4 = (((((((((((this.name + " do not ever have a pleasant smell, but scientists have noted that the exact odor ") + this.name) + " have is drastically different from individual to individual. ") + this.name) + " choose their mates based off of the potential partner's stench, the more putrid and vile, the better. ") + this.name) + " can smother its foes by surrounding them with its body. ") + this.name) + " can emit noxious gasses which can have different effects depending on what mood the ") + this.name) + " was in at the time of emission. The effects range from deadly poison to mild allergic reactions.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(5, -1);
+        this.add_skill(140, 1);
+        this.add_skill(29, 1);
+        this.add_skill(185, 9);
+        this.add_skill(270, 13);
+        this.add_skill(186, 16);
+        this.add_skill(323, 20);
+        this.add_skill(42, 23);
+        this.add_skill(221, 26);
+        this.add_skill(187, 29);
+        this.add_skill(334, 32);
+        this.add_skill(24, 35);
+        this.add_skill(122, 40);
+        this.add_skill(324, 46);
+        this.add_skill(110, 50);
+    }
+
+}

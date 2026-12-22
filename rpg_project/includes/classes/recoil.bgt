@@ -1,0 +1,46 @@
+// includes/classes/recoil.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class recoil : status {
+
+    recoil() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 26;
+        local_3 = "Recoil";
+        this.set_name(local_3);
+        this.add_runs(5);
+        this.persistent = false;
+        this.set_pseudo();
+        this.length = 0;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        this.owner.set_no_move_selection();
+        this.owner.upon_abort_attack();
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " recoiled!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/team_alert_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class team_alert_skill : skill {
+
+    team_alert_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect@ local_9;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(318);
+        this.target_self = true;
+        this.add_element(5);
+        this.set_description("All of the Manamon on the user's team become highly alert for 5 turns. During these turns, there stats cannot be modified by the foe.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Team Alert", local_3);
+        local_3 = (get_possessive(this.name) + " effects have faded.");
+        @local_9 = this.add_field_effect(8, 1, 5, 5, "Its team has become highly alert!", local_3);
+    }
+
+}

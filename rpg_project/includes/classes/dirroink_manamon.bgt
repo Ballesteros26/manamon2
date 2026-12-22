@@ -1,0 +1,49 @@
+// includes/classes/dirroink_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dirroink_manamon : character {
+
+    dirroink_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(234);
+        local_3 = string("");
+        this.set_name("Dirroink", false, local_3);
+        this.set_initial_stats(70.0, 95.0, 105.0, 50.0, 60.0, 30.0, 0.0);
+        this.base_experience = 133.0;
+        this.base_gold = 18.0;
+        this.set_rareness(100);
+        this.add_elements(15, -1);
+        this.set_description("This pig-like Manamon no longer needs to stay in the mud all day long. Its pink skin has turned into a tan and it now only has splotches of mud covering its body. Its snout has become sizably larger and it is starting to form tiny tusks that jut out of its lower lip.");
+        local_3 = (this.name + " enjoys sunbathing and is a pretty easy going Manamon. It will spend most of its days getting a little muddy and letting the sun dry the mud onto their skin. It can be very hard to motivate this creature to move at times, they'd rather watch a fight than be a part of one.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(0.8200000000000001);
+        this.set_weight(25.439999999999998);
+        this.add_ability(75, -1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(42, 4);
+        this.add_skill(15, 8);
+        this.add_skill(272, 12);
+        this.add_skill(201, 16);
+        this.add_skill(118, 19);
+        this.add_skill(255, 23);
+        this.add_skill(157, 27);
+        this.add_skill(315, 30);
+        this.add_skill(189, 35);
+        this.add_skill(124, 39);
+        this.add_skill(53, 44);
+        this.add_skill(313, 51);
+        this.add_skill(314, 60);
+        @local_24 = this.add_transformation(235, 1, 80, -1, -1);
+    }
+
+}

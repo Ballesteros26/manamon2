@@ -1,0 +1,49 @@
+// includes/classes/frenrir_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class frenrir_manamon : character {
+
+    frenrir_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_20;
+        character::reset();
+        this.set_type(140);
+        local_3 = string("");
+        this.set_name("Frenrir", false, local_3);
+        this.set_initial_stats(66.0, 80.0, 54.0, 90.0, 88.0, 90.0, 0.0);
+        this.base_experience = 155.0;
+        this.base_gold = 28.0;
+        this.add_elements(12, -1);
+        local_20 = (this.name + " is an arctic wolf. Its fur is bushy and glows light blue year round. ");
+        local_20 = ((local_20 + get_possessive(this.name)) + " paws are equipped with large claws. Its tail is almost as long as its body and leaves a constant trail of frost in air.");
+        this.set_description(local_20);
+        local_20 = (get_possessive(this.name) + " paws are able to turn anything beneath them into ice. This allows it to be able to run across water just like it would on the ground. ");
+        local_20 = ((local_20 + get_possessive(this.name)) + " bite can cause severe frostbite.");
+        this.set_manapedia_entry(local_20);
+        this.set_rareness(40);
+        this.set_height(1.6400000000000001);
+        this.set_weight(105.0);
+        this.add_ability(28, -1);
+        this.add_skill(6, 1);
+        this.add_skill(3, 1);
+        this.add_skill(22, 8);
+        this.add_skill(5, 13);
+        this.add_skill(202, 19);
+        this.add_skill(360, 22);
+        this.add_skill(162, 25);
+        this.add_skill(111, 29);
+        this.add_skill(158, 33);
+        this.add_skill(135, 38);
+        this.add_skill(370, 41);
+        this.add_skill(15, 44);
+        this.add_skill(203, 49);
+    }
+
+}

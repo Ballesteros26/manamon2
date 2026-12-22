@@ -1,0 +1,105 @@
+// includes/classes/coin.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class coin {
+    sound_pool@ game;
+    minigame@ owner;
+    int x;
+    int y;
+    int slot;
+    timer action_timer;
+    timer duration;
+    int speed;
+
+    coin() {
+        slot = -1;
+        this.reset();
+    }
+
+    void reset()
+    {
+        sound_pool@ local_1;
+        sound_pool@ local_2;
+        @local_1 = game;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            game.destroy_sound(slot);
+            slot = -1;
+        }
+        @game = local_2;
+        @owner = null;
+        x = 0;
+        y = 0;
+        speed = 1000;
+    }
+
+    string get_path()
+    {
+        return owner.path;
+    }
+
+    void make_noise(string arg0 = "", bool arg1 = true)
+    {
+        coin_collector@ local_1;
+        int local_6;
+        string local_21;
+        @local_1 = cast<coin_collector@>(owner);
+        if (arg0 == "") {
+            arg0 = (this.get_path() + "coin.wav");
+        }
+        if (arg1) {
+            local_6 = random(0, 570);
+        } else {
+            local_6 = 0;
+        }
+        local_21 = arg0;
+        if (arg1) {
+            slot = game.play_extended_2d(local_21, local_1.game_x, local_1.game_y, x, y, 0, 0, 0, 0, arg1, double(local_6), 0.0, 0.0, float(random(98, 102)), true);
+        }
+    }
+
+    bool act()
+    {
+        string local_8;
+        int local_9;
+        coin_collector@ local_14;
+        if (duration.get_elapsed() >= 10000.0) {
+            local_8 = (this.get_path() + "disappear.wav");
+            this.make_noise(local_8, false);
+            this.reset();
+            return true;
+        }
+        if (action_timer.get_elapsed() < double(speed)) {
+            return false;
+        }
+        action_timer.restart();
+        local_9 = random(0, 3);
+        if (local_9 == 1) {
+            y -= 1;
+        }
+        if (local_9 == 0) {
+            y += 1;
+        }
+        if (local_9 == 2) {
+            x -= 1;
+        }
+        if (local_9 == 3) {
+            x += 1;
+        }
+        if (x < 0) {
+            x = 0;
+        }
+        if (y < 0) {
+            y = 0;
+        }
+        game.update_sound_2d(slot, x, y);
+        @local_14 = cast<coin_collector@>(owner);
+        if ((x == local_14.game_x) && (y == local_14.game_y)) {
+            local_14.collect_coins();
+        }
+        return false;
+    }
+
+}

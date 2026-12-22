@@ -1,0 +1,44 @@
+// includes/classes/palador_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class palador_manamon : character {
+
+    palador_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(88);
+        local_3 = string("");
+        this.set_name("Palador", false, local_3);
+        this.set_initial_stats(45.0, 65.0, 70.0, 40.0, 60.0, 45.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 8.0;
+        this.set_rareness(150);
+        this.set_height(2.12);
+        this.set_weight(68.0);
+        this.add_elements(18, -1);
+        this.add_elements(13, -1);
+        local_4 = (((this.name + " is the re-born body of a fallen warrior. ") + this.name) + " is, therefore, humanoid in appearance. Its silver armor is fused to its body. It wields a long sword and defends with a giant cross-shaped shield.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is believed to be an angel that has been assigned to search and destroy all evil it faces. It is extremely dangerous in close combat due to its highly protective armor and holy sword.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(45, -1);
+        this.add_skill(114, 1);
+        this.add_skill(7, 1);
+        this.add_skill(64, 8);
+        this.add_skill(133, 13);
+        this.add_skill(163, 18);
+        this.add_skill(309, 20);
+        this.add_skill(122, 24);
+        @local_24 = this.add_transformation(89, 0, 28, -1, -1);
+    }
+
+}

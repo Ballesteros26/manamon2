@@ -1,0 +1,184 @@
+// includes/classes/spacemon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class spacemon : minigame {
+    int game_x;
+    int game_y;
+    int counter;
+    int missed;
+    int landed;
+    ship@[] ships;
+
+    spacemon() {
+        super();
+        game_y = 0;
+        counter = 0;
+        missed = 0;
+        landed = 0;
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Spacemon.";
+        this.info = "The classic game of Space invaders has hit the Manamon arcade![/]If ten ships land, the game ends.[/]Use the left and right arrows to aim, and the space bar to shoot.[/]Ships will spawn and move faster and faster, so beware![/]Don't get too trigger happy, because the number of missed shots will affect how many credits you receive!";
+        this.token_cost = 4;
+    }
+
+    uint play()
+    {
+        string[]@ local_2;
+        string[]@ local_4;
+        timer@ local_5;
+        int local_6;
+        string local_10;
+        int local_18;
+        int local_19;
+        int local_20;
+        sound_pool@ local_22;
+        int local_17;
+        this.game.pan_step = 3.5;
+        this.game.volume_step = 0.5;
+        this.game.behind_pitch_decrease = 0.0;
+        this.game.max_distance = 100;
+        this.path = "sounds/minigame/spacemon/";
+        string[] __nvgt_list_3_184 = {"ship1", "ship2", "ship3", "ship4", "ship5", "land1", "land2", "land3", "land4", "land5", "shoot", "explode", "done"};
+        @local_2 = __nvgt_list_3_184;
+        @local_4 = array<string>();
+        @local_4 = local_2;
+        this.add_preloads(local_4);
+        this.spawn_ship();
+        @local_5 = timer();
+        local_6 = 6000;
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (landed >= 10) {
+                local_10 = (this.path + "done.wav");
+                this.game.play_stationary(local_10, false, false);
+                break;
+            }
+            waiting(true, true, 5, true);
+            if (this.handle_exit()) {
+                return 0;
+            }
+            if (local_5.get_elapsed() >= double(local_6)) {
+                if (ships.get_length() < 8) {
+                    this.spawn_ship();
+                    local_6 -= 150;
+                    if (local_6 < 2000) {
+                        local_6 = 2000;
+                    }
+                }
+                local_5.restart();
+            }
+            local_17 = game_x;
+            if (key_pressed(KEY_SPACE)) {
+                this.shoot();
+            }
+            if (key_pressed(KEY_LEFT)) {
+                game_x -= 1;
+                if (game_x < 0) {
+                    game_x = 0;
+                }
+            }
+            if (key_pressed(KEY_RIGHT)) {
+                game_x += 1;
+                if (game_x > 25) {
+                    game_x = 25;
+                }
+            }
+            if (game_x != local_17) {
+                this.game.update_listener_2d(game_x, game_y);
+            }
+            local_18 = ships.get_length();
+            for (local_19 = 0; local_19 < local_18; local_19++) {
+                local_20 = (ships[local_19].act() ? 1 : 0);
+                if (local_20 != 0) {
+                    ships.remove_at(local_19);
+                }
+                if ((local_20 != 0) || (local_18 != ships.get_length())) {
+                    local_18--;
+                    local_19--;
+                    landed += 1;
+                }
+            }
+        }
+        rest(500);
+        @local_22 = @this.game;
+        fade_out_environment(local_22, 0.5, -60.0, true);
+        local_18 = int((double(counter) - round(double((missed / 2)), 0)));
+        local_19 = int((double(counter) / 1.2));
+        if (local_18 >= 30) {
+            local_19 = int((double(local_19) * 1.25));
+        }
+        if (local_18 >= 40) {
+            local_19 = int((double(local_19) * 1.2));
+        }
+        local_17 = (local_18 - 48);
+        if (local_17 < 0) {
+            local_17 = 0;
+        }
+        this.unload_sounds();
+        local_10 = (("You shot down " + int64(counter)) + " ships!");
+        speak(local_10, true, true, true);
+        return local_19 + int((double(local_17) * 1.7500000000000002));
+    }
+
+    void spawn_ship()
+    {
+        ship@ local_1;
+        sound_pool@ local_2;
+        spacemon@ local_3;
+        string local_9;
+        ship@ local_10;
+        @local_1 = ship();
+        @local_2 = @this.game;
+        @local_1.game = local_2;
+        @local_3 = this;
+        @local_1.owner = local_3;
+        do {
+            local_1.x = random(0, 20);
+        } while (local_1.x == game_x);
+        local_1.speed = (200 - (counter * 5));
+        if (local_1.speed < 50) {
+            local_1.speed = 50;
+        }
+        local_9 = string("");
+        local_1.make_noise(local_9, true);
+        @local_10 = local_1;
+        ships.insert_last(local_10);
+    }
+
+    void shoot()
+    {
+        int local_5;
+        int local_6;
+        int local_7;
+        string local_3;
+        this.play_sound("shoot", false);
+        local_5 = ships.get_length();
+        local_6 = 0;
+        for (local_7 = 0; local_7 < local_5; local_7++) {
+            if (ships[local_7].x == game_x) {
+                counter += 1;
+                ships[local_7].reset();
+                ships.remove_at(local_7);
+                local_7--;
+                local_5--;
+                local_6 = 1;
+            }
+        }
+        if (local_6 == 0) {
+            missed += 1;
+        }
+        if (local_6 != 0) {
+            local_3 = (this.path + "explode.wav");
+            this.game.play_stationary(local_3, false, false);
+        }
+    }
+
+}

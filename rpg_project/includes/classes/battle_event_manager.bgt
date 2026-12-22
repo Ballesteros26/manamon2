@@ -1,0 +1,47 @@
+// includes/classes/battle_event_manager.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class battle_event_manager {
+    battle_event_callback@ event;
+    int[] counters;
+
+    battle_event_manager() {
+    }
+
+    int get_counter(int arg0)
+    {
+        if (arg0 >= counters.get_length()) {
+            this.create_counter(arg0);
+        }
+        return counters[arg0];
+    }
+
+    void set_counter(int arg0, int arg1)
+    {
+        if (arg0 >= counters.get_length()) {
+            this.create_counter(arg0);
+        }
+        counters[arg0] = arg1;
+    }
+
+    void add_counter(int arg0, int arg1 = 1)
+    {
+        this.set_counter(arg0, (this.get_counter(arg0) + arg1));
+    }
+
+    void create_counter(int arg0)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        local_1 = counters.get_length();
+        counters.resize((arg0 + 1));
+        local_3 = counters.get_length();
+        for (local_4 = local_1; local_4 < local_3; local_4++) {
+            counters[local_4] = 0;
+        }
+    }
+
+}

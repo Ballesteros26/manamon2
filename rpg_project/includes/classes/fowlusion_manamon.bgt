@@ -1,0 +1,50 @@
+// includes/classes/fowlusion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fowlusion_manamon : character {
+
+    fowlusion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(226);
+        local_3 = string("");
+        this.set_name("Fowlusion", false, local_3);
+        this.set_initial_stats(64.0, 100.0, 67.0, 59.0, 83.0, 88.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 30.0;
+        this.set_rareness(50);
+        this.set_height(2.2);
+        this.set_weight(4.1);
+        this.add_elements(3, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a large green and blue peacock-style creature. At its back it has an enormous fan of leaf-feathers which are covered with markings resembling eyes. These tail feathers are taller and wider than the bird itself.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is a solitary creature. By shaking its tail-fan ever so slightly (undetectable to the human eye) it creates disturbances in the air around it which in turn produce optical illusions that confound all who see them. This allows ") + this.name) + " to get up to all sorts of mischief.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(73, -1);
+        this.add_skill(6, 1);
+        this.add_skill(190, 1);
+        this.add_skill(302, 6);
+        this.add_skill(11, 10);
+        this.add_skill(192, 14);
+        this.add_skill(303, 18);
+        this.add_skill(107, 23);
+        this.add_skill(68, 26);
+        this.add_skill(194, 30);
+        this.add_skill(55, 33);
+        this.add_skill(236, 36);
+        this.add_skill(220, 41);
+        this.add_skill(102, 45);
+        this.add_skill(234, 49);
+        this.add_skill(385, 53);
+    }
+
+}

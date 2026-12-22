@@ -1,0 +1,25 @@
+// includes/classes/dark_shroud_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dark_shroud_equipment : equipment, collect {
+
+    dark_shroud_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 116;
+        this.add_element_modifier(13, 0.0, false);
+        local_6 = "Dark Shroud";
+        this.set_name(local_6);
+        this.cost = 12000;
+        this.description = "This item consumes the wearer in darkness. The user is immune to holy attacks.";
+    }
+
+}

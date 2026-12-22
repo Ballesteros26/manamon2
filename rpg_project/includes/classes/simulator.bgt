@@ -1,0 +1,377 @@
+// includes/classes/simulator.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class simulator {
+    character@[] cache;
+
+    simulator() {
+        this.run();
+    }
+
+    simulator(bool arg0) {
+        if (arg0) {
+            this.run();
+        }
+    }
+
+    void run()
+    {
+        int local_7;
+        int local_12;
+        character@[]@ local_1;
+        string local_4;
+        string local_5;
+        character@[]@ local_13;
+        text_validator@ local_14;
+        int local_15;
+        @local_1 = your_party;
+        cache = local_1;
+        menu_reset(false);
+        local_4 = string("");
+        menu_add_item("Random", local_4, false);
+        local_5 = string("");
+        menu_add_item("Manual", local_5, false);
+        local_5 = string("");
+        menu_add_item("Use current team, will actually use your manamon.", local_5, false);
+        local_5 = string("");
+        menu_add_item("Generate many random battles", local_5, false);
+        local_7 = menu_run_extended("How do you want your party to be setup?", true, 1, true, false, true);
+        if (local_7 == 0) {
+            this.destroy();
+            return;
+        }
+        if (local_7 == 1) {
+            @local_13 = your_party;
+            if (!this.setup_simulator_party(local_13, true, false)) {
+                this.destroy();
+                return;
+            }
+        }
+        if (local_7 == 2) {
+            @local_13 = your_party;
+            if (!this.explicit_setup(local_13, true)) {
+                this.destroy();
+                return;
+            }
+        }
+        if (local_7 == 3) {
+            @local_13 = your_party;
+            heal_all(local_13);
+        }
+        if (local_7 == 4) {
+            @local_14 = create_numeric_validator(-1, 1000000, false, -1, false);
+            local_12 = get_numeric_input("How many battles?", local_14);
+            for (local_15 = 1; local_15 < local_12; local_15++) {
+                silent_mode = true;
+                if (sapi_logging) {
+                    clear_sapi_log();
+                }
+                @local_13 = your_party;
+                this.setup_simulator_party(local_13, true, true);
+                @local_13 = enemy_party;
+                this.setup_simulator_party(local_13, false, true);
+                this.setup_additional_battle_information(true);
+            }
+            silent_mode = false;
+            local_4 = (("The " + int64(local_12)) + " battles completed successfully.");
+            speak(local_4, true, true, false);
+            this.destroy();
+            return;
+        }
+        menu_reset(false);
+        local_5 = string("");
+        menu_add_item("Random", local_5, false);
+        local_5 = string("");
+        menu_add_item("Manual", local_5, false);
+        local_7 = menu_run_extended("How do you want the opponent's party to be setup?", true, 1, true, false, true);
+        if (local_7 == 0) {
+            this.destroy();
+            return;
+        }
+        if (local_7 == 1) {
+            @local_13 = enemy_party;
+            if (!this.setup_simulator_party(local_13, false, false)) {
+                this.destroy();
+                return;
+            }
+        }
+        if (local_7 == 2) {
+            @local_13 = enemy_party;
+            if (!this.explicit_setup(local_13, false)) {
+                this.destroy();
+                return;
+            }
+        }
+        this.setup_additional_battle_information(false);
+        this.destroy();
+    }
+
+    bool setup_simulator_party(character@[]@ arg0, bool arg1 = true, bool arg2 = false)
+    {
+        int local_2;
+        int local_3;
+        int local_4;
+        int local_5;
+        string local_7;
+        string local_8;
+        string local_10;
+        text_validator@ local_15;
+        character@[]@ local_20;
+        character@ local_19;
+        tamer@ local_22;
+        arg0.resize(0);
+        local_2 = 1;
+        local_3 = 100;
+        local_4 = 6;
+        if (!arg2) {
+            menu_reset(false);
+            for (local_5 = 1; local_5 <= 6; local_5++) {
+                local_7 = string("");
+                local_8 = string(local_5);
+                menu_add_item(local_8, local_7, false);
+            }
+            local_10 = "How many Manamon do you want your opponent to have?";
+            if (arg1) {
+                local_10 = "How many Manamon do you want in your party?";
+            }
+            local_5 = menu_run_extended(local_10, true, 1, true, false, true);
+            if (local_5 == 0) {
+                return false;
+            }
+            local_4 = local_5;
+            @local_15 = create_numeric_validator(1, 100, false, -1, false);
+            local_2 = get_numeric_input("What should the minimum possible level be for this party?", local_15);
+            @local_15 = create_numeric_validator(1, 100, false, -1, false);
+            local_3 = get_numeric_input("What should the maximum possible level be for this party?", local_15);
+            if (local_3 < local_2) {
+                local_8 = (((((int64(local_3) + " is less than ") + int64(local_2)) + ", so all creatures will be level ") + int64(local_2)) + ".");
+                speak(local_8, true, true, true);
+                local_3 = local_2;
+            }
+        }
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            @local_20 = arg0;
+            @local_19 = create_manamon(this.get_random_species(1, 307), local_20, random(local_2, local_3), arg1);
+            if (arg1) {
+                @local_22 = player.tamer;
+                @local_19.owner_tamer = local_22;
+            }
+        }
+        return true;
+    }
+
+    bool explicit_setup(character@[]@ arg0, bool arg1 = true)
+    {
+        character@[]@ local_2;
+        string local_4;
+        string local_5;
+        int local_7;
+        arg0.resize(0);
+        @local_2 = arg0;
+        this.add_manamon(local_2, arg1);
+        while (true) {
+            if (false) {
+                break;
+            }
+            menu_reset(false);
+            local_4 = string("");
+            menu_add_item("Add another manamon", local_4, false);
+            local_5 = string("");
+            menu_add_item("I'm done!", local_5, false);
+            local_7 = menu_run_extended("What action do you wish to perform.", true, 1, true, false, true);
+            if (local_7 == 0) {
+                return false;
+            }
+            if (local_7 == 1) {
+                @local_2 = arg0;
+                if (!this.add_manamon(local_2, arg1)) {
+                    return false;
+                }
+            }
+            if (local_7 == 2) {
+                break;
+            }
+            if (arg0.get_length() >= 6) {
+                break;
+            }
+        }
+        return true;
+    }
+
+    bool add_manamon(character@[]@ arg0, bool arg1 = true)
+    {
+        int local_1;
+        text_validator@ local_10;
+        character@[]@ local_12;
+        character@ local_11;
+        tamer@ local_14;
+        local_1 = select_species(1, 308, "more");
+        if (local_1 < 0) {
+            return false;
+        }
+        @local_10 = create_numeric_validator(1, 100, false, -1, false);
+        @local_12 = arg0;
+        @local_11 = create_manamon(local_1, local_12, get_numeric_input("Enter the level of this manamon.", local_10), arg1);
+        @local_14 = player.tamer;
+        @local_11.owner_tamer = local_14;
+        return true;
+    }
+
+    void destroy()
+    {
+        your_party = cache;
+    }
+
+    int get_random_species(int arg0, int arg1)
+    {
+        int local_2;
+        character@ local_3;
+        character@ local_4;
+        while (true) {
+            local_2 = random(arg0, arg1);
+            @local_3 = create_manamon(local_2);
+            @local_4 = null;
+            if (local_3 is local_4) {
+                continue;
+            }
+            return local_2;
+        }
+        return 0;
+    }
+
+    void perform_battle(bool arg0, tamer@ arg1)
+    {
+        int local_1;
+        int local_5;
+        int local_6;
+        text_validator@ local_9;
+        int local_12;
+        character@ local_14;
+        tamer@ local_17;
+        battle@ local_16;
+        local_1 = random(1, 6);
+        local_5 = local_1;
+        local_6 = local_1;
+        if (!arg0) {
+            @local_9 = create_numeric_validator(1, 6, false, -1, false);
+            local_5 = get_numeric_input("How many creatures can your party use simultaniously?", local_9);
+            @local_9 = create_numeric_validator(1, 6, false, -1, false);
+            local_6 = get_numeric_input("How many creatures can your opponent use simultaniously?", local_9);
+        }
+        player.tamer.allowed_creatures_on_field = local_5;
+        for (local_12 = 0; local_12 < your_party.get_length(); local_12++) {
+            if (arg0) {
+                your_party[local_12].should_get_experience = false;
+            }
+            @local_14 = your_party[local_12];
+            this.simulator_manamon_hook(local_14);
+        }
+        for (local_12 = 0; local_12 < enemy_party.get_length(); local_12++) {
+            @local_14 = enemy_party[local_12];
+            arg1.add_manamon(local_14, false);
+            @enemy_party[local_12].owner_tamer = arg1;
+            enemy_party[local_12].set_controlled(arg1.controlled);
+            if (arg0) {
+                enemy_party[local_12].should_get_experience = false;
+            }
+            @local_14 = enemy_party[local_12];
+            this.simulator_manamon_hook(local_14);
+        }
+        @local_17 = arg1;
+        @local_16 = battle_tamer(local_17, local_6, false, -1);
+        local_16.allow_loss = true;
+        local_16.start();
+    }
+
+    void setup_additional_battle_information(bool arg0 = false)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        int local_5;
+        int local_6;
+        text_validator@ local_16;
+        int local_17;
+        tamer@ local_20;
+        tamer@ local_21;
+        int local_7;
+        character@ local_19;
+        int local_22;
+        local_1 = -1;
+        local_3 = 50;
+        local_4 = 1;
+        local_5 = 50;
+        local_6 = 0;
+        if (!arg0) {
+            local_7 = multiple_choice("Should your creatures be computer controlled?", "No[nc]Yes", "question", false, true, true);
+            if (local_7 == 1) {
+                local_4 = 0;
+            }
+            if (local_7 == 2) {
+                @local_16 = create_numeric_validator(1, 100, false, -1, false);
+                local_3 = get_numeric_input("What is your intellect?", local_16);
+                local_4 = 1;
+            }
+        }
+        if (local_4 != 0) {
+            local_1 = player.tamer.intellect;
+            player.tamer.intellect = local_3;
+            player.tamer.controlled = false;
+            local_7 = your_party.get_length();
+            for (local_17 = 0; local_17 < local_7; local_17++) {
+                your_party[local_17].set_controlled(false);
+            }
+        }
+        if (!arg0) {
+            if (multiple_choice("Do you want to control your opponent?", "No[nc]Yes", "question", false, true, true) == 1) {
+                @local_16 = create_numeric_validator(1, 100, false, -1, false);
+                local_5 = get_numeric_input("What is the opponent's intellect?", local_16);
+                local_6 = 0;
+            } else {
+                local_6 = 1;
+            }
+        }
+        @local_20 = tamer();
+        local_20.create(1, "Simulator", 0, 0);
+        local_20.controlled = (local_6 != 0);
+        local_20.intellect = local_5;
+        @local_21 = local_20;
+        this.perform_battle(arg0, local_21);
+        if (local_1 > -1) {
+            player.tamer.intellect = local_1;
+        }
+        player.tamer.controlled = true;
+        local_17 = your_party.get_length();
+        for (local_7 = 0; local_7 < local_17; local_7++) {
+            @local_19 = your_party[local_7];
+            this.simulator_after_battle(local_19);
+        }
+        local_7 = enemy_party.get_length();
+        for (local_22 = 0; local_22 < local_7; local_22++) {
+            @local_19 = enemy_party[local_22];
+            this.simulator_after_battle(local_19);
+        }
+    }
+
+    void simulator_manamon_hook(character@ arg0)
+    {
+        int local_2;
+        int local_3;
+        int local_5;
+        local_2 = 1;
+        local_3 = 1;
+        arg0.learn_attack(222, (local_3 != 0), (local_2 != 0), -1);
+        local_5 = 1;
+        arg0.learn_attack(163, true, (local_5 != 0), -1);
+    }
+
+    void simulator_after_battle(character@ arg0)
+    {
+        if (!is_part_of_party(arg0, your_party)) {
+            arg0.destroy();
+        }
+    }
+
+}

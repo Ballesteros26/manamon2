@@ -1,0 +1,29 @@
+// includes/classes/hammer_head_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hammer_head_skill : skill {
+
+    hammer_head_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(15);
+        this.set_type(181);
+        this.add_element(18);
+        this.accuracy = 90;
+        this.set_description("The user lowers its head and propels itself forward at an alarming speed.");
+        local_3 = string("");
+        local_4 = "Hammer Head";
+        this.set_name(local_4, local_3);
+    }
+
+}

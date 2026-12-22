@@ -1,0 +1,43 @@
+// includes/classes/boibul_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boibul_manamon : character {
+
+    boibul_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(63);
+        local_3 = string("");
+        this.set_name("Boibul", false, local_3);
+        this.set_initial_stats(79.0, 52.0, 45.0, 35.0, 61.0, 47.0, 0.0);
+        this.base_experience = 74.0;
+        this.base_gold = 8.0;
+        this.set_rareness(205);
+        this.set_height(0.4);
+        this.set_weight(32.5);
+        this.add_elements(14, -1);
+        local_4 = (this.name + " looks like a cute puppy. It has short brown fur all over its body. Its underbelly has fluffy white fur which is  longer than the fur on the other areas of its body. Its teeth aren't very pronounced and its ears are over long.");
+        this.set_description(local_4);
+        local_4 = (((("Despite its long ears, " + get_possessive(this.name)) + " sense of sound is actually less acute than that of a human. ") + this.name) + " does have a keen eye because of this, and is able to swivel its head around quickly in order to survey all around it.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(11, -1);
+        this.add_alternate_ability(97, -1);
+        this.add_skill(0, 1);
+        this.add_skill(4, 1);
+        this.add_skill(132, 7);
+        this.add_skill(232, 10);
+        this.add_skill(22, 13);
+        this.add_skill(133, 18);
+        @local_25 = this.add_transformation(64, 0, 22, -1, -1);
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/screen_shatter_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class screen_shatter_skill : skill {
+
+    screen_shatter_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 13;
+        this.set_max_up(20);
+        this.set_type(396);
+        this.accuracy = 100;
+        this.always_hits = true;
+        this.add_element(5);
+        this.set_description("The user mimes using a battering ram. The barriers created by Divine Protection and Divine Barrier shatter as though crushed by this fictional weapon.");
+        local_3 = string("");
+        local_4 = "Screen Shatter";
+        this.set_name(local_4, local_3);
+        this.add_field_effect_eliminator(0);
+        this.add_field_effect_eliminator(1);
+        this.set_delay(2900);
+    }
+
+}

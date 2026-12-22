@@ -1,0 +1,579 @@
+// includes/classes/db_manager.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class db_manager {
+    sqlite3_legacy db;
+    dictionary prepared_statements;
+    bool debug;
+    dictionary manamon_infos;
+
+    db_manager() {
+        string local_2;
+        debug = false;
+        local_2 = string("");
+        this.initialize_db(true, local_2);
+    }
+
+    db_manager(string arg0) {
+        string local_1;
+        debug = false;
+        local_1 = arg0;
+        this.initialize_db(true, local_1);
+    }
+
+    void initialize_db(bool arg0 = false, string arg1 = "")
+    {
+        if (arg1 == "") {
+            arg1 = ":memory:";
+        }
+        if (!arg0) {
+            this.cleanup();
+            db.close_database();
+        }
+        if (arg0) {
+            db.load_library("sqlite3.dll");
+        }
+        db.open_database(arg1);
+        this.create_schema();
+        this.create_prepared_statements();
+    }
+
+    void create_schema()
+    {
+        string[][]@ local_3;
+        @local_3 = this.run_query("create table learn_skill(manamon_id, skill_id, level);");
+        @local_3 = this.run_query("create table voice(manamon_id, saying_type, filename, count);");
+        @local_3 = this.run_query("create table manamon(manamon_id, name, description, manapedia_entry, height, weight, seen, caught, base_stats);\ncreate index on manamon_id;");
+        @local_3 = this.run_query("create table skill(skill_id, description);\ncreate index on skill_id;");
+        @local_3 = this.run_query("create table alternates(manamon_id, alternate_id, hidden);\ncreate index on manamon_id;\ncreate index on alternate_id;");
+    }
+
+    void create_prepared_statements()
+    {
+        this.add_prepared_statement("select seen from manamon where manamon_id=:nnn;", "get_seen");
+        this.add_prepared_statement("select caught from manamon where manamon_id=:nnn;", "get_caught");
+        this.add_prepared_statement("select skill_id, level from learn_skill where manamon_id=:nnn;", "get_learned_skills");
+        this.add_prepared_statement("select rowid from manamon where manamon_id=:nnn;", "manamon_exists");
+        this.add_prepared_statement("select rowid from skill where skill_id=:nnn;", "skill_exists");
+    }
+
+    string[][]@ run_query(string arg0)
+    {
+        file@ local_2;
+        string[][]@ local_6;
+        string[][]@ local_8;
+        string local_10;
+        if (debug) {
+            @local_2 = file();
+            local_2.open("sql.log", "ab");
+            local_2.write(arg0);
+            local_2.close();
+        }
+        @local_6 = array<string[]>();
+        @local_8 = local_6;
+        if (!db.execute(arg0, local_8)) {
+            local_10 = "A critical error has occurred in Manamon. Please reinstall the application and see if the error persists.";
+            if (!get_SCRIPT_COMPILED()) {
+                local_10 += ((("\n" + arg0) + "\n") + get_call_stack());
+            }
+            error(local_10);
+        }
+        garbage_collect(50);
+        return local_6;
+    }
+
+    void add_learned_skill(int arg0, int arg1, int arg2)
+    {
+        string local_7;
+        string[][]@ local_1;
+        string[][]@ local_8;
+        local_7 = (((((("select rowid from learn_skill where manamon_id=" + int64(arg0)) + " and skill_id=") + int64(arg1)) + " and level=") + int64(arg2)) + ";");
+        @local_1 = this.run_query(local_7);
+        if (!local_1.is_empty()) {
+            return;
+        }
+        local_7 = (((((("insert into learn_skill(manamon_id,skill_id,level) values(" + int64(arg0)) + ",") + int64(arg1)) + ",") + int64(arg2)) + ");");
+        @local_8 = this.run_query(local_7);
+    }
+
+    learn_skill@[]@ get_learned_skills(int arg0)
+    {
+        learn_skill@[]@ local_1;
+        int local_2;
+        string[][]@ local_8;
+        string[][]@ local_9;
+        int local_10;
+        int local_11;
+        learn_skill@ local_12;
+        string local_4;
+        learn_skill@ local_16;
+        @local_1 = array<learn_skill@>();
+        local_2 = this.get_prepared_statement("get_learned_skills");
+        if (!db.bind(local_2, 1, arg0)) {
+            alert("Error", "Unable to bind param.");
+        }
+        @local_8 = array<string[]>();
+        @local_9 = local_8;
+        db.step_through_results(local_2, local_9, false);
+        local_10 = local_8.get_length();
+        local_1.reserve(local_10);
+        for (local_11 = 0; local_11 < local_10; local_11++) {
+            @local_12 = learn_skill();
+            local_12.manamon_id = arg0;
+            local_4 = local_8[local_11][0];
+            local_12.skill_type = int(this.get_number(local_4));
+            local_4 = local_8[local_11][1];
+            local_12.level = int(this.get_number(local_4));
+            @local_16 = local_12;
+            local_1.insert_last(local_16);
+        }
+        return local_1;
+    }
+
+    double get_number(string arg0)
+    {
+        return string_to_number(arg0);
+    }
+
+    void create_manamon_row(int arg0)
+    {
+        string local_2;
+        string[][]@ local_7;
+        if (this.get_column_prepared(arg0, "manamon_exists") != "") {
+            return;
+        }
+        local_2 = (("insert into manamon(manamon_id, description, manapedia_entry, seen, caught) values(" + int64(arg0)) + ", \"\", \"\", 0, 0);");
+        @local_7 = this.run_query(local_2);
+    }
+
+    void create_skill_row(int arg0)
+    {
+        string local_2;
+        string[][]@ local_7;
+        if (this.get_column_prepared(arg0, "skill_exists") != "") {
+            return;
+        }
+        local_2 = (("insert into skill(skill_id) values(" + int64(arg0)) + ");");
+        @local_7 = this.run_query(local_2);
+    }
+
+    void update_column(string arg0, int[]@ arg1, string arg2, string arg3)
+    {
+        int local_2;
+        int[]@ local_5;
+        string local_6;
+        string local_8;
+        string[][]@ local_9;
+        if (arg1.is_empty()) {
+            return;
+        }
+        local_2 = 0;
+        if (arg3[0] == "\"") {
+            local_2 = 1;
+        }
+        if (local_2 != 0) {
+            arg3 = string_trim_left(arg3, 1);
+            arg3 = string_trim_right(arg3, 1);
+            arg3 = string_replace(arg3, "\"", "\"\"", true);
+            arg3 = (("\"" + arg3) + "\"");
+        }
+        @local_5 = arg1;
+        local_6 = arg0;
+        local_8 = (((((((("update " + arg0) + " set ") + arg2) + "=") + arg3) + " ") + this.get_where_clause(local_6, local_5)) + ";");
+        @local_9 = this.run_query(local_8);
+    }
+
+    void update_column(string arg0, int arg1, string arg2, string arg3)
+    {
+        int[] __nvgt_list_4_22 = {arg1};
+        this.update_column(arg0, __nvgt_list_4_22, arg2, arg3);
+    }
+
+    string get_column(string arg0, int arg1, string arg2)
+    {
+        string local_7;
+        string[][]@ local_1;
+        local_7 = (((((((("select " + arg2) + " from ") + arg0) + " where ") + arg0) + "_id=") + int64(arg1)) + ";");
+        @local_1 = this.run_query(local_7);
+        return local_1[0][0];
+    }
+
+    string get_column_prepared(int arg0, string arg1)
+    {
+        int local_1;
+        string local_3;
+        string[][]@ local_6;
+        string[][]@ local_7;
+        local_3 = arg1;
+        local_1 = this.get_prepared_statement(local_3);
+        if (!db.bind(local_1, 1, arg0)) {
+            alert("Error", "Unable to bind param.");
+        }
+        @local_6 = array<string[]>();
+        @local_7 = local_6;
+        db.step_through_results(local_1, local_7, false);
+        if (local_6.is_empty()) {
+            return "";
+        }
+        return local_6[0][0];
+    }
+
+    void set_skill_description(int arg0, string arg1)
+    {
+        string local_3;
+        string local_4;
+        string local_5;
+        local_3 = (("\"" + arg1) + "\"");
+        local_4 = "description";
+        local_5 = "skill";
+        this.update_column(local_5, arg0, local_4, local_3);
+    }
+
+    string get_skill_description(int arg0)
+    {
+        string local_2;
+        string local_3;
+        local_2 = "description";
+        local_3 = "skill";
+        return this.get_column(local_3, arg0, local_2);
+    }
+
+    void set_manamon_description(int arg0, string arg1)
+    {
+        string local_3;
+        string local_4;
+        string local_5;
+        local_3 = (("\"" + arg1) + "\"");
+        local_4 = "description";
+        local_5 = "manamon";
+        this.update_column(local_5, arg0, local_4, local_3);
+    }
+
+    void set_manamon_manapedia_entry(int arg0, string arg1)
+    {
+        string local_3;
+        string local_4;
+        string local_5;
+        local_3 = (("\"" + arg1) + "\"");
+        local_4 = "manapedia_entry";
+        local_5 = "manamon";
+        this.update_column(local_5, arg0, local_4, local_3);
+    }
+
+    void set_manamon_height(int arg0, double arg1)
+    {
+        string local_2;
+        string local_3;
+        string local_4;
+        local_2 = string(arg1);
+        local_3 = "height";
+        local_4 = "manamon";
+        this.update_column(local_4, arg0, local_3, local_2);
+    }
+
+    void set_manamon_name(int arg0, string arg1)
+    {
+        string local_3;
+        string local_4;
+        string local_5;
+        local_3 = (("\"" + arg1) + "\"");
+        local_4 = "name";
+        local_5 = "manamon";
+        this.update_column(local_5, arg0, local_4, local_3);
+    }
+
+    void set_manamon_weight(int arg0, double arg1)
+    {
+        string local_2;
+        string local_3;
+        string local_4;
+        local_2 = string(arg1);
+        local_3 = "weight";
+        local_4 = "manamon";
+        this.update_column(local_4, arg0, local_3, local_2);
+    }
+
+    string get_manamon_description(int arg0)
+    {
+        string local_2;
+        string local_3;
+        local_2 = "description";
+        local_3 = "manamon";
+        return this.get_column(local_3, arg0, local_2);
+    }
+
+    string get_manamon_manapedia_entry(int arg0)
+    {
+        string local_2;
+        string local_3;
+        local_2 = "manapedia_entry";
+        local_3 = "manamon";
+        return this.get_column(local_3, arg0, local_2);
+    }
+
+    double get_manamon_height(int arg0)
+    {
+        string local_2;
+        string local_3;
+        string local_4;
+        local_2 = "height";
+        local_3 = "manamon";
+        local_4 = this.get_column(local_3, arg0, local_2);
+        return this.get_number(local_4);
+    }
+
+    double get_manamon_weight(int arg0)
+    {
+        string local_2;
+        string local_3;
+        string local_4;
+        local_2 = "weight";
+        local_3 = "manamon";
+        local_4 = this.get_column(local_3, arg0, local_2);
+        return this.get_number(local_4);
+    }
+
+    void manamon_set_seen(int[]@ arg0, bool arg1)
+    {
+        int local_1;
+        string local_4;
+        string local_5;
+        int[]@ local_6;
+        string local_7;
+        local_1 = 0;
+        if (arg1) {
+            local_1 = 1;
+        }
+        local_4 = string(local_1);
+        local_5 = "seen";
+        @local_6 = arg0;
+        local_7 = "manamon";
+        this.update_column(local_7, local_6, local_5, local_4);
+    }
+
+    void manamon_set_caught(int[]@ arg0, bool arg1)
+    {
+        int local_1;
+        string local_4;
+        string local_5;
+        int[]@ local_6;
+        string local_7;
+        local_1 = 0;
+        if (arg1) {
+            local_1 = 1;
+        }
+        local_4 = string(local_1);
+        local_5 = "caught";
+        @local_6 = arg0;
+        local_7 = "manamon";
+        this.update_column(local_7, local_6, local_5, local_4);
+    }
+
+    void manamon_set_seen(int arg0, bool arg1)
+    {
+        int[] __nvgt_list_2_11 = {arg0};
+        this.manamon_set_seen(__nvgt_list_2_11, arg1);
+    }
+
+    void manamon_set_caught(int arg0, bool arg1)
+    {
+        int[] __nvgt_list_2_11 = {arg0};
+        this.manamon_set_caught(__nvgt_list_2_11, arg1);
+    }
+
+    bool manamon_get_seen(int arg0)
+    {
+        string local_4;
+        string local_5;
+        local_4 = "get_seen";
+        local_5 = this.get_column_prepared(arg0, local_4);
+        garbage_collect(250);
+        if (int(this.get_number(local_5)) == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    bool manamon_get_caught(int arg0)
+    {
+        string local_4;
+        string local_5;
+        local_4 = "get_caught";
+        local_5 = this.get_column_prepared(arg0, local_4);
+        garbage_collect(250);
+        if (int(this.get_number(local_5)) == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    void set_manamon_base_stats(int arg0, int[]@ arg1)
+    {
+        string local_1;
+        int local_2;
+        int local_4;
+        string local_9;
+        string local_10;
+        string local_11;
+        local_2 = arg1.get_length();
+        for (local_4 = 0; local_4 < local_2; local_4++) {
+            local_1 += int64(arg1[local_4]);
+            if (local_4 < (local_2 - 1)) {
+                local_1 += ",";
+            }
+        }
+        local_9 = (("\"" + local_1) + "\"");
+        local_10 = "base_stats";
+        local_11 = "manamon";
+        this.update_column(local_11, arg0, local_10, local_9);
+    }
+
+    int[]@ get_manamon_base_stats(int arg0)
+    {
+        int[]@ local_1;
+        string local_4;
+        string[]@ local_8;
+        string[]@ local_6;
+        int local_9;
+        int local_10;
+        string local_5;
+        int[]@ local_13;
+        @local_1 = array<int>();
+        local_4 = "base_stats";
+        @local_8 = string_split(this.get_column("manamon", arg0, local_4), ",", true);
+        @local_6 = array<string>();
+        @local_6 = local_8;
+        local_1.reserve(local_6.get_length());
+        local_9 = local_6.get_length();
+        for (local_10 = 0; local_10 < local_9; local_10++) {
+            local_5 = local_6[local_10];
+            local_1.insert_last(int(this.get_number(local_5)));
+        }
+        @local_13 = local_1;
+        return local_13;
+    }
+
+    void add_prepared_statement(string arg0, string arg1)
+    {
+        int local_4;
+        if (!db.is_ready()) {
+            return;
+        }
+        if (!db.validate_query(arg0)) {
+            return;
+        }
+        local_4 = db.prepare(arg0);
+        if (local_4 <= 0) {
+            alert("error", "Unable to prepare query.");
+            return;
+        }
+        prepared_statements.set(arg1, int64(local_4));
+    }
+
+    int get_prepared_statement(string arg0)
+    {
+        int64 local_5;
+        if (!prepared_statements.exists(arg0)) {
+            alert("key", "The prepared statement key does not exist.");
+            return 0;
+        }
+        prepared_statements.get(arg0, local_5);
+        return int(local_5);
+    }
+
+    void reset_seen_caught()
+    {
+        string local_2;
+        string[][]@ local_3;
+        local_2 = "update manamon set seen=0, caught=0;";
+        @local_3 = this.run_query(local_2);
+    }
+
+    void cleanup()
+    {
+        string[]@ local_2;
+        string[]@ local_1;
+        int local_3;
+        int local_5;
+        string local_9;
+        int64 __nvgt_out_8_47;
+        bool __nvgt_ret_47;
+        @local_2 = prepared_statements.get_keys();
+        @local_1 = array<string>();
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            local_9 = local_1[local_5];
+            __nvgt_ret_47 = prepared_statements.get(local_9, __nvgt_out_8_47);
+            db.close_statement_handle(int(__nvgt_out_8_47));
+        }
+    }
+
+    string get_where_clause(string arg0, int[]@ arg1)
+    {
+        string local_2;
+        string local_1;
+        string local_3;
+        int local_4;
+        int local_6;
+        string local_9;
+        local_1 = "where ";
+        local_3 = (arg0 + "_id");
+        local_2 = local_3;
+        local_4 = arg1.get_length();
+        for (local_6 = 0; local_6 < local_4; local_6++) {
+            local_3 = (local_2 + "=");
+            local_9 = (local_3 + int64(arg1[local_6]));
+            local_1 += local_9;
+            if (local_6 < (local_4 - 1)) {
+                local_1 += " or ";
+            }
+        }
+        return local_1;
+    }
+
+    void set_manamon_alternate_form(int arg0, int arg1, bool arg2)
+    {
+        int local_1;
+        string local_7;
+        string[][]@ local_8;
+        local_1 = 0;
+        if (arg2) {
+            local_1 = 1;
+        }
+        local_7 = (((((("insert into alternates(manamon_id, alternate_id, hidden) values(" + int64(arg0)) + ", ") + int64(arg1)) + ", ") + int64(local_1)) + ");");
+        @local_8 = this.run_query(local_7);
+    }
+
+    int[] get_alternate_forms(int arg0)
+    {
+        int[]@ local_1;
+        string local_8;
+        string[][]@ local_2;
+        int local_10;
+        int local_11;
+        int[]@ local_14;
+        @local_1 = array<int>();
+        local_8 = (((((("select alternate_id from alternates where manamon_id=" + int64(arg0)) + " and alternate_id>=") + 50000000) + " and alternate_id<=") + 50000008) + ";");
+        @local_2 = this.run_query(local_8);
+        local_1.reserve(local_2.get_length());
+        local_10 = local_2.get_length();
+        for (local_11 = 0; local_11 < local_10; local_11++) {
+            local_1.insert_last(int(string_to_number(local_2[local_11][0])));
+        }
+        @local_14 = array<int>();
+        @local_14 = local_1;
+        return local_14;
+    }
+
+    ~db_manager()
+    {
+        this.cleanup();
+        db.close_database();
+        prepared_statements.delete_all();
+        manamon_infos.delete_all();
+    }
+
+}

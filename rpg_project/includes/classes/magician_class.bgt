@@ -1,0 +1,26 @@
+// includes/classes/magician_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magician_class : tamer_class {
+
+    magician_class() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        tamer_class::reset();
+        this.id = 19;
+        local_3 = string("");
+        local_4 = "Magician";
+        this.set_name(local_4, local_3);
+        this.intellect = 60;
+        this.male_bgm = "encounter_waiter";
+        this.female_bgm = "encounter_lass";
+    }
+
+}

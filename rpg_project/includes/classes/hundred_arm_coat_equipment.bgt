@@ -1,0 +1,32 @@
+// includes/classes/hundred_arm_coat_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hundred_arm_coat_equipment : equipment, collect {
+
+    hundred_arm_coat_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 104;
+        this.set_stat_boost(1, 10, -1.0);
+        this.set_stat_boost(2, 10, -1.0);
+        this.set_stat_boost(4, 10, -1.0);
+        this.set_stat_boost(5, 10, -1.0);
+        this.add_required_species(177);
+        this.add_required_species(178);
+        this.add_element_modifier(12, 0.8, false);
+        this.add_element_modifier(1, 0.8, false);
+        local_6 = "Hundred Arm Coat";
+        this.set_name(local_6);
+        this.cost = 10000;
+        this.description = "This bazaar coat looks like it has 100 arm holes. Though since it is designed for Centi and Centiplex, they're in fact leg holes. It improves Centi and Centiplex' stats a little and reduces ice and flame damage by 20 percent.";
+    }
+
+}

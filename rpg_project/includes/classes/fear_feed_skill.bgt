@@ -1,0 +1,31 @@
+// includes/classes/fear_feed_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fear_feed_skill : skill {
+
+    fear_feed_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(15);
+        this.set_type(28);
+        this.add_element(11);
+        this.critical_rate = 10;
+        this.set_description("The user feeds on the fears of its opponent. It deals damage and heals the user.");
+        this.accuracy = 100;
+        this.heal_by = 2.0;
+        local_3 = string("");
+        local_6 = "Fear Feed";
+        this.set_name(local_6, local_3);
+    }
+
+}

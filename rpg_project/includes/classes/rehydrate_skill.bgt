@@ -1,0 +1,30 @@
+// includes/classes/rehydrate_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rehydrate_skill : skill {
+
+    rehydrate_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        health_restore@ local_8;
+        string local_3;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(152);
+        this.target_self = true;
+        this.add_element(2);
+        this.set_description("The user forms a pool of water which allows it to regain a little health every round.");
+        @local_8 = this.add_health_restore(-1, 100, true, -1, -1);
+        local_3 = string("");
+        local_9 = "Rehydrate";
+        this.set_name(local_9, local_3);
+    }
+
+}

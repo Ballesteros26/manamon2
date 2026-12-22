@@ -1,0 +1,49 @@
+// includes/classes/banshreek_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class banshreek_manamon : character {
+
+    banshreek_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(277);
+        local_3 = string("");
+        this.set_name("Banshreek", false, local_3);
+        this.set_initial_stats(64.0, 80.0, 85.0, 100.0, 105.0, 54.0, 0.0);
+        this.base_experience = 160.0;
+        this.base_gold = 23.0;
+        this.set_rareness(80);
+        this.set_height(1.56);
+        this.set_weight(0.010000000000000002);
+        this.add_elements(17, -1);
+        this.add_elements(9, -1);
+        local_4 = (("Made of the same green material as Echoplasm, " + this.name) + " bears a more complete form. Though its torso trails into a single thin thread, it does have two arms and a distinct head which ends in something resembling hair. However, these are all the same translucent green color. Its hollow black eyes and mouth form a howling expression. Hanging from its arms are several metal chains.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " uses its rattling chains to make sound for it to absorb. They can also be used to reflect and amplify sound. The scream of a ") + this.name) + " is said to drive a person mad. The haunting cry will stun their opponents and supposedly, once a human hears it, they will hear it in their nightmares for the rest of their life.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(54, -1);
+        this.add_skill(235, 1);
+        this.add_skill(237, 1);
+        this.add_skill(299, 8);
+        this.add_skill(134, 13);
+        this.add_skill(67, 17);
+        this.add_skill(92, 20);
+        this.add_skill(355, 24);
+        this.add_skill(101, 27);
+        this.add_skill(293, 32);
+        this.add_skill(319, 34);
+        this.add_skill(335, 39);
+        this.add_skill(246, 42);
+        this.add_skill(229, 46);
+        this.add_skill(183, 50);
+    }
+
+}

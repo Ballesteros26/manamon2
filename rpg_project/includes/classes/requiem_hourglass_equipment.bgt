@@ -1,0 +1,25 @@
+// includes/classes/requiem_hourglass_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class requiem_hourglass_equipment : equipment, collect {
+
+    requiem_hourglass_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 90;
+        this.set_stat_boost(0, 50, -1.0);
+        local_6 = "Requiem Hourglass";
+        this.set_name(local_6);
+        this.cost = 75000;
+        this.description = "This hourglass shaped pendent gives the wearer 50 additional healthpoints.";
+    }
+
+}

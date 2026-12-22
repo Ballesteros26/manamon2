@@ -1,0 +1,33 @@
+// includes/classes/deluge_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class deluge_skill : skill {
+
+    deluge_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_5;
+        string local_4;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 70;
+        this.set_max_up(15);
+        this.set_type(278);
+        this.accuracy = 100;
+        this.add_element(2);
+        this.set_special(true, true);
+        this.set_description("The user bombards the target with water. It gains 10 effect points for every additional water type move the user knows. It maxes out at 110 effect points.");
+        @local_5 = @deluge_formula;
+        this.set_effect_points_formula(local_5);
+        local_4 = string("");
+        local_6 = "Deluge";
+        this.set_name(local_6, local_4);
+    }
+
+}

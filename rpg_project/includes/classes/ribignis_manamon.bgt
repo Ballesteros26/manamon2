@@ -1,0 +1,43 @@
+// includes/classes/ribignis_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ribignis_manamon : character {
+
+    ribignis_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(160);
+        local_3 = string("");
+        this.set_name("Ribignis", false, local_3);
+        this.set_initial_stats(78.0, 62.0, 64.0, 70.0, 64.0, 83.0, 0.0);
+        this.base_experience = 133.0;
+        this.base_gold = 13.0;
+        this.add_elements(1, -1);
+        local_3 = (((this.name + " is a large orange frog. When it opens its mouth, you can see a tongue shaped flame where its tongue should be. It has a perfectly round face with a bright red nose. It is developing bright red scales on its upper-legs. These legs have grown disproportionately large to the rest of its body, and its said that 90 percent of a ") + get_possessive(this.name)) + " muscles are in its legs.");
+        this.set_description(local_3);
+        this.set_manapedia_entry("It can jump very high in the air, and land again with no scratch on its body. It uses this tactic to reach high places. Its weaker arms are not capable of climbing, but it can typically bounce anywhere it wants to. It can make minor alterations to its skin-color in order to blend in, though this talent is less acute than in its prior form, due to the inability to change the color of the nose or the leg-scales.");
+        this.set_rareness(50);
+        this.set_height(1.08);
+        this.set_weight(20.0);
+        this.add_ability(26, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(219, 7);
+        this.add_skill(13, 12);
+        this.add_skill(220, 18);
+        this.add_skill(141, 23);
+        this.add_skill(156, 26);
+        this.add_skill(247, 29);
+        this.add_skill(221, 32);
+        @local_25 = this.add_transformation(161, 0, 35, -1, -1);
+    }
+
+}

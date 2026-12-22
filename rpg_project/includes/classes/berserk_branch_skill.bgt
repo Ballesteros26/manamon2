@@ -1,0 +1,31 @@
+// includes/classes/berserk_branch_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class berserk_branch_skill : skill {
+
+    berserk_branch_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(17);
+        this.set_type(68);
+        this.accuracy = 100;
+        this.add_element(3);
+        @local_6 = this.add_status(6, 15, false, -1, -1);
+        this.set_description("The user angrily slashes out at the opponent with fierce looking branches. The move may cause the foe to become berserk.");
+        local_8 = string("");
+        local_9 = "Berserk Branch";
+        this.set_name(local_9, local_8);
+    }
+
+}

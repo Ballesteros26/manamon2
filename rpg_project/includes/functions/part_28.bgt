@@ -1,0 +1,1812 @@
+// includes/functions/part_28.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void equipment_actions_menu(equipment@ arg0, character@ arg1 = null)
+{
+    character@ local_1;
+    character@ local_2;
+    string local_8;
+    character@ local_9;
+    character@ local_10;
+    int local_12;
+    string local_16;
+    equipment@ local_18;
+    collect@ local_22;
+    inventory@ local_21;
+    @local_1 = arg1;
+    @local_2 = null;
+    @local_1 = arg1;
+    if ((local_1 !is local_2) && !arg0.can_wear(local_1)) {
+        local_8 = (arg1.display_name + " cannot equip this.");
+        speak(local_8, true, true, false);
+        return;
+    }
+    @local_9 = arg0.equipped_by();
+    @local_1 = arg1;
+    @local_2 = null;
+    @local_1 = null;
+    @local_10 = arg1;
+    if (((local_1 !is local_2) && (local_9 !is local_1)) && (local_9 !is local_10)) {
+        speak("This item is equipped to someone else.", true, true, false);
+        return;
+    }
+    while (true) {
+        if (false) {
+            break;
+        }
+        menu_reset(false);
+        @local_2 = arg0.equipped_by();
+        @local_1 = null;
+        if (local_2 !is local_1) {
+            menu_add_item("unequip", "unequip", false);
+        } else {
+            menu_add_item("equip", "equip", false);
+        }
+        menu_add_item("Move equipment", "move", false);
+        if (arg0.can_be_tossed()) {
+            menu_add_item("Toss", "toss", false);
+        }
+        local_12 = menu_run_extended("What action should be performed.", true, 1, true, true, true);
+        if (local_12 == 0) {
+            return;
+        }
+        local_16 = menu.get_item_name(local_12);
+        if (local_16 == "unequip") {
+            @local_18 = arg0;
+            unequip_accessory(local_18, false);
+            return;
+        }
+        if (local_16 == "equip") {
+            @local_2 = arg1;
+            @local_18 = arg0;
+            if (equip_menu(local_18, local_2) == 1) {
+                return;
+            }
+        }
+        if (local_16 == "move") {
+            @local_22 = arg0;
+            @local_21 = player.get_bag();
+            local_21.swap_items(local_22);
+            return;
+        }
+        if (local_16 == "toss") {
+            @local_22 = arg0;
+            if (handle_toss_collect(local_22)) {
+                return;
+            }
+        }
+    }
+}
+
+int equip_menu(equipment@ arg0, character@ arg1 = null)
+{
+    character@ local_2;
+    character@ local_3;
+    character@ local_1;
+    equipment@ local_7;
+    character@[]@ local_8;
+    string local_9;
+    equipment@ local_10;
+    string local_6;
+    collect@ local_15;
+    inventory@ local_14;
+    string local_17;
+    @local_2 = arg1;
+    @local_3 = null;
+    if (local_2 !is local_3) {
+        @local_1 = arg1;
+    } else {
+        @local_7 = arg0;
+        @local_8 = array<character@>();
+        @local_8 = your_party;
+        @local_2 = select_equipee(local_8, local_7, "Please select a character");
+        @local_1 = local_2;
+    }
+    @local_3 = null;
+    if (local_1 is local_3) {
+        return 0;
+    }
+    @local_7 = arg0;
+    local_9 = local_1.unequip_conflicting_accessory(local_7);
+    @local_10 = create_equipment(arg0.type);
+    @local_7 = null;
+    if (local_10 is local_7) {
+        local_6 = (int64(arg0.type) + " is not a valid accessory type.");
+        error(local_6);
+    }
+    local_10 = arg0;
+    @local_7 = local_10;
+    local_1.equip_accessory(local_7);
+    @local_15 = arg0;
+    @local_14 = player.get_bag();
+    local_14.remove_item(local_15, 1);
+    local_17 = "";
+    if (local_9 == "") {
+        local_17 = (local_1.display_name + " successfully ");
+    } else {
+        local_17 = (((local_1.display_name + " unequipped the ") + local_9) + ", and ");
+    }
+    local_17 += ("equipped the " + arg0.name);
+    speak(local_17, true, true, false);
+    return 1;
+}
+
+character@ select_equipee(character@[] arg0, equipment@ arg1, string arg2 = "Please select a character")
+{
+    int local_2;
+    character@ local_3;
+    character@[]@ local_8;
+    menu_reset(false);
+    for (local_2 = 0; local_2 < arg0.get_length(); local_2++) {
+        @local_3 = arg0[local_2];
+        if (!arg1.can_wear(local_3)) {
+            arg0.remove_at(local_2);
+            local_2--;
+        }
+    }
+    if (arg0.is_empty()) {
+        speak("Nobody is able to equip this.", true, true, true);
+        return null;
+    }
+    @local_8 = arg0;
+    @local_3 = select_party_member(local_8, true, arg2, 1, true);
+    return local_3;
+}
+
+void party_menu()
+{
+    int local_16;
+    int local_23;
+    character@[]@ local_8;
+    character@ local_2;
+    character@ local_9;
+    string local_12;
+    item@ local_3;
+    item@ local_13;
+    string local_20;
+    character@[]@ local_21;
+    int local_24;
+    string local_11;
+    string local_6;
+    equipment@[]@ local_27;
+    collect@[]@ local_28;
+    string local_29;
+    equipment@ local_32;
+    inventory@ local_34;
+    collect@ local_36;
+    collect@ local_35;
+    while (true) {
+        if (false) {
+            break;
+        }
+        @local_8 = your_party;
+        @local_2 = select_party_member(local_8, true, "View your party", 1, true);
+        @local_9 = null;
+        if (local_2 is local_9) {
+            return;
+        }
+        while (true) {
+            if (false) {
+                break;
+            }
+            menu_reset(false);
+            @local_9 = local_2;
+            menu_properties.set_focus_character(local_9);
+            menu_add_item("Overview", "overview", false);
+            menu_add_item("Swap Manamon", "swap_manamon", false);
+            menu_add_item("Train", "train", false);
+            menu_add_item("Equipment", "equipment", false);
+            local_12 = "";
+            @local_3 = local_2.held_item;
+            @local_13 = null;
+            if (local_3 is local_13) {
+                local_12 = "Give item";
+            } else {
+                local_12 = ("Remove the held " + local_2.held_item.get_name());
+            }
+            menu_add_item(local_12, "holditems", false);
+            menu_add_item("Cure", "cure", false);
+            local_16 = menu_run_extended("Select an option.", true, 1, true, true, true);
+            if (local_16 == 0) {
+                break;
+            }
+            local_20 = menu_get_item_name(local_16);
+            if (local_20 == "overview") {
+                @local_9 = local_2;
+                overview_menu(local_9, battle_in_progress());
+                break;
+            }
+            if (local_20 == "swap_manamon") {
+                @local_21 = your_party;
+                @local_9 = local_2;
+                swap_manamon(local_9, -1, local_21, local_8);
+                break;
+            }
+            if (local_20 == "train") {
+                @local_9 = local_2;
+                train_stat(local_9, -1);
+                break;
+            }
+            if (local_20 == "equipment") {
+                if (!local_2.accessories.is_empty()) {
+                    menu_reset(false);
+                    menu_add_item("view equipment inventory", "view", false);
+                    local_23 = local_2.accessories.get_length();
+                    for (local_24 = 0; local_24 < local_23; local_24++) {
+                        local_11 = string(local_24);
+                        local_6 = ("Unequip the " + local_2.accessories[local_24].name);
+                        menu_add_item(local_6, local_11, false);
+                    }
+                    if (true) {
+                        @local_27 = local_2.accessories;
+                        @local_28 = equipment_array_to_collect_array(local_27);
+                        menu_properties.set_focus_item_list(local_28);
+                        menu_properties.set_item_index_modifier(1);
+                    }
+                    local_16 = menu_run_extended("Viewing equipment.", true, 1, true, false, true);
+                    if (local_16 == 0) {
+                        break;
+                    }
+                    local_29 = menu_get_item_name(local_16);
+                    if (local_29 != "view") {
+                        @local_32 = local_2.accessories[int(string_to_number(local_29))];
+                        unequip_accessory(local_32, false);
+                        break;
+                    }
+                }
+                @local_34 = player.get_bag();
+                local_24 = local_34.get_pocket_cursor();
+                @local_34 = player.get_bag();
+                local_34.set_pocket_cursor(2);
+                @local_34 = player.get_bag();
+                @local_36 = local_34.open_menu(false, true, true);
+                @local_35 = local_36;
+                @local_36 = null;
+                if (local_35 is local_36) {
+                    continue;
+                }
+                @local_9 = local_2;
+                @local_36 = local_35;
+                collect_actions_menu(local_36, local_9);
+                @local_34 = player.get_bag();
+                local_34.set_pocket_cursor(local_24);
+                break;
+            }
+            if (local_20 == "holditems") {
+                @local_9 = local_2;
+                hold_items_menu(local_9, local_13);
+                break;
+            }
+            if (local_20 == "cure") {
+                @local_34 = player.get_bag();
+                local_24 = local_34.get_pocket_cursor();
+                @local_34 = player.get_bag();
+                local_34.set_pocket_cursor(1);
+                @local_34 = player.get_bag();
+                @local_36 = local_34.open_menu(false, true, true);
+                @local_35 = local_36;
+                @local_36 = null;
+                if (local_35 is local_36) {
+                    continue;
+                }
+                @local_9 = local_2;
+                @local_13 = cast<item@>(local_35);
+                item_actions_menu(local_13, local_9, true);
+                @local_34 = player.get_bag();
+                local_34.set_pocket_cursor(local_24);
+                break;
+            }
+        }
+    }
+}
+
+void list_able_equipees(character@[] arg0, equipment@ arg1)
+{
+    string local_1;
+    int local_5;
+    character@ local_7;
+    int local_11;
+    local_1 = (("The " + arg1.name) + " can be equipped by ");
+    for (local_5 = 0; local_5 < arg0.get_length(); local_5++) {
+        @local_7 = arg0[local_5];
+        if (!arg1.can_wear(local_7)) {
+            arg0.remove_at(local_5);
+            local_5--;
+        }
+    }
+    if (arg0.is_empty()) {
+        speak("Nobody is able to equip this.", true, true, true);
+        return;
+    }
+    local_5 = arg0.get_length();
+    for (local_11 = 0; local_11 < local_5; local_11++) {
+        local_1 += arg0[local_11].display_name;
+        if (local_11 < (local_5 - 2)) {
+            local_1 += ", ";
+        }
+        if (local_11 < (local_5 - 1)) {
+            local_1 += " and ";
+        }
+    }
+    speak(local_1, false, true, true);
+}
+
+void overview_menu(character@ arg0, bool arg1 = false)
+{
+    int local_11;
+    int local_21;
+    int local_5;
+    character@ local_6;
+    string local_9;
+    string local_18;
+    ability@[]@ local_19;
+    string local_10;
+    string local_22;
+    int local_23;
+    int local_25;
+    skill@[]@ local_29;
+    int local_30;
+    rest(100);
+    arg0.say(0, false, 100.0);
+    rest(500);
+    local_5 = 1;
+    while (true) {
+        if (local_5 == 0) {
+            break;
+        }
+        menu_reset(false);
+        @local_6 = arg0;
+        menu_properties.set_focus_character(local_6);
+        menu_add_item("General", "general", false);
+        menu_add_item("Moves", "moves", false);
+        menu_add_item("Abilities", "abilities", false);
+        menu_add_item("Stats", "stats", false);
+        local_9 = (("Viewing overview for " + arg0.display_name) + ".");
+        local_11 = menu_run_extended(local_9, true, 1, true, false, true);
+        local_18 = menu_get_item_name(local_11);
+        if (local_11 == 0) {
+            return;
+        }
+        if (local_18 == "abilities") {
+            @local_19 = arg0.get_visible_abilities();
+            if (local_19.is_empty()) {
+                local_10 = (arg0.display_name + " does not have an ability.");
+                speak(local_10, true, true, true);
+                continue;
+            }
+            menu_reset(false);
+            @local_6 = arg0;
+            menu_properties.set_focus_character(local_6);
+            local_21 = local_19.get_length();
+            local_22 = "abilities";
+            if (local_19.get_length() == 1) {
+                local_22 = "ability";
+            }
+            for (local_23 = 0; local_23 < local_21; local_23++) {
+                local_9 = string("");
+                local_10 = ((local_19[local_23].name + ", ") + local_19[local_23].description);
+                menu_add_item(local_10, local_9, false);
+            }
+            menu.menu_type = 1;
+            local_9 = ((((arg0.display_name + " has ") + int64(local_21)) + " ") + local_22);
+            menu_run_extended(local_9, true, 1, true, false, true);
+        } else {
+            if (local_18 == "general") {
+                menu_reset(false);
+                @local_6 = arg0;
+                menu_properties.set_focus_character(local_6);
+                @local_6 = arg0;
+                local_10 = ("Type: " + elemental_message(local_6, true));
+                menu_add_item(local_10, "types", false);
+                local_10 = ("Species name: " + arg0.name);
+                menu_add_item(local_10, "name", false);
+                if (arg0.nickname != "") {
+                    local_10 = ("Nickname: " + arg0.nickname);
+                    menu_add_item(local_10, "name", false);
+                }
+                local_9 = string("");
+                local_10 = ("Description: " + arg0.get_description());
+                menu_add_item(local_10, local_9, false);
+                local_9 = string("");
+                local_10 = ("Gender: " + gender_to_string(arg0.gender));
+                menu_add_item(local_10, local_9, false);
+                local_9 = string("");
+                local_10 = ("Original Tamer: " + arg0.original_tamer);
+                menu_add_item(local_10, local_9, false);
+                local_9 = string("");
+                local_10 = ("Origin: " + arg0.capture_text);
+                menu_add_item(local_10, local_9, false);
+                local_9 = string("");
+                local_10 = arg0.get_capture_date_text();
+                menu_add_item(local_10, local_9, false);
+                menu.menu_type = 1;
+                @local_6 = arg0;
+                menu_properties.set_focus_character(local_6);
+                menu_run_extended("General information", true, 1, true, false, true);
+            } else {
+                if (local_18 == "stats") {
+                    local_21 = 1;
+                    while (true) {
+                        if (local_21 == 0) {
+                            break;
+                        }
+                        menu_reset(false);
+                        @local_6 = arg0;
+                        menu_properties.set_focus_character(local_6);
+                        @local_6 = arg0;
+                        add_stats_to_menu(local_6);
+                        if (arg1) {
+                            menu.menu_type = 1;
+                        }
+                        local_9 = ("Viewing stats for " + arg0.display_name);
+                        local_11 = menu_run_extended(local_9, true, 0, false, false, true);
+                        if (local_11 == 0) {
+                            break;
+                        }
+                        local_18 = menu_get_item_name(local_11);
+                        local_23 = int(string_to_number(local_18));
+                        local_25 = 1;
+                        if (battle_in_progress()) {
+                            speak("You can't train a stat in a battle.", true, true, false);
+                            local_25 = 0;
+                        }
+                        while (true) {
+                            if (local_25 == 0) {
+                                break;
+                            }
+                            menu_reset(false);
+                            menu_add_item("Train", "train", false);
+                            local_11 = menu_run_extended("What action do you wish to perform on this stat?", true, 1, true, false, true);
+                            if (local_11 == 0) {
+                                break;
+                            }
+                            local_18 = menu_get_item_name(local_11);
+                            if (local_18 == "train") {
+                                if (arg0.training_points < 1.0) {
+                                    speak("You don't have any training points.", true, true, true);
+                                    break;
+                                }
+                                @local_6 = arg0;
+                                train_stat(local_6, local_23);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (local_18 == "moves") {
+                        local_21 = 1;
+                        while (true) {
+                            if (local_21 == 0) {
+                                break;
+                            }
+                            menu_reset(false);
+                            local_23 = arg0.skills.get_length();
+                            for (local_25 = 0; local_25 < local_23; local_25++) {
+                                local_10 = string("");
+                                menu_add_item(arg0.skills[local_25].name, local_10, false);
+                            }
+                            @local_29 = arg0.skills;
+                            menu_properties.set_focus_skills(local_29);
+                            if (arg1) {
+                                menu.menu_type = 1;
+                            }
+                            local_25 = menu_run_extended("Move list", true, 1, true, false, true);
+                            if (menu_run_extended("Move list", true, 1, true, false, true) == 0) {
+                                break;
+                            }
+                            local_25--;
+                            local_30 = 1;
+                            if (battle_in_progress()) {
+                                speak("You can't manipulate moves in a battle.", true, true, false);
+                                local_30 = 0;
+                            }
+                            while (true) {
+                                if (local_30 == 0) {
+                                    break;
+                                }
+                                menu_reset(false);
+                                menu_add_item("Swap moves", "swap", false);
+                                local_10 = (("What action do you want to perform on " + arg0.skills[local_25].name) + "?");
+                                local_11 = menu_run_extended(local_10, true, 1, true, false, true);
+                                if (local_11 == 0) {
+                                    break;
+                                }
+                                if (local_11 == 1) {
+                                    @local_6 = arg0;
+                                    swap_skills(local_6, local_25);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void swap_manamon(character@ arg0, int arg1 = - 1, character@[]@ arg2 = @ your_party, character@[]@ arg3 = null)
+{
+    character@[]@ local_2;
+    character@[]@ local_3;
+    character@ local_6;
+    int local_5;
+    character@ local_1;
+    character@[]@ local_12;
+    character@[]@ local_13;
+    string local_10;
+    string local_17;
+    sound@ local_18;
+    @local_2 = arg3;
+    @local_3 = null;
+    if (local_2 is local_3) {
+        @arg3 = arg2;
+    }
+    @local_6 = arg0;
+    @local_2 = arg2;
+    local_5 = get_party_member_index(local_2, local_6);
+    if (arg1 < 0) {
+        @local_3 = arg3;
+        @local_6 = select_party_member(local_3, true, "Select the Manamon you want to swap positions with.", (local_5 + 1), true);
+        @local_1 = local_6;
+    } else {
+        @local_6 = arg3[arg1];
+        @local_1 = local_6;
+    }
+    @local_6 = null;
+    if ((local_1 is local_6) && (arg1 < 0)) {
+        return;
+    }
+    if (arg1 < 0) {
+        @local_6 = local_1;
+        @local_2 = arg3;
+        arg1 = get_party_member_index(local_2, local_6);
+    }
+    @local_12 = arg2;
+    @local_13 = arg3;
+    if ((local_12 is local_13) && (local_5 == arg1)) {
+        return;
+    }
+    @arg2[local_5] = local_1;
+    @arg3[arg1] = arg0;
+    local_10 = string("");
+    local_17 = "swap";
+    @local_18 = play_se(local_17, true, 0.0, 0, local_10, false, 100.0);
+}
+
+void swap_skills(character@ arg0, int arg1)
+{
+    int local_2;
+    int local_3;
+    string local_6;
+    skill@ local_15;
+    skill@ local_16;
+    string local_7;
+    sound@ local_19;
+    menu_reset(false);
+    local_2 = arg0.skills.get_length();
+    for (local_3 = 0; local_3 < local_2; local_3++) {
+        local_6 = string("");
+        menu_add_item(arg0.skills[local_3].name, local_6, false);
+    }
+    local_6 = ("Select the move to swap positions with " + arg0.skills[arg1].name);
+    local_3 = menu_run_extended(local_6, true, (arg1 + 1), true, false, true);
+    if (local_3 == 0) {
+        return;
+    }
+    local_3--;
+    @local_15 = arg0.skills[arg1];
+    @local_16 = arg0.skills[local_3];
+    @arg0.skills[arg1] = local_16;
+    @arg0.skills[local_3] = local_15;
+    local_7 = string("");
+    @local_19 = play_se("swap", true, 0.0, 0, local_7, false, 100.0);
+}
+
+void train_stat(character@ arg0, int arg1 = - 1)
+{
+    character@ local_2;
+    string local_4;
+    string local_14;
+    string local_15;
+    int local_9;
+    int local_21;
+    string local_7;
+    int local_24;
+    if (arg1 == -1) {
+        while (true) {
+            if (false) {
+                break;
+            }
+            menu_reset(false);
+            @local_2 = arg0;
+            menu_properties.set_focus_character(local_2);
+            local_4 = "Create Training Point Distribution Plan.";
+            if (!arg0.stat_plan.is_empty()) {
+                local_4 = "Edit training point distribution plan";
+            }
+            menu_add_item(local_4, "distribute", false);
+            @local_2 = arg0;
+            add_stats_to_menu(local_2);
+            if (arg0.get_usable_training_points() > 0) {
+                menu_add_item("Evenly distribute Training points", "eventp", false);
+            }
+            if (!arg0.stat_plan.is_empty()) {
+                menu_add_item("Distribute based on plan", "plantp", false);
+            }
+            local_9 = menu_run_extended("Select the stat you wish to train.", true, 1, true, false, true);
+            if (local_9 == 0) {
+                return;
+            }
+            local_14 = menu_get_item_name(local_9);
+            if (local_14 == "distribute") {
+                @local_2 = arg0;
+                create_stat_plan(local_2);
+            } else {
+                if (local_14 == "eventp") {
+                    @local_2 = arg0;
+                    local_15 = auto_distribute_even_tp(local_2);
+                    storyline_scroll(local_15, false, true, false);
+                } else {
+                    if (local_14 == "plantp") {
+                        @local_2 = arg0;
+                        local_15 = distribute_tp_with_plan(local_2);
+                        if (local_15 != "") {
+                            storyline_scroll(local_15, false, true, false);
+                        }
+                    } else {
+                        @local_2 = arg0;
+                        train_stat(local_2, int(string_to_number(local_14)));
+                    }
+                }
+            }
+        }
+    }
+    if (arg0.stat[arg1].fully_trained()) {
+        speak("This stat cannot be trained any more!", true, true, true);
+        return;
+    }
+    local_9 = arg0.get_usable_training_points();
+    local_21 = int((240.0 - arg0.stat[arg1].trained));
+    if (local_21 < local_9) {
+        local_9 = local_21;
+    }
+    local_7 = (("How many points do you want to allocate to the " + get_stat_name(arg1)) + " stat?");
+    local_24 = choose_quantity(local_7, 1, local_9, true, null, -1);
+    if (local_24 == -1) {
+        return;
+    }
+    @local_2 = arg0;
+    local_15 = give_training_points(local_2, arg1, local_24);
+    if (local_15 == "") {
+        local_15 = "No improvements are immediately noticeable";
+    }
+    local_7 = (("Success. " + local_15) + ".");
+    speak(local_7, true, true, true);
+}
+
+string give_training_points(character@ arg0, int arg1, int arg2)
+{
+    string local_11;
+    string local_12;
+    string local_13;
+    arg0.training_points -= double(arg2);
+    arg0.stat[arg1].trained += double(arg2);
+    arg0.upgrade_base_stats();
+    local_11 = "";
+    if ((int(arg0.stat[arg1].base) - int(arg0.stat[arg1].base)) > 0) {
+        local_12 = get_stat_name(arg1);
+        local_13 = (local_12 + " has increased by ");
+        local_12 = (local_13 + int64((int(arg0.stat[arg1].base) - int(arg0.stat[arg1].base))));
+        local_11 += local_12;
+        arg0.set_stats(false, false);
+    }
+    return local_11;
+}
+
+string auto_distribute_even_tp(character@ arg0)
+{
+    int[]@ local_1;
+    int local_3;
+    internal_stat@ local_4;
+    internal_stat@ local_5;
+    string[]@ local_6;
+    int local_7;
+    string[]@ local_8;
+    int local_9;
+    string local_11;
+    string local_12;
+    character@ local_17;
+    string[]@ local_19;
+    @local_1 = array<int>(7);
+    local_3 = 0;
+    while (true) {
+        if (local_3 >= arg0.get_usable_training_points()) {
+            break;
+        }
+        @local_4 = arg0.get_least_auto_trained_stat();
+        local_4.auto_train += 1;
+        local_3++;
+        @local_5 = local_4;
+        local_1[arg0.get_stat_index(local_5)] += 1;
+    }
+    @local_6 = array<string>();
+    local_7 = local_1.get_length();
+    @local_8 = array<string>();
+    local_9 = 0;
+    for (; local_9 < local_7; local_9++) {
+        if (local_1[local_9] <= 0) {
+            continue;
+        }
+        local_11 = "Training Points";
+        if (local_1[local_9] == 1) {
+            local_11 = "Training Point";
+        }
+        local_12 = ((((get_stat_name(local_9) + " was assigned ") + int64(local_1[local_9])) + " ") + local_11);
+        local_6.insert_last(local_12);
+        @local_17 = arg0;
+        local_12 = give_training_points(local_17, local_9, local_1[local_9]);
+        if (local_12 != "") {
+            local_8.insert_last(local_12);
+        }
+    }
+    @local_19 = local_6;
+    local_12 = combine_strings(local_19, "and");
+    local_11 = (local_12 + ".");
+    if (!local_8.is_empty()) {
+        @local_19 = local_8;
+        local_11 += ("[/]" + combine_strings(local_19, "and"));
+    }
+    return local_11;
+}
+
+void add_stats_to_menu(character@ arg0)
+{
+    int local_1;
+    int local_3;
+    string local_14;
+    string local_15;
+    local_1 = arg0.stat.get_length();
+    local_3 = 0;
+    for (; local_3 < local_1; local_3++) {
+        if (local_3 >= 7) {
+            return;
+        }
+        if (true && (local_3 == 6)) {
+            continue;
+        }
+        local_14 = string(local_3);
+        local_15 = ((((((get_stat_name(local_3) + ", base ") + floor(arg0.stat[local_3].base)) + ", current ") + floor(arg0.stat[local_3].current)) + ", trained ") + arg0.stat[local_3].trained);
+        menu_add_item(local_15, local_14, false);
+    }
+}
+
+void hold_items_menu(character@ arg0, item@ arg1 = null)
+{
+    item@ local_1;
+    item@ local_2;
+    string local_11;
+    string local_13;
+    character@ local_16;
+    item@ local_15;
+    string local_17;
+    item@ local_18;
+    string local_12;
+    @local_1 = arg1;
+    @local_2 = null;
+    @local_1 = arg0.held_item;
+    @local_2 = null;
+    if ((local_1 !is local_2) && (local_1 !is local_2)) {
+        local_11 = string("");
+        local_13 = (((((arg0.display_name + " is already holding an item. Do you want to remove the ") + arg0.held_item.get_name()) + " and replace it with the ") + arg1.get_name()) + "?");
+        if (multiple_choice(local_13, "Yes[nc]No", local_11, false, true, true) == 2) {
+            return;
+        }
+        @local_16 = arg0;
+        @local_15 = take_held_item_menu(local_16);
+        local_17 = ("Successfully removed the " + local_15.get_name());
+        @local_2 = arg1;
+        @local_16 = arg0;
+        @local_18 = give_held_item_menu(local_16, local_2);
+        @local_2 = null;
+        if (local_18 is local_2) {
+            return;
+        }
+        @local_1 = null;
+        if (local_18 !is local_1) {
+            local_17 += ((((" and gave the " + local_18.get_name()) + " to ") + arg0.display_name) + ".");
+        }
+        speak(local_17, true, true, true);
+        return;
+    }
+    @local_1 = arg0.held_item;
+    @local_2 = null;
+    if (local_1 is local_2) {
+        @local_1 = arg1;
+        @local_16 = arg0;
+        @local_15 = give_held_item_menu(local_16, local_1);
+        @local_1 = null;
+        if (local_15 !is local_1) {
+            local_12 = (((("Successfully gave the " + local_15.get_name()) + " to ") + arg0.display_name) + ".");
+            speak(local_12, true, true, true);
+        }
+        return;
+    }
+    @local_16 = arg0;
+    @local_18 = take_held_item_menu(local_16);
+    local_11 = (((("Successfully removed the " + local_18.get_name()) + " from ") + arg0.display_name) + ".");
+    speak(local_11, true, true, true);
+}
+
+item@ give_held_item_menu(character@ arg0, item@ arg1 = null)
+{
+    item@ local_2;
+    item@ local_3;
+    inventory@ local_7;
+    collect@ local_10;
+    collect@ local_5;
+    item@ local_1;
+    item@ local_13;
+    @local_2 = arg1;
+    @local_3 = null;
+    if (local_2 is local_3) {
+        @local_7 = player.get_bag();
+        @local_10 = local_7.open_menu(true, true, true);
+        @local_5 = local_10;
+        @local_10 = null;
+        if (local_5 is local_10) {
+            return local_2;
+        }
+        if (local_5.is_equipment()) {
+            speak("This item cannot be held. You must equip it from the equipment menu.", true, true, true);
+            return local_2;
+        }
+        @local_3 = local_2;
+        @local_1 = local_3;
+        if (!local_1.can_be_held) {
+            speak("This item cannot be held.", true, true, true);
+            return local_3;
+        }
+    } else {
+        @local_1 = arg1;
+    }
+    @local_13 = create_item(local_1.type);
+    local_13 = local_1;
+    local_13.quantity = 1;
+    @local_3 = local_13;
+    arg0.give_item(local_3);
+    @local_10 = local_1;
+    @local_7 = player.get_bag();
+    local_7.remove_item(local_10, 1);
+    return local_13;
+}
+
+item@ take_held_item_menu(character@ arg0)
+{
+    item@ local_1;
+    @local_1 = arg0.held_item;
+    arg0.take_item();
+    player.get_bag().store_item(local_1);
+    return local_1;
+}
+
+void unequip_accessory(equipment@ arg0, bool arg1 = false)
+{
+    character@ local_1;
+    equipment@ local_2;
+    collect@ local_7;
+    inventory@ local_6;
+    string local_13;
+    @local_1 = arg0.owner;
+    @local_2 = arg0;
+    arg0.owner.unequip_accessory(local_2);
+    @local_7 = arg0;
+    @local_6 = player.get_bag();
+    local_6.store_item(local_7);
+    if (!arg1) {
+        local_13 = ((((("The " + arg0.name) + " ") + arg0.get_has_or_have()) + " been unequipped from ") + local_1.display_name);
+        speak(local_13, true, true, false);
+    }
+}
+
+bool handle_toss_collect(collect@ arg0)
+{
+    int local_1;
+    string local_8;
+    string local_10;
+    string local_16;
+    string local_17;
+    collect@ local_20;
+    inventory@ local_19;
+    local_1 = 1;
+    if (arg0.get_quantity() > 1) {
+        local_1 = choose_quantity("How many would you like to toss?", 1, arg0.get_quantity(), true, null, -1);
+    }
+    if (local_1 <= 0) {
+        return false;
+    }
+    local_8 = arg0.get_name();
+    local_10 = (((("Really toss " + int64(local_1)) + " ") + get_plural(local_8)) + "?");
+    if (local_1 == 1) {
+        local_10 = (("Really toss the " + arg0.get_name()) + "?");
+    }
+    local_16 = "Yes[nc]No";
+    local_17 = local_10;
+    if (multiple_choice(local_17, local_16, "question", true, true, true) == 1) {
+        if (arg0.is_equipment()) {
+            @local_20 = arg0;
+            @local_19 = player.get_bag();
+            local_19.remove_item(local_20, 1);
+        } else {
+            arg0.subtract_quantity(local_1);
+        }
+        return true;
+    }
+    return false;
+}
+
+void create_stat_plan(character@ arg0)
+{
+    int[]@ local_1;
+    int local_4;
+    int local_5;
+    string local_11;
+    string local_12;
+    string local_16;
+    int local_17;
+    int[]@ local_19;
+    text_validator@ local_23;
+    @local_1 = array<int>();
+    @local_1 = arg0.stat_plan;
+    if (local_1.get_length() < 7) {
+        local_1.resize(7);
+    }
+    local_4 = 1;
+    while (true) {
+        if (false) {
+            break;
+        }
+        menu_reset(false);
+        local_5 = 0;
+        for (; local_5 < 7; local_5++) {
+            if (local_5 == 6) {
+                continue;
+            }
+            local_11 = string(local_5);
+            local_12 = (((get_stat_name(local_5) + ", ") + int64(local_1[local_5])) + " percent");
+            menu_add_item(local_12, local_11, false);
+        }
+        menu_add_item("Done", "done", false);
+        menu_add_item("Clear Plan", "clear", false);
+        local_5 = menu_run_extended("Select the stat.", true, local_4, true, false, true);
+        if (local_5 == 0) {
+            return;
+        }
+        local_4 = local_5;
+        local_16 = menu_get_item_name(local_5);
+        if (local_16 == "clear") {
+            local_17 = 1;
+            if (!arg0.stat_plan.is_empty()) {
+                local_17 = multiple_choice("Really clear plan?", "Yes[nc]No", "question", false, true, true);
+            }
+            if (local_17 == 2) {
+                continue;
+            }
+            arg0.stat_plan.resize(0);
+            return;
+        }
+        if (local_16 == "done") {
+            @local_19 = local_1;
+            if (sum_array(local_19) != 100) {
+                speak("You have not yet allocated 100 percent of your training point distribution.", true, true, false);
+                continue;
+            }
+            arg0.stat_plan = local_1;
+            speak("Saved", true, true, false);
+            return;
+        }
+        local_17 = int(string_to_number(local_16));
+        @local_19 = local_1;
+        @local_23 = create_numeric_validator(0, (100 - (sum_array(local_19) - local_1[local_17])), false, -1, false);
+        local_1[local_17] = get_numeric_input("Please enter the percent of training points you would like to allocate to this stat.", local_23);
+    }
+}
+
+string distribute_tp_with_plan(character@ arg0)
+{
+    int local_1;
+    int[]@ local_3;
+    int local_4;
+    double[]@ local_10;
+    int local_11;
+    int local_12;
+    int local_15;
+    string[]@ local_23;
+    string[]@ local_24;
+    string local_25;
+    string local_26;
+    character@ local_28;
+    string[]@ local_29;
+    local_1 = 0;
+    @local_3 = array<int>(7);
+    for (local_4 = 0; local_4 < 7; local_4++) {
+        local_1 = int((double(local_1) + arg0.stat[local_4].trained));
+        local_3[local_4] = 0;
+    }
+    @local_10 = array<double>(7);
+    local_4 = 0;
+    local_11 = arg0.get_usable_training_points();
+    while (true) {
+        if (local_4 >= local_11) {
+            break;
+        }
+        for (local_12 = 0; local_12 < 7; local_12++) {
+            local_10[local_12] = get_percent(double((local_1 + local_4)), (arg0.stat[local_12].trained + double(local_3[local_12])));
+        }
+        local_12 = -1;
+        local_15 = 0;
+        for (; local_15 < 7; local_15++) {
+            if (local_15 == 6) {
+                continue;
+            }
+            if (arg0.stat_plan[local_15] <= 0) {
+                continue;
+            }
+            if ((arg0.stat[local_15].trained + double(local_3[local_15])) >= 240.0) {
+                continue;
+            }
+            if (local_12 < 0) {
+                local_12 = local_15;
+            }
+            if ((double(arg0.stat_plan[local_15]) - local_10[local_15]) <= (double(arg0.stat_plan[local_12]) - local_10[local_12])) {
+                continue;
+            }
+            local_12 = local_15;
+        }
+        if (local_12 < 0) {
+            speak("Unable to assign all available training pointss with current plan.", true, true, false);
+            rest(500);
+            break;
+        }
+        local_3[local_12] += 1;
+        local_4++;
+    }
+    @local_23 = array<string>();
+    local_15 = local_3.get_length();
+    @local_24 = array<string>();
+    local_12 = 0;
+    for (; local_12 < local_15; local_12++) {
+        if (local_3[local_12] <= 0) {
+            continue;
+        }
+        local_25 = "Training Points";
+        if (local_3[local_12] == 1) {
+            local_25 = "Training Point";
+        }
+        local_26 = ((((get_stat_name(local_12) + " was assigned ") + int64(local_3[local_12])) + " ") + local_25);
+        local_23.insert_last(local_26);
+        @local_28 = arg0;
+        local_26 = give_training_points(local_28, local_12, local_3[local_12]);
+        if (local_26 != "") {
+            local_24.insert_last(local_26);
+        }
+    }
+    @local_29 = local_23;
+    local_26 = combine_strings(local_29, "and");
+    local_25 = (local_26 + ".");
+    if (!local_24.is_empty()) {
+        @local_29 = local_24;
+        local_25 += ("[/]" + combine_strings(local_29, "and"));
+    }
+    if (local_23.is_empty()) {
+        return "";
+    }
+    return local_25;
+}
+
+void view_changelog()
+{
+    int local_16;
+    file@ local_6;
+    string[]@ local_11;
+    string[]@ local_8;
+    int[]@ local_12;
+    int local_13;
+    int local_14;
+    string local_15;
+    int local_17;
+    int local_18;
+    int[]@ local_19;
+    string local_5;
+    if (!file_exists("changelog.txt")) {
+        speak("Unable to find change log.", true, true, false);
+        return;
+    }
+    @local_6 = file();
+    if (!local_6.open("changelog.txt", "rb")) {
+        speak("Unable to open change log.", true, true, false);
+        return;
+    }
+    @local_11 = string_split(local_6.read(0.0), "\r\n", false);
+    @local_8 = array<string>();
+    @local_8 = local_11;
+    @local_12 = array<int>();
+    local_13 = local_8.get_length();
+    local_14 = 0;
+    for (; local_14 < local_13; local_14++) {
+        local_15 = local_8[local_14];
+        if (local_15.length() < 4) {
+            continue;
+        }
+        if ((((local_15[0] == "V") && string_is_digits(local_15[1])) && (local_15[2] == ".")) && string_is_digits(local_15[3])) {
+            local_12.insert_last(local_14);
+        }
+    }
+    local_12.sort_ascending();
+    speak("Use your up and down arrows to view the change log, use control plus up and down to more quickly cycle between specific versions.", false, true, true);
+    local_14 = -1;
+    while (true) {
+        if (false) {
+            break;
+        }
+        waiting(true, true, 5, true);
+        local_17 = local_14;
+        local_18 = (control_keys_down() ? 1 : 0);
+        if ((local_18 == 0) && key_pressed(KEY_UP)) {
+            local_14--;
+            if (local_14 < 0) {
+                local_14 = 0;
+            }
+        } else {
+            local_16 = local_18;
+            if ((local_16 == 0) && key_pressed(KEY_DOWN)) {
+                local_14++;
+                if (local_14 >= local_13) {
+                    local_14 = (local_13 - 1);
+                }
+            }
+        }
+        if ((local_18 != 0) && key_pressed(KEY_UP)) {
+            @local_19 = local_12;
+            local_14 = jump_to_version(local_14, -1, local_19);
+        } else {
+            if ((local_18 != 0) && key_pressed(KEY_DOWN)) {
+                @local_19 = local_12;
+                local_14 = jump_to_version(local_14, 1, local_19);
+            }
+        }
+        if (local_17 != local_14) {
+            local_5 = local_8[local_14];
+            speak(local_5, false, true, true);
+        }
+        if (interact_keys() || backup_keys()) {
+            play_cancel_noise();
+            return;
+        }
+    }
+}
+
+int jump_to_version(int arg0, int arg1, int[]@ arg2)
+{
+    int local_1;
+    int local_3;
+    int local_4;
+    local_1 = arg2.get_length();
+    local_3 = -1;
+    for (local_4 = 0; local_4 < local_1; local_4++) {
+        if (arg2[local_4] >= arg0) {
+            if (arg1 == 1) {
+                if (arg0 == arg2[local_4]) {
+                    local_3 = (local_4 + 1);
+                    break;
+                }
+                local_3 = local_4;
+                break;
+            }
+            if (arg1 == -1) {
+                local_3 = (local_4 - 1);
+                break;
+            }
+        }
+    }
+    if ((local_3 < 0) || (local_3 >= local_1)) {
+        return arg0;
+    }
+    return arg2[local_3];
+}
+
+void teleport(location@ arg0, map@ arg1, string arg2 = "", connection@ arg3 = null)
+{
+    string local_9;
+    int local_1;
+    int local_3;
+    connection@ local_5;
+    connection@ local_6;
+    event@ local_7;
+    event@ local_4;
+    map@ local_10;
+    map@ local_11;
+    int local_14;
+    map@ local_15;
+    map@ local_16;
+    map@ local_17;
+    timer@ local_18;
+    sound@ local_25;
+    int local_26;
+    interact@ local_29;
+    location@ local_30;
+    local_1 = 1;
+    local_3 = 0;
+    @local_5 = arg3;
+    @local_6 = null;
+    if (local_5 !is local_6) {
+        local_1 = (arg3.speak_new_area ? 1 : 0);
+        local_3 = arg3.find_pause_length();
+        @local_7 = arg3.get_transition_event();
+        @local_4 = local_7;
+    }
+    @local_7 = null;
+    if (local_4 !is local_7) {
+    }
+    local_9 = current_bgm;
+    @local_10 = arg1;
+    @local_11 = null;
+    if (local_10 is local_11) {
+        error("Could not teleport to map.");
+        return;
+    }
+    if (arg1.alternate_map_name != "") {
+        @local_10 = map_from_name(arg1.alternate_map_name);
+        @arg1 = local_10;
+    }
+    local_14 = 1;
+    @local_15 = arg1;
+    @local_16 = current_map;
+    if (local_15 is local_16) {
+        local_14 = 0;
+    }
+    @local_17 = current_map;
+    @local_18 = timer();
+    @local_11 = current_map;
+    @local_10 = null;
+    if (local_11 !is local_10) {
+        @local_25 = play_se(arg2, false, 0.0, 0, "sounds/", false, 100.0);
+    }
+    @local_11 = current_map;
+    @local_10 = null;
+    if ((local_14 != 0) && (local_11 !is local_10)) {
+        @local_10 = arg1;
+        current_map.exit_map(local_10);
+    }
+    if (local_3 > 0) {
+        local_26 = int((double(local_3) - local_18.get_elapsed()));
+        if (local_26 > 0) {
+            rest(local_26);
+        }
+    }
+    @local_7 = null;
+    if (local_4 !is local_7) {
+        @local_29 = arg3;
+        local_4(local_29);
+    }
+    @current_map = arg1;
+    if (local_14 != 0) {
+        @local_11 = local_17;
+        @local_30 = arg0;
+        arg1.move_player_to_map(local_30, true, local_11);
+    } else {
+        @local_30 = arg0;
+        move_player(local_30);
+        if (local_14 == 0) {
+            arg1.play_map_music(true);
+        }
+    }
+    if (current_bgm == local_9) {
+        rest(200);
+    }
+    if (display_area_names && (local_1 != 0)) {
+        @local_11 = null;
+        if ((local_17 is local_11) || (local_17.name != current_map.name)) {
+            speak(arg1.name, false, true, true);
+        }
+    }
+    arg1.finalize_transition((local_14 != 0), true);
+}
+
+int setup_trade(trade_criteria arg0, character@ arg1, string arg2, bool arg3 = true)
+{
+    character@[]@ local_10;
+    character@ local_5;
+    character@ local_11;
+    secure_int@ local_12;
+    string local_16;
+    string local_17;
+    character@ local_19;
+    arg1.original_tamer = arg2;
+    arg1.capture_text = (("Received from " + arg2) + " from a trade.");
+    while (true) {
+        menu_properties.set_only_select_manamon(arg0.species);
+        @local_10 = your_party;
+        @local_5 = select_party_member(local_10, true, "%defaulttext%", 1, true);
+        menu_properties.set_only_select_manamon(-1);
+        @local_11 = null;
+        if (local_5 is local_11) {
+            return 1;
+        }
+        if (local_5.type != arg0.species) {
+            return 2;
+        }
+        @local_12 = @local_5.level;
+        @local_12 = @local_5.level;
+        if (((arg0.min_level > 0) && (local_12.opCmp(arg0.min_level) < 0)) || ((arg0.max_level > 0) && (local_12.opCmp(arg0.max_level) > 0))) {
+            local_16 = "No[nc]Yes";
+            local_17 = (local_5.display_name + " does not meet all of the requirements, do you want to pick another?");
+            if (multiple_choice(local_17, local_16, "question", false, true, true) == 2) {
+                continue;
+            }
+            return 2;
+        }
+        @local_11 = local_5;
+        if (warn_trade(local_11)) {
+            return 1;
+        }
+        if (arg3) {
+            arg1.set_level(local_5.level, true, true, false);
+        }
+        @local_10 = your_party;
+        @local_11 = arg1;
+        @local_19 = local_5;
+        perform_trade(local_19, local_11, local_10);
+        break;
+    }
+    return 0;
+}
+
+void perform_trade(character@ arg0, character@ arg1, character@[]@ arg2 = @ your_party)
+{
+    character@ local_2;
+    character@[]@ local_3;
+    tamer@ local_5;
+    string local_7;
+    sound@ local_8;
+    string local_20;
+    int local_22;
+    int local_23;
+    @local_2 = arg0;
+    @local_3 = arg2;
+    @arg2[get_party_member_index(local_3, local_2)] = arg1;
+    @arg1.owner_party = arg2;
+    @local_5 = player.tamer;
+    @arg1.owner_tamer = local_5;
+    arg1.set_controlled(true);
+    local_7 = string("");
+    arg1.set_display_name(local_7);
+    arg1.original_tamer_id = generate_tamer_id(arg1.original_tamer);
+    @local_2 = arg1;
+    received_manamon(local_2);
+    @local_8 = music;
+    fade(local_8, music.get_volume(), -60.0, 1000.0, true);
+    local_7 = ("Goodbye " + arg0.display_name);
+    speak(local_7, false, true, true);
+    local_7 = string("");
+    local_20 = "scene/trade";
+    @local_8 = play_se(local_20, false, 0.0, 0, local_7, false, 100.0);
+    rest(1196);
+    if (voice.speaking()) {
+        voice.stop();
+    }
+    play_manamon_sfx(arg0.type, false, 0, 0);
+    rest(16000);
+    play_manamon_sfx(arg1.type, true, 0, 0);
+    play_me("join_party", 9997.0, true, false, true);
+    @local_8 = music;
+    fade(local_8, -60.0, 9996.0, 1000.0, true);
+    arg1.add_criterion(2, -1);
+    local_22 = arg1.accessories.get_length();
+    for (local_23 = 0; local_23 < local_22; local_23++) {
+        arg1.add_criterion(3, arg1.accessories[local_23].type);
+    }
+    arg1.check_transformations();
+    arg1.reset_transformation_criteria();
+    if ((arg1.original_tamer_id != player.tamer.tamer_id) && (arg1.nickname != "")) {
+        arg1.can_change_nickname = false;
+    }
+    if (arg1.level.opCmp(get_obedience_level()) > 0) {
+        arg1.disobedient = true;
+    }
+}
+
+trade_criteria@ create_criteria(int arg0, int arg1 = - 1, int arg2 = - 1)
+{
+    trade_criteria@ local_1;
+    @local_1 = trade_criteria();
+    local_1.species = arg0;
+    local_1.min_level = arg1;
+    local_1.max_level = arg2;
+    return local_1;
+}
+
+bool warn_trade(character@ arg0)
+{
+    string[]@ local_1;
+    int local_2;
+    int local_4;
+    string local_5;
+    item@ local_12;
+    item@ local_13;
+    string local_8;
+    string[]@ local_14;
+    string local_16;
+    string local_17;
+    @local_1 = array<string>();
+    local_2 = arg0.accessories.get_length();
+    for (local_4 = 0; local_4 < local_2; local_4++) {
+        local_5 = (a_or_an(arg0.accessories[local_4].name, false, true) + " ");
+        if (!arg0.accessories[local_4].include_a_or_an()) {
+            local_5 = "";
+        }
+        local_1.insert_last((local_5 + arg0.accessories[local_4].name));
+    }
+    @local_12 = arg0.held_item;
+    @local_13 = null;
+    if (local_12 !is local_13) {
+        local_8 = arg0.held_item.get_name();
+        local_1.insert_last(a_or_an(local_8, false, false));
+    }
+    if (local_1.is_empty()) {
+        return false;
+    }
+    @local_14 = local_1;
+    local_5 = combine_strings(local_14, "and");
+    local_8 = (("If you trade this Manamon, you will lose " + local_5) + ".");
+    speak(local_8, true, true, false);
+    local_16 = "No[nc]Yes";
+    local_17 = "Do you want to perform the trade anyway?";
+    if (multiple_choice(local_17, local_16, "question", false, true, true) == 1) {
+        return true;
+    }
+    return false;
+}
+
+int user_level_damage(turn@ arg0, bool arg1)
+{
+    return arg0.get_user().level;
+}
+
+int sound_wave_formula(turn@ arg0, bool arg1)
+{
+    roulette_wheel_selector@ local_1;
+    int local_2;
+    int local_4;
+    roulette_node@ local_6;
+    string local_12;
+    @local_1 = roulette_wheel_selector();
+    for (local_2 = 1; local_2 <= 5; local_2++) {
+        if ((local_2 == 1) || (local_2 == 2)) {
+        }
+        local_1.add_item(local_2, 6);
+    }
+    for (local_4 = 6; local_4 <= 10; local_4++) {
+        local_1.add_item(local_4, 2);
+    }
+    @local_6 = local_1.spin_wheel();
+    local_2 = local_6.get_item_type();
+    if (local_2 <= 10) {
+        if (local_2 >= 1) {
+            switch (local_2) {
+                case 1:
+                    local_4 = 10;
+                    break;
+                case 2:
+                    local_4 = 20;
+                    break;
+                case 3:
+                    local_4 = 30;
+                    break;
+                case 4:
+                    local_4 = 40;
+                    break;
+                case 5:
+                    local_4 = 50;
+                    break;
+                case 6:
+                    local_4 = 60;
+                    break;
+                case 7:
+                    local_4 = 70;
+                    break;
+                case 8:
+                    local_4 = 80;
+                    break;
+                case 9:
+                    local_4 = 90;
+                    break;
+                case 10:
+                    local_4 = 100;
+            }
+        }
+    }
+    if (!arg1) {
+        local_12 = ("Power is " + int64(local_2));
+        battle_message(local_12, false, true);
+    }
+    return local_4;
+}
+
+int volume_level_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    secure_int@ local_2;
+    double local_7;
+    @local_1 = arg0.get_user();
+    @local_2 = @local_1.level;
+    local_7 = double((local_2 + 10));
+    return int(round(local_7, -1));
+}
+
+int plummet_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    secure_int@ local_2;
+    double local_7;
+    @local_1 = arg0.get_user();
+    @local_2 = @local_1.level;
+    local_7 = double((local_2 + 10));
+    return int(round(local_7, -1));
+}
+
+int daring_comeback_damage(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    secure_double@ local_6;
+    character@ local_4;
+    secure_double@ local_7;
+    @local_1 = arg0.get_target();
+    @local_6 = @local_1.stat[0].current;
+    @local_4 = arg0.get_user();
+    @local_7 = @local_4.stat[0].current;
+    if (local_6.opCmp(local_7) <= 0) {
+        return -1;
+    }
+    @local_4 = arg0.get_target();
+    @local_7 = @local_4.stat[0].current;
+    @local_1 = arg0.get_user();
+    return int((local_7 - local_1.stat[0].current));
+}
+
+int always_40_damage(turn@ arg0, bool arg1)
+{
+    return 40;
+}
+
+int[] elemental_breath_formula(turn@ arg0, bool arg1 = false)
+{
+    int local_1;
+    int local_5;
+    string local_8;
+    int[]@ local_9;
+    int[]@ local_10;
+    local_1 = random(1, 3);
+    local_5 = 1;
+    if (local_1 == 2) {
+        local_5 = 2;
+    }
+    if (local_1 == 3) {
+        local_5 = 4;
+    }
+    local_8 = (get_element_name(local_5) + " damage.");
+    battle_message(local_8, false, true);
+    @local_9 = array<int>();
+    local_9.insert_last(local_5);
+    @local_10 = array<int>();
+    @local_10 = local_9;
+    return local_10;
+}
+
+int[] tactical_rush_formula(turn@ arg0, bool arg1 = false)
+{
+    character@ local_1;
+    int local_7;
+    string local_11;
+    int[]@ local_12;
+    int[]@ local_8;
+    @local_1 = arg0.user.opImplCast();
+    local_7 = local_1.elements[random(0, (local_1.elements.get_length() - 1))];
+    local_11 = (get_element_name(local_7) + ".");
+    battle_message(local_11, false, true);
+    @local_12 = array<int>();
+    local_12.insert_last(local_7);
+    @local_8 = array<int>();
+    @local_8 = local_12;
+    return local_8;
+}
+
+int dive_bomb_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    skill@ local_3;
+    int local_4;
+    int local_6;
+    int local_7;
+    accessory_stat[]@ local_10;
+    accessory_stat[]@ local_8;
+    int local_11;
+    int local_12;
+    @local_1 = arg0.user.opImplCast();
+    @local_3 = arg0.the_skill;
+    local_4 = local_1.accessories.get_length();
+    local_6 = 0;
+    local_7 = 0;
+    while (local_7 < local_4) {
+        @local_10 = local_1.accessories[local_7].stat_changes;
+        @local_8 = local_10;
+        local_11 = local_8.get_length();
+        local_12 = 0;
+        for (; local_12 < local_11; local_12++) {
+            if (local_8[local_12].stat_type != 5) {
+                continue;
+            }
+            if (local_8[local_12].change > 0) {
+                local_6++;
+            } else {
+                if (local_8[local_12].change < 0) {
+                    local_6--;
+                }
+            }
+            if (local_8[local_12].change_multiplier > 1.0) {
+                local_6++;
+                continue;
+            }
+            if (local_8[local_12].change_multiplier >= 1.0) {
+                continue;
+            }
+            local_6--;
+        }
+        local_7++;
+    }
+    if (local_6 > 0) {
+        return int((double(local_3.effect_points) * 1.8));
+    }
+    return local_3.effect_points;
+}
+
+int vengeance_strike_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    int local_3;
+    int local_5;
+    int local_6;
+    double local_10;
+    skill@ local_13;
+    @local_1 = arg0.user.opImplCast();
+    local_3 = local_1.stat.get_length();
+    local_5 = 0;
+    for (local_6 = 0; local_6 < local_3; local_6++) {
+        if (int(local_1.stat[local_6].stage) < 0) {
+            local_5++;
+        }
+    }
+    local_10 = 1.0;
+    if (local_5 == 1) {
+        local_10 = 2.0;
+    } else {
+        if (local_5 >= 2) {
+            local_10 = 3.0;
+        }
+    }
+    @local_13 = arg0.get_skill();
+    return int((double(local_13.effect_points) * local_10));
+}
+
+void teramagma_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    skill@ local_3;
+    int local_4;
+    string local_10;
+    string local_12;
+    @local_1 = arg0.user.opImplCast();
+    @local_3 = arg0.the_skill;
+    local_4 = 1;
+    if (local_1.get_current_stat_modified(1) > local_1.get_current_stat_modified(3)) {
+        local_4 = 0;
+    }
+    local_3.set_special((local_4 != 0), true);
+    local_10 = "physical";
+    if (local_4 != 0) {
+        local_10 = "special";
+    }
+    if (!arg1) {
+        local_12 = local_10;
+        battle_message(local_12, false, true);
+    }
+}
+
+int element_assault_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    character@ local_3;
+    int local_6;
+    @local_1 = arg0.user.opImplCast();
+    @local_3 = arg0.target.opImplCast();
+    local_6 = ((local_3.elements.get_length() - 1) * 30);
+    return 60 + local_6;
+}
+
+int deluge_formula(turn@ arg0, bool arg1)
+{
+    character@ local_1;
+    skill@ local_3;
+    int local_4;
+    int local_6;
+    int local_7;
+    skill@ local_9;
+    @local_1 = arg0.user.opImplCast();
+    @local_3 = arg0.the_skill;
+    local_4 = 0;
+    local_6 = local_1.skills.get_length();
+    local_7 = 0;
+    for (; local_7 < local_6; local_7++) {
+        @local_9 = local_1.skills[local_7];
+        if (local_9 is local_3) {
+            continue;
+        }
+        if (!local_1.skills[local_7].has_element(2)) {
+            continue;
+        }
+        local_4++;
+    }
+    if (local_4 > 4) {
+        local_4 = 4;
+    }
+    return local_3.effect_points + (local_4 * 10);
+}
+
+stat_change_helper[]@ powerdown_formula_base(turn@ arg0, bool arg1, bool arg2 = true)
+{
+    turn@ local_1;
+    turn@ local_2;
+    character@ local_5;
+    int local_7;
+    int local_8;
+    int local_10;
+    int local_15;
+    stat_change_helper[]@ local_16;
+    stat_change_helper[]@ local_4;
+    @local_1 = arg0;
+    @local_2 = null;
+    if (local_1 is local_2) {
+        return null;
+    }
+    @local_5 = arg0.target.opImplCast();
+    local_7 = -1;
+    local_8 = 0;
+    for (; local_8 < 7; local_8++) {
+        if ((local_8 == 0) || (local_8 == 6)) {
+            continue;
+        }
+        local_10 = 0;
+        if (local_7 >= 0) {
+            if (arg2) {
+                local_10 = int(local_5.stat[local_7].base);
+            } else {
+                local_10 = int(local_5.stat[local_7].current);
+            }
+        }
+        if (arg2) {
+            local_15 = int(local_5.stat[local_8].base);
+        } else {
+            local_15 = int(local_5.stat[local_8].current);
+        }
+        if (!((local_7 < 0) || (local_15 > local_10))) {
+            continue;
+        }
+        local_7 = local_8;
+    }
+    @local_16 = array<stat_change_helper>();
+    @local_4 = local_16;
+    add_stat_change(local_4, local_7, -1, 100, false);
+    return local_16;
+}

@@ -1,0 +1,149 @@
+// includes/classes/movable_interact.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class movable_interact : interact {
+    string move_sound;
+    int required_item;
+    string no_item_text;
+    bool run_events_only_when_moved;
+
+    movable_interact() {
+        move_sound = string();
+        no_item_text = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "movable_interact";
+        this.type = 24;
+        this.pan_step = 3.0;
+        this.volume_step = 3.0;
+        this.restore_location_on_exit = true;
+        this.save_local_position = true;
+        move_sound = "";
+        this.solid = true;
+        this.restore_active_on_exit = true;
+        required_item = -1;
+        no_item_text = "";
+        run_events_only_when_moved = true;
+    }
+
+    void act()
+    {
+        int local_1;
+        int local_3;
+        string local_10;
+        int local_11;
+        int local_12;
+        local_1 = 0;
+        local_3 = 0;
+        if (control_keys_down() || (this.modes[int(this.mode)].get_speech() == "")) {
+            if ((required_item >= 0) && !has_item(required_item)) {
+                local_3 = 1;
+                this.pause_on_act();
+                local_10 = no_item_text;
+                storyline_scroll(local_10, true, true, false);
+            } else {
+                local_11 = this.position.x;
+                local_12 = this.position.y;
+                this.push_act();
+                if ((this.position.x != local_11) || (this.position.y != local_12)) {
+                    local_1 = 1;
+                }
+            }
+        } else {
+            local_3 = 1;
+            this.pause_on_act();
+            this.check_texts();
+        }
+        if (!run_events_only_when_moved || (local_1 != 0)) {
+            this.check_events();
+        }
+        if (local_3 != 0) {
+            this.resume_on_act();
+        }
+    }
+
+    bool can_collide(interact@ arg0)
+    {
+        if (interact::can_collide(arg0)) {
+            return true;
+        }
+        if (!arg0.solid) {
+            if (!this.is_connection()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void play_push_sound()
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = move_sound;
+        this.play_sound(local_8, false, -2.0, -2.0, -2.0, local_3, false);
+    }
+
+    int should_act_solid_while_controlled(interact@ arg0)
+    {
+        return interact::should_act_solid_while_controlled(arg0);
+    }
+
+    void push_act()
+    {
+        this.push_object(player.facing());
+    }
+
+    void push_object(int arg0)
+    {
+        int local_1;
+        int local_3;
+        location@ local_4;
+        location@ local_5;
+        string local_8;
+        string local_12;
+        local_1 = this.position.x;
+        local_3 = this.position.y;
+        @local_4 = this.get_push_destination(arg0);
+        @local_5 = local_4;
+        this.move(local_5);
+        if (!this.is_legal_location()) {
+            @local_5 = location_2d(local_1, local_3, -2, -2);
+            this.move(local_5);
+            local_8 = string("");
+            local_12 = "bump_interact";
+            this.play_sound(local_12, false, -2.0, -2.0, -2.0, local_8, false);
+        }
+    }
+
+    location@ get_push_destination(int arg0)
+    {
+        int local_1;
+        int local_3;
+        location@ local_5;
+        local_1 = this.position.x;
+        local_3 = this.position.y;
+        if (arg0 == 2) {
+            local_1--;
+        } else {
+            if (arg0 == 3) {
+                local_1++;
+            }
+        }
+        if (arg0 == 1) {
+            local_3--;
+        }
+        if (arg0 == 0) {
+            local_3++;
+        }
+        @local_5 = location_2d(local_1, local_3, -2, -2);
+        return local_5;
+    }
+
+}

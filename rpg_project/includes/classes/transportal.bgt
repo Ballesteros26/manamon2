@@ -1,0 +1,35 @@
+// includes/classes/transportal.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class transportal : interact {
+
+    transportal() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 18;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.0999999046325684;
+        this.sound_file = "transportal";
+    }
+
+    void act()
+    {
+        int local_2;
+        this.set_examined();
+        this.typical_pause();
+        local_2 = (this.check_events() ? 1 : 0);
+        if (local_2 != 0) {
+            this.typical_resume();
+            return;
+        }
+        launch_transportal();
+        this.typical_resume();
+    }
+
+}

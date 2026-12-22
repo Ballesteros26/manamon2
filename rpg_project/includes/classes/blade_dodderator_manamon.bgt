@@ -1,0 +1,49 @@
+// includes/classes/blade_dodderator_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class blade_dodderator_manamon : character {
+
+    blade_dodderator_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(273);
+        local_3 = string("");
+        this.set_name("Blade Dodderator", false, local_3);
+        this.pronunciation = "dodderator";
+        this.set_initial_stats(130.0, 90.0, 75.0, 70.0, 75.0, 55.0, 0.0);
+        this.base_experience = 169.0;
+        this.base_gold = 30.0;
+        this.set_rareness(70);
+        this.set_height(1.4);
+        this.set_weight(56.01);
+        this.add_elements(3, -1);
+        this.add_elements(5, -1);
+        this.set_description("This Manamon has one single foot supporting its fat tubular body. It has razor sharp leaves berried all over its body. It has two branches forming an X shape near the front top of the round body. It has a very large head which oddly resembles a giant strawberry. Green energy pours from the top of the strawberry.");
+        this.set_manapedia_entry("Its razor sharp leaves are much more sturdy than thick paper, and leave very small painful cuts when they slice an opponent. Its tubular body expands when it has stored up a lot of water and other useful nutrients, but when it is malnourished, its body becomes droopy, resembling a balloon in the process of slowly deflating.");
+        this.add_ability(59, -1);
+        this.add_skill(98, 1);
+        this.add_skill(281, 1);
+        this.add_skill(142, 6);
+        this.add_skill(21, 11);
+        this.add_skill(19, 14);
+        this.add_skill(220, 18);
+        this.add_skill(313, 21);
+        this.add_skill(47, 24);
+        this.add_skill(282, 27);
+        this.add_skill(169, 31);
+        this.add_skill(302, 34);
+        this.add_skill(226, 38);
+        this.add_skill(325, 43);
+        this.add_skill(143, 47);
+        this.add_skill(322, 51);
+        this.add_skill(109, 57);
+    }
+
+}

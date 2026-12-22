@@ -1,0 +1,31 @@
+// includes/classes/protect_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class protect_skill : skill {
+
+    protect_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        status@ local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(10);
+        this.set_type(336);
+        this.target_self = true;
+        this.add_element(13);
+        this.set_description("The user protects itself against the foe's next attack. The move will become less reliable when used consecutively.");
+        local_3 = string("");
+        local_4 = "Protect";
+        this.set_name(local_4, local_3);
+        @local_9 = this.add_status(35, 100, false, -1, -1);
+        @local_9 = this.add_status(42, 100, false, -1, -1);
+    }
+
+}

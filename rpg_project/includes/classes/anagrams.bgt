@@ -1,0 +1,373 @@
+// includes/classes/anagrams.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class anagrams : minigame {
+    string word;
+    string[] anagram;
+    string user;
+    string[] wordlist;
+    int total;
+    int time;
+    int cursor;
+    timer clock;
+    int clocksound;
+
+    anagrams() {
+        word = string();
+        user = string();
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Anagrams.";
+        this.info = "You will be given a word or phrase. Your job is to find as many anagrams as you can in a minute.[/]Press the space bar to repeat the word, use the arrow keys to review the spelling, and press enter when you have typed a word that you think could be an anagram.[/]Note that you do not have to use all the letters for it to be considered a valid anagram.";
+        this.token_cost = 4;
+    }
+
+    uint play()
+    {
+        this.prepare_sounds();
+        if (!this.prepare()) {
+            return 0;
+        }
+        speak("Find anagrams for...", true, true, true);
+        this.play_sound("start", false);
+        rest(500);
+        speak(word, true, true, true);
+        this.start_timer();
+        while (true) {
+            if (time <= 0) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            this.monitor();
+            waiting(true, true, 5, true);
+        }
+        this.timeout();
+        return this.get_score();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/anagrams/";
+        string[] __nvgt_list_2_64 = {"correct", "incorrect", "start", "timeout", "use"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_64;
+        this.add_preloads(local_3);
+    }
+
+    bool prepare()
+    {
+        string local_2;
+        string local_3;
+        string[]@ local_4;
+        local_2 = "\t\"Oghma-blaDCC3221001010142\x00Unable to locate primary audio device\x00The key you entered is invalid\x00Would you like to gives %manamonname% a nickname?";
+        local_3 = "minigames/data/english.dat";
+        @local_4 = this.get_words(local_3, local_2);
+        wordlist = local_4;
+        if (wordlist.get_length() <= 0) {
+            return false;
+        }
+        word = this.get_word();
+        if (word == "") {
+            return false;
+        }
+        user = "";
+        cursor = -1;
+        return true;
+    }
+
+    void start_timer()
+    {
+        string local_3;
+        total = 60;
+        time = total;
+        clock.restart();
+        local_3 = "time";
+        clocksound = this.play_sound(local_3, true);
+    }
+
+    void monitor()
+    {
+        this.check_keys();
+        this.check_characters();
+        this.check_timer();
+    }
+
+    void check_keys()
+    {
+        if (key_pressed(KEY_SPACE)) {
+            this.repeat_word();
+        }
+        if (key_pressed(KEY_LEFT)) {
+            this.previous_letter();
+        }
+        if (key_pressed(KEY_RIGHT)) {
+            this.next_letter();
+        }
+        if (key_pressed(KEY_RETURN)) {
+            this.validate();
+        }
+        if (key_pressed(KEY_BACK)) {
+            this.delete();
+        }
+    }
+
+    void check_characters()
+    {
+        string local_1;
+        string local_6;
+        local_1 = get_characters();
+        if (local_1.length() != 1) {
+            return;
+        }
+        if (!string_is_alphabetic(local_1)) {
+            return;
+        }
+        local_6 = local_1;
+        speak(local_6, false, true, true);
+        user += local_1;
+    }
+
+    void check_timer()
+    {
+        if (clock.get_elapsed() < 1000.0) {
+            return;
+        }
+        clock.restart();
+        time -= 1;
+    }
+
+    void repeat_word()
+    {
+        string local_4;
+        string local_5;
+        local_4 = word;
+        speak(local_4, false, true, true);
+        local_5 = get_characters();
+    }
+
+    void previous_letter()
+    {
+        string local_4;
+        string local_7;
+        if (cursor <= 0) {
+            return;
+        }
+        cursor -= 1;
+        local_4 = word[cursor];
+        local_7 = this.process_char(local_4);
+        speak(local_7, false, true, true);
+        get_characters();
+    }
+
+    void next_letter()
+    {
+        string local_5;
+        string local_7;
+        if (cursor >= (word.length() - 1)) {
+            return;
+        }
+        cursor += 1;
+        local_5 = word[cursor];
+        local_7 = this.process_char(local_5);
+        speak(local_7, false, true, true);
+        get_characters();
+    }
+
+    string process_char(string arg0)
+    {
+        string local_3;
+        if (arg0 == "") {
+            return "";
+        }
+        if (arg0.length() > 1) {
+            local_3 = string_left(arg0, 1);
+            arg0 = local_3;
+        }
+        if (arg0 == " ") {
+            return "space";
+        }
+        return arg0;
+    }
+
+    void delete()
+    {
+        string local_6;
+        if (user == "") {
+            return;
+        }
+        user = string_trim_right(user, 1);
+        local_6 = (string_right(user, 1) + " deleted.");
+        speak(local_6, false, true, true);
+    }
+
+    void validate()
+    {
+        string local_3;
+        get_characters();
+        if (user == "") {
+            return;
+        }
+        local_3 = user;
+        user = "";
+        if (anagram.find(local_3) > -1) {
+            this.play_sound("used", false);
+            return;
+        }
+        if (!this.valid_anagram(local_3)) {
+            this.play_sound("incorrect", false);
+            return;
+        }
+        this.play_sound("correct", false);
+        anagram.insert_last(local_3);
+    }
+
+    bool valid_anagram(string arg0)
+    {
+        string local_5;
+        string[]@ local_6;
+        string[]@ local_4;
+        int local_7;
+        int local_8;
+        if (arg0.length() <= 1) {
+            return false;
+        }
+        arg0 = string_to_lower_case(arg0);
+        if (arg0 == word) {
+            return false;
+        }
+        if (wordlist.find(arg0) < 0) {
+            return false;
+        }
+        local_5 = word;
+        @local_6 = this.get_letters(local_5);
+        @local_4 = array<string>();
+        @local_4 = local_6;
+        for (local_7 = 0; local_7 < arg0.length(); local_7++) {
+            local_8 = local_4.find(arg0[local_7]);
+            if (local_8 < 0) {
+                return false;
+            }
+            local_4.remove_at(local_8);
+        }
+        return true;
+    }
+
+    string[] get_letters(string arg0)
+    {
+        string[]@ local_1;
+        int local_2;
+        string[]@ local_5;
+        @local_1 = array<string>();
+        local_2 = 0;
+        for (; local_2 < arg0.length(); local_2++) {
+            if (!string_is_alphabetic(arg0[local_2])) {
+                continue;
+            }
+            local_1.insert_last(arg0[local_2]);
+        }
+        @local_5 = array<string>();
+        @local_5 = local_1;
+        return local_5;
+    }
+
+    string[] get_words(string arg0, string arg1 = "")
+    {
+        string[]@ local_1;
+        string local_4;
+        file@ local_2;
+        string local_6;
+        string[]@ local_10;
+        string[]@ local_13;
+        @local_1 = array<string>();
+        local_4 = arg0;
+        @local_2 = open_file(local_4, true);
+        local_6 = local_2.read(0.0);
+        local_2.close();
+        if (local_6 == "") {
+            @local_10 = array<string>();
+            @local_10 = local_1;
+            return local_10;
+        }
+        if (arg1 != "") {
+            local_6 = string_decrypt(local_6, string_hash(arg1, 2, true));
+        }
+        if (local_6 == "") {
+            @local_10 = array<string>();
+            @local_10 = local_1;
+            return local_10;
+        }
+        local_6 = string_to_lower_case(local_6);
+        @local_13 = string_split(local_6, "\r\n", false);
+        @local_1 = local_13;
+        @local_10 = array<string>();
+        @local_10 = local_1;
+        return local_10;
+    }
+
+    string get_word()
+    {
+        string[]@ local_1;
+        int local_2;
+        string local_6;
+        int local_7;
+        int local_8;
+        string local_9;
+        string local_10;
+        @local_1 = array<string>();
+        @local_1 = wordlist;
+        local_2 = random(1, 5);
+        local_6 = "";
+        for (local_7 = 0; local_7 < local_2; local_7++) {
+            local_8 = random(0, (local_1.get_length() - 1));
+            local_9 = local_1[local_8];
+            local_10 = string_to_lower_case(local_9);
+            local_9 = (local_10 + " ");
+            local_6 += local_9;
+            local_1.remove_at(local_8);
+        }
+        while (true) {
+            if (local_6.length() >= 10) {
+                break;
+            }
+            local_7 = random(0, (local_1.get_length() - 1));
+            local_9 = local_1[random(0, (local_1.get_length() - 1))];
+            local_10 = string_to_lower_case(local_9);
+            local_9 = (local_10 + " ");
+            local_6 += local_9;
+            local_1.remove_at(local_7);
+        }
+        local_10 = string_trim_right(local_6, 1);
+        return local_10;
+    }
+
+    int get_score()
+    {
+        int local_1;
+        int local_3;
+        local_1 = anagram.get_length();
+        for (local_3 = 0; local_3 < anagram.get_length(); local_3++) {
+            if (anagram[local_3].length() >= 5) {
+                local_1 += anagram[local_3].length();
+            }
+        }
+        return local_1;
+    }
+
+    void timeout()
+    {
+        string local_4;
+        this.game.destroy_sound(clocksound);
+        local_4 = "timeout";
+        this.play_wait(local_4);
+    }
+
+}

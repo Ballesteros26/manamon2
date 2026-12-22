@@ -1,0 +1,41 @@
+// includes/classes/thornub_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thornub_manamon : character {
+
+    thornub_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(213);
+        local_3 = string("");
+        this.set_name("Thornub", false, local_3);
+        this.set_initial_stats(52.0, 77.0, 40.0, 60.0, 45.0, 43.0, 0.0);
+        this.base_experience = 75.0;
+        this.base_gold = 11.0;
+        this.set_rareness(170);
+        this.set_height(0.36000000000000004);
+        this.set_weight(7.71);
+        this.add_elements(3, -1);
+        this.add_elements(16, -1);
+        local_3 = (("This little shrub looks like a tangled mess. Viney looking branches twist around each other to form the circular shape of this creature's body. All the branches have delicate little green leaves and thorns sticking out of them. There are two hollowed out black spots on " + get_possessive(this.name)) + " body that are presumed to be its eyes. Little green stubs stick out of the bottom of its body which allows it to walk around.");
+        this.set_description(local_3);
+        local_3 = (this.name + " is a very shy Manamon that is great at camouflage. When it doesn't want to be found, it will blend into shrubs and bushing. These creatures are, however, very affectionate. If they feel a positive aura coming from a human they will present themselves to them. They're known to prick people with their thorns as a sign of affection. This could lead to the human being unintentionally poisoned.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(5, -1);
+        this.add_skill(288, 1);
+        this.add_skill(140, 6);
+        this.add_skill(79, 11);
+        this.add_skill(47, 16);
+        this.add_skill(186, 20);
+        @local_25 = this.add_transformation(214, 0, 21, -1, -1);
+    }
+
+}

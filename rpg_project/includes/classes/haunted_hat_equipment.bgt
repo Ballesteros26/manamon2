@@ -1,0 +1,25 @@
+// includes/classes/haunted_hat_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class haunted_hat_equipment : equipment, collect {
+
+    haunted_hat_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 54;
+        local_3 = "Haunted Hat";
+        this.set_name(local_3);
+        this.add_element_modifier(9, 1.25, true);
+        this.cost = 7500;
+        this.description = "This spooky hat boosts the damage of ghost moves by 25 percent.";
+    }
+
+}

@@ -1,0 +1,183 @@
+// includes/classes/charging_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class charging_status : status {
+    bool charge_before;
+    string[] charge_texts;
+    bool dodges;
+    int[] dodge_negations;
+
+    charging_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 28;
+        this.persistent = false;
+        this.set_pseudo();
+        this.run_if_cannot_attack = false;
+        this.target_self = true;
+        charge_texts.resize(0);
+        this.length = 1;
+        this.set_charge_type(true);
+        dodges = false;
+        dodge_negations.resize(0);
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        object_info@ local_1;
+        object_info@ local_2;
+        string local_6;
+        string local_21;
+        sound@ local_22;
+        @local_1 = this.info;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (this.info.runs == 7)) {
+            if (this.turns_elapsed >= this.get_real_length()) {
+                this.uninfect();
+                return true;
+            }
+        }
+        @local_1 = this.info;
+        @local_2 = null;
+        if ((local_1 is local_2) || (this.info.runs == 5)) {
+            if (this.turns_elapsed >= this.get_real_length()) {
+                this.uninfect();
+                return true;
+            }
+            if (!this.charge_complete()) {
+                local_6 = "";
+                if (charge_texts.get_length() > this.turns_elapsed) {
+                    local_6 = charge_texts[this.turns_elapsed];
+                }
+                local_6 = string_replace(local_6, "%name%", this.owner.display_name, true);
+                battle_message(local_6, true, true);
+                local_21 = ((((this.creating_skill.internal_name + "/") + this.get_prefix()) + "_") + int64((this.turns_elapsed + 1)));
+                @local_22 = play_se(local_21, true, 0.0, 0, "sounds/moves/", false, 100.0);
+            }
+            this.turns_elapsed += 1;
+            if (!charge_before) {
+                this.owner.set_no_move_selection();
+            }
+            return false;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        turn@ local_2;
+        turn@ local_3;
+        status::infect();
+        if (charge_before) {
+            @local_2 = turn();
+            @local_3 = this.owner.current_move;
+            local_2 = local_3;
+            this.owner.set_stuck_on_move(local_2);
+            this.act(null, null, null);
+        }
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void uninfect()
+    {
+        if (charge_before) {
+            @this.owner.stuck_on_move = null;
+        }
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool is_charging_status()
+    {
+        return true;
+    }
+
+    bool force_dodge(turn@ arg0)
+    {
+        int local_2;
+        int local_3;
+        skill@ local_4;
+        if (this.charge_complete()) {
+            return false;
+        }
+        if (!dodges) {
+            return false;
+        }
+        local_2 = dodge_negations.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            @local_4 = arg0.get_skill();
+            if (dodge_negations[local_3] == local_4.type) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void upon_abort_attack()
+    {
+        this.uninfect();
+    }
+
+    void add_charge_text(string arg0)
+    {
+        charge_texts.insert_last(arg0);
+    }
+
+    string get_prefix()
+    {
+        if (charge_before) {
+            return "charge";
+        }
+        return "recharge";
+    }
+
+    void set_charge_type(bool arg0)
+    {
+        charge_before = arg0;
+        this.add_runs(5);
+        this.add_runs(7);
+        if (arg0) {
+            this.check_effect_time = 0;
+            return;
+        }
+        this.check_effect_time = 2;
+    }
+
+    bool charge_complete()
+    {
+        if (!charge_before) {
+            return false;
+        }
+        if (this.turns_elapsed >= this.get_real_length()) {
+            return true;
+        }
+        return false;
+    }
+
+    int get_real_length()
+    {
+        if (charge_before) {
+            return this.length + 1;
+        }
+        return this.length;
+    }
+
+    void add_dodge_negation(int arg0)
+    {
+        dodge_negations.insert_last(arg0);
+    }
+
+}

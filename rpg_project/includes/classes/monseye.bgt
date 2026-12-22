@@ -1,0 +1,208 @@
+// includes/classes/monseye.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class monseye : minigame {
+    sound target;
+    double x;
+    double y;
+    double z;
+    bool volfall;
+    bool pitchfall;
+    bool loaded;
+
+    monseye() {
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to the Monseye Shot Machine.";
+        this.info = "You will hear a sound indicating a target.[/]You must aim as accurately as you can, so that the mirror image of the target on the gun best matches the target itself.[/]The different image properties are represented by sound.[/]Position is represented by panning, clarity by volume, and brightness by pitch.[/]The clearer and brighter the target, the closer your aim is.[/]Use left and right arrows to position left or right.[/]Use up and down to move the gun forwards or backwards.[/]Use home and end to position the gun up and down.[/]Press backspace to load your gun, and press space to fire!";
+        this.token_cost = 7;
+        if (target.get_active()) {
+            target.stop();
+            target.close();
+        }
+    }
+
+    uint play()
+    {
+        string[]@ local_1;
+        string[]@ local_3;
+        int local_7;
+        int local_8;
+        this.path = "sounds/minigame/monseye/";
+        string[] __nvgt_list_2_84 = {"hit", "miss", "shoot", "empty", "load", "target", "monseye"};
+        @local_1 = __nvgt_list_2_84;
+        @local_3 = array<string>();
+        @local_3 = local_1;
+        this.add_preloads(local_3);
+        x = 0.0;
+        y = 0.0;
+        z = 0.0;
+        volfall = false;
+        pitchfall = false;
+        loaded = false;
+        local_7 = 0;
+        for (local_8 = 0; local_8 < 10; local_8++) {
+            local_7 += this.start_round();
+        }
+        this.unload_sounds();
+        return local_7;
+    }
+
+    int start_round()
+    {
+        double local_10;
+        double local_14;
+        int local_21;
+        string local_8;
+        if (random(1, 2) == 1) {
+            x = double(random(-50, -15));
+        } else {
+            x = double(random(15, 50));
+        }
+        y = double(random(-9, -3));
+        z = double(random(25, 50));
+        if (target.get_active()) {
+            target.stop();
+            target.close();
+        }
+        target.load(obfuscate_sound_file("sounds/minigame/monseye/target.wav"));
+        target.set_pan(x);
+        target.set_volume(y);
+        target.set_pitch(z);
+        target.play_looped();
+        local_10 = 0.5;
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (key_down(KEY_LEFT) && (x > -50.0)) {
+                x -= local_10;
+                target.set_pan(x);
+            }
+            if (key_down(KEY_RIGHT) && (x < 50.0)) {
+                x += local_10;
+                target.set_pan(x);
+            }
+            if (key_down(KEY_UP)) {
+                if (volfall) {
+                    y -= local_10;
+                    if (y < -15.0) {
+                        y = -15.0;
+                        volfall = false;
+                    }
+                } else {
+                    y += local_10;
+                    if (y > 0.0) {
+                        y = 0.0;
+                        volfall = true;
+                    }
+                }
+                target.set_volume(y);
+            }
+            if (key_down(KEY_DOWN)) {
+                if (volfall) {
+                    y += local_10;
+                    if (y > 0.0) {
+                        y = 0.0;
+                        volfall = false;
+                    }
+                } else {
+                    y -= local_10;
+                    if (y < -15.0) {
+                        y = -15.0;
+                        volfall = true;
+                    }
+                }
+                target.set_volume(y);
+            }
+            if (home_key_down()) {
+                if (pitchfall) {
+                    z -= local_10;
+                    if (z < 25.0) {
+                        z = 25.0;
+                        pitchfall = false;
+                    }
+                } else {
+                    z += local_10;
+                    if (z > 100.0) {
+                        z = 100.0;
+                        pitchfall = true;
+                    }
+                }
+                target.set_pitch(z);
+            }
+            if (end_key_down()) {
+                if (pitchfall) {
+                    z += local_10;
+                    if (z > 100.0) {
+                        z = 100.0;
+                        pitchfall = false;
+                    }
+                } else {
+                    z -= local_10;
+                    if (z < 25.0) {
+                        z = 25.0;
+                        pitchfall = true;
+                    }
+                }
+                target.set_pitch(z);
+            }
+            if (key_pressed(KEY_BACK)) {
+                if (loaded) {
+                    continue;
+                }
+                this.play_sound("load", false);
+                loaded = true;
+            }
+            if (key_pressed(KEY_SPACE)) {
+                if (!loaded) {
+                    this.play_sound("empty", false);
+                    continue;
+                }
+                this.play_sound("shoot", false);
+                loaded = false;
+                local_14 = x;
+                if (local_14 > 0.0) {
+                    local_14 = (0.0 - local_14);
+                }
+                local_21 = (int(((local_14 + y) + (z - 100.0))) + 10);
+                if (local_21 < 0) {
+                    local_21 = 0;
+                }
+                if (local_21 > 10) {
+                    local_21 = 10;
+                }
+                if (local_21 == 0) {
+                    this.play_sound("miss", false);
+                } else {
+                    if (local_21 == 10) {
+                        this.play_sound("monseye", false);
+                    } else {
+                        this.play_sound("hit", false);
+                    }
+                }
+                while (true) {
+                    if (target.get_pitch() <= target.get_pitch_lower_limit()) {
+                        break;
+                    }
+                    target.set_pitch((target.get_pitch() - 0.5));
+                    target.set_volume((target.get_volume() - 0.05000000000000001));
+                    waiting(true, true, 5, true);
+                }
+                target.stop();
+                local_8 = string(local_21);
+                speak(local_8, true, true, true);
+                return local_21;
+            }
+            waiting(true, true, 5, true);
+        }
+        return 0;
+    }
+
+}

@@ -1,0 +1,36 @@
+// includes/classes/deafness.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class deafness : element_boost {
+
+    deafness() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 25;
+        this.add_runs(7);
+        this.set_pseudo();
+        this.add_element_boost(17, 0.0, false);
+        this.length = 5;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has become deaf!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is no longer deaf.");
+        battle_message(local_5, false, true);
+    }
+
+}

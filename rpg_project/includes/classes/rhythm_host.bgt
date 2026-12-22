@@ -1,0 +1,174 @@
+// includes/classes/rhythm_host.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rhythm_host : person {
+    bool[] rhythm_rewards;
+    bool perfect_bonus;
+
+    rhythm_host() {
+        super();
+    }
+
+    void reset()
+    {
+        bool[]@ local_2;
+        person::reset();
+        this.type = 88;
+        bool[] __nvgt_list_3_32 = {false, false, false};
+        @local_2 = __nvgt_list_3_32;
+        rhythm_rewards = local_2;
+        perfect_bonus = false;
+    }
+
+    void act()
+    {
+        string local_8;
+        string local_9;
+        int local_7;
+        rhythm::manamon_rhythm_system@ local_12;
+        tts_voice_manager@ local_13;
+        rhythm::on_results@ local_15;
+        rhythm::manamon_rhythm_system@ local_19;
+        this.pause_on_act();
+        storyline_scroll("Hello![/]Welcome to the music hall![/]Here, you can test your rhythm skills with a few rhythm based minigames.", true, true, false);
+        while (true) {
+            if (false) {
+                break;
+            }
+            local_8 = "Yes[nc]More Info[nc]No";
+            local_9 = "Give it a go?";
+            local_7 = multiple_choice(local_9, local_8, "question", false, true, true);
+            if (local_7 == 2) {
+                storyline_scroll("Certainly.[/]We love music at the music hall.[/]All the different components, rhythm, melody, tempo, time signiture.[/]Well I suppose it's mostly rhythm we care about here.[/]In this almost completely optional series of games, you will use your keyboard to perform various tasks in particular rhythms.[/]Every game has a tutorial before it to help you figure out how to play, because each game is different.[/]Still, it can be confusing even with the instructions.[/]While you are in the tutorial, press F1 to hear how the task should sound if carried out correctly.[/]Press F1 again to try it again yourself.[/]While you are playing, you can use backspace to pause the game.", true, true, false);
+            }
+            if (local_7 == 3) {
+                this.resume_on_act();
+                return;
+            }
+            if (local_7 == 1) {
+                break;
+            }
+        }
+        @rhythm::ui = null;
+        @local_12 = rhythm::manamon_rhythm_system(true);
+        @local_13 = @voice;
+        @rhythm::voice = local_13;
+        music.pause();
+        pause_game(true, 6);
+        ambience.pause(-1);
+        @local_15 = @rhythm_on_results_completed;
+        @rhythm::ui.on_results_completed = local_15;
+        rhythm::ui.show_world_menu();
+        ambience.play(0.0);
+        music.play_looped();
+        menu.reset(true);
+        initialize_menu_things();
+        @local_19 = local_12;
+        this.check_rhythm_rewards(local_19);
+        resume_game(true, 6);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int local_6;
+        string local_10;
+        dictionary@ local_11;
+        local_1 = rhythm_rewards.get_length();
+        arg0.set((arg1 + "rhythm_rewards"), int64(local_1));
+        for (local_6 = 0; local_6 < local_1; local_6++) {
+            local_10 = ((arg1 + "rhythm_rewards_") + int64(local_6));
+            @local_11 = arg0;
+            serialize_bool(local_11, local_10, rhythm_rewards[local_6], false);
+        }
+        local_10 = (arg1 + "perfect_bonus");
+        @local_11 = arg0;
+        serialize_bool(local_11, local_10, perfect_bonus, false);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_4;
+        int64 __nvgt_out_6_45;
+        int local_7;
+        string local_9;
+        dictionary@ local_10;
+        if (!arg0.exists((arg1 + "rhythm_rewards"))) {
+            return;
+        }
+        arg0.get((arg1 + "rhythm_rewards"), __nvgt_out_6_45);
+        local_4 = int(__nvgt_out_6_45);
+        for (local_7 = 0; local_7 < local_4; local_7++) {
+            local_9 = ((arg1 + "rhythm_rewards_") + int64(local_7));
+            @local_10 = arg0;
+            rhythm_rewards[local_7] = deserialize_bool(local_10, local_9, false);
+        }
+        local_9 = (arg1 + "perfect_bonus");
+        @local_10 = arg0;
+        perfect_bonus = deserialize_bool(local_10, local_9, false);
+    }
+
+    void check_rhythm_rewards(rhythm::manamon_rhythm_system@ arg0)
+    {
+        rhythm::world@[]@ local_1;
+        int local_2;
+        int local_4;
+        int local_5;
+        int local_6;
+        int local_7;
+        int local_8;
+        string local_16;
+        sound@ local_18;
+        item@ local_20;
+        string local_17;
+        @local_1 = rhythm::ui.worlds;
+        local_2 = 101;
+        local_4 = local_1.get_length();
+        local_5 = 1;
+        for (local_6 = 0; local_6 < local_4; local_6++) {
+            local_7 = local_1[local_6].entries.get_length();
+            for (local_8 = 0; local_8 < local_7; local_8++) {
+                if (!local_1[local_6].entries[local_8].perfect) {
+                    local_5 = 0;
+                }
+                if (local_1[local_6].entries[local_8].high_score < local_2) {
+                    local_2 = local_1[local_6].entries[local_8].high_score;
+                }
+            }
+        }
+        if (!rhythm_rewards[0] && (local_1[0].entries[4].high_score >= 60)) {
+            local_16 = string("");
+            @local_18 = play_se("notice", true, 0.0, 0, local_16, false, 100.0);
+            storyline_scroll("You completed the first world.[/]Let me give you a little prise.", true, true, false);
+            local_16 = string("");
+            @local_20 = generate_item(74, 1);
+            get_item(local_20, false, local_16, true);
+            rhythm_rewards[0] = true;
+        }
+        if (!rhythm_rewards[1] && (local_2 >= 60)) {
+            local_16 = string("");
+            @local_18 = play_se("notice", true, 0.0, 0, local_16, false, 100.0);
+            storyline_scroll("Say, that's some really solid rhythm you've got.[/]Let me give you a reward.", true, true, false);
+            local_17 = string("");
+            @local_20 = generate_item(128, 1);
+            get_item(local_20, false, local_17, true);
+            rhythm_rewards[1] = true;
+        }
+        if (!rhythm_rewards[2] && (local_2 >= 80)) {
+            local_17 = string("");
+            @local_18 = play_se("notice", true, 0.0, 0, local_17, false, 100.0);
+            storyline_scroll("Steller performance![/]You've achieved superb on all rhythm games![/]That deserves recognition.[/]Here, take this.", true, true, false);
+            local_16 = string("");
+            @local_20 = generate_item(129, 1);
+            get_item(local_20, false, local_16, true);
+            rhythm_rewards[2] = true;
+        }
+        if (!perfect_bonus && (local_5 != 0)) {
+            storyline_scroll("Congratulations![/]You got a perfect on all rhythm games!", true, true, false);
+            perfect_bonus = true;
+        }
+    }
+
+}

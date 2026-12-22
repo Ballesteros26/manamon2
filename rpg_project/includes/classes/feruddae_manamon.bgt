@@ -1,0 +1,45 @@
+// includes/classes/feruddae_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class feruddae_manamon : character {
+
+    feruddae_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(101);
+        local_3 = string("");
+        this.set_name("Feruddae", false, local_3);
+        this.set_initial_stats(67.0, 72.0, 95.0, 20.0, 72.0, 35.0, 0.0);
+        this.base_experience = 82.0;
+        this.base_gold = 12.0;
+        this.set_rareness(110);
+        this.set_height(1.21);
+        this.set_weight(188.0);
+        this.add_elements(20, -1);
+        local_4 = (this.name + " is a gray pony with thick, metallic skin. Its steel-like fur is not jagged, and although not soft, is still pleasant to the touch. It has a horn on its head like a unicorn. Its eyes are gray. It does not have a tail.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " were used as war horses back in more primitive times. What it lacks in speed it gains in defense, and can pack a mean bite or kick as well. Soft saddles had to be made due to the fact ") + this.name) + " were uncomfortable to sit on.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(20, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(3, 6);
+        this.add_skill(232, 11);
+        this.add_skill(43, 14);
+        this.add_skill(129, 19);
+        this.add_skill(122, 22);
+        this.add_skill(73, 24);
+        this.add_skill(175, 29);
+        @local_24 = this.add_transformation(102, 0, 32, -1, -1);
+    }
+
+}

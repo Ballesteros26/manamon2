@@ -1,0 +1,31 @@
+// includes/classes/bazaar_illusion_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bazaar_illusion_skill : skill {
+
+    bazaar_illusion_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(9);
+        this.set_type(102);
+        this.accuracy = 70;
+        this.add_element(5);
+        this.add_element(11);
+        @local_6 = this.add_status(6, 100, false, -1, -1);
+        this.set_description("The user uses magic to create a nonsensical illusion around the foe, resulting in the foe becoming berserk.");
+        local_8 = string("");
+        local_9 = "Bazaar Illusion";
+        this.set_name(local_9, local_8);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/slash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slash_skill : skill {
+
+    slash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 70;
+        this.set_max_up(20);
+        this.set_type(119);
+        this.accuracy = 100;
+        this.critical_rate = 15;
+        this.add_element(14);
+        this.set_description("The user slashes the foe.");
+        local_3 = string("");
+        local_4 = "Slash";
+        this.set_name(local_4, local_3);
+    }
+
+}

@@ -1,0 +1,53 @@
+// includes/classes/garganchan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class garganchan_manamon : character {
+
+    garganchan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(108);
+        local_3 = string("");
+        this.set_name("Garganchan", false, local_3);
+        this.set_initial_stats(95.0, 118.0, 85.0, 60.0, 77.0, 45.0, 0.0);
+        this.base_experience = 171.0;
+        this.base_gold = 37.0;
+        this.set_rareness(20);
+        this.set_height(4.23);
+        this.set_weight(513.6);
+        this.add_elements(18, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a fire giant. It constantly has flames sprouting from its head. It has one red eye its skin is light red. It wears a full robe made of flames. Its fists and feet are massive, even compared to its large body.");
+        this.set_description(local_4);
+        local_3 = (((this.name + " is extremely powerful, gaining the benefits of being both a giant and a flame master. Though it is slow, it is quite intelligent and very strong. ") + get_possessive(this.name)) + " lack of depth perception only limits its ability to attack enemies from a distance. Up close, it is unimpaired.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(64, -1);
+        this.add_skill(38, 1);
+        this.add_skill(115, 1);
+        this.add_skill(13, 4);
+        this.add_skill(264, 8);
+        this.add_skill(249, 11);
+        this.add_skill(36, 14);
+        this.add_skill(195, 17);
+        this.add_skill(72, 21);
+        this.add_skill(179, 24);
+        this.add_skill(156, 28);
+        this.add_skill(368, 31);
+        this.add_skill(176, 35);
+        this.add_skill(53, 39);
+        this.add_skill(80, 43);
+        this.add_skill(25, 47);
+        this.add_skill(306, 50);
+        this.add_skill(35, 55);
+        this.add_skill(117, 59);
+    }
+
+}

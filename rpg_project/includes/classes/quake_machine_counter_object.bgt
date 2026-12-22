@@ -1,0 +1,68 @@
+// includes/classes/quake_machine_counter_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class quake_machine_counter_object : ability {
+
+    quake_machine_counter_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000007;
+        this.add_runs(12);
+        local_3 = "Quake Machine Counter";
+        this.set_name(local_3);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        turn@ local_1;
+        turn@ local_2;
+        character@ local_4;
+        skill@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        turn@ local_9;
+        character@[]@ local_11;
+        int local_13;
+        @local_1 = this.info.move;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = this.owner;
+        if (!local_1.has_target(local_4)) {
+            return;
+        }
+        @local_6 = local_1.the_skill;
+        @local_7 = null;
+        if (local_6 is local_7) {
+            return;
+        }
+        @local_8 = local_1.the_skill;
+        if (local_1.missed || local_1.failed) {
+            return;
+        }
+        if (!local_8.is_damaging_move()) {
+            return;
+        }
+        @local_4 = this.owner;
+        @local_9 = create_counter_turn(53, local_4);
+        @local_11 = arg1;
+        local_9.auto_set_targets(0, local_11, -1, -1, true);
+        @local_11 = arg0;
+        local_13 = find_manamon_by_type(local_11, 100000005);
+        if (local_13 >= 0) {
+            @local_4 = arg0[local_13];
+            local_9.set_target(local_4);
+        }
+        @local_2 = local_9;
+        handle_counter_move(local_2);
+    }
+
+}

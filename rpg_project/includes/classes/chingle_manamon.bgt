@@ -1,0 +1,45 @@
+// includes/classes/chingle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chingle_manamon : character {
+
+    chingle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(34);
+        local_3 = string("");
+        this.set_name("Chingle", false, local_3);
+        this.set_initial_stats(44.0, 60.0, 50.0, 60.0, 63.0, 65.0, 0.0);
+        this.base_experience = 74.0;
+        this.base_gold = 9.0;
+        this.set_rareness(125);
+        this.set_height(0.12000000000000001);
+        this.set_weight(0.3400000000000001);
+        this.add_elements(17, -1);
+        local_4 = (this.name + " resembles a small bell, rather like one a child may ring for fun. It has short stubby legs which it can use to attack with but not to walk on. At the top of the bell, is a small handle with a hole through the center.");
+        this.set_description(local_4);
+        local_4 = (this.name + " cannot walk. They instead levitate around. It gathers air through the hole on its handle. The sound of its jingling captivates many tamers.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(6, -1);
+        this.add_alternate_ability(86, -1);
+        this.add_skill(89, 1);
+        this.add_skill(4, 1);
+        this.add_skill(87, 8);
+        this.add_skill(267, 11);
+        this.add_skill(91, 14);
+        this.add_skill(379, 18);
+        this.add_skill(39, 22);
+        this.add_skill(67, 27);
+        @local_24 = this.add_transformation(35, 0, 30, -1, -1);
+    }
+
+}

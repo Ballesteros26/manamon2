@@ -1,0 +1,31 @@
+// includes/classes/implant_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class implant_skill : skill {
+
+    implant_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(15);
+        this.set_type(169);
+        this.accuracy = 80;
+        this.add_element(3);
+        @local_6 = this.add_status(17, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.set_description("The user injects a seed into the foe which saps away their health and restores some of it to the user every turn.");
+        local_8 = string("");
+        local_9 = "Implant";
+        this.set_name(local_9, local_8);
+    }
+
+}

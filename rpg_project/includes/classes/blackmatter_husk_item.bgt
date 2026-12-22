@@ -1,0 +1,23 @@
+// includes/classes/blackmatter_husk_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class blackmatter_husk_item : key_item, collect {
+
+    blackmatter_husk_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 105;
+        local_3 = "Blackmatter Husk";
+        this.set_name(local_3);
+        this.description = "A strangely shaped metal object, in a shape reminiscent of a knife.";
+        this.static_quantity = false;
+    }
+
+}

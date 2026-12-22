@@ -1,0 +1,822 @@
+// includes/classes/wireless_manager.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wireless_manager {
+    wireless_manager_item@[] peers;
+    bool is_server;
+    thundercloud_network@ com;
+    int allowed_peers;
+    int self_id;
+    thundercloud_network_event event;
+    thundercloud_network_event[] queue;
+    bool terminated;
+    bool started;
+    int last_event_type;
+    bool active;
+    bool trading;
+    string[] text_messages;
+    int text_message_index;
+    int server_error;
+    string server_error_text;
+    string room_prepend;
+
+    wireless_manager() {
+        server_error_text = string();
+        room_prepend = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        peers.resize(0);
+        is_server = false;
+        peers.resize(0);
+        allowed_peers = 1;
+        self_id = 0;
+        terminated = false;
+        started = false;
+        last_event_type = 0;
+        active = false;
+        trading = false;
+        text_messages.resize(0);
+        text_message_index = -1;
+        server_error = 0;
+        server_error_text = "";
+    }
+
+    void set_allowed_peers(int arg0)
+    {
+        allowed_peers = arg0;
+    }
+
+    void disconnect_all_peers()
+    {
+        int local_1;
+        int local_3;
+        local_1 = peers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            com.disconnect_peer(peers[local_3].peer_id);
+            this.remove_peer_from_list(peers[local_3].peer_id);
+        }
+        peers.resize(0);
+        this.terminate_communication(-1);
+    }
+
+    wireless_manager_item@ add_peer(int arg0, string arg1 = "")
+    {
+        wireless_manager_item@ local_1;
+        @local_1 = wireless_manager_item();
+        local_1.peer_id = arg0;
+        local_1.name = arg1;
+        peers.insert_last(local_1);
+        return local_1;
+    }
+
+    bool setup()
+    {
+        string local_6;
+        string local_7;
+        string local_8;
+        int local_1;
+        local_6 = "question";
+        local_7 = "Host room[nc]Join room";
+        local_8 = "What do you want to do.";
+        local_1 = multiple_choice(local_8, local_7, local_6, true, true, true);
+        if (local_1 == 0) {
+            return false;
+        }
+        if (local_1 == 1) {
+            is_server = true;
+        } else {
+            if (local_1 == 2) {
+                allowed_peers = 1;
+            }
+        }
+        active = true;
+        return true;
+    }
+
+    void request_event(bool arg0 = false)
+    {
+        thundercloud_network_event@ local_1;
+        thundercloud_network_event@ local_3;
+        @local_1 = thundercloud_network_event();
+        @local_3 = @com.request();
+        local_1 = local_3;
+        if (arg0 && (local_1.type != event_none)) {
+            @local_3 = thundercloud_network_event();
+            local_3 = local_1;
+            this.add_queued_event(local_3);
+        }
+        if (!arg0) {
+            event = local_1;
+        }
+        last_event_type = local_1.type;
+    }
+
+    void listen()
+    {
+        string local_4;
+        string local_7;
+        if (!is_server) {
+            return;
+        }
+        while (true) {
+            if (false) {
+                break;
+            }
+            if ((key_pressed(KEY_I) || key_pressed(KEY_P)) || key_pressed(KEY_R)) {
+                local_4 = com.room_name;
+                local_4 = string_trim_left(local_4, 4);
+                local_7 = (("Your room name, " + local_4) + ", has been copied to your clipboard.");
+                speak(local_7, true, true, true);
+                clipboard_copy_text(local_4);
+            }
+            this.check_for_connections();
+            if (!active || !com.active) {
+                return;
+            }
+            if (backup_keys()) {
+                this.shutdown();
+                return;
+            }
+            if (key_pressed(KEY_RETURN)) {
+                if (peers.get_length() == 0) {
+                    speak("You have no peers.", false, true, true);
+                } else {
+                    break;
+                }
+            }
+            if (peers.get_length() == allowed_peers) {
+                break;
+            }
+        }
+        wait_for_voice(false);
+        speak("Waiting on other players.", false, true, true);
+        while (true) {
+            if (false) {
+                break;
+            }
+            this.check_for_connections();
+            if (!active) {
+                return;
+            }
+            if (this.all_peers_have_names()) {
+                break;
+            }
+        }
+        this.send_out_name();
+        started = true;
+    }
+
+    void check_for_connections()
+    {
+        thundercloud_network_event@ local_4;
+        thundercloud_network_event@ local_5;
+        this.request_event(false);
+        if (event.type != event_none) {
+            @local_4 = thundercloud_network_event();
+            @local_5 = @event;
+            local_4 = local_5;
+            if (!this.handle_connection_events(local_4) && (event.type != event_none)) {
+                @local_4 = thundercloud_network_event();
+                @local_5 = @event;
+                local_4 = local_5;
+                this.add_queued_event(local_4);
+            }
+        }
+        waiting(true, true, 5, true);
+        this.handle_queued_connection_events();
+        if (!active) {
+            return;
+        }
+    }
+
+    bool connect_client(string arg0)
+    {
+        int local_9;
+        string local_5;
+        timer@ local_10;
+        int local_11;
+        wireless_manager_item@ local_17;
+        thundercloud_network_event@ local_19;
+        thundercloud_network_event@ local_20;
+        if (true) {
+            if (is_server) {
+                return false;
+            }
+            local_5 = (room_prepend + arg0);
+            if (!com.connect(local_5, false)) {
+                if (server_error == -8) {
+                    speak("That room doesn't exist.", true, true, false);
+                }
+                return false;
+            }
+            @local_10 = timer();
+            local_11 = 30000;
+            local_10.restart();
+            while (true) {
+                if (local_10.get_elapsed() >= double(local_11)) {
+                    break;
+                }
+                waiting(true, false, 5, true);
+                this.request_event(false);
+                if (event.type == event_connect) {
+                    speak("You have joined the room.", true, true, false);
+                    local_9 = event.peer_id;
+                    local_5 = string("");
+                    @local_17 = this.add_peer(local_9, local_5);
+                    local_17.server = true;
+                    this.send_out_name();
+                    return true;
+                }
+                if (event.type == event_disconnect) {
+                    break;
+                }
+                if (event.type != event_none) {
+                    @local_19 = thundercloud_network_event();
+                    @local_20 = @event;
+                    local_19 = local_20;
+                    this.add_queued_event(local_19);
+                }
+                if (key_pressed(KEY_ESCAPE)) {
+                    this.shutdown();
+                    return false;
+                }
+            }
+            speak("The connection failed.", true, true, false);
+        }
+        return false;
+    }
+
+    void handle_queued_connection_events()
+    {
+        int local_1;
+        int local_3;
+        thundercloud_network_event@ local_5;
+        thundercloud_network_event@ local_6;
+        local_1 = queue.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_5 = thundercloud_network_event();
+            @local_6 = @queue[local_3];
+            local_5 = local_6;
+            if (this.communication_terminated()) {
+                return;
+            }
+            if (this.handle_connection_events(local_5)) {
+                queue.remove_at(local_3);
+                local_3--;
+                local_1--;
+            }
+        }
+    }
+
+    bool handle_connection_events(thundercloud_network_event arg0)
+    {
+        string local_3;
+        wireless_manager_item@ local_6;
+        thundercloud_network_event@ local_8;
+        if ((arg0.type == event_receive) && (get_message_type(arg0.message) == "versionerror")) {
+            speak("You and the other player are not using compatible versions of Manamon. Please insure both you and the other player are using the latest version of Manamon.", true, true, false);
+            this.shutdown();
+            return true;
+        }
+        if (arg0.type == event_connect) {
+            local_3 = string("");
+            @local_6 = this.add_peer(arg0.peer_id, local_3);
+            return true;
+        }
+        @local_8 = thundercloud_network_event();
+        local_8 = arg0;
+        if (this.handle_disconnect_event(local_8, false)) {
+            return true;
+        }
+        @local_8 = thundercloud_network_event();
+        local_8 = arg0;
+        if (this.handle_peer_name_event(local_8)) {
+            return true;
+        }
+        return false;
+    }
+
+    bool handle_disconnect_event(thundercloud_network_event arg0, bool arg1 = true)
+    {
+        string local_3;
+        string local_6;
+        if (arg0.type == event_disconnect) {
+            if (!arg1) {
+                local_3 = this.get_peer_name(arg0.peer_id);
+                if (local_3 == "") {
+                    local_3 = "A player";
+                }
+                local_6 = (local_3 + " has left.");
+                speak(local_6, true, true, false);
+            }
+            this.remove_peer_from_list(arg0.peer_id);
+            return true;
+        }
+        return false;
+    }
+
+    void handle_queued_disconnect_events()
+    {
+        int local_1;
+        int local_3;
+        thundercloud_network_event@ local_5;
+        thundercloud_network_event@ local_6;
+        local_1 = queue.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_5 = thundercloud_network_event();
+            @local_6 = @queue[local_3];
+            local_5 = local_6;
+            if (this.handle_disconnect_event(local_5, true)) {
+                queue.remove_at(local_3);
+                local_3--;
+                local_1--;
+            }
+        }
+    }
+
+    bool handle_peer_name_event(thundercloud_network_event arg0)
+    {
+        thundercloud_network_event@ local_6;
+        if (arg0.type == event_receive) {
+            if (get_message_type(arg0.message) == "name") {
+                if (get_message_contents(arg0.message) == "") {
+                } else {
+                    @local_6 = thundercloud_network_event();
+                    local_6 = arg0;
+                    this.handle_peer_naming(local_6);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    void handle_peer_naming(thundercloud_network_event arg0)
+    {
+        int local_1;
+        string[]@ local_8;
+        string[]@ local_7;
+        int[]@ local_9;
+        string local_5;
+        local_1 = this.get_peer_index(arg0.peer_id);
+        if (local_1 < 0) {
+            return;
+        }
+        if (get_message_type(arg0.message) == "name") {
+            @local_8 = string_split(arg0.message, ":", true);
+            @local_7 = array<string>();
+            @local_7 = local_8;
+            peers[local_1].name = local_7[1];
+            peers[local_1].version = local_7[3];
+            @local_9 = current_version;
+            if (peers[local_1].version != get_version_string(local_9)) {
+                this.send_event(0, "versionerror:0");
+                speak("The connection failed because the two versions of Manamon are different.", true, true, true);
+                this.shutdown();
+                return;
+            }
+            if (is_server) {
+                local_5 = (peers[local_1].name + " has joined.");
+                speak(local_5, true, true, false);
+            }
+        }
+    }
+
+    void remove_peer_from_list(int arg0)
+    {
+        int local_1;
+        local_1 = this.get_peer_index(arg0);
+        if (local_1 < 0) {
+            return;
+        }
+        if (started) {
+            this.terminate_communication(arg0);
+        }
+        peers.remove_at(local_1);
+    }
+
+    wireless_manager_item@ get_peer(int arg0)
+    {
+        wireless_manager_item@ local_3;
+        @local_3 = peers[this.get_peer_index(arg0)];
+        return local_3;
+    }
+
+    int get_peer_index(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = peers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (peers[local_3].peer_id == arg0) {
+                return local_3;
+            }
+        }
+        return -1;
+    }
+
+    void add_queued_event(thundercloud_network_event arg0)
+    {
+        queue.insert_last(arg0);
+    }
+
+    thundercloud_network@ get_network_object()
+    {
+        return com;
+    }
+
+    void send_event(int arg0, string arg1)
+    {
+        string local_3;
+        if (com.self_peer == 1) {
+            arg0 = 2;
+        } else {
+            arg0 = 1;
+        }
+        local_3 = arg1;
+        com.send_reliable(arg0, local_3, 0);
+    }
+
+    string get_peer_name(int arg0)
+    {
+        int local_1;
+        local_1 = this.get_peer_index(arg0);
+        if (local_1 < 0) {
+            return "";
+        }
+        return peers[local_1].name;
+    }
+
+    bool all_peers_have_names()
+    {
+        int local_1;
+        int local_3;
+        local_1 = peers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (peers[local_3].name == "") {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void wait_for_handshakes()
+    {
+        timer@ local_1;
+        string local_10;
+        @local_1 = timer();
+        while (true) {
+            if (false) {
+                break;
+            }
+            this.check_for_connections();
+            if (!active) {
+                return;
+            }
+            if (this.all_peers_have_names()) {
+                return;
+            }
+            if (local_1.get_elapsed() >= 15000.0) {
+                local_10 = "Unable to perform handshake.";
+                speak(local_10, true, true, false);
+                active = false;
+            }
+        }
+    }
+
+    void clear_queue()
+    {
+        queue.resize(0);
+    }
+
+    void send_out_name()
+    {
+        int[]@ local_5;
+        string local_6;
+        @local_5 = current_version;
+        local_6 = ((("name:" + player.name()) + ":version:") + get_version_string(local_5));
+        this.send_event(0, local_6);
+    }
+
+    void remove_queued_item(int arg0)
+    {
+        queue.remove_at(arg0);
+    }
+
+    void terminate_communication(int arg0)
+    {
+        int local_1;
+        string local_6;
+        local_1 = (terminated ? 1 : 0);
+        terminated = true;
+        if ((arg0 > -1) && (local_1 == 0)) {
+            local_6 = "The connection was ended.";
+            speak(local_6, true, true, false);
+        }
+    }
+
+    bool communication_terminated()
+    {
+        if (!com.active) {
+            return true;
+        }
+        return terminated;
+    }
+
+    void queue_remove_last()
+    {
+        queue.remove_last();
+    }
+
+    void shutdown()
+    {
+        string local_8;
+        if (!active) {
+            com.destroy();
+            return;
+        }
+        bv.end_attempt(15);
+        if (!peers.is_empty()) {
+        }
+        local_8 = "Disconnecting.";
+        speak(local_8, false, true, true);
+        com.disconnect();
+        wait_for_voice(false);
+        @online = null;
+        com.destroy();
+        active = false;
+        this.clear_queue();
+        this.reset();
+    }
+
+    void handle_last_event_disconnect()
+    {
+        thundercloud_network_event@ local_5;
+        thundercloud_network_event@ local_6;
+        if (last_event_type == event_disconnect) {
+            @local_5 = thundercloud_network_event();
+            @local_6 = @queue[(queue.get_length() - 1)];
+            local_5 = local_6;
+            if (this.handle_disconnect_event(local_5, true)) {
+                this.queue_remove_last();
+            }
+        }
+    }
+
+    void clear_queued_events_of_type(string arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_6;
+        local_1 = queue.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (queue[local_3].type != event_receive) {
+                continue;
+            }
+            local_6 = queue[local_3].message;
+            if (get_message_type(local_6) == arg0) {
+                this.remove_queued_item(local_3);
+                local_3--;
+                local_1--;
+            }
+        }
+    }
+
+    int get_server_peer_id()
+    {
+        int local_1;
+        int local_3;
+        local_1 = peers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (peers[local_3].server) {
+                return peers[local_3].peer_id;
+            }
+        }
+        return -1;
+    }
+
+    bool future_queued_disconnect_event(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = queue.get_length();
+        for (local_3 = (arg0 + 1); local_3 < local_1; local_3++) {
+            if (queue[local_3].type == event_disconnect) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int count_queued_items_of_type(string arg0)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        string local_7;
+        local_1 = queue.get_length();
+        local_3 = 0;
+        local_4 = 0;
+        for (; local_4 < local_1; local_4++) {
+            if (queue[local_4].type != event_receive) {
+                continue;
+            }
+            local_7 = queue[local_4].message;
+            if (get_message_type(local_7) == arg0) {
+                local_3++;
+            }
+        }
+        return local_3;
+    }
+
+    void send_text_message(string arg0)
+    {
+        string local_5;
+        local_5 = ((("textmessage:" + player.name()) + ":") + string_base64_encode(arg0));
+        this.send_event(0, local_5);
+    }
+
+    void handle_queued_text_message_events()
+    {
+        int local_1;
+        int local_3;
+        thundercloud_network_event@ local_5;
+        thundercloud_network_event@ local_6;
+        local_1 = queue.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_5 = thundercloud_network_event();
+            @local_6 = @queue[local_3];
+            local_5 = local_6;
+            if (this.handle_text_message_event(local_5)) {
+                this.remove_queued_item(local_3);
+                local_1--;
+                local_3--;
+            }
+        }
+    }
+
+    bool handle_text_message_event(thundercloud_network_event arg0)
+    {
+        string[]@ local_4;
+        string[]@ local_3;
+        string local_11;
+        sound@ local_15;
+        string local_16;
+        if (arg0.type != event_receive) {
+            return false;
+        }
+        @local_4 = string_split(arg0.message, ":", true);
+        @local_3 = array<string>();
+        @local_3 = local_4;
+        if ((local_3[0] != "textmessage") && (local_3[0] != "ignoretext")) {
+            return false;
+        }
+        if (local_3[0] == "ignoretext") {
+            local_11 = (("Your message to " + online.get_peer_name(arg0.peer_id)) + " was not delivered because they have text messaging disabled.");
+            speak(local_11, true, true, false);
+            return true;
+        }
+        if (!online_text_messaging) {
+            online.send_event(arg0.peer_id, "ignoretext:0");
+            return true;
+        }
+        local_11 = string("");
+        @local_15 = play_se("notice", true, 0.0, 0, local_11, false, 100.0);
+        local_16 = ((("Message from " + local_3[1]) + " reading, ") + string_base64_decode(local_3[2]));
+        speak(local_16, false, true, true);
+        text_messages.insert_last(local_16);
+        return true;
+    }
+
+    void text_messaging()
+    {
+        thundercloud_network_event@ local_1;
+        thundercloud_network_event@ local_2;
+        string local_10;
+        text_validator@ local_13;
+        string local_11;
+        sound@ local_17;
+        @local_1 = thundercloud_network_event();
+        @local_2 = @online.event;
+        local_1 = local_2;
+        this.handle_text_message_event(local_1);
+        this.handle_queued_text_message_events();
+        if (key_pressed(KEY_F3)) {
+            text_message_index = (text_messages.get_length() - 1);
+            this.speak_text_message(text_message_index);
+        }
+        if (!shift_keys_down() && key_pressed(KEY_F6)) {
+            this.read_next_text();
+        }
+        if (shift_keys_down() && key_pressed(KEY_F6)) {
+            this.read_prior_text();
+        }
+        if (shift_keys_down() && key_pressed(KEY_F2)) {
+            online_text_messaging = !online_text_messaging;
+            local_10 = (("Online messaging was turned " + on_or_off(online_text_messaging)) + ".");
+            speak(local_10, true, true, false);
+        }
+        if (!shift_keys_down() && key_pressed(KEY_F2)) {
+            if (!online_text_messaging) {
+                speak("You have online messaging turned off. Please use shift f2 to turn it on.", true, true, false);
+                return;
+            }
+            @local_13 = create_text_validator(true, -1);
+            local_11 = get_input("Type what you'd like to say.", local_13);
+            if (local_11 == "") {
+                return;
+            }
+            this.send_text_message(local_11);
+            local_10 = string("");
+            @local_17 = play_se("menu_switch", true, 0.0, 0, local_10, false, 100.0);
+            speak("Message sent.", false, true, true);
+        }
+    }
+
+    void set_network_object(thundercloud_network@ arg0)
+    {
+        @com = arg0;
+        this.setup_com();
+    }
+
+    void setup_com()
+    {
+        com.set_post_loop_callback(@network_wait);
+    }
+
+    void read_next_text()
+    {
+        text_message_index += 1;
+        text_message_index = this.check_text_message_index(text_message_index);
+        this.speak_text_message(text_message_index);
+    }
+
+    void read_prior_text()
+    {
+        text_message_index -= 1;
+        text_message_index = this.check_text_message_index(text_message_index);
+        this.speak_text_message(text_message_index);
+    }
+
+    int check_text_message_index(int arg0)
+    {
+        string local_7;
+        string local_10;
+        sound@ local_11;
+        if (text_messages.is_empty()) {
+            return -1;
+        }
+        if (arg0 < 0) {
+            arg0 = 0;
+        } else {
+            if (arg0 >= text_messages.get_length()) {
+                arg0 = (text_messages.get_length() - 1);
+            } else {
+            }
+        }
+        if (false) {
+            local_7 = string("");
+            local_10 = "disabled";
+            @local_11 = play_se(local_10, false, 0.0, 0, local_7, false, 100.0);
+            rest(250);
+        }
+        return arg0;
+    }
+
+    void speak_text_message(int arg0)
+    {
+        string local_5;
+        if (!online_text_messaging) {
+            speak("You have online messaging turned off. Please use shift f2 to turn it on.", true, true, false);
+            return;
+        }
+        if (text_messages.is_empty()) {
+            speak("You've not yet received a message.", false, true, true);
+            return;
+        }
+        if ((text_message_index < 0) || (text_message_index >= text_messages.get_length())) {
+            speak("That text doesn't exist.", false, true, true);
+            return;
+        }
+        local_5 = text_messages[text_message_index];
+        speak(local_5, false, true, true);
+    }
+
+    int estimate_lag_for_user_turn()
+    {
+        if (!online_text_messaging) {
+            return 7000;
+        }
+        if (text_messages.is_empty()) {
+            return 5000;
+        }
+        return 3000;
+    }
+
+}

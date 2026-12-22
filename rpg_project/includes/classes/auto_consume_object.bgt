@@ -1,0 +1,76 @@
+// includes/classes/auto_consume_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class auto_consume_object : ability {
+
+    auto_consume_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 85;
+        local_3 = "Auto Consume";
+        this.set_name(local_3);
+        this.description = "If holding a basic status curing item, like Paralysis Vaccine or Scorch Ointment, it will be automatically consumed if the relevant status is encountered. This will not work for Total Cures, except that Total Cures will take effect if confused, berserk, frozen, or with a death plague infection.";
+    }
+
+    void post_status_infect(character@ arg0, status@ arg1, bool arg2, bool arg3)
+    {
+        item@ local_1;
+        item@ local_2;
+        int local_4;
+        int local_5;
+        int local_6;
+        @local_1 = this.owner.held_item;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        local_4 = this.owner.held_item.get_item_type();
+        local_5 = arg1.type;
+        local_6 = 0;
+        if ((local_5 == 2) && (local_4 == 4)) {
+            local_6 = 1;
+        }
+        if ((local_5 == 9) && (local_4 == 15)) {
+            local_6 = 1;
+        }
+        if ((local_5 == 3) && (local_4 == 5)) {
+            local_6 = 1;
+        }
+        if (((local_5 == 0) || (local_5 == 1)) && (local_4 == 3)) {
+            local_6 = 1;
+        }
+        if (local_4 == 35) {
+            if ((((local_5 == 4) || (local_5 == 5)) || (local_5 == 6)) || (local_5 == 15)) {
+                local_6 = 1;
+            }
+        }
+        if (local_6 != 0) {
+            this.use_held_item();
+        }
+    }
+
+    void use_held_item()
+    {
+        item@ local_1;
+        item@ local_2;
+        character@ local_4;
+        @local_1 = this.owner.held_item;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = this.owner;
+        this.owner.held_item.set_user(local_4);
+        if (this.owner.held_item.use()) {
+            this.owner.take_item();
+        }
+    }
+
+}

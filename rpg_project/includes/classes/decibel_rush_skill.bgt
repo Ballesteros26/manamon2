@@ -1,0 +1,31 @@
+// includes/classes/decibel_rush_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class decibel_rush_skill : skill {
+
+    decibel_rush_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_8;
+        string local_3;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(245);
+        this.add_element(17);
+        this.set_description("The user swiftly approaches the foe whilst emitting a deafening crescendo of noises. It may, however, cause the foe to become deaf and immune to sound attacks for many turns.");
+        this.accuracy = 100;
+        @local_8 = this.add_status(25, 30, false, -1, -1);
+        local_3 = string("");
+        local_9 = "Decibel Rush";
+        this.set_name(local_9, local_3);
+    }
+
+}

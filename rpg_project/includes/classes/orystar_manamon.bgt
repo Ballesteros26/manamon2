@@ -1,0 +1,51 @@
+// includes/classes/orystar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class orystar_manamon : character {
+
+    orystar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(27);
+        local_3 = string("");
+        this.set_name("Orystar", false, local_3);
+        this.set_initial_stats(62.0, 85.0, 55.0, 85.0, 74.0, 100.0, 0.0);
+        this.base_experience = 153.0;
+        this.base_gold = 33.0;
+        this.set_rareness(70);
+        this.set_height(1.33);
+        this.set_weight(49.59);
+        this.add_elements(5, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a long, brightly colored bat. Spikes jut out from its head in a star formation. It has a sharp spike on its middle which it can use to suck blood through in addition to its mouth.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " do not like caves like its previous forms. It prefers to be outside and gaze at the stars as it flies around. ") + this.name) + " are extremely intelligent.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(43, -1);
+        this.add_skill(22, 1);
+        this.add_skill(20, 1);
+        this.add_skill(74, 6);
+        this.add_skill(386, 10);
+        this.add_skill(21, 13);
+        this.add_skill(8, 16);
+        this.add_skill(19, 18);
+        this.add_skill(372, 23);
+        this.add_skill(320, 25);
+        this.add_skill(194, 28);
+        this.add_skill(79, 33);
+        this.add_skill(303, 36);
+        this.add_skill(80, 39);
+        this.add_skill(64, 45);
+        this.add_skill(81, 50);
+        this.add_skill(380, 55);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/deadmans_curse_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class deadmans_curse_skill : skill {
+
+    deadmans_curse_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_11;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(10);
+        this.set_type(183);
+        this.accuracy = 100;
+        this.add_element(10);
+        @local_6 = this.add_status(19, 100, false, -1, -1);
+        this.set_special(true, true);
+        this.full_health_backlash = 50.0;
+        this.set_description("The user loses half of its maximum health in order to put a deathly curse on the foe.");
+        local_11 = "Deadman's Curse";
+        this.set_name(local_11, "deadmans_curse");
+    }
+
+}

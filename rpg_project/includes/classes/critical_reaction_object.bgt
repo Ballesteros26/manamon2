@@ -1,0 +1,42 @@
+// includes/classes/critical_reaction_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class critical_reaction_object : ability {
+
+    critical_reaction_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 102;
+        this.add_runs(13);
+        local_3 = "Critical Reaction";
+        this.set_name(local_3);
+        this.description = "If injured by a critical hit, its strength is increased by 2 stages.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        turn@ local_3;
+        turn@ local_4;
+        string local_8;
+        string local_9;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_3 = this.info.move;
+        @local_4 = null;
+        if ((local_3 !is local_4) && !this.info.move.critical) {
+            return;
+        }
+        local_8 = string("");
+        local_9 = string("");
+        this.change_stat(1, 2, null, false, local_9, local_8, false);
+    }
+
+}

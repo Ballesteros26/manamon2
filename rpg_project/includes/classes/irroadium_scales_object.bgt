@@ -1,0 +1,41 @@
+// includes/classes/irroadium_scales_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class irroadium_scales_object : ability {
+
+    irroadium_scales_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 38;
+        this.set_name("Irroadium Scales");
+        this.description = "The Manamon is protected against a variety of ailments.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(9);
+        this.add_status_immunity(6);
+        this.add_status_immunity(11);
+        this.add_status_immunity(2);
+        this.add_status_immunity(19);
+        this.add_status_immunity(10);
+        this.add_status_immunity(4);
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        int local_2;
+        if (!fuck_off) {
+            return false;
+        }
+        local_2 = random(1, 10);
+        if (local_2 <= 6) {
+            return true;
+        }
+        return false;
+    }
+
+}

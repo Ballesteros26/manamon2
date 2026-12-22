@@ -1,0 +1,32 @@
+// includes/classes/retaliate_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class retaliate_skill : skill {
+
+    retaliate_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(15);
+        this.set_type(395);
+        this.accuracy = 100;
+        this.add_element(14);
+        this.set_description("The user retaliates against the foe's last move. If the foe has not yet used a move, this move's power is greatly reduced. If the foe's last attack was of the same type as the user of retaliate, the power is doubled.");
+        @local_4 = @retaliate_formula;
+        this.set_effect_points_formula(local_4);
+        local_3 = string("");
+        local_5 = "Retaliate";
+        this.set_name(local_5, local_3);
+    }
+
+}

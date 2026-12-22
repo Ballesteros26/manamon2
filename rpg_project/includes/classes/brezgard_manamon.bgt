@@ -1,0 +1,47 @@
+// includes/classes/brezgard_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class brezgard_manamon : character {
+
+    brezgard_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(304);
+        local_3 = string("");
+        this.set_name("Brezgard", false, local_3);
+        this.set_initial_stats(120.0, 100.0, 80.0, 80.0, 80.0, 120.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 50.0;
+        this.set_rareness(10);
+        this.set_height(3.0);
+        this.set_weight(200.0);
+        this.add_elements(19, -1);
+        this.add_elements(7, -1);
+        this.mythic = true;
+        local_4 = (this.name + " looks like a large hollow rock statue. It is bulky and sturdy with a stone crossbow in its right hand, extending over its chest and to its left shoulder. Its mouth is always open wide, allowing strong blasts of wind to explode from its mouth. It has little holes all over its body it uses to suck in air and recycle it into the wind energy for its attacks.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is one of 3 mythic statuesque manamon in Kiarre. It has the ability to alter wind patterns within a 3 mile radius. It can increase or decrease wind speeds by about 160 kilometers per hour.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(55, -1);
+        this.add_skill(373, 1);
+        this.add_skill(239, 1);
+        this.add_skill(103, 1);
+        this.add_skill(336, 1);
+        this.add_skill(254, 9);
+        this.add_skill(30, 19);
+        this.add_skill(383, 29);
+        this.add_skill(65, 39);
+        this.add_skill(366, 49);
+        this.add_skill(375, 59);
+        this.add_skill(318, 69);
+    }
+
+}

@@ -1,0 +1,44 @@
+// includes/classes/minitaur_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class minitaur_manamon : character {
+
+    minitaur_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(278);
+        local_3 = string("");
+        this.set_name("Minitaur", false, local_3);
+        this.set_initial_stats(30.0, 75.0, 75.0, 30.0, 65.0, 35.0, 0.0);
+        this.base_experience = 86.0;
+        this.base_gold = 7.0;
+        this.set_rareness(135);
+        this.set_height(1.07);
+        this.set_weight(44.4);
+        this.add_elements(15, -1);
+        local_4 = (((this.name + " has a small humanoid body covered in short brown fur and a head resembling a bull's. It's snout is pink and its small pointed horns are bone white. ") + this.name) + " stands upright on cloven feet, the hooves of which are black. Clutched in its hand is a crude wooden club.");
+        this.set_description(local_4);
+        local_4 = (this.name + " dwells inside cave systems, its territory a twisting maze of tunnels that is near impossible for the uninitiated to navigate. It forges new pathways in its home slowly by bashing patches of softer rock and clay with its horns and makeshift club.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(64, -1);
+        this.add_skill(1, 1);
+        this.add_skill(255, 5);
+        this.add_skill(264, 8);
+        this.add_skill(94, 14);
+        this.add_skill(108, 19);
+        this.add_skill(157, 23);
+        this.add_skill(336, 27);
+        this.add_skill(199, 31);
+        @local_24 = this.add_transformation(279, 0, 32, -1, -1);
+    }
+
+}

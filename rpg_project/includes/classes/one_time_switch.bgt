@@ -1,0 +1,38 @@
+// includes/classes/one_time_switch.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class one_time_switch : interact {
+
+    one_time_switch() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 57;
+        this.sound_file = "one_time_switch";
+        this.default_check_event_function = 1;
+        this.pan_step = 3.0;
+        this.volume_step = 3.0;
+    }
+
+    bool standard_act()
+    {
+        string local_6;
+        string local_9;
+        sound@ local_10;
+        local_6 = string("");
+        local_9 = "one_time_switch";
+        @local_10 = play_se(local_9, this.has_event(), 0.0, 0, local_6, false, 100.0);
+        rest(50);
+        if (this.manage_events()) {
+            return true;
+        }
+        this.set_inactive();
+        return true;
+    }
+
+}

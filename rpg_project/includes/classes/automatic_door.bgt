@@ -1,0 +1,23 @@
+// includes/classes/automatic_door.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class automatic_door : door {
+
+    automatic_door() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 3.5;
+        this.pan_step = 3.687000036239624;
+        this.sound_file = "door";
+        this.action_file = "factory";
+        this.type = 46;
+        this.pause_in_transition = 1000;
+    }
+
+}

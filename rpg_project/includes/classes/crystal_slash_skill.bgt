@@ -1,0 +1,31 @@
+// includes/classes/crystal_slash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class crystal_slash_skill : skill {
+
+    crystal_slash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 85;
+        this.set_max_up(15);
+        this.set_type(362);
+        this.accuracy = 100;
+        this.critical_rate = 12;
+        this.add_element(12);
+        this.set_description("The user slashes the foe with a large thin blade made of ice. The blade shatters on impact. It has a slightly elevated chance to get a critical hit.");
+        local_3 = string("");
+        local_4 = "Crystal Slash";
+        this.set_name(local_4, local_3);
+        this.set_delay(2256);
+    }
+
+}

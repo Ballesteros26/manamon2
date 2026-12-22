@@ -1,0 +1,50 @@
+// includes/classes/placebot_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class placebot_manamon : character {
+
+    placebot_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(144);
+        local_3 = string("");
+        this.set_name("Placebot", false, local_3);
+        this.set_initial_stats(70.0, 66.0, 66.0, 66.0, 66.0, 66.0, 0.0);
+        this.base_experience = 120.0;
+        this.base_gold = 14.0;
+        this.set_rareness(70);
+        this.set_height(1.7780000000000002);
+        this.set_weight(85.35);
+        this.add_elements(20, -1);
+        this.add_elements(14, -1);
+        this.set_male_rate(-1);
+        local_3 = (((this.name + " is a gray robot man with goat's hooves and large claws. It has a wig-like object on its head, but it cannot be separated from ") + get_possessive(this.name)) + " body. The hair is bright green. It has a large button on its chest. Its ears are small and located slightly closer to the forehead than on a typical human.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " is able to project an image of itself as a normal human being, which all organisms around it will see. Its main limitation is an inability to speak in this form. It is able to mentally convey feelings of hope to those it wishes to. Doctors will use ") + this.name) + " to try and give sick patients the will they need to fight off illness. It is also used by psychologists and psychiatrists to similar effect.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(4, -1);
+        this.add_skill(16, 1);
+        this.add_skill(127, 1);
+        this.add_skill(15, 5);
+        this.add_skill(180, 10);
+        this.add_skill(128, 13);
+        this.add_skill(124, 18);
+        this.add_skill(138, 23);
+        this.add_skill(144, 27);
+        this.add_skill(119, 32);
+        this.add_skill(181, 35);
+        this.add_skill(129, 40);
+        this.add_skill(17, 46);
+        this.add_skill(78, 55);
+        this.add_skill(206, 62);
+        this.add_skill(177, 67);
+    }
+
+}

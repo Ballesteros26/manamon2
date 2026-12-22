@@ -1,0 +1,30 @@
+// includes/classes/boulder_bash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boulder_bash_skill : skill {
+
+    boulder_bash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(15);
+        this.set_type(383);
+        this.add_element(19);
+        this.accuracy = 100;
+        this.add_stat_change(2, -1, 30, false);
+        this.set_description("The user lifts up a heavy boulder and slams it down on the foe like a club. It may lower the foe's defense.");
+        local_6 = string("");
+        local_7 = "Boulder Bash";
+        this.set_name(local_7, local_6);
+    }
+
+}

@@ -1,0 +1,36 @@
+// includes/classes/vapor_garment_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vapor_garment_equipment : equipment, collect {
+
+    vapor_garment_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 71;
+        this.add_status_immunity(2);
+        this.add_status_immunity(4);
+        this.add_status_immunity(3);
+        this.add_status_immunity(9);
+        this.add_status_immunity(15);
+        this.add_status_immunity(5);
+        this.add_status_immunity(6);
+        this.add_status_immunity(0);
+        this.add_status_immunity(1);
+        local_3 = "Vapor Garment";
+        this.set_name(local_3);
+        this.cost = 6000;
+        this.description = "This rare translucent garment can only be worn by Flame, Water, or Plant type Manamon. It prevents the wearer from being poisoned, scorched, put to sleep, paralyzed, frozen, infected with Death Plague, confused, or made berserk.";
+        this.add_required_element(1);
+        this.add_required_element(2);
+        this.add_required_element(3);
+    }
+
+}

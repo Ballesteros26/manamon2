@@ -1,0 +1,46 @@
+// includes/classes/requiem_battle.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class requiem_battle : battle {
+
+    requiem_battle() {
+        super();
+    }
+
+    void reset()
+    {
+        battle::reset();
+    }
+
+    bool wait_for_battle_transition()
+    {
+        if (this.battle_type == 1) {
+            return true;
+        }
+        if (this.battle_transition != "") {
+            return true;
+        }
+        return false;
+    }
+
+    void set_feral_battle_bgm()
+    {
+        this.bgm = "requiem_battle";
+    }
+
+    void set_tamer_battle_bgm()
+    {
+        this.bgm = "requiem_tamer_battle";
+    }
+
+    string get_default_battle_transition()
+    {
+        if (this.battle_type == 1) {
+            return "requiem_tamer_transition";
+        }
+        return "requiem_battle_transition";
+    }
+
+}

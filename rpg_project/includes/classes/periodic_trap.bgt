@@ -1,0 +1,251 @@
+// includes/classes/periodic_trap.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class periodic_trap : trap {
+    double duration;
+    bool lethal_while_sound_playing;
+    int sound_lethal_end_ms;
+    int next_lethal_ms;
+    int minimum_speed;
+    int maximum_speed;
+    int action_slot;
+    timer lethal_timer;
+    bool lethal;
+
+    periodic_trap() {
+        super();
+    }
+
+    void reset()
+    {
+        trap::reset();
+        this.type = 41;
+        this.solid = false;
+        this.pan_step = 4.949999809265137;
+        this.volume_step = 4.0;
+        this.percent_damage = 75.0;
+        this.flat_damage = 0.0;
+        lethal_while_sound_playing = true;
+        this.restart_lethal_timer();
+        lethal = false;
+        sound_lethal_end_ms = -1;
+    }
+
+    bool should_pause_noise(int arg0)
+    {
+        return true;
+    }
+
+    void pause_noise()
+    {
+        if (action_slot > -1) {
+            pool.pause_sound(action_slot);
+        }
+        interact::pause_noise();
+    }
+
+    void resume_noise()
+    {
+        if (action_slot > -1) {
+            pool.resume_sound(action_slot);
+        }
+        interact::resume_noise();
+    }
+
+    void act_always()
+    {
+        int local_8;
+        location@ local_1;
+        if (this.too_far_away(20, null)) {
+            return;
+        }
+        if (!lethal) {
+            if (lethal_timer.get_elapsed() >= double(next_lethal_ms)) {
+                if (action_slot < 0) {
+                    this.make_lethal();
+                    this.play_lethal_noise();
+                }
+            }
+        }
+        local_8 = (this.is_lethal() ? 1 : 0);
+        this.destroy_action_sound_if_finished();
+        if (local_8 != 0) {
+            @local_1 = player.get_location();
+            if (this.is_inside(local_1)) {
+                trap::deal_damage();
+            }
+        }
+        if (lethal && (local_8 == 0)) {
+            this.make_nonlethal();
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_4;
+        dictionary@ local_5;
+        arg0.set((arg1 + "lethal_timer"), lethal_timer.get_elapsed());
+        local_4 = arg1;
+        @local_5 = arg0;
+        interact::serialize(local_5, local_4);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_5_13;
+        string local_7;
+        dictionary@ local_8;
+        arg0.get((arg1 + "lethal_timer"), __nvgt_out_5_13);
+        lethal_timer.force(double(int(__nvgt_out_5_13)));
+        local_7 = arg1;
+        @local_8 = arg0;
+        interact::deserialize(local_8, local_7);
+    }
+
+    void pause_actions()
+    {
+        lethal_timer.pause();
+        interact::pause_actions();
+    }
+
+    void resume_actions()
+    {
+        lethal_timer.resume();
+        interact::resume_actions();
+    }
+
+    void destroy_sound()
+    {
+        interact::destroy_sound();
+        this.destroy_action_sound();
+    }
+
+    void enter_area()
+    {
+        this.setup_next_round();
+    }
+
+    void exit_area(map@ arg0)
+    {
+        interact::exit_area(arg0);
+        this.destroy_sound();
+    }
+
+    void reset_pool_slots()
+    {
+        interact::reset_pool_slots();
+        action_slot = -1;
+    }
+
+    bool play_hit_sound_when_immune()
+    {
+        return true;
+    }
+
+    string get_hit_sound()
+    {
+        return ("sounds/interacts/" + this.action_file) + "_hit.wav";
+    }
+
+    void set_speed(int arg0, int arg1 = - 1)
+    {
+        if (arg1 < arg0) {
+            arg1 = arg0;
+        }
+        minimum_speed = arg0;
+        maximum_speed = arg1;
+    }
+
+    bool is_lethal()
+    {
+        double local_4;
+        double local_6;
+        if (!lethal) {
+            return false;
+        }
+        if (lethal_while_sound_playing && this.sound_still_makes_lethal()) {
+            return true;
+        }
+        local_4 = lethal_timer.get_elapsed();
+        local_6 = duration;
+        if (local_4 < local_6) {
+            return true;
+        }
+        return false;
+    }
+
+    void destroy_action_sound()
+    {
+        if (action_slot > -1) {
+            pool.destroy_sound(action_slot);
+            action_slot = -1;
+        }
+    }
+
+    void destroy_action_sound_if_finished()
+    {
+        if (action_slot < 0) {
+            return;
+        }
+        if (pool.sound_is_playing(action_slot)) {
+            return;
+        }
+        this.destroy_action_sound();
+    }
+
+    void restart_lethal_timer()
+    {
+        lethal_timer.restart();
+    }
+
+    void setup_next_round()
+    {
+        this.set_next_lethal();
+        this.restart_lethal_timer();
+    }
+
+    void set_next_lethal()
+    {
+        next_lethal_ms = random(minimum_speed, maximum_speed);
+    }
+
+    void make_lethal()
+    {
+        lethal = true;
+        this.restart_lethal_timer();
+    }
+
+    void make_nonlethal()
+    {
+        lethal = false;
+        this.setup_next_round();
+    }
+
+    void play_lethal_noise()
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = this.action_file;
+        action_slot = this.play_sound(local_8, false, -2.0, -2.0, -2.0, local_3, true);
+    }
+
+    bool sound_still_makes_lethal()
+    {
+        sound@ local_3;
+        if (action_slot < 0) {
+            return false;
+        }
+        if (sound_lethal_end_ms < 0) {
+            return true;
+        }
+        @local_3 = pool.items[action_slot].handle;
+        if (int(local_3.get_position()) >= sound_lethal_end_ms) {
+            return false;
+        }
+        return true;
+    }
+
+}

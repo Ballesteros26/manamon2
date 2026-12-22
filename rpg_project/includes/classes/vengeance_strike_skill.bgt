@@ -1,0 +1,32 @@
+// includes/classes/vengeance_strike_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vengeance_strike_skill : skill {
+
+    vengeance_strike_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 40;
+        this.set_max_up(20);
+        this.set_type(241);
+        this.accuracy = 100;
+        this.add_element(11);
+        this.set_description("The move's power doubles if a stat has been lowered by at least a stage, and is tripled if two stats have been lowered by at least one stage.");
+        @local_4 = @vengeance_strike_formula;
+        this.set_effect_points_formula(local_4);
+        local_3 = string("");
+        local_5 = "Vengeance Strike";
+        this.set_name(local_5, local_3);
+    }
+
+}

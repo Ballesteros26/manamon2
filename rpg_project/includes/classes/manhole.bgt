@@ -1,0 +1,65 @@
+// includes/classes/manhole.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manhole : connection {
+
+    manhole() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.type = 35;
+        this.action_file = "manhole";
+        this.pause_entering_transition = 500;
+        this.solid = false;
+        this.set_importance(0, 0);
+        this.pan_step = 5.0;
+        this.volume_step = 6.0;
+    }
+
+    void init()
+    {
+        tile@ local_1;
+        int local_4;
+        int local_5;
+        tile@ local_3;
+        location@ local_7;
+        @local_1 = get_tile_by_id(11);
+        for (local_4 = this.position.x; local_4 <= this.position.rx; local_4++) {
+            for (local_5 = this.position.by; local_5 <= this.position.y; local_5++) {
+                @local_3 = local_1;
+                @local_7 = location_2d(local_4, local_5, -2, -2);
+                current_map.set_tile(local_7, local_3);
+            }
+        }
+        if (this.locked) {
+            this.sound_file = "";
+        } else {
+            this.sound_file = "manhole";
+        }
+        interact::init();
+    }
+
+    bool consider_facing()
+    {
+        return false;
+    }
+
+    void set_permissions()
+    {
+        interact::set_permissions();
+    }
+
+    void upon_lock()
+    {
+    }
+
+    void upon_unlock()
+    {
+    }
+
+}

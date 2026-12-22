@@ -1,0 +1,41 @@
+// includes/classes/pebbledash_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pebbledash_manamon : character {
+
+    pebbledash_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(298);
+        local_3 = string("");
+        this.set_name("Pebbledash", false, local_3);
+        this.set_initial_stats(55.0, 59.0, 55.0, 40.0, 53.0, 100.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 7.0;
+        this.set_rareness(190);
+        this.set_height(0.8300000000000001);
+        this.set_weight(44.4);
+        this.add_elements(19, -1);
+        local_3 = (get_possessive(this.name) + " body is composed of several brown stones, each with a flat base and rounded top. Underneath each rocky link are two small appendages that facilitate movement. Crowning each stone is a small red fin. However, Pebbledash rarely stays in this form, instead it is usually found tucked up into a wheel shape.");
+        this.set_description(local_3);
+        local_3 = (this.name + " moves around by curling into a wheel and driving themselves forward at impressive speeds. The migration pattern of this Manamon is easy to spot as they leave an indented trail in the dry ground as they travel.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(62, -1);
+        this.add_skill(103, 1);
+        this.add_skill(5, 1);
+        this.add_skill(201, 6);
+        this.add_skill(220, 11);
+        this.add_skill(373, 14);
+        this.add_skill(191, 18);
+        @local_24 = this.add_transformation(299, 0, 20, -1, -1);
+    }
+
+}

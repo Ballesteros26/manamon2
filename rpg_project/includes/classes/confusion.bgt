@@ -1,0 +1,86 @@
+// includes/classes/confusion.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class confusion : status {
+
+    confusion() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 5;
+        local_3 = "Confusion";
+        this.set_name(local_3);
+        this.add_runs(8);
+        this.persistent = false;
+        this.priority = 6;
+        this.run_if_cannot_attack = false;
+        this.pseudo_status = false;
+        this.status_message = "confused";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_2;
+        string local_7;
+        sound@ local_12;
+        character@ local_15;
+        string local_11;
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        local_2 = (this.owner.display_name + " is confused!");
+        speak(local_2, false, true, true);
+        silent_battle_message(local_2);
+        local_7 = string("");
+        @local_12 = play_se("confusion", true, float(this.owner.voice_pan), 0, local_7, false, 100.0);
+        wait_for_voice(false);
+        if (random(1, 100) < 50) {
+            return false;
+        }
+        @local_15 = this.owner;
+        local_11 = (((this.owner.display_name + " attacked itself, dealing ") + int64(do_confusion_damage(local_15))) + " damage!");
+        battle_message(local_11, false, true);
+        this.owner.upon_abort_attack();
+        fight.move.action = 1;
+        return false;
+    }
+
+    bool infect()
+    {
+        int local_3;
+        local_3 = random(1, 5);
+        this.length = local_3;
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has been confused!");
+        battle_message(local_5, false, true);
+    }
+
+    void uninfect()
+    {
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is no longer confused!");
+        battle_message(local_5, false, true);
+    }
+
+    bool is_primary_status()
+    {
+        return true;
+    }
+
+}

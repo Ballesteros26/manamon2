@@ -1,0 +1,49 @@
+// includes/classes/volanteral_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class volanteral_manamon : character {
+
+    volanteral_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(292);
+        local_3 = string("");
+        this.set_name("Volanteral", false, local_3);
+        this.set_initial_stats(65.0, 115.0, 110.0, 75.0, 105.0, 45.0, 0.0);
+        this.base_experience = 183.0;
+        this.base_gold = 40.0;
+        this.set_rareness(10);
+        this.set_height(5.1);
+        this.set_weight(252.6);
+        this.add_elements(6, -1);
+        this.add_elements(19, -1);
+        this.set_description("Its body is solid gemstone, but many hundreds of types of gemstones, all molded together. The only parts of its body not adorned by these precious stones are its long thick snake like legs, the granite feet, and the reptilian face. It often coalesces its granite feet into sledgehammer shaped appendages during battle. It can extend jagged stone spikes from various points on its body at will, most notably the aforementioned granite feet. It has two slabs of stone where wings would be on a normal dragon, but they cannot be used for flying.");
+        this.set_manapedia_entry("Often used in fairytales to illustrate the futility of cruelty, a dragon is said to have ruled the world in a very cruel manner for thousands of years. One day a fairy approached the dragon, and he tried to kill her like all the foes he had faced before, but the fairy was too clever, and turned him into a statue. After a million years, the dragon was allowed to move again, but never able to cast off its stone covering. The truth is that the stony body is a magnificent armor, so is a result of natural selection.");
+        this.add_ability(62, -1);
+        this.add_skill(192, 1);
+        this.add_skill(22, 1);
+        this.add_skill(121, 7);
+        this.add_skill(36, 10);
+        this.add_skill(365, 15);
+        this.add_skill(255, 18);
+        this.add_skill(315, 20);
+        this.add_skill(239, 24);
+        this.add_skill(189, 27);
+        this.add_skill(122, 30);
+        this.add_skill(366, 34);
+        this.add_skill(200, 39);
+        this.add_skill(153, 44);
+        this.add_skill(256, 50);
+        this.add_skill(367, 58);
+        this.add_skill(368, 62);
+        this.add_skill(377, 75);
+    }
+
+}

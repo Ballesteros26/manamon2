@@ -1,0 +1,32 @@
+// includes/classes/sonic_force_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sonic_force_skill : skill {
+
+    sonic_force_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_8;
+        string local_4;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 90;
+        this.set_max_up(10);
+        this.set_type(321);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(17);
+        this.set_description("The user creates a massive overpowering shockwave that throws the foe to the ground. It may cause the foe to recoil.");
+        @local_8 = this.add_status(26, 10, false, -1, -1);
+        local_4 = string("");
+        local_9 = "Sonic Force";
+        this.set_name(local_9, local_4);
+    }
+
+}

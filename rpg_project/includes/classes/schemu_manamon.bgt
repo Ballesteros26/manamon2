@@ -1,0 +1,48 @@
+// includes/classes/schemu_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class schemu_manamon : character {
+
+    schemu_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(240);
+        local_3 = string("");
+        this.set_name("Schemu", false, local_3);
+        this.set_initial_stats(85.0, 80.0, 84.0, 85.0, 88.0, 95.0, 0.0);
+        this.base_experience = 153.0;
+        this.base_gold = 24.0;
+        this.add_elements(11, -1);
+        local_3 = (((("Resembling an emu or ostrich, " + get_possessive(this.name)) + " body is covered in dark violet feathers while its legs and neck are a dark blue. Its thick red ridge runs along the top of its skull merging into its red beak. ") + this.name) + " has piercing yellow eyes and topping its feet are a pair of razor sharp red talons.");
+        this.set_description(local_3);
+        local_3 = (this.name + " are sly creatures. They will ambush other manamon in order to attack them and steal their food or whatever else they can grab. They hoard these items in their nests. This Manamon can run much faster than a human. They use this superior speed to run down their enemies.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(1.7000000000000002);
+        this.set_weight(54.3);
+        this.set_rareness(95);
+        this.add_ability(73, -1);
+        this.add_alternate_ability(105, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(85, 10);
+        this.add_skill(285, 13);
+        this.add_skill(281, 17);
+        this.add_skill(317, 21);
+        this.add_skill(318, 24);
+        this.add_skill(54, 28);
+        this.add_skill(222, 31);
+        this.add_skill(246, 35);
+        this.add_skill(119, 38);
+        this.add_skill(42, 41);
+        this.add_skill(30, 44);
+        this.add_skill(401, 51);
+    }
+
+}

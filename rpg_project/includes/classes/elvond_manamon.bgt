@@ -1,0 +1,44 @@
+// includes/classes/elvond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class elvond_manamon : character {
+
+    elvond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(125);
+        local_3 = string("");
+        this.set_name("Elvond", false, local_3);
+        this.set_initial_stats(100.0, 70.0, 70.0, 90.0, 75.0, 100.0, 0.0);
+        this.base_experience = 148.0;
+        this.base_gold = 23.0;
+        this.add_elements(5, -1);
+        local_4 = (((this.name + " is a quadruped dog-like creature, but it has no fur. Instead, it has smooth skin which glistens magically in sun or moonlight. It has skinny, tall ears on the top of its head. ") + this.name) + " have a weird moon-like design on their chest.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " have an unusual moral code different from that of humans or any other known Manamon. Nobody can really determine the complexity of the elvondian moral code, but stacks and stacks of books have been written on the subject. ") + this.name) + " do not seem to hold humans to the same type of code as they would hold other Manamon to.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(1.1);
+        this.set_weight(11.6);
+        this.add_ability(66, -1);
+        this.add_skill(1, 1);
+        this.add_skill(132, 1);
+        this.add_skill(4, 7);
+        this.add_skill(138, 12);
+        this.add_skill(20, 18);
+        this.add_skill(31, 24);
+        this.add_skill(197, 30);
+        this.add_skill(133, 36);
+        this.add_skill(229, 43);
+        this.add_skill(130, 49);
+    }
+
+}

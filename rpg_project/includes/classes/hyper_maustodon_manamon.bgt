@@ -1,0 +1,38 @@
+// includes/classes/hyper_maustodon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_maustodon_manamon : character {
+
+    hyper_maustodon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000015);
+        local_3 = string("");
+        local_4 = "Hyper Maustodon";
+        this.set_name(local_4, false, local_3);
+        this.set_initial_stats(850.0, 110.0, 100.0, 72.0, 100.0, 55.0, 0.0);
+        this.base_experience = 1500.0;
+        this.base_gold = 1000.0;
+        this.set_original_form(287, false);
+        this.add_elements(10, -1);
+        this.add_elements(12, -1);
+        this.set_base_form_description();
+        this.add_ability(80, -1);
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_ability(100000013, -1);
+        this.add_skill(341, 1);
+        this.add_skill(361, 1);
+        this.add_skill(362, 1);
+        this.add_skill(53, 1);
+    }
+
+}

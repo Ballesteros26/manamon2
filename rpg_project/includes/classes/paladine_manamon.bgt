@@ -1,0 +1,49 @@
+// includes/classes/paladine_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class paladine_manamon : character {
+
+    paladine_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_22;
+        transformation_entry@ local_26;
+        character::reset();
+        this.set_type(89);
+        local_3 = string("");
+        this.set_name("Paladine", false, local_3);
+        this.set_initial_stats(64.0, 80.0, 90.0, 48.0, 70.0, 57.0, 0.0);
+        this.base_experience = 138.0;
+        this.base_gold = 19.0;
+        this.set_rareness(80);
+        this.set_height(3.64);
+        this.set_weight(100.0);
+        this.add_elements(18, -1);
+        this.add_elements(13, -1);
+        local_22 = (((((((this.name + " is a holy warrior that rides a spirit horse. ") + this.name) + " is armored in holy golden chainmail armor, a large ax, and a broad shield. ") + get_possessive(this.name)) + " full-face helmet makes it impossible to see its face. ") + get_possessive(this.name)) + " horse has holy armor attached to it to offer it some protection.");
+        this.set_description(local_22);
+        local_3 = (((((("Its horse might as well be seen as an attachment to its body as " + this.name) + " and its spirit horse can never separate. ") + this.name) + " is believed to be an angel sent by the god Zeognioss. ") + this.name) + " can live for long periods with no food, drink, or sleep.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(45, -1);
+        this.add_skill(114, 1);
+        this.add_skill(7, 1);
+        this.add_skill(64, 8);
+        this.add_skill(133, 13);
+        this.add_skill(163, 18);
+        this.add_skill(309, 20);
+        this.add_skill(122, 24);
+        this.add_skill(73, 28);
+        this.add_skill(269, 33);
+        this.add_skill(57, 37);
+        this.add_skill(80, 41);
+        this.add_skill(357, 44);
+        @local_26 = this.add_transformation(90, 0, 47, -1, -1);
+    }
+
+}

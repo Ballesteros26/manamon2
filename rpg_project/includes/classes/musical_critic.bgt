@@ -1,0 +1,162 @@
+// includes/classes/musical_critic.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class musical_critic : interact {
+    string sequence;
+    string[] entered_notes;
+
+    musical_critic() {
+        sequence = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 60;
+        this.pan_step = 4.0;
+        this.volume_step = 3.75;
+        this.sound_filepath = "sounds/voice/monster/";
+    }
+
+    void act()
+    {
+        string[]@ local_4;
+        string[]@ local_3;
+        int local_5;
+        int local_6;
+        string[]@ local_7;
+        string local_12;
+        string local_17;
+        if (int(this.mode) > 0) {
+            interact::act();
+            return;
+        }
+        entered_notes.resize(0);
+        this.pause();
+        @local_4 = string_split(sequence, ",", true);
+        @local_3 = array<string>();
+        @local_3 = local_4;
+        local_5 = local_3.get_length();
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            @local_4 = string_split(local_3[local_6], ":", true);
+            @local_7 = array<string>();
+            @local_7 = local_4;
+            pool.behind_pitch_decrease = 0.0;
+            local_12 = string("");
+            local_17 = ("musical_web_sounds/" + local_7[0]);
+            this.play_sound(local_17, false, -2.0, -2.0, 100.0, local_12, false);
+            restore_pool_defaults();
+            rest(int(string_to_number(local_7[1])));
+        }
+        this.resume();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        int local_3;
+        string local_5;
+        int local_8;
+        string local_10;
+        string local_9;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::serialize(local_2, local_1);
+        local_3 = entered_notes.get_length();
+        local_5 = (arg1 + "entered_notes");
+        arg0.set(local_5, int64(local_3));
+        for (local_8 = 0; local_8 < local_3; local_8++) {
+            local_10 = entered_notes[local_8];
+            local_5 = (arg1 + "entered_notes_");
+            local_9 = (local_5 + int64(local_8));
+            arg0.set(local_9, local_10);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_3;
+        string local_1;
+        dictionary@ local_2;
+        string local_5;
+        int64 __nvgt_out_7_36;
+        bool __nvgt_ret_36;
+        int local_9;
+        string local_11;
+        string local_10;
+        local_1 = arg1;
+        @local_2 = arg0;
+        interact::deserialize(local_2, local_1);
+        local_5 = (arg1 + "entered_notes");
+        __nvgt_ret_36 = arg0.get(local_5, __nvgt_out_7_36);
+        local_3 = int(__nvgt_out_7_36);
+        entered_notes.resize(int(__nvgt_out_7_36));
+        for (local_9 = 0; local_9 < local_3; local_9++) {
+            local_11 = "";
+            local_5 = (arg1 + "entered_notes_");
+            local_10 = (local_5 + int64(local_9));
+            arg0.get(local_10, local_11);
+            entered_notes[local_9] = local_11;
+        }
+    }
+
+    void exit_area(map@ arg0)
+    {
+        entered_notes.resize(0);
+        interact::exit_area(arg0);
+    }
+
+    bool notes_match()
+    {
+        string[]@ local_3;
+        string[]@ local_1;
+        int local_4;
+        int local_5;
+        string local_7;
+        string[]@ local_6;
+        string local_8;
+        @local_3 = string_split(sequence, ",", true);
+        @local_1 = array<string>();
+        @local_1 = local_3;
+        local_4 = local_1.get_length();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            local_7 = local_1[local_5];
+            @local_3 = string_split(local_7, ":", true);
+            @local_6 = array<string>();
+            @local_6 = local_3;
+            local_8 = local_6[0];
+            local_7 = entered_notes[local_5];
+            if (local_8 != local_7) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool has_enough_notes()
+    {
+        string[]@ local_3;
+        string[]@ local_1;
+        @local_3 = string_split(sequence, ",", true);
+        @local_1 = array<string>();
+        @local_1 = local_3;
+        if (local_1.get_length() != entered_notes.get_length()) {
+            return false;
+        }
+        return true;
+    }
+
+    void add_note(string arg0)
+    {
+        entered_notes.insert_last(arg0);
+        if (this.has_enough_notes()) {
+            this.check_events();
+            entered_notes.resize(0);
+        }
+    }
+
+}

@@ -1,0 +1,23 @@
+// includes/classes/stone_door.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_door : door {
+
+    stone_door() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 3.5;
+        this.pan_step = 3.687000036239624;
+        this.sound_file = "stone_door";
+        this.action_file = "stone_door";
+        this.type = 39;
+        this.pause_in_transition = 1500;
+    }
+
+}

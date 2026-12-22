@@ -1,0 +1,457 @@
+// includes/classes/item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class item : base_object, collect {
+    protected string name;
+    protected string internal_name;
+    secure_int quantity;
+    int type;
+    int cost;
+    int item_classification;
+    character@ user;
+    bool select_user;
+    bool battle_item;
+    bool select_enemy;
+    bool act_in_turn;
+    string custom_obtain_text;
+    protected string description;
+    bool target_self;
+    bool field_item;
+    int runs;
+    character@ holder;
+    object_info@ info;
+    bool include_a;
+    bool can_be_held;
+    bool exit_bag;
+    bool static_quantity;
+    int[] linked_items;
+    bool silent;
+    string obtain_sound;
+    bool include_pocket_message;
+
+    item() {
+        name = string();
+        internal_name = string();
+        custom_obtain_text = string();
+        description = string();
+        obtain_sound = string();
+        super();
+        exit_bag = false;
+        this.reset();
+        exit_bag = false;
+    }
+
+    void reset()
+    {
+        name = "";
+        internal_name = "";
+        type = 0;
+        quantity = 1;
+        cost = 0;
+        item_classification = 0;
+        select_user = false;
+        battle_item = false;
+        select_enemy = false;
+        act_in_turn = false;
+        custom_obtain_text = "";
+        description = "";
+        field_item = true;
+        target_self = true;
+        runs = 19;
+        @holder = null;
+        @info = null;
+        include_a = true;
+        can_be_held = true;
+        static_quantity = false;
+        silent = false;
+        linked_items.resize(0);
+        obtain_sound = "get_item";
+        include_pocket_message = true;
+    }
+
+    bool use()
+    {
+        return false;
+    }
+
+    bool battle_use()
+    {
+        return this.use();
+    }
+
+    bool hold_use()
+    {
+        return false;
+    }
+
+    bool is_equipment()
+    {
+        return false;
+    }
+
+    void set_name(string arg0)
+    {
+        name = arg0;
+        internal_name = create_internal_name(arg0);
+    }
+
+    string get_name()
+    {
+        return name;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        secure_int@ local_2;
+        string local_3;
+        dictionary@ local_4;
+        @local_2 = @quantity;
+        local_3 = (arg1 + "quantity");
+        @local_4 = arg0;
+        serialize_secure(local_4, local_3, local_2);
+        arg0.set((arg1 + "type"), int64(type));
+        arg0.set((arg1 + "is_equipment"), false);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        secure_int@ local_1;
+        string local_3;
+        dictionary@ local_4;
+        int64 __nvgt_out_7_44;
+        @local_1 = @quantity;
+        local_3 = (arg1 + "quantity");
+        @local_4 = arg0;
+        deserialize_secure(local_4, local_3, local_1);
+        arg0.get((arg1 + "type"), __nvgt_out_7_44);
+        type = int(__nvgt_out_7_44);
+    }
+
+    int get_item_classification()
+    {
+        return item_classification;
+    }
+
+    int get_item_type()
+    {
+        return type;
+    }
+
+    character@ equipped_by()
+    {
+        return null;
+    }
+
+    void set_quantity(int arg0)
+    {
+        quantity = arg0;
+        if (quantity.opCmp(0) <= 0) {
+            this.used_last_of_item();
+        }
+    }
+
+    void used_last_of_item()
+    {
+        player.get_bag().cleanup_pocket(item_classification);
+    }
+
+    void add_quantity(int arg0)
+    {
+        this.set_quantity((quantity + arg0));
+    }
+
+    void subtract_quantity(int arg0)
+    {
+        this.set_quantity((quantity - arg0));
+    }
+
+    int get_quantity()
+    {
+        return quantity;
+    }
+
+    string get_additional_display_information()
+    {
+        secure_int@ local_3;
+        secure_int@ local_4;
+        string local_5;
+        if (!static_quantity) {
+            @local_3 = secure_int();
+            @local_4 = @quantity;
+            local_3 = local_4;
+            local_5 = string(local_3);
+            return local_5;
+        }
+        return "";
+    }
+
+    int get_cost()
+    {
+        return cost;
+    }
+
+    void take_away_quantity()
+    {
+        if (static_quantity) {
+            return;
+        }
+        this.subtract_quantity(1);
+    }
+
+    bool is_battle_item()
+    {
+        return battle_item;
+    }
+
+    void set_obtain_text(string arg0)
+    {
+        custom_obtain_text = arg0;
+    }
+
+    string get_obtain_text()
+    {
+        return custom_obtain_text;
+    }
+
+    void play_use_sfx()
+    {
+    }
+
+    string get_description()
+    {
+        return description;
+    }
+
+    void set_info(object_info@ arg0)
+    {
+        @info = arg0;
+    }
+
+    void reset_helper_values()
+    {
+        @info = null;
+    }
+
+    bool include_a_or_an()
+    {
+        return include_a;
+    }
+
+    void upon_sell(int arg0)
+    {
+    }
+
+    bool monitor()
+    {
+        return false;
+    }
+
+    bool is_encounter_modifier()
+    {
+        return false;
+    }
+
+    bool is_healer_item()
+    {
+        return false;
+    }
+
+    void link_item(int arg0)
+    {
+        linked_items.insert_last(arg0);
+    }
+
+    void item_speak(string arg0)
+    {
+        string local_4;
+        if (silent) {
+            return;
+        }
+        local_4 = arg0;
+        speak(local_4, true, true, false);
+    }
+
+    void play_item_se(string arg0, bool arg1 = false)
+    {
+        string local_2;
+        if (silent) {
+            return;
+        }
+        local_2 = arg0;
+        play_item_sound(local_2, arg1);
+    }
+
+    void use_linked_items()
+    {
+        int local_1;
+        int local_3;
+        item@ local_4;
+        character@ local_7;
+        local_1 = linked_items.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = generate_item(linked_items[local_3], 1);
+            @local_7 = user;
+            @local_4.user = local_7;
+            local_4.silent = true;
+            local_4.use();
+        }
+    }
+
+    bool is_action_item()
+    {
+        return false;
+    }
+
+    bool is_key_item()
+    {
+        return false;
+    }
+
+    bool can_choose_quantity()
+    {
+        return true;
+    }
+
+    bool is_exp_sharing_item()
+    {
+        return false;
+    }
+
+    string get_quantity_adjective()
+    {
+        return "";
+    }
+
+    bool will_affect(character@ arg0)
+    {
+        return true;
+    }
+
+    string get_obtain_sound()
+    {
+        return obtain_sound;
+    }
+
+    bool get_include_pocket_message()
+    {
+        return include_pocket_message;
+    }
+
+    void set_user(character@ arg0)
+    {
+        @user = arg0;
+    }
+
+    void speak_success()
+    {
+    }
+
+    bool exit_area()
+    {
+        return false;
+    }
+
+    bool disallow_saving()
+    {
+        return false;
+    }
+
+    void on_obtain()
+    {
+    }
+
+    string get_item_me()
+    {
+        return "";
+    }
+
+    void play_obtain_synomatic()
+    {
+        string local_1;
+        string local_8;
+        string local_11;
+        sound@ local_12;
+        local_1 = this.get_item_me();
+        if (local_1 != "") {
+            play_me(local_1, this.get_me_volume(), true, true, true);
+        } else {
+            local_8 = string("");
+            local_11 = this.get_obtain_sound();
+            @local_12 = play_se(local_11, false, 0.0, 0, local_8, false, 100.0);
+        }
+        rest(250);
+    }
+
+    double get_me_volume()
+    {
+        return get_ideal_volume_for_item_me();
+    }
+
+    bool can_be_tossed()
+    {
+        if (cost >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    bool allowed_on_map()
+    {
+        return true;
+    }
+
+    bool speak_highlighted()
+    {
+        return false;
+    }
+
+    string get_usage_info(character@ arg0)
+    {
+        character@ local_2;
+        @local_2 = arg0;
+        if (this.speak_highlighted() && this.will_affect(local_2)) {
+            return "highlighted";
+        }
+        return "";
+    }
+
+    bool is_walking_speed_booster()
+    {
+        return false;
+    }
+
+    character@ get_user()
+    {
+        return user;
+    }
+
+    bool store_separately()
+    {
+        return false;
+    }
+
+    bool obtain()
+    {
+        return false;
+    }
+
+    double modify_experience(double arg0, bool arg1)
+    {
+        return arg0;
+    }
+
+    void on_success()
+    {
+        this.take_away_quantity();
+    }
+
+    void item_wait(int arg0)
+    {
+        if (!silent) {
+            rest(arg0);
+        }
+    }
+
+}

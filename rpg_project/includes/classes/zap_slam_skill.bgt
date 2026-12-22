@@ -1,0 +1,31 @@
+// includes/classes/zap_slam_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class zap_slam_skill : skill {
+
+    zap_slam_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 130;
+        this.set_max_up(6);
+        this.set_type(84);
+        this.accuracy = 50;
+        this.add_element(4);
+        @local_6 = this.add_status(3, 100, false, -1, -1);
+        this.set_description("The user charges its body with a powerful electric current and flings its body at the foe. It is an extremely inaccurate move, but, in addition to massive damage, the move is guaranteed to paralyze the foe.");
+        local_8 = string("");
+        local_9 = "Zap Slam";
+        this.set_name(local_9, local_8);
+    }
+
+}

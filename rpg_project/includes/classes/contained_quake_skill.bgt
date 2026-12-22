@@ -1,0 +1,31 @@
+// includes/classes/contained_quake_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class contained_quake_skill : skill {
+
+    contained_quake_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_7;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 140;
+        this.set_max_up(5);
+        this.set_type(273);
+        this.accuracy = 100;
+        this.add_element(15);
+        this.add_stat_change(1, -2, 100, true);
+        this.add_attribute(skill_no_touch_foe);
+        this.set_description("The user causes an enormous earthquake localized only to one given target. It deals a lot of damage, but lowers the user's strength by 2 stages.");
+        local_7 = string("");
+        local_8 = "Contained Quake";
+        this.set_name(local_8, local_7);
+    }
+
+}

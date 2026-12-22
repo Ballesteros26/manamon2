@@ -1,0 +1,60 @@
+// includes/classes/bomb_box_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bomb_box_manamon : character {
+    int timer;
+
+    bomb_box_manamon() {
+        super();
+        timer = 0;
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000018);
+        local_3 = string("");
+        this.set_name("Bomb Box", false, local_3);
+        this.set_initial_stats(600.0, 500.0, 50.0, 500.0, 50.0, 10000.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(1);
+        this.set_description("It looks like a wooden crate with dynomite tied to it. Through holes in the lid, a more concentrated explosive device can be glimpsed.");
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        this.add_skill(415, 1);
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        character@[]@ local_3;
+        character@[]@ local_4;
+        turn@ local_5;
+        if (timer < 2) {
+            arg0.reset();
+            arg0.action = 1;
+            timer += 1;
+            return;
+        }
+        @local_3 = arg2;
+        @local_4 = arg1;
+        @local_5 = arg0;
+        character::act(local_5, local_4, local_3);
+    }
+
+    void speak_after_hit(int arg0)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        @local_1 = this.last_skill;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (this.last_skill.type == 415)) {
+            return;
+        }
+        character::speak_after_hit(arg0);
+    }
+
+}

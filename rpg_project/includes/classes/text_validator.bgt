@@ -1,0 +1,73 @@
+// includes/classes/text_validator.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class text_validator {
+    bool allow_empty;
+    int number_of_characters;
+    allowed_characters@ allowed_characters;
+    int minimum_number;
+    int maximum_number;
+    bool check_range;
+    text_validation_callback@ handle_text_validation;
+    text_error_callback@ error_handler;
+
+    text_validator() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        number_of_characters = -1;
+        @allowed_characters = null;
+        minimum_number = 0;
+        maximum_number = 0;
+        check_range = false;
+    }
+
+    int allow_typed_characters(string arg0, string arg1)
+    {
+        text_validation_callback@ local_1;
+        text_validation_callback@ local_2;
+        text_validator@ local_4;
+        @local_1 = handle_text_validation;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            @local_4 = this;
+            @local_1 = handle_text_validation;
+            return local_1(local_4, arg0, arg1);
+        }
+        @local_4 = this;
+        return default_text_validation(local_4, arg0, arg1);
+    }
+
+    void handle_error(int arg0)
+    {
+        text_error_callback@ local_1;
+        text_error_callback@ local_2;
+        text_validator@ local_4;
+        @local_1 = error_handler;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_4 = this;
+            default_input_error_handler(local_4, arg0);
+            return;
+        }
+        @local_4 = this;
+        error_handler(local_4, arg0);
+    }
+
+    void set_number_range(int arg0, int arg1)
+    {
+        minimum_number = arg0;
+        maximum_number = arg1;
+        check_range = true;
+    }
+
+    void set_allowed_characters(allowed_characters@ arg0)
+    {
+        @allowed_characters = arg0;
+    }
+
+}

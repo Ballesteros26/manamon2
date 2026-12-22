@@ -1,0 +1,139 @@
+V1.3.6
+Small security fix.
+
+V1.3.5
+Fixed a bug causing Mechanical Snake to be equippable to any Manamon.
+Fixed a bug causing Hydro Nova to always increase the foe's accuracy by 5 stages instead of often lowering their accuracy by one stage.
+Fixed a crash in a major postgame boss with the move Powerdown / Powerdown V2.
+Fixed an issue causing the ability Conduction which is an alternate ability for Friggle and transformation to display as the ability Cloud Cover, but with the correct description and effect.
+Unfortunately battle recordings from earlier versions are not compatible with this release.
+
+
+V1.3.4
+Fixed a bug causing the game to crash if around 250 levels were gained in a single battle.
+Fixed a bug causing Calculade to only transform into Brain Dodderator.
+
+V1.3.3
+Misc bug fixes, including a crash with traded disobedient Manamon.
+
+V1.3.2
+This patch fixes bugs reported by players.
+
+V1.3.1
+Fixed some bugs introduced in V1.3.0.
+Misc bugfixes and improvements.
+Battle recordings from V1.3.0 are not compatible due to the fixes to V1.3.0.
+
+
+V1.3.0
+Reworked the damage formula such that having multiple simultaneous type advantages, while still being advantageous, is not as overwhelmingly so.
+Various other tweaks and adjustments.
+Battle recordings from prior versions are not compatible.
+
+V1.2.5
+Fixed several bugs.
+There is now some new equipment, and a new equipment salesman in a technology oriented city.
+
+
+V1.2.4
+Fixed a bug with the ability Erratic Battler causing the stat bennefit portion of the ability not to properly be gained when the Manamon in question was not the lead Manamon in a battle.
+Other misc bug fixes and improvements.
+Battle recordings are now stored in a manamon2_recordings directory in the player's documents folder, allowing easier sharing of recordings between players.
+Battle recordings from V1.2.3 and prior are not compatible.
+V1.2.3
+Fixed an issue causing the Manamon Ursinerator's info to not be displayed, and instead, the information of its prior form was given.
+Fixed an issue causing mythics to be assigned genders.
+Fixed a few other misc bugs.
+
+V1.2.2
+Fixed an issue causing some large numbers to display in scientific notation.
+Enhanced the Manapedia's capabilities with respect to certain creatures.
+Made a couple of Manamon 1 attacks more accurate, including Tri Beam and some physical electric moves.
+Unfortunately, due to the number of changes, battle recordings from 1.2.1 are not compatible with this version.
+
+V1.2.1
+Made some pieces of equipment slightly better.
+Added two pieces of equipment that were designed for the game but were not implemented at release.
+Fixed an issue where one of the postgame Rematches were missing a Manamon.
+A new move for some undead Manamon that focuses on dealing special damage has been added.
+Made small tweaks to some moves, such as the power of Rage Bug being increased to 105.
+Fixed a particular Manamon transformation issue.
+Battle recordings from V1.2.0 and before will not work with this version, though some strides were made to hopefully minimize battle recording backward compatibility in future editions.
+
+V1.2.0
+Fixed some various user reported crashes.
+Fixed an issue where some opponents that should not be assigned gender information were displaying gender information.
+The game now gives you more info about a feral creature when captured, such as gender and ability.
+Made some slight changes to the type effectiveness chart.
+Ice once again resists plant attacks and now also resists insect ones.
+Undead now resists itself.
+Shadow once again is weak to poison, as was the case in Manamon 1.
+Undead now only resists poison, instead of being immune to it, and steel now is immune to poison.
+
+Because of the above fundamental change, battle recordings from V1.1.2 and before are once again not compatible with this version.
+Barring unforseen circumstances, this will be the only amendment to the type effectiveness relationships so as to avoid confusion.
+Other general improvements.
+
+V1.1.2
+Fixed various small bugs.
+Fixed an item that was unobtainable as it was inside of a wall.
+Fixed Hibernate making you sleep for 3 full turns, instead of waking up on the third turn, and amended the description to make this effect more evident.
+Various postgame patches.
+You can now view the change log from the game's main menu!.
+Battle recordings from V1.1.1 are not compatible with this version.
+
+V1.1.1
+Dash is now spoken when entered or erased from an in game textbox. This also fixes some other misc textbox issues.
+Fixed a postgame bug.
+Fixed an issue causing online battles, if both parties agree to a rematch, to not send the new battle parameters correctly.
+Fixed an issue causing two pieces of equipment to only perform a part of their function instead of everything they were supposed to do.
+Fixed a bug causing some battle recordings to crash the game when selected.
+
+Battle recordings from earlier versions are not compatible with V1.1.1
+
+V1.1.0
+Fixed various stability issues.
+Fixed a typo in the description of Full Moon Blessing, indicating a defense drop of 3 stages when in fact only 2 stages are reduced.
+Fixed a bug causing Dive Bomb's special effect not to occur with some equipment, namely Rapid Cloak.
+Reduced the effect of Dive Bomb slightly.
+Other various general improvements.
+
+V1.0.8
+Fixed a crash with moves that both increase stats and deal damage during late game fights.
+Fixed a bug causing the dial tone on the telephone not to play.
+Fixed a bug causing the game to sometimes freeze after online play.
+You will now remain focused on the last stat you selected while editing or creating your stat distribution plan instead of being reset to health each and every time.
+
+
+V1.0.7
+Fixed a critical bug with the transportal, occasionally causing a crash every time it was opened.
+Fixed a bug causing arcade credits not to be saved.
+
+V1.0.6
+Fixed various runtime errors reported by users.
+When checking for updates at start up, the menu now uses your selected voice.
+
+V1.0.5
+Fixed various runtime errors reported by users.
+Fixed a bug with recoiling not stopping certain moves like Rock N Roll.
+Fixed a bug causing go to partition not to work when selecting the first partition.
+Fixed an issue causing the usage text of TP based items (the tonic items) to display -1 training points.
+Battle recordings from V1.0.4 and below are not compatible.
+
+V1.0.4
+Fixed some various runtime errors reported by users.
+
+V1.0.3
+Fixed a bug when using an item after using a move like Flurry Claws.
+Fixed a bug allowing you to try and deposit important items into your bank account.
+The Manapedia now allows you to here the Manamon's voice.
+You can now decrease the volume a bit more.
+
+V1.0.2
+Fixed some errors in the manual.
+Fixed a bug when starting a new game after playing another adventure.
+
+V1.0.1
+Fixed an issue where abilities were being handled incorrectly.
+V1.0.0
+This is the 1.0 release.

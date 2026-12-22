@@ -1,0 +1,64 @@
+// includes/classes/andromeda_life_crystal_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class andromeda_life_crystal_item : item, collect {
+
+    andromeda_life_crystal_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        item::reset();
+        this.type = 110;
+        this.battle_item = true;
+        this.field_item = false;
+        this.select_user = false;
+        this.include_a = false;
+        this.item_classification = 1;
+        local_3 = "Andromeda's Life Crystal";
+        this.set_name(local_3);
+        this.description = "A strange item only seen in requiem. It was given to you by Andromeda to be used in order to help defeat Hathorilian. It fully heals your entire party.";
+        this.cost = -1;
+    }
+
+    bool use()
+    {
+        character@[]@ local_1;
+        string local_6;
+        sound@ local_11;
+        tamer@[]@ local_15;
+        character@ local_16;
+        character@ local_14;
+        @local_1 = your_party;
+        heal_all(local_1);
+        local_6 = string("");
+        @local_11 = play_se("heal", false, 0.0, 0, local_6, false, 100.0);
+        @local_11 = play_se("revive", true, 0.0, 0, "sounds/items/", false, 100.0);
+        speak("Your team was fully restored!", true, true, false);
+        while (true) {
+            if (player.tamer.has_all_allowed_creatures_on_field()) {
+                break;
+            }
+            @local_1 = fight.player_team[0].party;
+            if (all_inactive_are_dead(local_1)) {
+                break;
+            }
+            @local_1 = fight.player_team[0].party;
+            @local_15 = fight.player_team;
+            @local_16 = fight.handle_replacement(local_15, local_16, local_1, false, false);
+            @local_14 = local_16;
+            @local_16 = null;
+            if (local_14 !is local_16) {
+                @local_16 = local_14;
+                @local_1 = local_14.owner_party;
+                fight.handle_sending_out(local_1, local_16, -1, true);
+            }
+        }
+        return true;
+    }
+
+}

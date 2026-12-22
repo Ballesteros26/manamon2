@@ -1,0 +1,44 @@
+// includes/classes/loonis_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class loonis_manamon : character {
+
+    loonis_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(75);
+        local_3 = string("");
+        this.set_name("Loonis", false, local_3);
+        this.set_initial_stats(80.0, 50.0, 70.0, 57.0, 90.0, 80.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 6.0;
+        this.add_elements(7, -1);
+        this.add_elements(13, -1);
+        this.set_description("A small white feathered loon with a sleek black head, a straight pointed beak, and short legs set far back under its small body. It has a strange fish-like tail. Its feathers are cross-shaped.");
+        local_3 = (((((this.name + " is very often mistaken for a water type, because of its affinity with wet climates and its ability to dive deeply into water. In actual fact, however, ") + this.name) + " is a Holy and Air type. If you see one fly over a city, it is said to be good luck. It eats other birds and air manamon by creating invisible barriers in the air, which the birds will then crash into. Before they hit the ground, ") + this.name) + " will fly  down to capture its meal. It also enjoys seaweed.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(150);
+        this.set_height(0.4);
+        this.set_weight(0.8500000000000001);
+        this.add_ability(14, -1);
+        this.add_skill(85, 1);
+        this.add_skill(94, 1);
+        this.add_skill(9, 8);
+        this.add_skill(132, 13);
+        this.add_skill(194, 16);
+        this.add_skill(5, 19);
+        this.add_skill(56, 23);
+        this.add_skill(55, 28);
+        this.add_skill(155, 28);
+        @local_24 = this.add_transformation(76, 0, 34, -1, -1);
+    }
+
+}

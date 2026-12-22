@@ -1,0 +1,85 @@
+// includes/classes/frozen.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class frozen : status {
+    int chance;
+
+    frozen() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 15;
+        local_3 = "Frozen";
+        this.set_name(local_3);
+        this.add_runs(8);
+        this.significant_status = true;
+        this.pseudo_status = false;
+        this.priority = 7;
+        this.persistent = true;
+        this.run_if_cannot_attack = false;
+        chance = 20;
+        this.status_message = "frozen";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_5;
+        string local_8;
+        string local_12;
+        sound@ local_13;
+        if (random(0, 100) < chance) {
+            this.uninfect();
+            return true;
+        }
+        if (chance <= 50) {
+            chance += 10;
+        }
+        local_5 = (this.owner.display_name + " is frozen!");
+        speak(local_5, false, true, true);
+        silent_battle_message(local_5);
+        local_8 = string("");
+        local_12 = "frozen";
+        @local_13 = play_se(local_12, true, float(this.owner.voice_pan), 0, local_8, false, 100.0);
+        wait_for_voice(false);
+        fight.move.action = 1;
+        this.owner.upon_abort_attack();
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has been frozen!");
+        battle_message(local_5, false, true);
+    }
+
+    void uninfect()
+    {
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is no longer frozen.");
+        battle_message(local_5, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        if (!status::can_infect(arg0)) {
+            return false;
+        }
+        if (arg0.has_element(12)) {
+            return false;
+        }
+        return true;
+    }
+
+}

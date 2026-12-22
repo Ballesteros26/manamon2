@@ -1,0 +1,52 @@
+// includes/classes/dragomier_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragomier_manamon : character {
+
+    dragomier_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(122);
+        local_3 = string("");
+        this.set_name("Dragomier", false, local_3);
+        this.set_initial_stats(65.0, 91.0, 64.0, 97.0, 87.0, 82.0, 0.0);
+        this.base_experience = 193.0;
+        this.base_gold = 34.0;
+        this.set_rareness(20);
+        this.set_height(5.8);
+        this.set_weight(169.91);
+        this.add_elements(6, -1);
+        this.add_elements(7, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a fire dragon. Its body is covered in smoldering fiery scales, its wings glow red and it has dark black spines going from its head to its torso. It has nine tongues, horns, and fangs.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " has a notoriously powerful bite, and its tail is just as dangerous. While in the sunlight, ") + this.name) + " is able to generate large fireballs through its mouth. It is able to store large amounts of energy in its body which it can later utilize.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(12, -1);
+        this.add_skill(13, 1);
+        this.add_skill(14, 1);
+        this.add_skill(76, 9);
+        this.add_skill(192, 14);
+        this.add_skill(347, 19);
+        this.add_skill(176, 22);
+        this.add_skill(193, 26);
+        this.add_skill(395, 31);
+        this.add_skill(172, 34);
+        this.add_skill(194, 38);
+        this.add_skill(222, 42);
+        this.add_skill(195, 47);
+        this.add_skill(348, 51);
+        this.add_skill(366, 55);
+        this.add_skill(35, 60);
+        this.add_skill(154, 74);
+    }
+
+}

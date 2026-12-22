@@ -1,0 +1,37 @@
+// includes/classes/teramagma_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class teramagma_skill : skill {
+
+    teramagma_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        physical_special_override@ local_7;
+        priority_modifier@ local_8;
+        string local_10;
+        string local_11;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 110;
+        this.set_max_up(5);
+        this.set_type(253);
+        this.accuracy = 95;
+        this.add_element(1);
+        @local_6 = this.add_status(2, 10, false, -1, -1);
+        @local_7 = @teramagma_formula;
+        this.set_physical_special_formula(local_7);
+        @local_8 = this.add_priority_modifier(-10000000, 100, true, 1, 1);
+        this.critical_rate = -1;
+        this.set_description("The user sprints for the foe while extremely hot rocks fly from it. The move will become either physical or special depending on the user's stronger stat at the time. The user will attack last on the next turn. It may scorch the foe, but it cannot get a critical hit.");
+        local_10 = string("");
+        local_11 = "Teramagma";
+        this.set_name(local_11, local_10);
+    }
+
+}

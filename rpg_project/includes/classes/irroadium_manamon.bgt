@@ -1,0 +1,48 @@
+// includes/classes/irroadium_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class irroadium_manamon : character {
+
+    irroadium_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(156);
+        local_3 = string("");
+        this.set_name("Irroadium", false, local_3);
+        this.set_initial_stats(100.0, 120.0, 85.0, 100.0, 95.0, 110.0, 0.0);
+        this.base_experience = 185.0;
+        this.base_gold = 60.0;
+        this.set_rareness(10);
+        this.set_height(4.0);
+        this.set_weight(670.0);
+        this.add_elements(11, -1);
+        this.add_elements(6, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is a black scaled Dragon. Black smoke is constantly curling from its nose. Even the fire it spits is black. It has sharp curving claws which are bright red and sharp teeth which drip a strange venomous liquid. Its eyes convey a certain cunning intellect. Its wings are strong and have odd symbols running across them. It has sharp spikes all over its body, around its neck, above its eyes, on its feet, and in numerous other places.");
+        this.set_description(local_4);
+        local_4 = (((((((("In Tangerian legend, " + this.name) + " is one of two Manamon created by the creator Tabalus to prevent evil creatures from gaining any sort of power in the new world. Where as one of the creatures acted as the creator requested, ") + this.name) + " sought to help evil creatures gain power. ") + this.name) + " one day was strong enough to overthrow Tabalus. It is believed ") + this.name) + " and his opposite Zeognioss were once a single species known as Verbunden.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(30, -1);
+        this.add_skill(192, 1);
+        this.add_skill(58, 1);
+        this.add_skill(198, 1);
+        this.add_skill(13, 1);
+        this.add_skill(32, 10);
+        this.add_skill(194, 20);
+        this.add_skill(153, 30);
+        this.add_skill(28, 40);
+        this.add_skill(102, 50);
+        this.add_skill(215, 60);
+        this.add_skill(60, 75);
+        this.add_skill(367, 90);
+    }
+
+}

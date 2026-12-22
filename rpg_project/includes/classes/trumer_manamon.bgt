@@ -1,0 +1,49 @@
+// includes/classes/trumer_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class trumer_manamon : character {
+
+    trumer_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(92);
+        local_3 = string("");
+        this.set_name("Trumer", false, local_3);
+        this.set_initial_stats(105.0, 90.0, 78.0, 60.0, 76.0, 74.0, 0.0);
+        this.base_experience = 123.0;
+        this.base_gold = 16.0;
+        this.set_rareness(100);
+        this.set_height(5.6);
+        this.set_weight(121.6);
+        this.add_elements(8, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is shaped like a sausage - it has neither a head nor legs and tunnels its way through the earth like a worm. It's bright red with a mouth like hole at both ends of its body.");
+        this.set_description(local_4);
+        local_4 = (this.name + " has the ability to spew forth an acid that, on contact, will turn anything it touches a corroded yellow. It has been known to melt steel and it's so poisonous that merely touching its body causes extreme pain.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(5, -1);
+        this.add_alternate_ability(95, -1);
+        this.add_skill(12, 1);
+        this.add_skill(24, 1);
+        this.add_skill(74, 6);
+        this.add_skill(157, 11);
+        this.add_skill(298, 16);
+        this.add_skill(40, 20);
+        this.add_skill(93, 24);
+        this.add_skill(333, 28);
+        this.add_skill(42, 33);
+        this.add_skill(296, 36);
+        this.add_skill(69, 40);
+        this.add_skill(336, 43);
+        this.add_skill(110, 47);
+    }
+
+}

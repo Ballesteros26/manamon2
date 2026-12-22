@@ -1,0 +1,102 @@
+// includes/classes/tweener.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tweener {
+    private double value;
+    double starting_value;
+    double final_value;
+    private double milliseconds;
+    private timer counter;
+    private bool is_descending;
+    private bool clamp;
+    private bool crossfade;
+
+    tweener() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        value = 0.0;
+        starting_value = 0.0;
+        final_value = 0.0;
+        milliseconds = 0.0;
+        is_descending = false;
+        clamp = true;
+        crossfade = false;
+    }
+
+    bool concluded()
+    {
+        return counter.get_elapsed() >= milliseconds;
+    }
+
+    double get_value()
+    {
+        if (starting_value == final_value) {
+            return final_value;
+        }
+        if (clamp && (counter.get_elapsed() >= milliseconds)) {
+            return final_value;
+        }
+        if (crossfade) {
+            value = this.get_floating_percent_of_range(exponent((starting_value * 0.11512925464970229)), exponent((final_value * 0.11512925464970229)), (counter.get_elapsed() / milliseconds));
+            value = sine((value * 1.5707963249999999));
+            value *= value;
+            value = (log(value) * 8.685889638065039);
+        } else {
+            value = this.get_floating_percent_of_range(starting_value, final_value, (counter.get_elapsed() / milliseconds));
+        }
+        return value;
+    }
+
+    void start(double arg0, double arg1, double arg2, bool arg3 = true, bool arg4 = false)
+    {
+        double local_5;
+        value = arg0;
+        starting_value = arg0;
+        final_value = arg1;
+        milliseconds = arg2;
+        if (arg2 <= 0.0) {
+            value = final_value;
+        }
+        crossfade = arg4;
+        counter.restart();
+        local_5 = starting_value;
+        is_descending = (final_value < local_5);
+        clamp = arg3;
+    }
+
+    void pause()
+    {
+        counter.pause();
+    }
+
+    void resume()
+    {
+        counter.resume();
+    }
+
+    void force_time(double arg0)
+    {
+        counter.force(arg0);
+    }
+
+    double get_starting_value()
+    {
+        return starting_value;
+    }
+
+    double get_final_value()
+    {
+        return final_value;
+    }
+
+    private double get_floating_percent_of_range(double arg0, double arg1, double arg2)
+    {
+        return arg0 - ((arg0 - arg1) * arg2);
+    }
+
+}

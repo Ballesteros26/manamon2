@@ -1,0 +1,36 @@
+// includes/classes/burner_charm_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class burner_charm_equipment : equipment, collect {
+
+    burner_charm_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 113;
+        local_3 = "Burner Charm";
+        this.set_name(local_3);
+        this.cost = 9000;
+        this.description = "This red hot charm increases the power of flame moves if the last move used by the Manamon was also a flame move.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        skill@ local_3;
+        skill@ local_4;
+        @local_3 = this.owner.last_skill;
+        @local_4 = null;
+        if ((arg1.has_element(1) && (local_3 !is local_4)) && this.owner.last_skill.has_element(1)) {
+            return 1.5;
+        }
+        return 1.0;
+    }
+
+}

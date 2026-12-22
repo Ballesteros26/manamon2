@@ -1,0 +1,51 @@
+// includes/classes/cowmoono_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cowmoono_manamon : character {
+
+    cowmoono_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(193);
+        local_3 = string("");
+        this.set_name("Cowmoono", false, local_3);
+        this.set_initial_stats(90.0, 94.0, 52.0, 80.0, 50.0, 50.0, 0.0);
+        this.base_experience = 116.0;
+        this.base_gold = 16.0;
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a cow with an average sized pink horn, as well as a much smaller red horn. It has the appearance of wearing a traditional white kimono, including footware which resembles a cross between work shoes for oxen and zori sandals. As a result, much of its body is covered. Its eyes are a grayish color and always remain closed, as this creature is blind.");
+        this.set_description(local_4);
+        local_4 = (((((("It isn't actually wearing a kimono, or anything remotely kimono like, as one can easily find out by reaching to pet its flank. This is a projection which prevents foes from easily spotting areas where its hide is not as strong. " + this.name) + " have a big ceremony, something like a wedding, when they find their first Oxenik mate, Oxenik being the male equivalent of a ") + this.name) + ". This wedding-like ritual is rarely, if ever, observed in other species unrelated to ") + this.name) + ".");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(90);
+        this.set_height(1.1700000000000002);
+        this.set_weight(494.6);
+        this.set_male_rate(0);
+        this.add_ability(69, -1);
+        this.add_ability(46, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(264, 5);
+        this.add_skill(4, 11);
+        this.add_skill(265, 14);
+        this.add_skill(266, 19);
+        this.add_skill(357, 21);
+        this.add_skill(267, 25);
+        this.add_skill(122, 28);
+        this.add_skill(268, 32);
+        this.add_skill(94, 36);
+        this.add_skill(163, 42);
+        this.add_skill(269, 47);
+        @local_24 = this.add_transformation(194, 1, 79, -1, -1);
+    }
+
+}

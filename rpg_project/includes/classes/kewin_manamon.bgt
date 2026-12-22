@@ -1,0 +1,45 @@
+// includes/classes/kewin_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kewin_manamon : character {
+
+    kewin_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(239);
+        local_3 = string("");
+        this.set_name("Kewin", false, local_3);
+        this.set_initial_stats(65.0, 55.0, 63.0, 60.0, 67.0, 80.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 4.0;
+        this.add_elements(11, -1);
+        local_4 = (this.name + " is a Manamon that resembles a very small flightless bird. It is wingless, has a round body with two small legs and a round head that ends in a long, thin beak. Its fuzzy feathers are a very dark violet color that looks almost black.");
+        this.set_description(local_4);
+        local_4 = (this.name + " are crafty creatures who move silently and use their long beaks to pilfer food from others, including their own kind. They tend not to live or move in groups so they are often hard to spot. They will often steal things other than food from humans.");
+        this.set_manapedia_entry(local_4);
+        this.set_height(0.18000000000000002);
+        this.set_weight(0.7000000000000001);
+        this.set_rareness(150);
+        this.add_ability(73, -1);
+        this.add_alternate_ability(105, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(85, 10);
+        this.add_skill(285, 13);
+        this.add_skill(281, 17);
+        this.add_skill(317, 21);
+        this.add_skill(318, 24);
+        this.add_skill(54, 28);
+        @local_24 = this.add_transformation(240, 0, 29, -1, -1);
+    }
+
+}

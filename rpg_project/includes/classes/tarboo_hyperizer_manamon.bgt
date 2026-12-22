@@ -1,0 +1,37 @@
+// includes/classes/tarboo_hyperizer_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tarboo_hyperizer_manamon : character {
+
+    tarboo_hyperizer_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000026);
+        local_3 = string("");
+        this.set_name("Tarboo Hyperizer", false, local_3);
+        this.set_initial_stats(8000.0, 50.0, 10.0, 50.0, 10.0, 50.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(1.0);
+        this.set_description("A complicated looking machine with wires extending from many points and wrapping around each other, connected to Hyper Tarboo.");
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        this.add_ability(100000024, -1);
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+}

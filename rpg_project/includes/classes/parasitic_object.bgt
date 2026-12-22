@@ -1,0 +1,30 @@
+// includes/classes/parasitic_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class parasitic_object : ability {
+
+    parasitic_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 78;
+        local_3 = "Parasitic";
+        this.set_name(local_3);
+        this.description = "The power of its health draining moves is boosted.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.heal_by > 0.0) {
+            return 1.33;
+        }
+        return 1.0;
+    }
+
+}

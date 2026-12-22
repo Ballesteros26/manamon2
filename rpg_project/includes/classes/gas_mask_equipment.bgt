@@ -1,0 +1,28 @@
+// includes/classes/gas_mask_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gas_mask_equipment : equipment, collect {
+
+    gas_mask_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 12;
+        this.add_element_modifier(16, 0.9, false);
+        this.add_status_immunity(0);
+        this.add_status_immunity(1);
+        this.set_stat_boost(5, 0, 0.9500000000000001);
+        local_6 = "Gas Mask";
+        this.set_name(local_6);
+        this.cost = 2000;
+        this.description = "The wearer is ten percent more resistant to poison type attacks. Furthermore, the user is immune to the poison status. It does take away a small amount of speed from stronger Manamon, however.";
+    }
+
+}

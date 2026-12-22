@@ -1,0 +1,33 @@
+// includes/classes/chemical_blaze_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chemical_blaze_skill : skill {
+
+    chemical_blaze_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(25);
+        this.set_type(312);
+        this.accuracy = 90;
+        this.critical_rate = 10;
+        this.set_special(true, true);
+        this.add_element(1);
+        @local_6 = this.add_status(0, 20, false, -1, -1);
+        this.set_description("The user creates a blaze which it combines with chemicals in its body to create a arrow of fire surrounded in smog. This flame move may poison the foe.");
+        local_8 = string("");
+        local_9 = "Chemical Blaze";
+        this.set_name(local_9, local_8);
+    }
+
+}

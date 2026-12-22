@@ -1,0 +1,40 @@
+// includes/classes/grandlan_clay_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class grandlan_clay_equipment : equipment, collect {
+
+    grandlan_clay_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        int local_2;
+        string local_7;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 53;
+        local_2 = 1;
+        for (; local_2 < 21; local_2++) {
+            if ((local_2 == 23) || (local_2 == 22)) {
+                continue;
+            }
+            if ((local_2 == 5) || (local_2 == 15)) {
+                continue;
+            }
+            this.add_element_modifier(local_2, 1.5, true);
+        }
+        this.set_stat_boost(2, -15, -1.0);
+        this.set_stat_boost(4, -15, -1.0);
+        this.add_required_species(80);
+        this.add_required_species(81);
+        this.add_required_species(82);
+        local_7 = "Grandlan Clay";
+        this.set_name(local_7);
+        this.cost = 11500;
+        this.description = "A glob of clay which can be incorporated into the body of Gronk or its transformations. It boosts the power of all moves by fifty percent, barring earth and magic type moves.";
+    }
+
+}

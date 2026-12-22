@@ -1,0 +1,72 @@
+// includes/classes/field_event.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_event : interact {
+    bool immediate_event;
+    bool act_on_state_change;
+
+    field_event() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 0;
+        this.hidden = true;
+        immediate_event = false;
+        act_on_state_change = true;
+    }
+
+    void act_step(location@ arg0 = null)
+    {
+        if (this.is_inside(player.get_location())) {
+            this.act();
+        }
+    }
+
+    void set_mode(int arg0)
+    {
+        map@ local_2;
+        map@ local_3;
+        map@ local_4;
+        map@ local_5;
+        interact::set_mode(arg0);
+        if (act_on_state_change) {
+            @local_2 = current_map;
+            @local_3 = null;
+            @local_4 = current_map;
+            @local_5 = this.host_map;
+            if (((local_2 !is local_3) && (local_4 is local_5)) && current_map.active) {
+                this.act_step(null);
+            }
+        }
+    }
+
+    bool should_wait_before_event()
+    {
+        if (immediate_event) {
+            return false;
+        }
+        return true;
+    }
+
+    void make_noninvasive()
+    {
+        immediate_event = true;
+        interact::make_noninvasive();
+    }
+
+    void set_permissions()
+    {
+        this.set_act_step(true, -9999999);
+    }
+
+    void set_mode_no_act(int arg0)
+    {
+        interact::set_mode(arg0);
+    }
+
+}

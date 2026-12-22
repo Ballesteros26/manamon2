@@ -1,0 +1,39 @@
+// includes/classes/tri_beam_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tri_beam_skill : skill {
+
+    tri_beam_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        int[]@ local_3;
+        int[]@ local_5;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(10);
+        this.set_type(138);
+        this.set_special(true, true);
+        this.accuracy = 90;
+        this.critical_rate = 5;
+        this.add_element(5);
+        this.set_multiturn(1, 3);
+        int[] __nvgt_list_4_78 = {10, 8, 7};
+        @local_3 = __nvgt_list_4_78;
+        @local_5 = local_3;
+        this.set_multiturn_probabilities(local_5);
+        this.add_stat_change(4, -1, 10, false);
+        this.set_description("The user shoots a powerful beam at the foe. It will hit one to three times, and has a chance to lower the foe's magic defense each time.");
+        local_9 = string("");
+        local_10 = "Tri Beam";
+        this.set_name(local_10, local_9);
+    }
+
+}

@@ -1,0 +1,49 @@
+// includes/classes/recobrah_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class recobrah_manamon : character {
+
+    recobrah_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(37);
+        local_3 = string("");
+        this.set_name("Recobrah", false, local_3);
+        this.set_initial_stats(67.0, 80.0, 61.0, 100.0, 74.0, 85.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 25.0;
+        this.set_rareness(70);
+        this.set_height(3.4899999999999998);
+        this.set_weight(15.61);
+        this.add_elements(16, -1);
+        this.add_elements(17, -1);
+        local_4 = (this.name + " looks like an overgrown rattlesnake. Its body is smooth rather than scaly, allowing it to slither very quickly. The rings making up the rattle have fused together. Where its eyes should be are too thick rod like appendages.");
+        this.set_description(local_4);
+        local_3 = (((this.name + ", just like its previous form, records sounds through the appendages replacing its eyes. It then shakes its tail in a strange way in order to reproduce recordings. Unlike its previous form however, ") + get_possessive(this.name)) + " tail also serves as a powerful physical weapon.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(7, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(23, 5);
+        this.add_skill(92, 11);
+        this.add_skill(140, 14);
+        this.add_skill(93, 17);
+        this.add_skill(33, 22);
+        this.add_skill(219, 25);
+        this.add_skill(94, 30);
+        this.add_skill(289, 34);
+        this.add_skill(95, 38);
+        this.add_skill(245, 41);
+        this.add_skill(32, 45);
+        this.add_skill(91, 50);
+    }
+
+}

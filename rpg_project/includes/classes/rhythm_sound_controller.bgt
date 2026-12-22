@@ -1,0 +1,48 @@
+// includes/classes/rhythm_sound_controller.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class sound_controller {
+        string event_id;
+        int sound_id;
+        bool stop;
+        int state;
+
+        sound_controller() {
+            event_id = string();
+            this.reset();
+        }
+
+        void reset()
+        {
+            sound_id = -1;
+            stop = false;
+        }
+
+        void act(event@ arg0, int arg1)
+        {
+            rhythm::song@ local_1;
+            rhythm::event@ local_4;
+            rhythm::event@ local_6;
+            string local_5;
+            rhythm::sound_group@ local_9;
+            @local_1 = arg0.owner.opImplCast();
+            if (arg1 != state) {
+                return;
+            }
+            @local_4 = local_1.get_event_by_id(event_id);
+            @local_6 = null;
+            if (local_4 is local_6) {
+                local_5 = (("Unable to locate event " + event_id) + ".");
+                rhythm::runtime_error(local_5);
+            }
+            @local_9 = local_4.get_sound_group(sound_id);
+            if (stop) {
+                local_9.stop();
+            }
+        }
+
+    }
+}

@@ -1,0 +1,90 @@
+// includes/classes/rhythm_manamon_rhythm_system.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class manamon_rhythm_system : rhythm_system {
+
+        manamon_rhythm_system() {
+            super();
+            this.set_global_system();
+        }
+
+        manamon_rhythm_system(bool arg0) {
+            super();
+            this.debug_keys = !get_SCRIPT_COMPILED();
+            this.set_global_system();
+            if (arg0) {
+                this.start();
+            }
+        }
+
+        void handle_pack()
+        {
+            if (get_SCRIPT_COMPILED()) {
+                @this.pack = ::pack;
+            }
+        }
+
+        void save()
+        {
+            dictionary@ local_1;
+            @local_1 = dictionary();
+            this.serialize_all(local_1);
+            rhythm_data = serialize(local_1);
+        }
+
+        dictionary@ get_save_data_dictionary()
+        {
+            dictionary@ local_2;
+            @local_2 = deserialize(rhythm_data);
+            return local_2;
+        }
+
+        void make_ui()
+        {
+            @rhythm::ui = rhythm::manamon_rhythm_ui();
+        }
+
+        string get_audio_path()
+        {
+            return "rhythm/audio/";
+        }
+
+        string get_data_path()
+        {
+            return "rhythm/level/";
+        }
+
+        string get_data_filename(string arg0)
+        {
+            string local_3;
+            local_3 = (this.get_data_path() + arg0);
+            return this.obfuscate_data_file(local_3);
+        }
+
+        string get_audio_filename(string arg0)
+        {
+            string local_3;
+            local_3 = (this.get_audio_path() + arg0);
+            return this.obfuscate_sound_file(local_3);
+        }
+
+        string obfuscate_sound_file(string arg0)
+        {
+            return ::obfuscate_sound_file(arg0);
+        }
+
+        string obfuscate_data_file(string arg0)
+        {
+            return obfuscate_map_file(arg0);
+        }
+
+        void waiting()
+        {
+            ::waiting(false, false, 3, false);
+        }
+
+    }
+}

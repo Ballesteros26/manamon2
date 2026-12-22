@@ -1,0 +1,30 @@
+// includes/classes/clear_vision_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class clear_vision_object : ability {
+
+    clear_vision_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 42;
+        local_3 = "Clear Vision";
+        this.set_name(local_3);
+        this.description = "The user's accuracy is increased.";
+    }
+
+    int get_stat_boost(int arg0)
+    {
+        if (arg0 == 7) {
+            return 10;
+        }
+        return 0;
+    }
+
+}

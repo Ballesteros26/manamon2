@@ -1,0 +1,18 @@
+// includes/classes/hold_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hold_item : item, collect {
+
+    hold_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.field_item = false;
+    }
+
+}

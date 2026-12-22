@@ -1,0 +1,32 @@
+// includes/classes/snowdrift_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snowdrift_skill : skill {
+
+    snowdrift_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_2;
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 50;
+        this.set_max_up(20);
+        this.set_type(370);
+        this.accuracy = 100;
+        this.add_element(12);
+        @local_2 = @snowdrift_formula;
+        this.set_effect_points_formula(local_2);
+        this.set_description("The user berries the foe in large drifts of snow. Since a snowstorm makes snow more plentiful, the move's power doubles in snowy weather.");
+        local_4 = string("");
+        local_5 = "Snowdrift";
+        this.set_name(local_5, local_4);
+    }
+
+}

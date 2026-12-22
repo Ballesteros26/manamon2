@@ -1,0 +1,25 @@
+// includes/classes/stone_generator_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_generator_equipment : equipment, collect {
+
+    stone_generator_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 142;
+        this.add_skill(126);
+        local_3 = "Stone Generator";
+        this.set_name(local_3);
+        this.cost = 9000;
+        this.description = "A stone shaped star with wires poking from the pits between the star's points. It allows the wielder to use Sturdy Stone.";
+    }
+
+}

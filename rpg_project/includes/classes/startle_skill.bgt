@@ -1,0 +1,31 @@
+// includes/classes/startle_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class startle_skill : skill {
+
+    startle_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(35);
+        this.set_type(235);
+        this.accuracy = 100;
+        this.add_element(9);
+        @local_6 = this.add_status(26, 5, false, -1, -1);
+        this.set_description("The user angrily leaps at the foe. Without making contact, the user is frightened and suffers damage.");
+        local_8 = string("");
+        local_9 = "Startle";
+        this.set_name(local_9, local_8);
+    }
+
+}

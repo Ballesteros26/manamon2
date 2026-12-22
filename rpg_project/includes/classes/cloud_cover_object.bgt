@@ -1,0 +1,30 @@
+// includes/classes/cloud_cover_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cloud_cover_object : ability {
+
+    cloud_cover_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 60;
+        local_3 = "Cloud Cover";
+        this.set_name(local_3);
+        this.description = "The user's evasion is boosted in rainy weather.";
+    }
+
+    double dynamic_stat_boost(int arg0, double arg1)
+    {
+        if ((arg0 == 8) && fight.battlefield.has_effect(4)) {
+            return arg1 + 10.0;
+        }
+        return arg1;
+    }
+
+}

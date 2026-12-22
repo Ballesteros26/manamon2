@@ -1,0 +1,22 @@
+// includes/classes/hidden_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hidden_object {
+    hidden_object_item@[] items;
+
+    hidden_object() {
+    }
+
+    void reset()
+    {
+        int local_1;
+        int local_3;
+        local_1 = items.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            items[local_3].reset();
+        }
+    }
+
+}

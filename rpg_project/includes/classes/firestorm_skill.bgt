@@ -1,0 +1,36 @@
+// includes/classes/firestorm_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class firestorm_skill : skill {
+
+    firestorm_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        weather@ local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(5);
+        this.set_type(398);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(1);
+        this.add_element(7);
+        this.set_ranges(0, 1);
+        local_4 = string("");
+        local_5 = string("");
+        @local_7 = this.add_weather(6, -1, -1, local_5, local_4);
+        this.set_description("The user attacks the foe with a lethally hot, ash filled tornado.  It causes the weather to become sunny, and it will hit two targets when possible.");
+        local_4 = string("");
+        this.set_name("Firestorm", local_4);
+        this.set_delay(3065);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/landmark.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class landmark : interact {
+
+    landmark() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 4;
+        this.solid = true;
+        this.pan_step = 4.0;
+        this.volume_step = 3.75;
+        this.set_pause_fade_amount(-10);
+    }
+
+    void get_examine_information()
+    {
+        if (!this.has_something_to_do()) {
+            return;
+        }
+        interact::get_examine_information();
+    }
+
+}

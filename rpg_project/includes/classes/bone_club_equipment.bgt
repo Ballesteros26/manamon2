@@ -1,0 +1,29 @@
+// includes/classes/bone_club_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bone_club_equipment : equipment, collect {
+
+    bone_club_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 22;
+        this.set_stat_boost(1, 0, 1.25);
+        this.set_stat_boost(3, 0, 1.2);
+        this.set_stat_boost(5, 0, 0.7500000000000001);
+        this.add_element_modifier(10, 0.8, true);
+        this.add_required_element(10);
+        local_6 = "Bone Club";
+        this.set_name(local_6);
+        this.cost = 7000;
+        this.description = "This smooth bone club can only be held by undead type Manamon. It gives a decent boost to both strength and magic attack, but cuts the power of undead type moves by 20% and significantly lowers the wearer's speed.";
+    }
+
+}

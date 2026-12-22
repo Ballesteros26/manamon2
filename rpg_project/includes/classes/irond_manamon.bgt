@@ -1,0 +1,44 @@
+// includes/classes/irond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class irond_manamon : character {
+
+    irond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(301);
+        local_3 = string("");
+        this.set_name("Irond", false, local_3);
+        this.set_initial_stats(71.0, 88.0, 121.0, 60.0, 105.0, 62.0, 0.0);
+        this.base_experience = 146.0;
+        this.base_gold = 25.0;
+        this.add_elements(20, -1);
+        local_4 = (("This manamon looks like a shiny metallic fox. Its body is quite squared, almost as if it were some sort of robotic dog. Its ears are also oddly squared. Its tail is thin and bends in at most a 90 degree angle. Moving its tail looks like a rather laborious task for " + this.name) + ". Its face is in a permanent smile and it has a tiny earring-like growth in its right ear.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " often look quite perplexed when they first transform from Mutmo. Its new sluggish body is difficult for ") + this.name) + " to control. Some ") + this.name) + " even become depressed, missing their agile predecessor. This despondency is very much temporary, as when ") + this.name) + " learns how to use its new form it finds the new thrills of extreme pain resistant and the ability to break down barriers an exciting change from the wimpy Mutmo it once was.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.92);
+        this.set_weight(41.0);
+        this.add_ability(39, -1);
+        this.add_skill(1, 1);
+        this.add_skill(132, 1);
+        this.add_skill(4, 7);
+        this.add_skill(128, 12);
+        this.add_skill(20, 18);
+        this.add_skill(127, 24);
+        this.add_skill(316, 30);
+        this.add_skill(133, 36);
+        this.add_skill(129, 43);
+        this.add_skill(262, 49);
+    }
+
+}

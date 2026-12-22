@@ -1,0 +1,52 @@
+// includes/classes/storm_jimitron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class storm_jimitron_manamon : character {
+
+    storm_jimitron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(50000007);
+        local_3 = string("");
+        this.set_name("Storm Jimitron", false, local_3);
+        this.set_initial_stats(77.0, 115.0, 55.0, 121.0, 55.0, 90.0, 0.0);
+        this.base_experience = 168.0;
+        this.base_gold = 35.0;
+        this.set_rareness(30);
+        this.set_height(2.3299999999999996);
+        this.set_weight(268.0);
+        this.add_elements(4, -1);
+        this.add_elements(1, -1);
+        this.set_original_form(30, false);
+        this.set_description("It shares the same color changes from Jimitron as its prior forms did to their normal forms. The box on its back has a hole in it that belches flame. It has a ring of fire around its neck and fire red metal rods along its sides. Flames dance along these new protrusions.");
+        this.add_ability(57, -1);
+        this.add_alternate_ability(26, -1);
+        this.add_skill(16, 1);
+        this.add_skill(13, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(25, 21);
+        this.add_skill(305, 24);
+        this.add_skill(77, 27);
+        this.add_skill(327, 31);
+        this.add_skill(34, 34);
+        this.add_skill(196, 37);
+        this.add_skill(26, 39);
+        this.add_skill(372, 45);
+        this.add_skill(252, 48);
+        this.add_skill(398, 58);
+        this.add_skill(37, 64);
+        this.add_skill(400, 70);
+    }
+
+}

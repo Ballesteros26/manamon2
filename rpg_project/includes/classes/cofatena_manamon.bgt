@@ -1,0 +1,48 @@
+// includes/classes/cofatena_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cofatena_manamon : character {
+
+    cofatena_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(238);
+        local_3 = string("");
+        this.set_name("Cofatena", false, local_3);
+        this.set_initial_stats(87.0, 77.0, 79.0, 87.0, 85.0, 82.0, 0.0);
+        this.base_experience = 141.0;
+        this.base_gold = 40.0;
+        this.set_rareness(50);
+        this.set_height(0.5900000000000001);
+        this.set_weight(2.0);
+        this.add_elements(5, -1);
+        this.add_elements(20, -1);
+        local_4 = (this.name + " resembles a very large handheld camera with two metal sticks poking out from the bottom. Attached to the bottom of the sticks are two small rectangular steel bars which it can move in similar fashion to feet, though that look more like stands. It has two additional lenses, one on the top right and one on the top left. Biologies have coined them the shoulder eyes.");
+        this.set_description(local_4);
+        local_3 = (((this.name + " can capture video of its surroundings, and recall these videos any time it likes. It can move its front and shoulder lenses at different angles to capture different images or perspectives on the same image. Its ability to edit images has transfered to its video capabilities. Because of its incredible ability to edit video, it is illegal to use a device to try and convert ") + get_possessive(this.name)) + " videos to another medium. in most countries.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(25, -1);
+        this.add_skill(136, 1);
+        this.add_skill(128, 1);
+        this.add_skill(100, 4);
+        this.add_skill(237, 8);
+        this.add_skill(259, 13);
+        this.add_skill(138, 18);
+        this.add_skill(267, 22);
+        this.add_skill(31, 25);
+        this.add_skill(261, 30);
+        this.add_skill(313, 34);
+        this.add_skill(283, 36);
+        this.add_skill(231, 40);
+        this.add_skill(316, 45);
+    }
+
+}

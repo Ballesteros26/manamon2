@@ -1,0 +1,284 @@
+// includes/classes/menu_properties_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class menu_properties_object {
+    character@ focus_character;
+    character@[]@ focus_party;
+    collect@[]@ focus_item_list;
+    shop@ focus_shop;
+    skill@[]@ focus_skills;
+    character@[]@ focus_enemy_party;
+    string confirm_noise;
+    string move_noise;
+    string disabled_noise;
+    string cancel_noise;
+    int only_select_manamon;
+    int manamon_index_modifier;
+    int item_index_modifier;
+    int last_result;
+    bool viewing_recordings;
+    bool deleted_recording;
+    bool check_for_disconnects;
+    bool manapedia;
+    bool viewing_partition;
+    menu_subcallback@ subcallback;
+    base_object@[]@ subcallback_data;
+    bool available;
+
+    menu_properties_object() {
+        confirm_noise = string();
+        move_noise = string();
+        disabled_noise = string();
+        cancel_noise = "backup";
+        only_select_manamon = -1;
+        manamon_index_modifier = 0;
+        item_index_modifier = 0;
+        last_result = 0;
+        check_for_disconnects = true;
+        manapedia = false;
+        viewing_partition = false;
+        this.reset(true);
+    }
+
+    void reset(bool arg0)
+    {
+        @focus_character = null;
+        @focus_party = null;
+        @focus_item_list = null;
+        @focus_shop = null;
+        @focus_skills = null;
+        @focus_enemy_party = null;
+        confirm_noise = "menuconfirm";
+        move_noise = "menumove";
+        disabled_noise = "disabled";
+        cancel_noise = "backup";
+        only_select_manamon = -1;
+        manamon_index_modifier = 0;
+        item_index_modifier = 0;
+        last_result = 0;
+        viewing_recordings = false;
+        deleted_recording = false;
+        check_for_disconnects = true;
+        manapedia = false;
+        viewing_partition = false;
+        @subcallback = null;
+        @subcallback_data = null;
+        if (arg0) {
+            available = true;
+        }
+    }
+
+    void set_subcallback(menu_subcallback@ arg0, base_object@[]@ arg1)
+    {
+        @subcallback = arg0;
+        @subcallback_data = arg1;
+    }
+
+    void set_focus_character(character@ arg0)
+    {
+        @focus_character = arg0;
+    }
+
+    void set_focus_item_list(collect@[]@ arg0)
+    {
+        @focus_item_list = arg0;
+    }
+
+    void set_focus_shop(shop@ arg0)
+    {
+        @focus_shop = arg0;
+    }
+
+    void set_focus_party(character@[]@ arg0)
+    {
+        @focus_party = arg0;
+    }
+
+    void set_focus_skills(skill@[]@ arg0)
+    {
+        @focus_skills = arg0;
+    }
+
+    void set_check_for_disconnects(bool arg0)
+    {
+        check_for_disconnects = arg0;
+    }
+
+    void set_manapedia(bool arg0)
+    {
+        manapedia = arg0;
+    }
+
+    void set_viewing_recordings(bool arg0)
+    {
+        viewing_recordings = arg0;
+    }
+
+    void set_deleted_recording(bool arg0)
+    {
+        deleted_recording = arg0;
+    }
+
+    void set_viewing_partition(bool arg0)
+    {
+        viewing_partition = arg0;
+    }
+
+    void set_manamon_index_modifier(int arg0)
+    {
+        manamon_index_modifier = arg0;
+    }
+
+    void set_item_index_modifier(int arg0)
+    {
+        item_index_modifier = arg0;
+    }
+
+    void set_only_select_manamon(int arg0)
+    {
+        only_select_manamon = arg0;
+    }
+
+    void set_confirm_noise(string arg0)
+    {
+        confirm_noise = arg0;
+    }
+
+    void set_move_noise(string arg0)
+    {
+        move_noise = arg0;
+    }
+
+    void set_disabled_noise(string arg0)
+    {
+        disabled_noise = arg0;
+    }
+
+    void set_cancel_noise(string arg0)
+    {
+        cancel_noise = arg0;
+    }
+
+    void set_last_result(int arg0)
+    {
+        last_result = arg0;
+    }
+
+    character@ get_focus_character()
+    {
+        return focus_character;
+    }
+
+    character@[]@ get_focus_party()
+    {
+        return focus_party;
+    }
+
+    skill@[]@ get_focus_skills()
+    {
+        return focus_skills;
+    }
+
+    collect@[]@ get_focus_item_list()
+    {
+        return focus_item_list;
+    }
+
+    shop@ get_focus_shop()
+    {
+        return focus_shop;
+    }
+
+    int get_last_result()
+    {
+        return last_result;
+    }
+
+    int get_only_select_manamon()
+    {
+        return only_select_manamon;
+    }
+
+    int get_manamon_index_modifier()
+    {
+        return manamon_index_modifier;
+    }
+
+    int get_item_index_modifier()
+    {
+        return item_index_modifier;
+    }
+
+    bool get_deleted_recording()
+    {
+        return deleted_recording;
+    }
+
+    bool get_viewing_recordings()
+    {
+        return viewing_recordings;
+    }
+
+    bool get_viewing_partition()
+    {
+        return viewing_partition;
+    }
+
+    bool get_manapedia()
+    {
+        return manapedia;
+    }
+
+    bool get_check_for_disconnects()
+    {
+        return check_for_disconnects;
+    }
+
+    string get_confirm_noise()
+    {
+        return confirm_noise;
+    }
+
+    string get_move_noise()
+    {
+        return move_noise;
+    }
+
+    string get_cancel_noise()
+    {
+        return cancel_noise;
+    }
+
+    string get_disabled_noise()
+    {
+        return disabled_noise;
+    }
+
+    int run_subcallback()
+    {
+        menu_subcallback@ local_1;
+        menu_subcallback@ local_2;
+        base_object@[]@ local_4;
+        @local_1 = subcallback;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            @local_4 = subcallback_data;
+            @local_1 = subcallback;
+            return local_1(local_4);
+        }
+        return 0;
+    }
+
+    void set_available(bool arg0)
+    {
+        available = arg0;
+    }
+
+    bool is_available()
+    {
+        return available;
+    }
+
+}

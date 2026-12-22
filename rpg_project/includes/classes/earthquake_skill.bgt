@@ -1,0 +1,31 @@
+// includes/classes/earthquake_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class earthquake_skill : skill {
+
+    earthquake_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(7);
+        this.set_type(53);
+        this.accuracy = 100;
+        this.add_element(15);
+        this.set_ranges(1, 1);
+        this.add_attribute(skill_no_touch_foe);
+        this.set_description("The user causes a powerful earthquake to occur. It deals massive damage.");
+        local_5 = string("");
+        local_6 = "Earthquake";
+        this.set_name(local_6, local_5);
+    }
+
+}

@@ -1,0 +1,128 @@
+// includes/classes/glariescope.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class glariescope : interact {
+
+    glariescope() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "glariescope";
+        this.type = 72;
+        this.pan_step = 4.0;
+        this.volume_step = 4.0;
+        this.volume = -3.0;
+    }
+
+    void act()
+    {
+        string local_9;
+        map@ local_15;
+        location@ local_14;
+        vector[]@ local_13;
+        vector[]@ local_16;
+        int local_18;
+        int local_19;
+        int local_20;
+        int local_21;
+        interact@ local_23;
+        interact@ local_1;
+        this.set_examined();
+        this.pause_on_act();
+        storyline_scroll("Glariescope.", true, true, false);
+        if (multiple_choice("Welcome, would you like to activate the Glariescope?", "Yes[nc]No", "question", false, true, true) == 2) {
+            this.resume_on_act();
+            return;
+        }
+        local_9 = string("");
+        this.play_sound("glariescope_on", false, -2.0, -2.0, -2.0, local_9, false);
+        rest(400);
+        speak("Activated", false, true, true);
+        this.set_act_always_exclusive(true, -9999999);
+        @local_15 = current_map;
+        @local_14 = location_2d(0, 6, 30, 0);
+        @local_13 = get_legal_positions_between(local_14, local_15);
+        @local_14 = player.get_location();
+        @local_16 = local_13;
+        remove_vectors_in_range(local_16, local_14);
+        for (local_18 = 1; local_18 <= 3; local_18++) {
+            local_19 = random(0, (local_13.get_length() - 1));
+            local_20 = int(local_13[local_19].x);
+            local_21 = int(local_13[local_19].y);
+            local_13.remove_at(local_19);
+            @local_14 = location_2d(local_20, local_21, -2, -2);
+            @local_23 = global_interacts[current_map.add_object(73, local_14)];
+            local_23.solid = false;
+            local_23.make_temporary();
+            @local_1 = local_23;
+            current_map.start_interact(local_1, false);
+        }
+        this.action_timer.restart();
+        this.resume_on_act();
+    }
+
+    void act_always()
+    {
+        string local_7;
+        string local_11;
+        sound@ local_12;
+        if (this.action_timer.get_elapsed() >= 10000.0) {
+            local_7 = "sounds/interacts/";
+            local_11 = "glariescope_off";
+            @local_12 = play_se(local_11, false, 0.0, 0, local_7, false, 100.0);
+            this.disable();
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        interact::serialize(arg0, arg1);
+        this.serialize_permissions(arg0, arg1);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        interact::deserialize(arg0, arg1);
+        this.deserialize_permissions(arg0, arg1);
+    }
+
+    void exit_area(map@ arg0)
+    {
+        interact::exit_area(arg0);
+        this.disable();
+    }
+
+    void disable()
+    {
+        interact@[]@ local_4;
+        interact@[]@ local_3;
+        int local_5;
+        int local_6;
+        field_manamon@ local_7;
+        interact@ local_9;
+        if (!this.has_act_always_permission()) {
+            return;
+        }
+        this.set_act_explicit_exclusive(true, -9999999);
+        @local_4 = current_map.interacts;
+        @local_3 = local_4;
+        local_5 = local_3.get_length();
+        local_6 = 0;
+        for (; local_6 < local_5; local_6++) {
+            if (local_3[local_6].type != 73) {
+                continue;
+            }
+            @local_7 = cast<field_manamon@>(local_3[local_6]);
+            @local_9 = local_3[local_6];
+            completely_destroy_interact(local_9);
+            local_6--;
+            local_5--;
+        }
+    }
+
+}

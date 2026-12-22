@@ -1,0 +1,25 @@
+// includes/classes/rearmband_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rearmband_equipment : equipment, collect {
+
+    rearmband_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 119;
+        this.add_ability(39, false);
+        local_4 = "Rearmband";
+        this.set_name(local_4);
+        this.cost = 17000;
+        this.description = "This rare armband, embroidered with the letters h, y, p, e, r, gives the wearer the ability Re-arm.";
+    }
+
+}

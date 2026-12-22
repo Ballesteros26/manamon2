@@ -1,0 +1,76 @@
+// includes/classes/roulette_wheel_selector.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class roulette_wheel_selector {
+    private roulette_node@[] nodes;
+    private uint[] node_fitness_totals;
+
+    roulette_wheel_selector() {
+    }
+
+    void add_item(int arg0, uint arg1)
+    {
+        roulette_node@ local_1;
+        roulette_node@ local_2;
+        int local_3;
+        @local_1 = roulette_node();
+        local_1.set_fitness(arg1);
+        local_1.set_item_type(arg0);
+        @local_2 = local_1;
+        nodes.insert_last(local_2);
+        local_3 = arg1;
+        if (!node_fitness_totals.is_empty()) {
+            local_3 += node_fitness_totals[(node_fitness_totals.get_length() - 1)];
+        }
+        node_fitness_totals.insert_last(local_3);
+    }
+
+    void clear_items()
+    {
+        nodes.resize(0);
+        node_fitness_totals.resize(0);
+    }
+
+    roulette_node@ spin_wheel()
+    {
+        uint local_5;
+        uint local_6;
+        roulette_node@ local_2;
+        if (nodes.is_empty()) {
+            return null;
+        }
+        if (nodes.get_length() != node_fitness_totals.get_length()) {
+            return null;
+        }
+        local_5 = random(0, node_fitness_totals[(node_fitness_totals.get_length() - 1)]);
+        for (local_6 = 0; local_6 < node_fitness_totals.get_length(); local_6++) {
+            if (node_fitness_totals[local_6] >= local_5) {
+                @local_2 = nodes[local_6];
+                return local_2;
+            }
+        }
+        @local_2 = nodes[(nodes.get_length() - 1)];
+        return local_2;
+    }
+
+    int get_node_count()
+    {
+        return nodes.get_length();
+    }
+
+    bool has_node(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = nodes.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (nodes[local_3].get_item_type() == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

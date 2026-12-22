@@ -1,0 +1,49 @@
+// includes/classes/luscish_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class luscish_manamon : character {
+
+    luscish_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(206);
+        local_3 = string("");
+        this.set_name("Luscish", false, local_3);
+        this.set_initial_stats(30.0, 50.0, 68.0, 61.0, 65.0, 66.0, 0.0);
+        this.base_experience = 87.0;
+        this.base_gold = 5.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " is very small and has the form of something between a fish and a tadpole. Its fish-like attributes far outweigh its tadpole features. Its body is long and it has a fin running all the way down its back. It is a white, almost see-through color. It has beady, golden eyes.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " always swims backward. No researchers have yet to figure out why, but this is something that all ") + this.name) + " do. This means while in battle it will often attack its opponent with its back turned to it, which is a very silly fight to watch. Some tamers have trained their ") + this.name) + " to fight in a more conformant stance, but they will never deviate from this position when feral.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(130);
+        this.set_height(0.42000000000000004);
+        this.set_weight(5.44);
+        this.add_ability(45, -1);
+        this.add_skill(41, 1);
+        this.add_skill(54, 1);
+        this.add_skill(64, 6);
+        this.add_skill(96, 11);
+        this.add_skill(165, 15);
+        this.add_skill(269, 20);
+        this.add_skill(167, 24);
+        this.add_skill(152, 28);
+        this.add_skill(279, 32);
+        this.add_skill(237, 37);
+        this.add_skill(280, 43);
+        this.add_skill(267, 49);
+        this.add_skill(92, 54);
+        @local_24 = this.add_transformation(207, 1, 79, -1, -1);
+    }
+
+}

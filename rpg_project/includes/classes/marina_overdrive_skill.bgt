@@ -1,0 +1,33 @@
+// includes/classes/marina_overdrive_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class marina_overdrive_skill : skill {
+
+    marina_overdrive_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        charging_status@ local_3;
+        string local_5;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 180;
+        this.set_max_up(5);
+        this.set_type(337);
+        this.accuracy = 90;
+        this.set_special(true, true);
+        this.add_element(2);
+        @local_3 = this.add_charging(false, 2, "%name% is exhausted from its last attack.", false);
+        local_3.add_charge_text("%name% is still resting.");
+        this.set_description("Blue energy pours from the user, who begins shaking out of control from the intensity of the blast. This very powerful water attack will force the user to rest for 2 turns after it is used.");
+        local_5 = string("");
+        local_8 = "Marina Overdrive";
+        this.set_name(local_8, local_5);
+    }
+
+}

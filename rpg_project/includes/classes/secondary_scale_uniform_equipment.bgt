@@ -1,0 +1,38 @@
+// includes/classes/secondary_scale_uniform_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class secondary_scale_uniform_equipment : equipment, collect {
+
+    secondary_scale_uniform_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        int local_2;
+        string local_7;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 111;
+        local_2 = 1;
+        for (; local_2 < 21; local_2++) {
+            if ((local_2 == 23) || (local_2 == 22)) {
+                continue;
+            }
+            if (local_2 == 6) {
+                continue;
+            }
+            this.add_element_modifier(local_2, 1.3, true);
+        }
+        this.set_stat_boost(2, -15, -1.0);
+        this.set_stat_boost(4, -15, -1.0);
+        this.add_required_element(6);
+        local_7 = "Secondary Scale Uniform";
+        this.set_name(local_7);
+        this.cost = 11500;
+        this.description = "A strange scaly suit that melts on to the dragon who wears it. It will boost the damage of non-dragon moves by 30 percent.";
+    }
+
+}

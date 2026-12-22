@@ -1,0 +1,45 @@
+// includes/classes/object_info.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class object_info {
+    double damage_dealt;
+    character@ attacker;
+    character@ target;
+    turn@ move;
+    int runs;
+    double advantage_multiplier;
+    tamer@ target_tamer;
+
+    object_info() {
+        damage_dealt = 0.0;
+    }
+
+    void reset()
+    {
+        damage_dealt = 0.0;
+        @attacker = null;
+        @target = null;
+        @move = null;
+        runs = 19;
+        advantage_multiplier = 0.0;
+        @target_tamer = null;
+    }
+
+    void set_move(turn@ arg0)
+    {
+        @move = arg0;
+    }
+
+    void set_target(character@ arg0)
+    {
+        @target = arg0;
+    }
+
+    void set_attacker(character@ arg0)
+    {
+        @attacker = arg0;
+    }
+
+}

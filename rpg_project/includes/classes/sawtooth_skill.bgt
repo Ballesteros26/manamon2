@@ -1,0 +1,29 @@
+// includes/classes/sawtooth_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sawtooth_skill : skill {
+
+    sawtooth_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 70;
+        this.set_max_up(20);
+        this.set_type(261);
+        this.accuracy = 100;
+        this.add_element(20);
+        this.set_description("The user creates a small steel line and carves it into a sawtooth shape which it uses to attack the foe.");
+        local_3 = string("");
+        local_4 = "Sawtooth";
+        this.set_name(local_4, local_3);
+    }
+
+}

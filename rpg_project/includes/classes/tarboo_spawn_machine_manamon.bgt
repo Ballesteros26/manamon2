@@ -1,0 +1,37 @@
+// includes/classes/tarboo_spawn_machine_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tarboo_spawn_machine_manamon : character {
+
+    tarboo_spawn_machine_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000025);
+        local_3 = string("");
+        this.set_name("Tarboo Spawn Machine", false, local_3);
+        this.set_initial_stats(1500.0, 50.0, 50.0, 50.0, 50.0, 50.0, 0.0);
+        this.base_experience = 0.0;
+        this.base_gold = 0.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(1.0);
+        this.set_description("A big metal Tarboo. Doesn't look like it can move though.");
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        this.add_ability(100000023, -1);
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+}

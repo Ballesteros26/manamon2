@@ -1,0 +1,25 @@
+// includes/classes/gravity_magnet_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gravity_magnet_equipment : equipment, collect {
+
+    gravity_magnet_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 25;
+        this.add_immunity_negation(7, 1.0);
+        local_5 = "Gravity Magnet";
+        this.set_name(local_5);
+        this.cost = 6000;
+        this.description = "An orb-like structure. It allows the wielder to hit air type Manamon with Earth type attacks.";
+    }
+
+}

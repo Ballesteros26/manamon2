@@ -1,0 +1,22 @@
+// includes/classes/crowbar_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class crowbar_item : key_item, collect {
+
+    crowbar_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 89;
+        local_3 = "Crowbar";
+        this.set_name(local_3);
+        this.description = "A metal crowbar with a rubber grip.";
+    }
+
+}

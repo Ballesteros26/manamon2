@@ -1,0 +1,23 @@
+// includes/classes/tent_flap.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tent_flap : connection {
+
+    tent_flap() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 3.5;
+        this.pan_step = 3.3469998836517334;
+        this.sound_file = "tent_flap";
+        this.action_file = "tent";
+        this.type = 71;
+        this.pause_entering_transition = 400;
+    }
+
+}

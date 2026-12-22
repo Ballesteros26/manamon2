@@ -1,0 +1,47 @@
+// includes/classes/re_arm_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class re_arm_object : ability {
+
+    re_arm_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 39;
+        this.add_runs(12);
+        this.add_runs(7);
+        local_3 = "Re-arm";
+        this.set_name(local_3);
+        this.description = "If it has a stat that has been decreased by at least 3 stages, all negative stat changes are restored.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_1;
+        int local_3;
+        character@ local_6;
+        string local_10;
+        sound@ local_14;
+        local_1 = this.owner.stat.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (int(this.owner.stat[local_3].stage) > -3) {
+                continue;
+            }
+            @local_6 = this.owner;
+            reset_negative_stats(local_6);
+            local_10 = string("");
+            @local_14 = play_se("stat_heal", true, 0.0, 0, local_10, false, 100.0);
+            local_10 = (((get_possessive(this.owner.display_name) + " negative stat changes have been restored due to its ") + this.name) + " ability.");
+            battle_message(local_10, false, true);
+            return;
+        }
+    }
+
+}

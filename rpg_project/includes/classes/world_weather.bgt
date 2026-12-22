@@ -1,0 +1,128 @@
+// includes/classes/world_weather.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class world_weather {
+    int weather;
+    timer weather_timer;
+    int duration;
+    field_effect@ weather_effect;
+    int ambience_slot;
+    ambience_container_node@ ambience_node;
+    int fade_in;
+
+    world_weather() {
+        this.set_ambience_slot(-1);
+        this.reset();
+    }
+
+    void reset()
+    {
+        fade_in = 1000;
+    }
+
+    void set_weather(int arg0)
+    {
+        field_effect@ local_2;
+        weather = arg0;
+        @local_2 = create_field_effect(weather);
+        @weather_effect = local_2;
+    }
+
+    ambience_container_node@ make_weather_ambience(ambience_container@ arg0 = @ ambience)
+    {
+        string local_7;
+        ambience_container_node@ local_9;
+        world_weather@ local_11;
+        arg0.destroy(ambience_slot);
+        local_7 = ("field/" + weather_effect.bgs);
+        this.set_ambience_slot(arg0.add_temporary(local_7, false, -15.0));
+        @local_9 = arg0.nodes[ambience_slot];
+        @local_11 = this;
+        @local_9.weather = local_11;
+        @ambience_node = local_9;
+        return local_9;
+    }
+
+    void activate()
+    {
+        this.play_weather_ambience(this.make_weather_ambience(ambience));
+    }
+
+    void play_weather_ambience(ambience_container_node@ arg0)
+    {
+        int local_4;
+        double local_2;
+        arg0.play(-60.0);
+        local_4 = fade_in;
+        local_2 = double(local_4);
+        arg0.async_fade(9999.0, -15.0, local_2, false);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "weather");
+        arg0.set(local_1, int64(weather));
+        local_1 = (arg1 + "weather_timer");
+        arg0.set(local_1, weather_timer.get_elapsed());
+        local_1 = (arg1 + "duration");
+        arg0.set(local_1, int64(duration));
+        local_1 = (arg1 + "fade_in");
+        arg0.set(local_1, int64(fade_in));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        bool __nvgt_ret_41;
+        double local_3;
+        local_1 = (arg1 + "weather");
+        arg0.get(local_1, local_3);
+        weather = int(local_3);
+        this.set_weather(weather);
+        local_1 = (arg1 + "weather_timer");
+        __nvgt_ret_41 = arg0.get(local_1, local_3);
+        local_3 = double(int(local_3));
+        weather_timer.force(local_3);
+        local_1 = (arg1 + "duration");
+        arg0.get(local_1, local_3);
+        duration = int(local_3);
+        local_1 = (arg1 + "fade_in");
+        arg0.get(local_1, local_3);
+        fade_in = int(local_3);
+    }
+
+    void set_ambience_slot(int arg0)
+    {
+        ambience_slot = arg0;
+    }
+
+    void fade_out()
+    {
+        int[]@ local_9;
+        int[] __nvgt_list_10_28 = {ambience_slot};
+        @local_9 = __nvgt_list_10_28;
+        ambience.fade(local_9, 9999.0, -60.0, 500.0, true, false);
+    }
+
+    void cleanup()
+    {
+        ambience_container_node@ local_1;
+        ambience_container_node@ local_2;
+        int local_4;
+        @local_1 = ambience_node;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_1 = ambience_node;
+        local_4 = ambience.get_slot(local_1);
+        if (local_4 < 0) {
+            return;
+        }
+        ambience.remove(local_4);
+    }
+
+}

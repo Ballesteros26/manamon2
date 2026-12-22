@@ -1,0 +1,36 @@
+// includes/classes/psycho_trick_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class psycho_trick_skill : skill {
+
+    psycho_trick_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(18);
+        this.set_type(174);
+        this.accuracy = 100;
+        this.add_element(9);
+        this.set_special(true, true);
+        @local_6 = this.add_status(3, 10, false, -1, -1);
+        @local_6 = this.add_status(2, 10, false, -1, -1);
+        @local_6 = this.add_status(9, 10, false, -1, -1);
+        @local_6 = this.add_status(15, 10, false, -1, -1);
+        @local_6 = this.add_status(0, 10, false, -1, -1);
+        this.set_description("The user takes total control of the opponent's mind and causes them to believe they are being attacked by many different types of attacks. It may induce sleep, poison, scorch, frozen, or paralysis.");
+        local_8 = string("");
+        local_9 = "Psycho Trick";
+        this.set_name(local_9, local_8);
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/branch_thrash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class branch_thrash_skill : skill {
+
+    branch_thrash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_10;
+        string local_11;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(15);
+        this.set_type(325);
+        this.accuracy = 95;
+        this.add_element(3);
+        @local_6 = this.add_status(26, 30, false, -1, -1);
+        this.percent_backlash = 45.0;
+        this.set_description("The user rashly bludgeons the foe with a thick, spiky branch. The move has a decent probability of making the foe recoil, but it also deals a significant amount of backlash damage to the user.");
+        local_10 = string("");
+        local_11 = "Branch Thrash";
+        this.set_name(local_11, local_10);
+    }
+
+}

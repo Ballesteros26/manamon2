@@ -1,0 +1,64 @@
+// includes/classes/grotena_glarie.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class grotena_glarie : field_manamon {
+
+    grotena_glarie() {
+        super();
+    }
+
+    void reset()
+    {
+        field_manamon::reset();
+        this.type = 73;
+        this.pan_step = 6.0;
+        this.volume_step = 7.0;
+        this.name = "Glarie";
+        this.creature_type = 218;
+    }
+
+    void act()
+    {
+        string local_6;
+        item@ local_3;
+        grotena_glarie@ local_8;
+        this.set_examined();
+        this.pause_on_act();
+        local_6 = string("");
+        @local_3 = generate_item(100, 1);
+        get_item(local_3, false, local_6, true);
+        @local_8 = this;
+        completely_destroy_interact(local_8);
+        this.resume_on_act();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_5;
+        dictionary@ local_6;
+        arg0.set((arg1 + "name"), this.name);
+        arg0.set((arg1 + "creature_type"), int64(this.creature_type));
+        local_5 = arg1;
+        @local_6 = arg0;
+        interact::serialize(local_6, local_5);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string __nvgt_out_2_16;
+        bool __nvgt_ret_16;
+        int64 __nvgt_out_5_43;
+        string local_7;
+        dictionary@ local_8;
+        __nvgt_ret_16 = arg0.get((arg1 + "name"), __nvgt_out_2_16);
+        this.name = __nvgt_out_2_16;
+        arg0.get((arg1 + "creature_type"), __nvgt_out_5_43);
+        this.creature_type = int(__nvgt_out_5_43);
+        local_7 = arg1;
+        @local_8 = arg0;
+        interact::deserialize(local_8, local_7);
+    }
+
+}

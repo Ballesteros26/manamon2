@@ -1,0 +1,24 @@
+// includes/classes/sweet_tonic_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sweet_tonic_item : training_point_item, collect {
+
+    sweet_tonic_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        training_point_item::reset();
+        this.type = 76;
+        local_3 = "Sweet Tonic";
+        this.set_name(local_3);
+        this.description = "Manamon have a maximum capacity of training points they are allowed to have at any given level. Many Manamon are no where near this maximum. This item will increase their training points by up to 15 points, provided they are missing training points.";
+        this.cost = 4000;
+        this.max_tp_to_give = 15;
+    }
+
+}

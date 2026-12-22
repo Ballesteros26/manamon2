@@ -1,0 +1,25 @@
+// includes/classes/snow_rescue_suit_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snow_rescue_suit_equipment : equipment, collect {
+
+    snow_rescue_suit_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 107;
+        this.add_ability(81, false);
+        local_4 = "Snow Rescue Suit";
+        this.set_name(local_4);
+        this.cost = 7000;
+        this.description = "This suit is designed to assist Manamon with risky snow and ice related rescue operations. It gives the wearer the ability Snow Rescue, doubling its speed in a Snowstorm.";
+    }
+
+}

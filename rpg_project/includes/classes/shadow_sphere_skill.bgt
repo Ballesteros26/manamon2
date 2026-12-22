@@ -1,0 +1,31 @@
+// includes/classes/shadow_sphere_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shadow_sphere_skill : skill {
+
+    shadow_sphere_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(15);
+        this.set_type(246);
+        this.set_special(true, true);
+        this.add_element(11);
+        this.accuracy = 100;
+        this.add_stat_change(3, 1, 10, true);
+        this.set_description("The user focuses intently on a single spot. A ball of dark energy expands and flies toward the enemy, exploding on impact.");
+        local_6 = string("");
+        local_7 = "Shadow Sphere";
+        this.set_name(local_7, local_6);
+    }
+
+}

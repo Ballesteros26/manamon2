@@ -1,0 +1,68 @@
+// includes/classes/horrify_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class horrify_status : status {
+
+    horrify_status() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        status::reset();
+        this.type = 11;
+        local_3 = "horrify";
+        this.set_name(local_3);
+        this.add_runs(8);
+        this.persistent = false;
+        this.priority = 6;
+        this.pseudo_status = false;
+        this.run_if_cannot_attack = false;
+        this.status_message = "horrified";
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        string local_7;
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        if (random(1, 100) >= 30) {
+            return false;
+        }
+        local_7 = (this.owner.display_name + " is too horrified to attack!");
+        battle_message(local_7, false, true);
+        fight.move.action = 1;
+        this.owner.upon_abort_attack();
+        return false;
+    }
+
+    bool infect()
+    {
+        this.length = -1;
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is horrified!");
+        battle_message(local_5, false, true);
+    }
+
+    void uninfect()
+    {
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is no longer horrified.");
+        battle_message(local_5, false, true);
+    }
+
+}

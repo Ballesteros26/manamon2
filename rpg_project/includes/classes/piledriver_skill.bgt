@@ -1,0 +1,32 @@
+// includes/classes/piledriver_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class piledriver_skill : skill {
+
+    piledriver_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = -4;
+        this.set_max_up(15);
+        this.set_type(80);
+        this.accuracy = 100;
+        this.add_element(18);
+        this.set_description("The user launches itself into the air and pounds the enemy into the ground. The damage dealt is equal to the user's level.");
+        @local_4 = @user_level_damage;
+        this.set_alternate_damage_formula(local_4);
+        local_3 = string("");
+        local_5 = "Piledriver";
+        this.set_name(local_5, local_3);
+    }
+
+}

@@ -1,0 +1,80 @@
+// includes/classes/fire_absorb_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fire_absorb_object : ability {
+
+    fire_absorb_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 65;
+        local_3 = "Fire Absorb";
+        this.set_name(local_3);
+        this.description = "The manamon is immune to flame type attacks, and heals 10 percent of its health if hit by one.";
+        this.add_element_modifier(1, 0.0, false);
+        this.add_runs(16);
+        this.add_runs(13);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        object_info@ local_1;
+        object_info@ local_2;
+        turn@ local_4;
+        turn@ local_5;
+        skill@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        int local_10;
+        int local_19;
+        character@ local_20;
+        string local_22;
+        sound@ local_26;
+        secure_double@ local_28;
+        string local_25;
+        @local_1 = this.info;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = this.info.move;
+        @local_5 = null;
+        if (local_4 is local_5) {
+            return;
+        }
+        @local_6 = this.info.move.the_skill;
+        @local_7 = null;
+        if (local_6 is local_7) {
+            return;
+        }
+        @local_8 = this.info.move.the_skill;
+        if (local_8.has_element(1)) {
+            local_10 = int(round(percentage(this.owner.stat[0].base, 5.0), 0));
+            if (local_10 < 1) {
+                local_10 = 1;
+            }
+            local_19 = int(this.owner.stat[0].current);
+            @local_20 = this.owner;
+            heal(local_20, local_10);
+            if (this.owner.stat[0].current.opCmp(double(local_19)) != 0) {
+                local_22 = string("");
+                @local_26 = play_se("heal", false, 0.0, 0, local_22, false, 100.0);
+                @local_28 = @this.owner.stat[0].current;
+                local_25 = (((this.owner.display_name + " restored ") + (local_28 - double(local_19))) + " health.");
+                battle_message(local_25, false, true);
+            }
+        }
+    }
+
+    void enter_battle()
+    {
+        this.give_element_modifiers();
+    }
+
+}

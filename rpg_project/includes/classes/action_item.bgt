@@ -1,0 +1,91 @@
+// includes/classes/action_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class action_item : item, collect {
+    timer action_timer;
+    string sound_file;
+    string action_file;
+    int duration;
+
+    action_item() {
+        sound_file = string();
+        action_file = string();
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        sound_file = "";
+        action_file = "";
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        item::serialize(arg0, arg1);
+        arg0.set((arg1 + "action_timer"), action_timer.get_elapsed());
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_5;
+        double local_7;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::deserialize(local_2, local_1);
+        local_5 = (arg1 + "action_timer");
+        arg0.get(local_5, local_7);
+        if (this.start_effect_upon_deserialize()) {
+            this.start_effect();
+        }
+        local_7 = double(int(local_7));
+        action_timer.force(local_7);
+    }
+
+    bool monitor()
+    {
+        if ((duration != -99) && (action_timer.get_elapsed() >= double(duration))) {
+            this.end_effect(false);
+            return true;
+        }
+        return false;
+    }
+
+    bool is_action_item()
+    {
+        return true;
+    }
+
+    void give()
+    {
+        global_items.insert_last(this);
+    }
+
+    void start_effect()
+    {
+    }
+
+    void end_effect(bool arg0 = false)
+    {
+    }
+
+    void pause()
+    {
+        action_timer.pause();
+    }
+
+    void resume()
+    {
+        action_timer.resume();
+    }
+
+    bool start_effect_upon_deserialize()
+    {
+        return false;
+    }
+
+}

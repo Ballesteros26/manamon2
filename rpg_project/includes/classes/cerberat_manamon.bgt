@@ -1,0 +1,47 @@
+// includes/classes/cerberat_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class cerberat_manamon : character {
+
+    cerberat_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(246);
+        local_3 = string("");
+        this.set_name("Cerberat", false, local_3);
+        this.set_initial_stats(75.0, 84.0, 108.0, 84.0, 105.0, 69.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 34.0;
+        this.set_rareness(80);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " looks like something from a horror film. This large bipedal rodent has three heads and a twisted, muscular green body covered in coarse, patchy purple fur. Dark green claws tip its hands and feet and a thick, long tail drags along the ground behind it. Pupil-less green eyes glow above a snout full of mangled fangs.");
+        this.set_description(local_4);
+        local_3 = (((((this.name + " leads a swarm of Miasmouse and Grimident. As far as scientists can gather, once per generation, this walking, breathing plague will produce a ") + this.name) + " - the pinnacle of their pandemic evolution. A wound sustained from ") + get_possessive(this.name)) + " claws or teeth will quickly begin to fester and rot. If left untreated, the area will become gangrenous within a matter of hours and need to be amputated.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(1.7500000000000002);
+        this.set_weight(94.0);
+        this.add_ability(32, -1);
+        this.add_alternate_ability(43, -1);
+        this.add_skill(6, 1);
+        this.add_skill(29, 1);
+        this.add_skill(3, 7);
+        this.add_skill(289, 12);
+        this.add_skill(198, 15);
+        this.add_skill(225, 19);
+        this.add_skill(323, 24);
+        this.add_skill(116, 28);
+        this.add_skill(243, 34);
+        this.add_skill(95, 37);
+        this.add_skill(324, 42);
+        this.add_skill(312, 47);
+    }
+
+}

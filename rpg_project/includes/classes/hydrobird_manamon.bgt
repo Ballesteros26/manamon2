@@ -1,0 +1,46 @@
+// includes/classes/hydrobird_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hydrobird_manamon : character {
+
+    hydrobird_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(73);
+        local_3 = string("");
+        this.set_name("Hydrobird", false, local_3);
+        this.set_initial_stats(65.0, 75.0, 55.0, 60.0, 50.0, 60.0, 0.0);
+        this.base_experience = 91.0;
+        this.base_gold = 8.0;
+        this.add_elements(7, -1);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " is covered in a variety of shades of blue feathers. As it flies through the air, the feathers vibrate and look like moving water. It has a giant pouch in its neck that is used to store food or water. Its beak is bright orange and it has a tail that constantly drips water.");
+        this.set_description(local_4);
+        local_4 = (this.name + " constantly has a reserve of water in its large neck pouch. It uses this water for energy and to attack enemies - either spraying the water directly out of its mouth or forming water bombs in its throat and dropping them on enemies from above.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(140);
+        this.set_height(2.92);
+        this.set_weight(98.0);
+        this.add_ability(13, -1);
+        this.add_skill(1, 1);
+        this.add_skill(105, 4);
+        this.add_skill(150, 8);
+        this.add_skill(3, 12);
+        this.add_skill(30, 16);
+        this.add_skill(237, 19);
+        this.add_skill(151, 24);
+        this.add_skill(104, 27);
+        this.add_skill(44, 31);
+        @local_24 = this.add_transformation(74, 0, 32, -1, -1);
+    }
+
+}

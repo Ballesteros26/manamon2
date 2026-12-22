@@ -1,0 +1,29 @@
+// includes/classes/sacred_staff_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sacred_staff_equipment : equipment, collect {
+
+    sacred_staff_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 73;
+        this.add_element_modifier(13, 1.25, true);
+        this.add_element_modifier(5, 1.1500000000000001, false);
+        this.set_stat_boost(1, 10, -1.0);
+        this.set_stat_boost(3, -10, -1.0);
+        this.add_required_element(13);
+        local_6 = "Sacred Staff";
+        this.set_name(local_6);
+        this.cost = 4500;
+        this.description = "This old smooth staff increases the power of holy type attacks by 25 percent, but makes the foe 15 percent more susceptible to magic attacks. It also gives a strength boost and penalizes magic attack. It can only be held by holy type Manamon.";
+    }
+
+}

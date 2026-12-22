@@ -1,0 +1,51 @@
+// includes/classes/solar_absorb_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class solar_absorb_object : ability {
+
+    solar_absorb_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 59;
+        this.add_runs(14);
+        local_3 = "Solar Absorb";
+        this.set_name(local_3);
+        this.description = "The Manamon heals 7 percent of its health every round during sunny weather.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_5;
+        int local_14;
+        character@ local_15;
+        string local_17;
+        sound@ local_20;
+        secure_double@ local_22;
+        string local_19;
+        if (!fight.battlefield.has_effect(6)) {
+            return;
+        }
+        local_5 = int(round(percentage(this.owner.stat[0].base, 7.0), 0));
+        if (local_5 < 1) {
+            local_5 = 1;
+        }
+        local_14 = int(this.owner.stat[0].current);
+        @local_15 = this.owner;
+        heal(local_15, local_5);
+        if (this.owner.stat[0].current.opCmp(double(local_14)) != 0) {
+            local_17 = string("");
+            @local_20 = play_se("heal", false, 0.0, 0, local_17, false, 100.0);
+            @local_22 = @this.owner.stat[0].current;
+            local_19 = (((this.owner.display_name + " restored ") + (local_22 - double(local_14))) + " health.");
+            battle_message(local_19, false, true);
+        }
+    }
+
+}

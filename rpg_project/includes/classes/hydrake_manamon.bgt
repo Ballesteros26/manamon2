@@ -1,0 +1,49 @@
+// includes/classes/hydrake_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hydrake_manamon : character {
+
+    hydrake_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(38);
+        local_3 = string("");
+        this.set_name("Hydrake", false, local_3);
+        this.set_initial_stats(80.0, 70.0, 70.0, 65.0, 70.0, 75.0, 0.0);
+        this.base_experience = 140.0;
+        this.base_gold = 25.0;
+        this.set_rareness(112);
+        this.set_height(1.7000000000000002);
+        this.set_weight(2.3);
+        this.add_elements(17, -1);
+        this.add_elements(2, -1);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is a water dwelling Mandrake. Its flowers, in addition to the usual white and purple, are blue and green. The roots form two crude feet which can web together when in water.");
+        this.set_description(local_4);
+        local_4 = (((((("The cry of a " + this.name) + " can be fatal if the ") + this.name) + " is both strong enough and if it has the desire to kill the listener. Although ") + this.name) + " prefer watery environments, it can survive in jungles, rain forests, or other tropical areas. Its cry is ineffective if it is submerged in a sufficient amount of water.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(10, -1);
+        this.add_skill(96, 1);
+        this.add_skill(97, 1);
+        this.add_skill(73, 1);
+        this.add_skill(299, 9);
+        this.add_skill(98, 12);
+        this.add_skill(219, 16);
+        this.add_skill(72, 21);
+        this.add_skill(278, 24);
+        this.add_skill(91, 27);
+        this.add_skill(44, 33);
+        this.add_skill(99, 39);
+        this.add_skill(171, 46);
+        this.add_skill(231, 50);
+    }
+
+}

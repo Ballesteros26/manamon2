@@ -1,0 +1,700 @@
+// includes/classes/thundercloud_network.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thundercloud_network {
+    string game_name;
+    string room_name;
+    string potential_room_name;
+    uint self_peer;
+    int last_error;
+    string error_from_server;
+    post_loop_callback@ post_loop;
+    message_encode_callback@ encode_callback;
+    message_decode_callback@ decode_callback;
+    server_error_callback@ server_error_handler;
+    async_container@[] async_commands;
+    int current_request_slot;
+    file_container@[] files;
+    int[] peer_list;
+    thundercloud_network_event[] system_messages;
+    bool active;
+    string session_id;
+    thundercloud_encryption encryption;
+    timer api_pull_timer;
+    int api_pull_limit;
+    http@[] https;
+    bool paused;
+    bool using_backup_api_url;
+
+    thundercloud_network() {
+        room_name = string();
+        error_from_server = string();
+        session_id = string();
+        game_name = "manamon2";
+        potential_room_name = string("");
+        current_request_slot = -1;
+        active = true;
+        paused = false;
+        using_backup_api_url = false;
+        this.set_default_api_pull_limit();
+    }
+
+    void destroy()
+    {
+    }
+
+    file_container@ request_file()
+    {
+        int local_3;
+        int local_4;
+        int local_5;
+        file_container@ local_7;
+        if (files.is_empty()) {
+            return null;
+        }
+        local_3 = files.get_length();
+        local_4 = -1;
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            if (!files[local_5].in_progress) {
+                local_4 = local_5;
+            }
+        }
+        if (local_4 < 0) {
+            return null;
+        }
+        @local_7 = files[local_4];
+        files.remove_at(0);
+        return local_7;
+    }
+
+    void set_post_loop_callback(post_loop_callback@ arg0)
+    {
+        @post_loop = arg0;
+    }
+
+    void set_server_error_handler(server_error_callback@ arg0)
+    {
+        @server_error_handler = arg0;
+    }
+
+    void set_encode_callback(message_encode_callback@ arg0)
+    {
+        @encode_callback = arg0;
+    }
+
+    void set_decode_callback(message_decode_callback@ arg0)
+    {
+        @decode_callback = arg0;
+    }
+
+    bool wait_for_request(int arg0)
+    {
+        timer@ local_1;
+        post_loop_callback@ local_9;
+        post_loop_callback@ local_10;
+        thundercloud_network@ local_11;
+        @local_1 = timer();
+        while (true) {
+            if (async_commands[arg0].poll()) {
+                break;
+            }
+            if (local_1.get_elapsed() >= 15000.0) {
+                return false;
+            }
+            @local_9 = post_loop;
+            @local_10 = null;
+            if (local_9 !is local_10) {
+                @local_11 = this;
+                post_loop(local_11);
+            }
+        }
+        return true;
+    }
+
+    bool connect(string arg0, bool arg1)
+    {
+        string local_5;
+        string local_8;
+        string local_7;
+        string local_4;
+        string local_14;
+        int local_11;
+        potential_room_name = arg0;
+        local_5 = string(2);
+        local_5 = this.make_post_parameter("player_min", local_5, false);
+        local_8 = (("&" + local_5) + "&");
+        local_7 = string(2);
+        local_5 = (local_8 + this.make_post_parameter("player_max", local_7, false));
+        local_4 = local_5;
+        if (!arg1) {
+            local_4 = "";
+        }
+        local_5 = (this.make_post_parameter("room_name", arg0, false) + "&");
+        local_8 = player.name();
+        local_8 = this.make_post_parameter("name", local_8, false);
+        local_5 = ((local_5 + local_8) + local_4);
+        local_8 = (local_5 + "&");
+        local_5 = string(arg1);
+        local_5 = this.make_post_parameter("creator", local_5, false);
+        local_14 = (local_8 + local_5);
+        local_11 = this.call_api("connect", local_14, true);
+        if (!this.wait_for_request(local_11)) {
+            return false;
+        }
+        return async_commands[local_11].conclude_connect_request();
+    }
+
+    string get_latest_version()
+    {
+        string local_3;
+        string local_7;
+        int local_1;
+        local_3 = game_name;
+        local_7 = this.make_post_parameter("game", local_3, false);
+        local_1 = this.call_api("version", local_7, true);
+        if (!this.wait_for_request(local_1)) {
+            return "";
+        }
+        return async_commands[local_1].conclude_version_request();
+    }
+
+    bool initiate()
+    {
+        int __nvgt_ret_14;
+        ecdh@ local_6;
+        ecdh@ local_3;
+        int local_4;
+        ecdh@ local_5;
+        bv.end_attempt(15);
+        __nvgt_ret_14 = this.begin_initiate_request(local_5);
+        @local_6 = local_5;
+        @local_3 = local_6;
+        local_4 = __nvgt_ret_14;
+        if (!this.wait_for_request(local_4)) {
+            return false;
+        }
+        @local_5 = local_3;
+        return this.conclude_initiate_request(local_5, local_4, false);
+    }
+
+    int begin_initiate_request(ecdh@&out arg0)
+    {
+        ecdh@ local_1;
+        decryption_key@ local_3;
+        string local_10;
+        string local_13;
+        @local_1 = encryption.establish_keys();
+        @local_3 = local_1.get_public_key();
+        local_10 = local_3.to_string(data_formats(2));
+        local_13 = this.make_post_parameter("public_key", local_10, true);
+        @arg0 = local_1;
+        return this.call_api("initiate", local_13, false);
+    }
+
+    bool conclude_initiate_request(ecdh@ arg0, int arg1, bool arg2 = false)
+    {
+        string[]@ local_6;
+        string[]@ local_5;
+        string local_15;
+        ecdh@ local_17;
+        @local_6 = string_split(async_commands[arg1].get_body(true), ".,", false);
+        @local_5 = array<string>();
+        @local_5 = local_6;
+        if (local_5.get_length() == 3) {
+            if (int(string_to_number(local_5[0])) < 0) {
+                if (!arg2) {
+                    local_15 = (("Unable to connect to the server. " + local_5[2]) + ".");
+                    speak(local_15, true, true, false);
+                }
+                return false;
+            }
+        }
+        if (local_5.get_length() != 4) {
+            if (!arg2) {
+                speak("Unable to communicate with the server.", true, true, false);
+            }
+            return false;
+        }
+        session_id = local_5[2];
+        local_15 = local_5[3];
+        @local_17 = arg0;
+        encryption.establish_secret(local_17, local_15);
+        return true;
+    }
+
+    bool authenticate()
+    {
+        int local_4;
+        int local_5;
+        string local_9;
+        if (!is_registered(true) && !registry_blocked()) {
+            return false;
+        }
+        local_4 = this.begin_authenticate_request();
+        if (!this.wait_for_request(local_4)) {
+            return false;
+        }
+        local_5 = this.conclude_authenticate_request(local_4, false);
+        if (local_5 == 0) {
+            if (registry_blocked()) {
+                local_9 = string_hash(string_encrypt((get_account_name() + get_account_password()), "smg123!!;!\x00!!;!!\x00"), 2, true);
+                reg.write_string("bl01", local_9);
+            }
+            return true;
+        }
+        if (local_5 == -21) {
+            reg.write_string("bl01", "bl01");
+            speak("Your account has been disabled due to piracy. If you believe this is a mistake, please contact the developer.", true, true, false);
+        }
+        return false;
+    }
+
+    int begin_authenticate_request()
+    {
+        string local_6;
+        string local_5;
+        string local_7;
+        string local_10;
+        string local_3;
+        string local_12;
+        local_6 = (this.make_post_parameter("game", game_name, false) + "&");
+        local_5 = get_account_name();
+        local_7 = (local_6 + this.make_post_parameter("name", local_5, false));
+        if (user_email != "") {
+            local_3 = get_account_email();
+            local_6 = ("&" + this.make_post_parameter("email", local_3, false));
+            local_10 = local_6;
+        } else {
+            local_10 = "";
+        }
+        local_6 = ((local_7 + local_10) + "&");
+        local_10 = get_account_password();
+        local_10 = this.make_post_parameter("password", local_10, false);
+        local_7 = (local_6 + local_10);
+        local_12 = local_7;
+        return this.call_api("authenticate", local_12, true);
+    }
+
+    int conclude_authenticate_request(int arg0, bool arg1 = false)
+    {
+        string local_1;
+        string[]@ local_6;
+        string[]@ local_5;
+        local_1 = async_commands[arg0].get_body(false);
+        if (local_1 == "0") {
+            return 0;
+        }
+        @local_6 = string_split(local_1, ",", true);
+        @local_5 = array<string>();
+        @local_5 = local_6;
+        return int(string_to_number(local_5[0]));
+    }
+
+    bool disconnect()
+    {
+        string local_5;
+        string local_7;
+        int local_4;
+        if (!active || (room_name == "")) {
+            return true;
+        }
+        local_5 = "confirm";
+        local_7 = this.make_post_parameter("confirm", local_5, false);
+        local_4 = this.call_api("disconnect", local_7, true);
+        if (last_error != 0) {
+            error_from_server = "Failure in post request.";
+            this.reset_last_error();
+            return false;
+        }
+        if (!this.wait_for_request(local_4)) {
+            return false;
+        }
+        return async_commands[local_4].conclude_disconnect_request();
+    }
+
+    bool send_reliable(uint arg0, string arg1, int arg2 = 0)
+    {
+        string local_7;
+        string local_8;
+        local_7 = arg1;
+        local_8 = ("" + int64(arg0));
+        return this.send_reliable(local_8, local_7, 0);
+    }
+
+    bool send_reliable(string arg0, string arg1, int arg2 = 0)
+    {
+        message_encode_callback@ local_2;
+        message_encode_callback@ local_3;
+        string local_8;
+        string local_11;
+        int local_6;
+        if (!active) {
+            return false;
+        }
+        @local_2 = encode_callback;
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            arg1 = encode_callback(arg1);
+        }
+        local_8 = (this.make_post_parameter("peers", arg0, false) + "&");
+        local_11 = (local_8 + this.make_post_parameter("message", arg1, false));
+        local_6 = this.call_api("send", local_11, true);
+        if (!this.wait_for_request(local_6)) {
+            return false;
+        }
+        return async_commands[local_6].conclude_send_request();
+    }
+
+    void send_file(int arg0, string arg1, string arg2 = "")
+    {
+        file@ local_4;
+        string local_6;
+        string local_9;
+        string local_12;
+        int local_13;
+        message_encode_callback@ local_14;
+        message_encode_callback@ local_15;
+        int local_17;
+        string local_19;
+        string local_20;
+        string local_16;
+        arg1 = string_replace(arg1, "\\", "/", true);
+        @local_4 = file();
+        if (!local_4.open(arg1, "rb")) {
+            alert("File IO error", "Unable to open file.");
+        }
+        local_6 = local_4.read(0.0);
+        local_9 = string_hash(local_6, 2, false);
+        arg1 = string_reverse(arg1);
+        local_12 = string_left(arg1, string_contains(arg1, "/", 1));
+        local_12 = string_reverse(local_12);
+        local_13 = 0;
+        @local_14 = encode_callback;
+        @local_15 = null;
+        if (local_14 !is local_15) {
+            arg2 = encode_callback(arg2);
+        }
+        local_17 = local_6.length();
+        while (true) {
+            if (local_13 >= local_17) {
+                break;
+            }
+            local_19 = string_to_hex(local_12);
+            if (local_13 > 0) {
+                if ((local_13 + 10240) < local_17) {
+                    local_19 = "progress";
+                } else {
+                    local_19 = "done";
+                }
+            }
+            local_20 = (((("file." + local_9) + ".") + local_19) + ".");
+            if ((local_13 == 0) && (arg2 != "")) {
+                local_20 += (arg2 + ".");
+            }
+            local_16 = (local_20 + string_to_hex(string_mid(local_6, local_13, 10240)));
+            this.send_reliable(arg0, local_16, 0);
+            if (local_13 == 0) {
+                local_13 = 1;
+            }
+            local_13 += 10240;
+        }
+    }
+
+    thundercloud_network_event request()
+    {
+        thundercloud_network_event@ local_1;
+        thundercloud_network_event@ local_3;
+        thundercloud_network_event@ local_4;
+        thundercloud_network_event@ local_6;
+        thundercloud_network_event@ local_8;
+        string local_16;
+        string local_19;
+        int local_14;
+        @local_1 = this.get_system_message(true);
+        @local_3 = null;
+        if (local_1 !is local_3) {
+            @local_4 = thundercloud_network_event();
+            local_4 = local_1;
+            return local_4;
+        }
+        if (!active || paused) {
+            @local_6 = thundercloud_network_event();
+            @local_4 = thundercloud_network_event();
+            local_4 = local_6;
+            return local_4;
+        }
+        if (current_request_slot > -1) {
+            if (async_commands[current_request_slot].poll()) {
+                @local_3 = async_commands[current_request_slot].conclude_request_request();
+                @local_8 = local_3;
+                current_request_slot = -1;
+                @local_4 = thundercloud_network_event();
+                local_4 = local_8;
+                return local_4;
+            }
+            @local_6 = thundercloud_network_event();
+            local_6.type = event_none;
+            @local_4 = thundercloud_network_event();
+            local_4 = local_6;
+            return local_4;
+        }
+        if (api_pull_timer.get_elapsed() < double(this.get_api_pull_limit())) {
+            @local_6 = thundercloud_network_event();
+            local_6.type = event_none;
+            @local_4 = thundercloud_network_event();
+            local_4 = local_6;
+            return local_4;
+        }
+        if (room_name != "") {
+            local_16 = string(1);
+            local_19 = this.make_post_parameter("message_count", local_16, false);
+            local_14 = this.call_api("pull", local_19, true);
+        } else {
+            local_19 = string("");
+            local_14 = this.call_api("alive", local_19, true);
+        }
+        current_request_slot = local_14;
+        api_pull_timer.restart();
+        @local_4 = @this.request();
+        return local_4;
+    }
+
+    void handle_file_received(string arg0, string arg1, string arg2, string arg3)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        file_container@ local_6;
+        message_decode_callback@ local_7;
+        message_decode_callback@ local_8;
+        string local_9;
+        file_container@ local_11;
+        file_container@ local_5;
+        int local_12;
+        int local_13;
+        string local_14;
+        local_1 = 0;
+        local_3 = 0;
+        local_4 = "";
+        if (arg1 != "progress") {
+            if (arg1 == "done") {
+                local_1 = 1;
+            } else {
+                local_4 = arg1;
+                local_3 = 1;
+            }
+        }
+        if (local_3 != 0) {
+            @local_6 = file_container();
+            local_6.hash = arg0;
+            local_6.filename = local_4;
+            @local_7 = decode_callback;
+            @local_8 = null;
+            if (local_7 !is local_8) {
+                local_9 = arg2;
+                arg2 = decode_callback(local_9);
+            }
+            local_6.message = arg2;
+            local_6.in_progress = true;
+            @local_11 = local_6;
+            @local_5 = local_11;
+            @local_11 = local_6;
+            files.insert_last(local_11);
+        }
+        local_12 = files.get_length();
+        for (local_13 = 0; local_13 < local_12; local_13++) {
+            if (files[local_13].hash == arg0) {
+                @local_11 = files[local_13];
+                @local_5 = local_11;
+                break;
+            }
+        }
+        @local_11 = null;
+        if (local_5 is local_11) {
+            alert("transfer", "Transfer Error!");
+        }
+        local_14 = hex_to_string(arg3);
+        local_5.data += local_14;
+        if (local_1 != 0) {
+            local_5.in_progress = false;
+        }
+        if ((local_3 != 0) && (string_hash(local_14, 2, false) == arg0)) {
+            local_5.in_progress = false;
+        }
+    }
+
+    private string get_api_url()
+    {
+        return "http://network.vgstorm.com/api/";
+    }
+
+    private int call_api(string arg0, string arg1, bool arg2 = true)
+    {
+        async_container@ local_7;
+        thundercloud_network@ local_8;
+        http@ local_9;
+        string local_5;
+        string local_3;
+        async_container@ local_14;
+        if (arg2) {
+            arg1 = ((this.make_post_parameter("session", session_id, true) + "&") + arg1);
+        }
+        @local_7 = async_container();
+        @local_8 = this;
+        @local_7.net = local_8;
+        @local_9 = this.get_http();
+        @local_7.web = local_9;
+        local_5 = local_9.post((this.get_api_url() + arg0), arg1, true);
+        local_7.set_body(local_5);
+        if (get_last_error() != 0) {
+            local_3 = ("HTTP request error! " + get_last_error_text());
+            error(local_3);
+            return -1;
+        }
+        local_7.api_call = arg0;
+        @local_14 = local_7;
+        async_commands.insert_last(local_14);
+        return async_commands.get_length() - 1;
+    }
+
+    void set_last_error(int arg0)
+    {
+        last_error = arg0;
+    }
+
+    void reset_last_error()
+    {
+        last_error = 0;
+    }
+
+    int get_index_of_peer(int arg0)
+    {
+        return peer_list.find(arg0);
+    }
+
+    void add_peer(int arg0)
+    {
+        if (this.get_index_of_peer(arg0) < 0) {
+            peer_list.insert_last(arg0);
+        }
+    }
+
+    void remove_peer(int arg0)
+    {
+        int local_1;
+        local_1 = this.get_index_of_peer(arg0);
+        if (local_1 >= 0) {
+            peer_list.remove_at(local_1);
+        }
+    }
+
+    void add_system_message(thundercloud_network_event@ arg0)
+    {
+        system_messages.insert_last(arg0);
+    }
+
+    thundercloud_network_event@ get_system_message(bool arg0 = true)
+    {
+        thundercloud_network_event@ local_3;
+        thundercloud_network_event@ local_4;
+        if (system_messages.get_length() == 0) {
+            return null;
+        }
+        @local_3 = @system_messages[(system_messages.get_length() - 1)];
+        @local_4 = local_3;
+        system_messages.remove_last();
+        return local_4;
+    }
+
+    void handle_error_event(string[]@ arg0)
+    {
+        int local_6;
+        int local_7;
+        thundercloud_network_event@ local_8;
+        thundercloud_network_event@ local_9;
+        server_error_callback@ local_10;
+        server_error_callback@ local_11;
+        string[]@ local_12;
+        if (int(string_to_number(arg0[0])) == -18) {
+            local_6 = peer_list.get_length();
+            for (local_7 = 0; local_7 < local_6; local_7++) {
+                @local_8 = thundercloud_network_event();
+                local_8.type = event_disconnect;
+                local_8.peer_id = peer_list[local_7];
+                @local_9 = local_8;
+                this.add_system_message(local_9);
+                this.remove_peer(peer_list[local_7]);
+                local_6--;
+                local_7--;
+            }
+        }
+        @local_10 = server_error_handler;
+        @local_11 = null;
+        if (local_10 !is local_11) {
+            @local_12 = arg0;
+            server_error_handler(local_12);
+        }
+    }
+
+    void disconnect_peer(uint arg0)
+    {
+        string local_8;
+        string local_9;
+        local_8 = "fdc";
+        local_9 = ("" + int64(arg0));
+        this.send_reliable(local_9, local_8, 0);
+    }
+
+    string make_post_parameter(string arg0, string arg1, bool arg2 = false)
+    {
+        decryption_key@ local_1;
+        @local_1 = encryption.secret;
+        if (arg2) {
+            @local_1 = encryption.get_master_key_object();
+        }
+        return (url_encode(encryption.encrypt_message(arg0, local_1)) + "=") + url_encode(encryption.encrypt_message(arg1, local_1));
+    }
+
+    http@ get_http()
+    {
+        http@ local_1;
+        @local_1 = http();
+        return local_1;
+    }
+
+    void pause()
+    {
+        paused = true;
+    }
+
+    void resume()
+    {
+        paused = false;
+    }
+
+    void set_default_api_pull_limit()
+    {
+        this.set_api_pull_limit(1000);
+    }
+
+    void set_api_pull_limit(int arg0)
+    {
+        api_pull_limit = arg0;
+    }
+
+    int get_api_pull_limit()
+    {
+        if (room_name == "") {
+            return 20000;
+        }
+        return api_pull_limit;
+    }
+
+    void delete_all_async_commands()
+    {
+        async_commands.resize(0);
+    }
+
+}

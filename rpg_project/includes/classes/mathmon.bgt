@@ -1,0 +1,330 @@
+// includes/classes/mathmon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mathmon : minigame {
+    timer time;
+    int game_time;
+    string input;
+    int user_answer;
+    int answer;
+    int operand;
+    int operation;
+    int difficulty;
+    int max_operand;
+    int sums;
+    int clock;
+
+    mathmon() {
+        input = string();
+        super();
+        game_time = 60;
+        user_answer = 0;
+        answer = 0;
+        operand = 0;
+        operation = 0;
+        difficulty = 1;
+        max_operand = 5;
+        sums = 0;
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Mathmon!";
+        this.info = "Do you have the brains to sell yourself in mental arithmetic?[/]How many questions can you answer in 60 seconds?[/]Find out now![/]To answer a question, type the answer using your numbers and press enter.[/]To repeat the current arithmetic problem, press space.[/]To clear your current input, press the delete key.";
+        this.token_cost = 5;
+    }
+
+    uint play()
+    {
+        string[]@ local_1;
+        string[]@ local_3;
+        int local_5;
+        this.path = "sounds/minigame/mathmon/";
+        string[] __nvgt_list_2_74 = {"type", "clock", "correct", "incorrect", "timeout", "clear"};
+        @local_1 = __nvgt_list_2_74;
+        @local_3 = array<string>();
+        @local_3 = local_1;
+        this.add_preloads(local_3);
+        local_5 = this.start();
+        this.unload_sounds();
+        return local_5;
+    }
+
+    void cleanup()
+    {
+        this.game.destroy_sound(clock);
+    }
+
+    int start()
+    {
+        string local_9;
+        answer = random(1, 5);
+        local_9 = ("Your initial number is: " + int64(answer));
+        speak(local_9, true, true, true);
+        this.get_sum();
+        clock = this.play_sound("clock", true);
+        time.restart();
+        while (true) {
+            if (!this.check_timer()) {
+                break;
+            }
+            this.check_input();
+            waiting(true, true, 5, true);
+            if (this.handle_exit()) {
+                return 0;
+            }
+        }
+        this.cleanup();
+        this.play_wait("timeout");
+        local_9 = (("You answered " + int64(sums)) + " math problems correctly.");
+        speak(local_9, true, true, true);
+        return int(power(double(sums), 1.6));
+    }
+
+    bool check_timer()
+    {
+        if (time.get_elapsed() < 1000.0) {
+            return true;
+        }
+        time.restart();
+        game_time -= 1;
+        if (game_time > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    void check_input()
+    {
+        int local_3;
+        string local_5;
+        if (key_pressed(KEY_SPACE)) {
+            this.repeat_problem();
+        }
+        for (local_3 = 0; local_3 <= 9; local_3++) {
+            if (number_key_pressed(local_3)) {
+                local_5 = string(local_3);
+                this.type(local_5);
+            }
+        }
+        if (key_pressed(KEY_MINUS)) {
+            this.type("-");
+        }
+        if (key_pressed(KEY_PERIOD)) {
+            this.type(".");
+        }
+        if (key_pressed(KEY_DELETE)) {
+            this.clear();
+        }
+        if (key_pressed(KEY_RETURN)) {
+            this.submit();
+        }
+    }
+
+    void repeat_problem()
+    {
+        string local_10;
+        local_10 = ((((this.readable_number(answer) + " ") + this.get_operation()) + " ") + int64(operand));
+        speak(local_10, true, true, true);
+    }
+
+    string readable_number(int arg0)
+    {
+        string local_7;
+        if (arg0 < 0) {
+            local_7 = ("negative " + absolute(double(arg0)));
+            return local_7;
+        }
+        local_7 = ("" + int64(arg0));
+        return local_7;
+    }
+
+    void clear()
+    {
+        speak("Cleared", false, true, true);
+        this.play_sound("clear", false);
+        input = "";
+    }
+
+    void type(string arg0)
+    {
+        string local_6;
+        this.play_sound("type", false);
+        local_6 = this.get_speech(arg0);
+        speak(local_6, false, true, true);
+        input += arg0;
+    }
+
+    void submit()
+    {
+        int local_5;
+        if (input == "") {
+            return;
+        }
+        user_answer = int(string_to_number(input));
+        local_5 = answer;
+        if (operation == 1) {
+            local_5 += operand;
+        }
+        if (operation == 2) {
+            local_5 -= operand;
+        }
+        if (operation == 3) {
+            local_5 *= operand;
+        }
+        if (operation == 4) {
+            local_5 /= operand;
+        }
+        if (operation == 5) {
+            local_5 = int(power(double(local_5), double(operand)));
+        }
+        if (user_answer != local_5) {
+            this.wrong();
+            return;
+        }
+        answer = local_5;
+        this.correct();
+    }
+
+    void wrong()
+    {
+        string local_3;
+        local_3 = "incorrect";
+        this.play_sound(local_3, false);
+        input = "";
+    }
+
+    void correct()
+    {
+        string local_2;
+        local_2 = "correct";
+        this.play_wait(local_2);
+        input = "";
+        sums += 1;
+        max_operand += 2;
+        if ((sums % 5) == 0) {
+            difficulty += 1;
+            if (difficulty > 5) {
+                difficulty = 5;
+            }
+        }
+        this.get_sum();
+    }
+
+    void get_sum()
+    {
+        int local_1;
+        int local_3;
+        int local_6;
+        int local_7;
+        int[]@ local_9;
+        int[]@ local_8;
+        string local_15;
+        local_1 = 0;
+        local_3 = difficulty;
+        if ((local_3 >= 2) && (answer < 0)) {
+            local_3 = 1;
+        }
+        operation = random(1, local_3);
+        local_6 = 1;
+        local_7 = max_operand;
+        if (operation == 4) {
+            @local_9 = this.find_divisor(answer);
+            @local_8 = array<int>();
+            @local_8 = local_9;
+            if (local_8.get_length() == 0) {
+                operation = random(1, 3);
+            } else {
+                local_1 = local_8[random(0, (local_8.get_length() - 1))];
+            }
+        }
+        if (operation == 5) {
+            if (answer > 10) {
+                operation = 3;
+            }
+        }
+        if (operation == 5) {
+            local_6 = 2;
+            local_7 = 12;
+            if (answer > 2) {
+                local_7 = 3;
+            }
+        }
+        if (operation == 3) {
+            local_6 = 2;
+            if (answer > 12) {
+                local_7 = 5;
+            }
+            if (answer > 22) {
+                local_7 = 4;
+            }
+            if (answer > 180) {
+                local_7 = 3;
+            }
+            if (answer > 500) {
+                local_7 = 2;
+            }
+        }
+        if (local_1 <= 0) {
+            operand = random(local_6, local_7);
+        } else {
+            operand = local_1;
+        }
+        local_15 = ((this.get_operation() + " ") + int64(operand));
+        speak(local_15, true, true, true);
+    }
+
+    int[] find_divisor(int arg0)
+    {
+        int[]@ local_1;
+        double local_3;
+        double local_8;
+        int[]@ local_13;
+        @local_1 = array<int>();
+        local_3 = double(arg0);
+        for (local_8 = 2.0; local_8 < double(arg0); local_8 += 1) {
+            if (((local_3 / local_8) % 1.0) != 0.0) {
+            } else {
+                local_1.insert_last(int(local_8));
+            }
+        }
+        @local_13 = array<int>();
+        @local_13 = local_1;
+        return local_13;
+    }
+
+    string get_operation()
+    {
+        if (operation == 1) {
+            return "plus";
+        }
+        if (operation == 2) {
+            return "minus";
+        }
+        if (operation == 3) {
+            return "times";
+        }
+        if (operation == 4) {
+            return "divide";
+        }
+        if (operation == 5) {
+            return "to the power";
+        }
+        return "";
+    }
+
+    string get_speech(string arg0)
+    {
+        if (arg0 == ".") {
+            return "point";
+        }
+        if (arg0 == "-") {
+            return "negative";
+        }
+        return arg0;
+    }
+
+}

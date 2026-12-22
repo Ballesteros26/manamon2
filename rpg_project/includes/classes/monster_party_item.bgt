@@ -1,0 +1,27 @@
+// includes/classes/monster_party_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class monster_party_item {
+    int id;
+    int min_level;
+    int max_level;
+
+    monster_party_item() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        id = 0;
+        min_level = 0;
+        max_level = 0;
+    }
+
+    int get_level()
+    {
+        return random(min_level, max_level);
+    }
+
+}

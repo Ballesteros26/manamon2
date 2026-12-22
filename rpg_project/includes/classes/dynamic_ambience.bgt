@@ -1,0 +1,167 @@
+// includes/classes/dynamic_ambience.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dynamic_ambience : interact {
+    ambience_helper@[] ambiences;
+    int distance_from_player;
+    double sounds_volume;
+
+    dynamic_ambience() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 19;
+        this.solid = false;
+        this.volume_step = 0.4000000059604645;
+        this.pan_step = 0.4000000059604645;
+        this.max_distance = 0;
+        distance_from_player = 50;
+        sounds_volume = 0.0;
+    }
+
+    void act_always()
+    {
+        int local_1;
+        int local_3;
+        location@ local_10;
+        location@ local_11;
+        string local_29;
+        local_1 = ambiences.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (ambiences[local_3].spawn_time.get_elapsed() < double(ambiences[local_3].next_spawn_time)) {
+                continue;
+            }
+            ambiences[local_3].spawn_time.restart();
+            ambiences[local_3].next_spawn_time = random((ambiences[local_3].ms_frequency - ambiences[local_3].ms_range_before), (ambiences[local_3].ms_frequency + ambiences[local_3].ms_range_after));
+            @local_10 = make_unset_location(0, -2);
+            @local_11 = local_10;
+            this.find_good_position(local_11);
+            pool.volume_step = this.volume_step;
+            pool.pan_step = this.pan_step;
+            pool.max_distance = this.max_distance;
+            if (!ambiences[local_3].stationary) {
+                local_29 = (((("sounds/dynamic_ambience/" + ambiences[local_3].data) + "/") + int64(random(1, ambiences[local_3].variations))) + ".wav");
+                pool.play_extended_2d(local_29, player.listen_x(), player.listen_y(), local_10.x, local_10.y, 0, 0, 0, 0, false, 0.0, 0.0, float(sounds_volume), 100.0, false);
+            } else {
+                local_29 = (((("sounds/dynamic_ambience/" + ambiences[local_3].data) + "/") + int64(random(1, ambiences[local_3].variations))) + ".wav");
+                pool.play_stationary_extended(local_29, false, 0.0, 0.0, float(sounds_volume), 100.0, false);
+            }
+            restore_pool_defaults();
+        }
+    }
+
+    void pause_actions()
+    {
+        int local_1;
+        int local_3;
+        interact::pause_actions();
+        local_1 = ambiences.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            ambiences[local_3].pause_timer();
+        }
+    }
+
+    void resume_actions()
+    {
+        int local_1;
+        int local_3;
+        interact::resume_actions();
+        local_1 = ambiences.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            ambiences[local_3].resume_timer();
+        }
+    }
+
+    void enter_area()
+    {
+        int local_1;
+        int local_3;
+        interact::enter_area();
+        local_1 = ambiences.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            ambiences[local_3].spawn_time.restart();
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+    void preload()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        string local_10;
+        local_1 = ambiences.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            for (local_4 = 1; local_4 <= ambiences[local_3].variations; local_4++) {
+                local_10 = (((("sounds/dynamic_ambience/" + ambiences[local_3].data) + "/") + int64(local_4)) + ".wav");
+                preload_add(local_10);
+            }
+        }
+    }
+
+    void find_good_position(location@ arg0)
+    {
+        arg0.x = random((player.get_x() - distance_from_player), (player.get_x() + distance_from_player));
+        if (get_delta(player.get_x(), arg0.x) < 15) {
+            if (arg0.x < player.get_x()) {
+                arg0.x -= 15;
+            } else {
+                arg0.x += 15;
+            }
+        }
+        arg0.y = random((player.get_y() - distance_from_player), (player.get_y() + distance_from_player));
+        if (get_delta(player.get_y(), arg0.y) < 15) {
+            if (arg0.y < player.get_y()) {
+                arg0.y -= 15;
+                return;
+            }
+            arg0.y += 15;
+        }
+    }
+
+    ambience_helper@ add(string arg0, int arg1, int arg2 = 1, bool arg3 = false, string arg4 = "")
+    {
+        ambience_helper@ local_1;
+        ambience_helper@ local_12;
+        @local_1 = ambience_helper();
+        local_1.data = (arg4 + arg0);
+        local_1.ms_frequency = arg1;
+        local_1.next_spawn_time = random(0, (arg1 * 2));
+        local_1.variations = arg2;
+        local_1.stationary = arg3;
+        local_1.set_ms_range(int((double(arg1) - (double(arg1) / 1.5))), arg1);
+        @local_12 = local_1;
+        ambiences.insert_last(local_12);
+        @local_12 = ambiences[(ambiences.get_length() - 1)];
+        return local_12;
+    }
+
+    void manage_far_away(bool arg0)
+    {
+        int local_3;
+        int local_2;
+        if (!arg0) {
+            local_2 = ambiences.get_length();
+            for (local_3 = 0; local_3 < local_2; local_3++) {
+                ambiences[local_3].pause_timer();
+            }
+        }
+        if (arg0) {
+            local_3 = ambiences.get_length();
+            for (local_2 = 0; local_2 < local_3; local_2++) {
+                ambiences[local_2].resume_timer();
+            }
+        }
+    }
+
+}

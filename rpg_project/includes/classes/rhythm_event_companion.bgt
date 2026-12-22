@@ -1,0 +1,15 @@
+// includes/classes/rhythm_event_companion.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class event_companion {
+        string id;
+
+        event_companion() {
+            id = string();
+        }
+
+    }
+}

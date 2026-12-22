@@ -1,0 +1,15 @@
+// includes/classes/send_out_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class send_out_container {
+    string send_out_text;
+    character@[] creatures;
+    tamer@ the_tamer;
+
+    send_out_container() {
+        send_out_text = string();
+    }
+
+}

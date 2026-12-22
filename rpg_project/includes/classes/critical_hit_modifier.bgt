@@ -1,0 +1,48 @@
+// includes/classes/critical_hit_modifier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class critical_hit_modifier : status {
+    double modifier;
+    bool defensive;
+
+    critical_hit_modifier() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 22;
+        this.add_runs(7);
+        this.set_pseudo();
+        modifier = 1.0;
+        defensive = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    double get_defensive_critical_hit_modifier(turn@ arg0)
+    {
+        if (defensive) {
+            return modifier;
+        }
+        return 1.0;
+    }
+
+    double get_offensive_critical_hit_modifier(turn@ arg0)
+    {
+        if (!defensive) {
+            return modifier;
+        }
+        return 1.0;
+    }
+
+}

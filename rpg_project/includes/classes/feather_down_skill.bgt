@@ -1,0 +1,31 @@
+// includes/classes/feather_down_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class feather_down_skill : skill {
+
+    feather_down_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(30);
+        this.set_type(190);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.add_stat_change(5, -1, 100, false);
+        this.add_element(7);
+        this.set_description("The attack lowers the speed of the target and any adjacent foes.");
+        this.set_ranges(1, 1);
+        local_6 = string("");
+        local_7 = "Feather Down";
+        this.set_name(local_7, local_6);
+    }
+
+}

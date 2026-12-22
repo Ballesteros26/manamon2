@@ -1,0 +1,26 @@
+// includes/classes/slingshot_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slingshot_equipment : equipment, collect {
+
+    slingshot_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 65;
+        this.set_stat_boost(2, -5, -1.0);
+        this.add_skill(121);
+        local_6 = "Slingshot";
+        this.set_name(local_6);
+        this.cost = 6000;
+        this.description = "A small slingshot. When equipped, the user may use the move Stone Throw.";
+    }
+
+}

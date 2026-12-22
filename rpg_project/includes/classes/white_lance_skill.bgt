@@ -1,0 +1,29 @@
+// includes/classes/white_lance_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class white_lance_skill : skill {
+
+    white_lance_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 110;
+        this.set_max_up(5);
+        this.set_type(57);
+        this.accuracy = 90;
+        this.add_element(13);
+        this.set_description("The user forms a brightly colored lance in thin air and harshly slashes the foe with the white hot blade.");
+        local_3 = string("");
+        local_4 = "White Lance";
+        this.set_name(local_4, local_3);
+    }
+
+}

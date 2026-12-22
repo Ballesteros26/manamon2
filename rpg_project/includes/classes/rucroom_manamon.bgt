@@ -1,0 +1,44 @@
+// includes/classes/rucroom_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rucroom_manamon : character {
+
+    rucroom_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(171);
+        local_3 = string("");
+        this.set_name("Rucroom", false, local_3);
+        this.set_initial_stats(55.0, 60.0, 57.0, 60.0, 50.0, 73.0, 0.0);
+        this.base_experience = 73.0;
+        this.base_gold = 5.0;
+        this.set_rareness(230);
+        this.set_height(0.55);
+        this.set_weight(13.12);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is a raccoon with a mushroom on its head. Thin green lines, looking a bit like stems, extend from the bottom of the mushroom at 4 equally spaced points. It has black fur around its eyes which contrasts with its face which is mostly white. It has alternating light and dark rings on its tail. It has really short legs, but is still some how able to run and jump with out issue.");
+        this.set_description(local_4);
+        local_4 = (("In the course of its daily adventures, its head-mushroom can become damaged. It can repair the mushroom to its full beauty with only 3 hours of sleep, however. In addition to having energy from meet and plants, the mushroom can engorge and offer " + this.name) + " additional energy. It likes stealing other Manamon's food.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(39, -1);
+        this.add_skill(235, 1);
+        this.add_skill(234, 1);
+        this.add_skill(214, 5);
+        this.add_skill(220, 8);
+        this.add_skill(389, 11);
+        this.add_skill(107, 15);
+        this.add_skill(170, 20);
+        this.add_skill(52, 24);
+        @local_24 = this.add_transformation(172, 0, 24, -1, -1);
+    }
+
+}

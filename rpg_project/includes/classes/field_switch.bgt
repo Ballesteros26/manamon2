@@ -1,0 +1,128 @@
+// includes/classes/field_switch.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_switch : interact {
+    bool on;
+    bool static_state;
+
+    field_switch() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        interact::reset();
+        this.type = 47;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.0999999046325684;
+        on = false;
+        local_2 = this.get_switch_state_sound();
+        this.sound_file = local_2;
+        this.default_check_event_function = 1;
+        this.default_check_event_time = 1;
+        static_state = false;
+    }
+
+    void act()
+    {
+        int local_1;
+        string local_7;
+        string local_9;
+        this.set_examined();
+        local_1 = 0;
+        if (this.get_check_event_time() == 0) {
+            this.manage_events();
+            local_1 = (this.manage_events() ? 1 : 0);
+        }
+        if ((local_1 == 0) || (this.get_check_event_function(-1) == 1)) {
+            if (!static_state) {
+                this.destroy_sound();
+            }
+            local_7 = string("");
+            local_9 = "flip_switch";
+            this.play_sound(local_9, true, 1.0, 1.0, -2.0, local_7, false);
+            this.flip_switch();
+        }
+        if (this.get_check_event_time() == 1) {
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_3;
+        dictionary@ local_4;
+        arg0.set((arg1 + "on"), on);
+        local_3 = arg1;
+        @local_4 = arg0;
+        interact::serialize(local_4, local_3);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        bool __nvgt_out_2_13;
+        string local_4;
+        dictionary@ local_5;
+        arg0.get((arg1 + "on"), __nvgt_out_2_13);
+        on = __nvgt_out_2_13;
+        local_4 = arg1;
+        @local_5 = arg0;
+        interact::deserialize(local_5, local_4);
+        this.sound_file = this.get_switch_state_sound();
+    }
+
+    string get_examine_text()
+    {
+        string local_1;
+        string local_5;
+        string local_4;
+        string local_6;
+        local_1 = "off";
+        if (on) {
+            local_1 = "on";
+        }
+        local_5 = ("The switch is " + local_1);
+        local_4 = (local_5 + ".[/]");
+        local_5 = interact::get_examine_text();
+        local_6 = (local_4 + local_5);
+        return local_6;
+    }
+
+    string get_switch_state_sound()
+    {
+        string local_1;
+        local_1 = "switch_off";
+        if (on) {
+            local_1 = "switch_on";
+        }
+        return local_1;
+    }
+
+    void flip_switch()
+    {
+        map@ local_3;
+        map@ local_4;
+        string local_5;
+        if (static_state) {
+            return;
+        }
+        if (on) {
+            on = false;
+        } else {
+            on = true;
+        }
+        this.sound_file = this.get_switch_state_sound();
+        this.destroy_sound();
+        this.sound_start_offset = 0;
+        @local_3 = this.host_map;
+        @local_4 = current_map;
+        if (local_3 is local_4) {
+            local_5 = string("");
+            this.make_noise(local_5);
+        }
+        this.sound_start_offset = -1;
+    }
+
+}

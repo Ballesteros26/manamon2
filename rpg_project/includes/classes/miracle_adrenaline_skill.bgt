@@ -1,0 +1,31 @@
+// includes/classes/miracle_adrenaline_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class miracle_adrenaline_skill : skill {
+
+    miracle_adrenaline_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(5);
+        this.set_type(229);
+        this.target_self = true;
+        this.add_stat_change(3, 12, 100, false);
+        @local_6 = this.add_status(18, 100, true, -1, -1);
+        this.add_element(5);
+        this.set_description("The move maxes out the user's magic attack. However, the toll this takes on the Manamon's body is extreme. The user will suffer extreme amounts of damage, and, unless healed, will die within three turns. Even when healed, it won't last much longer.");
+        local_8 = string("");
+        local_9 = "Miracle Adrenaline";
+        this.set_name(local_9, local_8);
+    }
+
+}

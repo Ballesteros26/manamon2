@@ -1,0 +1,55 @@
+// includes/classes/field_effect_element_boost.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_effect_element_boost : field_effect {
+    element_modifier@[] modifiers;
+
+    field_effect_element_boost() {
+        super();
+    }
+
+    void reset()
+    {
+        this.type = 2;
+        modifiers.resize(0);
+    }
+
+    bool is_element_modifier()
+    {
+        return true;
+    }
+
+    void add_element(int arg0, double arg1)
+    {
+        element_modifier@ local_1;
+        @local_1 = element_modifier();
+        local_1.element = arg0;
+        local_1.multiplier = arg1;
+        modifiers.insert_last(local_1);
+    }
+
+    double get_boost(int[]@ arg0)
+    {
+        int local_1;
+        int local_3;
+        double local_5;
+        int local_8;
+        int local_9;
+        int local_10;
+        local_1 = arg0.get_length();
+        local_3 = modifiers.get_length();
+        local_5 = 1.0;
+        for (local_8 = 0; local_8 < local_1; local_8++) {
+            for (local_9 = 0; local_9 < local_3; local_9++) {
+                local_10 = arg0[local_8];
+                if (modifiers[local_9].element == local_10) {
+                    local_5 *= modifiers[local_9].multiplier;
+                }
+            }
+        }
+        return local_5;
+    }
+
+}

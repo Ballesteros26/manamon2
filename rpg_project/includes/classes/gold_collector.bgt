@@ -1,0 +1,49 @@
+// includes/classes/gold_collector.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gold_collector : person {
+    int64 collected_gold;
+
+    gold_collector() {
+        super();
+    }
+
+    void reset()
+    {
+        person::reset();
+        this.type = 66;
+        collected_gold = 0;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        interact::serialize(arg0, arg1);
+        arg0.set((arg1 + "collected_gold"), collected_gold);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_5_27;
+        interact::deserialize(arg0, arg1);
+        arg0.get((arg1 + "collected_gold"), __nvgt_out_5_27);
+        collected_gold = __nvgt_out_5_27;
+    }
+
+    void add_gold(int64 arg0)
+    {
+        interact@ local_3;
+        collected_gold += arg0;
+        @local_3 = global_interacts[local_marketplace_element_salesman_slot];
+        if (!local_3.is_active() && (collected_gold >= 5000)) {
+            local_3.set_active();
+        }
+    }
+
+    int64 get_gold()
+    {
+        return collected_gold;
+    }
+
+}

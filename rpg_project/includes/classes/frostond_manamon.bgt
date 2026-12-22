@@ -1,0 +1,44 @@
+// includes/classes/frostond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class frostond_manamon : character {
+
+    frostond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(302);
+        local_3 = string("");
+        this.set_name("Frostond", false, local_3);
+        this.set_initial_stats(74.0, 73.0, 75.0, 105.0, 100.0, 80.0, 0.0);
+        this.base_experience = 149.0;
+        this.base_gold = 21.0;
+        this.add_elements(12, -1);
+        local_4 = (this.name + " looks like an Arctic Fox. It has a coat which is a color somewhere between pale blue and white, with several patches where one or the other becomes the predominant color. It appears as if it is wearing gloves on its front two feet, though the claws still stick out letting it tunnel through the snow. It has several ice crystals on its back and a pattern of perfectly spaced ice crystals on the back of its neck.");
+        this.set_description(local_4);
+        local_4 = (this.name + " breath can always be seen, as if it were a cold winter's night. This is because the air directly in front of its face is lowered to around -10 degrees celcius. It can usually handle cold temperatures just fine, but if it is in a persistently hot area for a long time, its ability to keep the bitter cold aura around itself will start to fail. If that occurs, the ice crystals begin to melt, and they will never come back in the same way they were before. Every time this happens, one ice crystal on its body is lost forever.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.81);
+        this.set_weight(30.37);
+        this.add_ability(39, -1);
+        this.add_skill(1, 1);
+        this.add_skill(2, 1);
+        this.add_skill(4, 7);
+        this.add_skill(370, 12);
+        this.add_skill(20, 18);
+        this.add_skill(364, 24);
+        this.add_skill(341, 30);
+        this.add_skill(360, 36);
+        this.add_skill(340, 43);
+        this.add_skill(363, 49);
+    }
+
+}

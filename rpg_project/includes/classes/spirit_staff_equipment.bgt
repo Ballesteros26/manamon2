@@ -1,0 +1,25 @@
+// includes/classes/spirit_staff_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class spirit_staff_equipment : equipment, collect {
+
+    spirit_staff_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 16;
+        this.add_immunity_negation(9, 0.5);
+        local_5 = "Spirit Staff";
+        this.set_name(local_5);
+        this.cost = 5000;
+        this.description = "A black staff which pulsates with an eerie light. It allows the wielder to hit ghost type Manamon with attacks which usually would not work such as standard and fighting type attacks. The damage dealt is not very effective.";
+    }
+
+}

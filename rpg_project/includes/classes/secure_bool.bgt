@@ -1,0 +1,83 @@
+// includes/classes/secure_bool.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class secure_bool {
+    private bool value;
+    private secure_int timestamp;
+    private string hash;
+
+    secure_bool() {
+        hash = string();
+        value = false;
+        timestamp = 0;
+    }
+
+    void verify()
+    {
+        secure_int@ local_1;
+        secure_int@ local_5;
+        @local_1 = @timestamp;
+        if ((local_1.opCmp(0) == 0) && (hash == "")) {
+            return;
+        }
+        @local_5 = secure_int();
+        @local_1 = @timestamp;
+        local_5 = local_1;
+        if (string_hash(string(local_5), 2, true) != hash) {
+            this.on_validation_error();
+        }
+    }
+
+    bool set(bool arg0)
+    {
+        secure_int@ local_5;
+        secure_int@ local_6;
+        string local_7;
+        string local_8;
+        this.verify();
+        value = arg0;
+        timestamp = (gametime + random(-12000, 12000));
+        @local_5 = secure_int();
+        @local_6 = @timestamp;
+        local_5 = local_6;
+        local_7 = string(local_5);
+        local_8 = string_hash(local_7, 2, true);
+        hash = local_8;
+        return value;
+    }
+
+    bool get()
+    {
+        this.verify();
+        return value;
+    }
+
+    void opAssign(bool arg0)
+    {
+        this.set(arg0);
+    }
+
+    bool opImplConv()
+    {
+        return this.get();
+    }
+
+    bool opEquals(bool arg0)
+    {
+        return (!value ? 1 : 0) == (!arg0 ? 1 : 0);
+    }
+
+    bool opEquals(secure_bool arg0)
+    {
+        return arg0 == value;
+    }
+
+    void on_validation_error()
+    {
+        cheaters_abort();
+        exit();
+    }
+
+}

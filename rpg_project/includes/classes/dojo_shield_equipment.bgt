@@ -1,0 +1,27 @@
+// includes/classes/dojo_shield_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dojo_shield_equipment : equipment, collect {
+
+    dojo_shield_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 93;
+        this.add_element_modifier(7, 0.7000000000000001, false);
+        this.add_element_modifier(5, 0.7000000000000001, false);
+        this.add_element_modifier(11, 1.1, false);
+        local_6 = "Dojo Shield";
+        this.set_name(local_6);
+        this.cost = 10000;
+        this.description = "This shield reduces the damage of the foe's magic and air attacks by 30%, while increasing the power of the foe's shadow moves by 10%. Though this equipment is designed for fighting type Manamon, anyone may wear it.";
+    }
+
+}

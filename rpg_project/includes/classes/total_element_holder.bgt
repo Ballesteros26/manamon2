@@ -1,0 +1,26 @@
+// includes/classes/total_element_holder.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class total_element_holder {
+    int element;
+    int counter;
+
+    total_element_holder() {
+        element = 0;
+        counter = 0;
+    }
+
+    int opCmp(total_element_holder@ arg0)
+    {
+        if (counter > arg0.counter) {
+            return 1;
+        }
+        if (counter == arg0.counter) {
+            return 0;
+        }
+        return -1;
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/junanchel_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class junanchel_manamon : character {
+
+    junanchel_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(45);
+        local_3 = string("");
+        this.set_name("Junanchel", false, local_3);
+        this.set_initial_stats(111.0, 83.0, 73.0, 66.0, 84.0, 45.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 27.0;
+        this.set_rareness(50);
+        this.set_height(5.75);
+        this.set_weight(513.99);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is a giant tree monster that has an extremely thick trunk, hundreds of branches, and thousands of leaves. Its roots and bark are dark brown and its leaves are different shades of red, yellow, and orange. Its eyes and mouth are located near the middle of the tree and it has a beard made of fungus and vines that drapes down to its roots.");
+        this.set_description(local_4);
+        local_4 = (this.name + " has powerful roots that enable it to walk around despite its massive size. Its roots are able to enter the ground and re-enter up to 100 M away, either holding or dragging an enemy into the ground. It's also able to temporarily control trees in the near area.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(59, -1);
+        this.add_skill(11, 1);
+        this.add_skill(107, 1);
+        this.add_skill(45, 7);
+        this.add_skill(234, 11);
+        this.add_skill(98, 13);
+        this.add_skill(247, 16);
+        this.add_skill(47, 19);
+        this.add_skill(331, 23);
+        this.add_skill(68, 27);
+        this.add_skill(389, 30);
+        this.add_skill(108, 34);
+        this.add_skill(48, 39);
+        this.add_skill(359, 43);
+        this.add_skill(109, 47);
+    }
+
+}

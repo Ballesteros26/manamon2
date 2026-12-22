@@ -1,0 +1,101 @@
+// includes/classes/slot_machine.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slot_machine : minigame {
+    bool always_jiminar;
+
+    slot_machine() {
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to the Slot Machine";
+        this.info = "The slot machines work very simply.[/]When you play a round, three Manamon will be lined up.[/]If they are all of the same species, you win!";
+        this.token_cost = 2;
+        this.silence_ambience = false;
+        always_jiminar = false;
+        this.force_save = true;
+        this.credits_asigned_in_game = true;
+    }
+
+    uint play()
+    {
+        int[]@ local_1;
+        roulette_wheel_selector@ local_2;
+        int local_7;
+        roulette_node@ local_9;
+        int local_8;
+        int local_10;
+        int local_12;
+        int local_13;
+        double local_16;
+        @local_1 = array<int>();
+        this.path = "sounds/minigame/slot_machine/";
+        @local_2 = roulette_wheel_selector();
+        if (!always_jiminar) {
+            local_2.add_item(18, 500);
+            local_2.add_item(12, 498);
+            local_2.add_item(10, 496);
+            local_2.add_item(15, 495);
+        }
+        local_2.add_item(28, 490);
+        if (!this.silent) {
+            this.play_wait("start");
+        }
+        for (local_7 = 1; local_7 <= 3; local_7++) {
+            @local_9 = local_2.spin_wheel();
+            local_1.insert_last(local_9.get_item_type());
+        }
+        local_8 = 0;
+        local_7 = local_1[0];
+        for (local_10 = 0; local_10 < local_1.get_length(); local_10++) {
+            if (local_1[local_10] != local_7) {
+                local_8 = 1;
+            }
+        }
+        local_10 = 0;
+        if (local_8 == 0) {
+            if (local_7 <= 28) {
+                if (local_7 >= 10) {
+                    switch (local_7) {
+                        case 18:
+                            local_10 = 200;
+                            break;
+                        case 12:
+                            local_10 = 500;
+                            break;
+                        case 10:
+                            local_10 = 1000;
+                            break;
+                        case 15:
+                            local_10 = 2000;
+                            break;
+                        case 28:
+                            local_10 = 5000;
+                    }
+                }
+            }
+        }
+        give_credits(local_10);
+        save(save_filename);
+        if (local_7 != 18) {
+            local_12 = local_1.get_length();
+            for (local_13 = 0; local_13 < local_12; local_13++) {
+                local_16 = 0.0;
+                if (local_13 == 1) {
+                    local_16 = -5.0;
+                }
+                if (local_13 == 3) {
+                    local_16 = 5.0;
+                }
+                play_manamon_sfx(local_1[local_13], true, int(local_16), 0);
+            }
+        }
+        return local_10;
+    }
+
+}

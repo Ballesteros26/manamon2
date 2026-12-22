@@ -1,0 +1,45 @@
+// includes/classes/heavy_hitter_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class heavy_hitter_object : ability {
+
+    heavy_hitter_object() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        ability::reset();
+        this.type = 21;
+        this.add_runs(6);
+        @local_6 = this.add_status(5, 10, false, -1, -1);
+        local_8 = "Heavy Hitter";
+        this.set_name(local_8);
+        this.description = "Every physical attack the Manamon uses with 90 effect points or more has a chance to confuse the enemy.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_5;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (local_1.special_attack) {
+            return;
+        }
+        if (local_1.effect_points < 90) {
+            return;
+        }
+        @local_5 = this.info.target;
+        this.inflict_statuses(local_5);
+    }
+
+}

@@ -1,0 +1,42 @@
+// includes/classes/somnisound_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class somnisound_object : ability {
+
+    somnisound_object() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        ability::reset();
+        this.type = 86;
+        this.add_runs(6);
+        @local_6 = this.add_status(9, 5, false, -1, -1);
+        local_8 = "Somnisound";
+        this.set_name(local_8);
+        this.description = "The user's sound based attacks have a 5 percent chance to put the foe to sleep.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_6;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (!local_1.has_element(17)) {
+            return;
+        }
+        @local_6 = this.info.target;
+        this.inflict_statuses(local_6);
+    }
+
+}

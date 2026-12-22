@@ -1,0 +1,242 @@
+// includes/functions/part_3.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+bool save_save_file(string arg0, string arg1, bool arg2 = false)
+{
+    file@ local_1;
+    string local_9;
+    @local_1 = file();
+    if (!local_1.open(arg1, "wb")) {
+        local_9 = ("The save file could not be created. " + get_last_error_text());
+        speak(local_9, true, true, false);
+        return false;
+    }
+    local_9 = string_hash(arg0, 1, true);
+    reg.write_string("regfh", local_9);
+    if (!arg2) {
+        arg0 = string_encrypt(arg0, (("\x00Eternal Vortex\x00mythology\x00english\x00versionerror\x00error_none, error_bad_allocation, error_invalid_token, error_end\x00" + string_hash("vgxmt\x0045", 2, true)) + "\x00\x00\x00\x00\t \t \t \t \\ \x00"));
+    } else {
+        arg0 = string_encrypt(arg0, "Windows XP not supported.\x00\t\t\n\x00Leefox, Flammia, Aquaffe, Kiduddle, Lavrog, Grekko\x00Mananet\x00Meganet\x00Giganet\x00Gamanet\x00Mere opportunity\x00Chien Chat\x00Svenska\x00English\x00Spanish\x00French\x00Italian\x00Japanese\x00Chinese simplified\x00Korean\x00German\x00British English");
+    }
+    if (arg0 == "") {
+        speak("Error finalizing save file", true, true, false);
+        return false;
+    }
+    if (local_1.write(arg0) != double(arg0.length())) {
+        speak("Data could not be written.", true, true, false);
+        return false;
+    }
+    local_1.close();
+    return true;
+}
+
+bool save_recording(string arg0)
+{
+    dictionary@ local_1;
+    string local_4;
+    dictionary@ local_2;
+    string local_6;
+    file@ local_7;
+    @local_1 = dictionary();
+    local_4 = string("");
+    @local_2 = local_1;
+    recorder.serialize(local_2, local_4);
+    @local_2 = local_1;
+    local_6 = serialize(local_2);
+    local_6 = string_encrypt(local_6, "rwjerig\x00Manamon\x00V0.0.1\x00uniform_int_distribution");
+    @local_7 = file();
+    if (!local_7.open(arg0, "wb")) {
+        return false;
+    }
+    local_7.write(local_6);
+    local_7.close();
+    return true;
+}
+
+void load_recording(string arg0)
+{
+    file@ local_1;
+    string local_3;
+    dictionary@ local_8;
+    dictionary@ local_7;
+    battle_recorder@ local_9;
+    battle_recorder@ local_10;
+    string local_11;
+    @local_1 = file();
+    local_1.open(arg0, "rb");
+    local_3 = local_1.read(0.0);
+    local_3 = string_decrypt(local_3, "rwjerig\x00Manamon\x00V0.0.1\x00uniform_int_distribution");
+    @local_8 = deserialize(local_3);
+    @local_7 = dictionary();
+    local_7 = local_8;
+    @local_9 = battle_recorder();
+    @local_10 = local_9;
+    @recorder = local_10;
+    local_11 = string("");
+    @local_8 = local_7;
+    recorder.deserialize(local_8, local_11);
+    local_11 = string("");
+    @local_8 = local_7;
+    recorder.set_move_source(local_8, local_11);
+}
+
+void save_seen_caught_info(dictionary@ arg0, int arg1, int arg2)
+{
+    int local_2;
+    int local_5;
+    int local_1;
+    string local_8;
+    string local_4;
+    for (local_1 = arg1; local_1 < arg2; local_1++) {
+        local_2 = (db.manamon_get_seen(local_1) ? 1 : 0);
+        local_8 = ("seen_" + int64(local_1));
+        arg0.set(local_8, (local_2 != 0));
+        local_5 = (db.manamon_get_caught(local_1) ? 1 : 0);
+        local_4 = ("caught_" + int64(local_1));
+        arg0.set(local_4, (local_5 != 0));
+    }
+}
+
+void gather_seen_caught_info(dictionary@ arg0, int arg1, int arg2, int[]@ arg3, int[]@ arg4)
+{
+    int local_1;
+    string local_6;
+    bool __nvgt_out_8_62;
+    string local_3;
+    bool __nvgt_out_2_134;
+    for (local_1 = arg1; local_1 < arg2; local_1++) {
+        local_6 = ("seen_" + int64(local_1));
+        if (arg0.exists(local_6)) {
+            local_6 = ("seen_" + int64(local_1));
+            arg0.get(local_6, __nvgt_out_8_62);
+            if (__nvgt_out_8_62) {
+                arg3.insert_last(local_1);
+            }
+        }
+        local_6 = ("caught_" + int64(local_1));
+        if (arg0.exists(local_6)) {
+            local_3 = ("caught_" + int64(local_1));
+            arg0.get(local_3, __nvgt_out_2_134);
+            if (__nvgt_out_2_134) {
+                arg4.insert_last(local_1);
+            }
+        }
+    }
+}
+
+void load_seen_caught_info(dictionary@ arg0)
+{
+    int[]@ local_2;
+    int[]@ local_3;
+    int[]@ local_6;
+    int[]@ local_7;
+    dictionary@ local_9;
+    db.reset_seen_caught();
+    @local_2 = array<int>();
+    @local_3 = array<int>();
+    local_2.reserve(347);
+    local_3.reserve(347);
+    @local_6 = local_3;
+    @local_7 = local_2;
+    @local_9 = arg0;
+    gather_seen_caught_info(local_9, 1, 308, local_7, local_6);
+    @local_7 = local_3;
+    @local_6 = local_2;
+    @local_9 = arg0;
+    gather_seen_caught_info(local_9, 50000001, 50000008, local_6, local_7);
+    @local_6 = local_3;
+    @local_7 = local_2;
+    @local_9 = arg0;
+    gather_seen_caught_info(local_9, 100000001, 100000031, local_7, local_6);
+    @local_7 = local_2;
+    db.manamon_set_seen(local_7, true);
+    @local_7 = local_3;
+    db.manamon_set_caught(local_7, true);
+}
+
+void serialize_bool(dictionary@ arg0, string arg1, bool arg2, bool arg3 = false)
+{
+    if ((!arg2 ? 1 : 0) != (!arg3 ? 1 : 0)) {
+        arg0.set(arg1, arg2);
+    }
+}
+
+bool deserialize_bool(dictionary@ arg0, string arg1, bool arg2 = false)
+{
+    bool __nvgt_out_1_12;
+    bool __nvgt_ret_12;
+    int local_2;
+    if (arg0.exists(arg1)) {
+        __nvgt_ret_12 = arg0.get(arg1, __nvgt_out_1_12);
+        local_2 = (__nvgt_out_1_12 ? 1 : 0);
+        return local_2 != 0;
+    }
+    return arg2;
+}
+
+void serialize_secure(dictionary@ arg0, string arg1, secure_int@ arg2)
+{
+    int64 local_3;
+    local_3 = int64(arg2.get());
+    arg0.set(arg1, local_3);
+}
+
+bool deserialize_secure(dictionary@ arg0, string arg1, secure_int@ arg2)
+{
+    int64 __nvgt_out_4_4;
+    if (!arg0.get(arg1, __nvgt_out_4_4)) {
+        return false;
+    }
+    arg2.set(int(__nvgt_out_4_4));
+    return true;
+}
+
+void serialize_secure(dictionary@ arg0, string arg1, secure_double@ arg2)
+{
+    arg0.set(arg1, arg2.get());
+}
+
+bool deserialize_secure(dictionary@ arg0, string arg1, secure_double@ arg2)
+{
+    double __nvgt_out_5_4;
+    if (!arg0.get(arg1, __nvgt_out_5_4)) {
+        return false;
+    }
+    arg2.set(__nvgt_out_5_4);
+    return true;
+}
+
+void serialize_secure(dictionary@ arg0, string arg1, secure_bool@ arg2, bool arg3 = false)
+{
+    if (arg2 != arg3) {
+        arg0.set(arg1, arg2.get());
+    }
+}
+
+bool deserialize_secure(dictionary@ arg0, string arg1, secure_bool@ arg2, bool arg3 = false)
+{
+    bool __nvgt_out_1_12;
+    bool __nvgt_ret_12;
+    int local_2;
+    if (arg0.exists(arg1)) {
+        __nvgt_ret_12 = arg0.get(arg1, __nvgt_out_1_12);
+        local_2 = (__nvgt_out_1_12 ? 1 : 0);
+        arg2.set((local_2 != 0));
+    } else {
+        arg2.set(arg3);
+    }
+    return true;
+}
+
+sound@ default_sound_pool_speech_to_sound_callback(string arg0)
+{
+    tts_voice@ local_1;
+    string local_3;
+    sound@ local_4;
+    @local_1 = tts_voice();
+    local_3 = arg0;
+    @local_4 = local_1.speak_to_sound(local_3, false);
+    return local_4;
+}

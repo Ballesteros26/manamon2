@@ -1,0 +1,105 @@
+// includes/classes/moving_object_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class moving_object_container {
+    location@ sight;
+    vector[] current_path;
+    timer move_timer;
+    int speed;
+    location@ move_range;
+    int facing;
+
+    moving_object_container() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        if (sight !is null) {
+            sight.fill(0);
+        } else {
+            @sight = make_unset_location(0, 0);
+        }
+        current_path.resize(0);
+        move_timer.restart();
+        speed = -1;
+        if (move_range !is null) {
+            move_range.fill(0);
+        } else {
+            @move_range = make_unset_location(0, 0);
+        }
+        facing = 2;
+    }
+
+    void set_sight(location@ arg0)
+    {
+        arg0.copy_to(sight);
+        sight.resolve_extended_range();
+    }
+
+    void set_path(location@ arg0, int arg1 = - 1, bool arg2 = true)
+    {
+        arg0.copy_to(move_range);
+        if (arg2) {
+            move_range.resolve_extended_range();
+        }
+        if (arg1 >= 0) {
+            speed = arg1;
+        }
+    }
+
+    void resolve_move_range_to_object(interact@ arg0)
+    {
+        location@ local_1;
+        @local_1 = arg0.get_location();
+        if (move_range.x == -2) {
+            move_range.x = local_1.x;
+        }
+        if (move_range.rx == -2) {
+            move_range.rx = move_range.x;
+        }
+        if (move_range.y == -2) {
+            move_range.y = local_1.y;
+        }
+        if (move_range.by == -2) {
+            move_range.by = move_range.y;
+        }
+        if (move_range.z == -2) {
+            move_range.z = local_1.z;
+        }
+        if (move_range.hz == -2) {
+            move_range.hz = move_range.z;
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_2;
+        dictionary@ local_3;
+        local_2 = (arg1 + "sight.");
+        @local_3 = arg0;
+        sight.serialize(local_3, local_2);
+        local_2 = (arg1 + "move_range.");
+        @local_3 = arg0;
+        move_range.serialize(local_3, local_2);
+        arg0.set((arg1 + "speed"), int64(speed));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_2;
+        dictionary@ local_3;
+        int64 __nvgt_out_6_75;
+        local_2 = (arg1 + "sight.");
+        @local_3 = arg0;
+        sight.deserialize(local_3, local_2);
+        local_2 = (arg1 + "move_range.");
+        @local_3 = arg0;
+        move_range.deserialize(local_3, local_2);
+        arg0.get((arg1 + "speed"), __nvgt_out_6_75);
+        speed = int(__nvgt_out_6_75);
+    }
+
+}

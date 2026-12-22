@@ -1,0 +1,64 @@
+// includes/classes/mecha_slothegor_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mecha_slothegor_manamon : character {
+
+    mecha_slothegor_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000008);
+        local_3 = string("");
+        this.set_name("Mecha Slothegor", false, local_3);
+        this.set_initial_stats(150.0, 130.0, 125.0, 115.0, 115.0, 80.0, 0.0);
+        this.base_experience = 800.0;
+        this.base_gold = 400.0;
+        this.set_rareness(30);
+        this.set_height(1.99);
+        this.set_weight(91.16999999999999);
+        this.add_elements(3, -1);
+        this.set_original_form(249, false);
+        this.set_description("It is a robot built to look similar to the manamon Slothegor.");
+        this.add_primary_boss_abilities();
+        this.remove_ability(33);
+        this.add_skill(171, 1);
+        this.add_skill(325, 1);
+        this.add_skill(206, 1);
+        this.add_skill(178, 1);
+        this.add_skill(148, 1);
+        this.add_skill(290, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        turn@ local_5;
+        skill@ local_6;
+        character@ local_7;
+        double __nvgt_out_4_27;
+        bool __nvgt_ret_27;
+        @local_5 = arg3;
+        @local_6 = arg2;
+        @local_7 = arg0;
+        __nvgt_ret_27 = this.basic_ai(__nvgt_out_4_27, local_7, arg1, local_6, local_5);
+        if (this.basic_ai(__nvgt_out_4_27, local_7, arg1, local_6, local_5)) {
+            return __nvgt_out_4_27;
+        }
+        if (this.get_health_percent() <= 25.0) {
+            if (arg2.type == 171) {
+                return 1000000.0;
+            }
+            return 0.0;
+        }
+        @local_5 = arg3;
+        @local_6 = arg2;
+        @local_7 = arg0;
+        return character::calculate_score(local_7, arg1, local_6, local_5);
+    }
+
+}

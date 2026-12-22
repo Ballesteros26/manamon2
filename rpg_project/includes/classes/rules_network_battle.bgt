@@ -1,0 +1,146 @@
+// includes/classes/rules_network_battle.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rules_network_battle {
+    string bgm;
+    string bgs;
+    bool stadium_battle;
+    int allowed_manamon;
+    bool setup;
+    int force_to_level;
+
+    rules_network_battle() {
+        bgm = string();
+        bgs = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        setup = false;
+        bgm = "";
+        bgs = "";
+        allowed_manamon = -1;
+        stadium_battle = false;
+        force_to_level = -1;
+    }
+
+    battle@ generate_battle(tamer@ arg0, tamer@ arg1, foreign_battle@ arg2)
+    {
+        tamer@ local_5;
+        battle@ local_1;
+        string local_8;
+        @local_5 = arg1;
+        @local_1 = battle_tamer(local_5, 1, false, 0);
+        @local_1.online_battle = arg2;
+        local_1.debug_battle = false;
+        if (bgs != "") {
+            local_8 = bgs;
+            local_1.add_bgs(local_8);
+        }
+        local_1.stadium_battle = stadium_battle;
+        if (bgm != "") {
+            local_1.bgm = bgm;
+        }
+        local_1.set_tamer_victory_music();
+        arg0.allowed_creatures_on_field = allowed_manamon;
+        arg1.allowed_creatures_on_field = allowed_manamon;
+        return local_1;
+    }
+
+    void modify_parties(tamer@ arg0, tamer@ arg1, foreign_battle@ arg2)
+    {
+        tamer@ local_3;
+        if (force_to_level <= 0) {
+            return;
+        }
+        @local_3 = arg0;
+        this.modify_levels(local_3);
+        @local_3 = arg1;
+        this.modify_levels(local_3);
+    }
+
+    void modify_levels(tamer@ arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = arg0.party.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            arg0.party[local_3].set_level(force_to_level, true, true, true);
+            arg0.party[local_3].set_stats(true, false);
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "bgm");
+        arg0.set(local_1, bgm);
+        local_1 = (arg1 + "bgs");
+        arg0.set(local_1, bgs);
+        local_1 = (arg1 + "stadium_battle");
+        arg0.set(local_1, stadium_battle);
+        local_1 = (arg1 + "allowed_manamon");
+        arg0.set(local_1, int64(allowed_manamon));
+        local_1 = (arg1 + "force_to_level");
+        arg0.set(local_1, int64(force_to_level));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 local_6;
+        string local_2;
+        string local_1;
+        bool __nvgt_ret_16;
+        bool __nvgt_ret_48;
+        bool __nvgt_out_3_77;
+        bool __nvgt_ret_96;
+        int local_3;
+        local_1 = (arg1 + "bgm");
+        __nvgt_ret_16 = arg0.get(local_1, local_2);
+        bgm = local_2;
+        local_1 = (arg1 + "bgs");
+        __nvgt_ret_48 = arg0.get(local_1, local_2);
+        bgs = local_2;
+        local_1 = (arg1 + "stadium_battle");
+        arg0.get(local_1, __nvgt_out_3_77);
+        stadium_battle = __nvgt_out_3_77;
+        local_2 = (arg1 + "allowed_manamon");
+        __nvgt_ret_96 = arg0.get(local_2, local_6);
+        local_3 = int(local_6);
+        allowed_manamon = local_3;
+        local_1 = (arg1 + "force_to_level");
+        arg0.get(local_1, local_6);
+        force_to_level = int(local_6);
+    }
+
+    string serialize_to_string()
+    {
+        dictionary@ local_1;
+        string local_4;
+        dictionary@ local_2;
+        @local_1 = dictionary();
+        local_4 = string("");
+        @local_2 = local_1;
+        this.serialize(local_2, local_4);
+        @local_2 = local_1;
+        local_1.delete_all();
+        return ::serialize(local_2);
+    }
+
+    void deserialize_from_string(string arg0)
+    {
+        dictionary@ local_1;
+        string local_4;
+        dictionary@ local_2;
+        @local_1 = ::deserialize(arg0);
+        local_4 = string("");
+        @local_2 = local_1;
+        this.deserialize(local_2, local_4);
+        local_1.delete_all();
+        setup = true;
+    }
+
+}

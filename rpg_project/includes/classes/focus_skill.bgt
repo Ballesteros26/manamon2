@@ -1,0 +1,31 @@
+// includes/classes/focus_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class focus_skill : skill {
+
+    focus_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(20);
+        this.set_type(24);
+        this.target_self = true;
+        this.accuracy = 100;
+        this.add_element(18);
+        @local_6 = this.add_status(43, 100, false, 5, 5);
+        this.set_description("The user focuses intently on its task, increasing the likelihood for a critical hit.");
+        local_8 = string("");
+        local_9 = "Focus";
+        this.set_name(local_9, local_8);
+    }
+
+}

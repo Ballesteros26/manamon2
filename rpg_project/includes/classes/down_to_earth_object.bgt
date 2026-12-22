@@ -1,0 +1,28 @@
+// includes/classes/down_to_earth_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class down_to_earth_object : ability {
+
+    down_to_earth_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 75;
+        this.set_name("Down To Earth");
+        this.description = "The manamon's realistic and logical mind prevents it from becoming cursed, suffering night terrors, becoming horrified, confused or berserk.";
+        local_3 = (("%targetname% was unaffected due to its " + this.name) + " ability.");
+        this.add_text(local_3, -1);
+        this.add_status_immunity(20);
+        this.add_status_immunity(5);
+        this.add_status_immunity(19);
+        this.add_status_immunity(11);
+        this.add_status_immunity(6);
+    }
+
+}

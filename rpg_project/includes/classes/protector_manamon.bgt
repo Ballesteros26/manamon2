@@ -1,0 +1,37 @@
+// includes/classes/protector_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class protector_manamon : character {
+
+    protector_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000028);
+        local_3 = string("");
+        this.set_name("Protector", false, local_3);
+        this.set_initial_stats(500.0, 100.0, 100.0, 100.0, 100.0, 100.0, 0.0);
+        this.base_experience = 10000.0;
+        this.base_gold = 100000.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.set_description("A strange, low resolution woman with long whispy hair.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_ability(100000027, -1);
+        this.add_skill(336, 1);
+        this.add_skill(419, 1);
+        this.add_skill(272, 1);
+        this.add_skill(332, 1);
+        this.add_skill(335, 1);
+    }
+
+}

@@ -1,0 +1,35 @@
+// includes/classes/skill_giver.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class skill_giver {
+    int id;
+    int usage_points;
+
+    skill_giver() {
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        local_1 = (arg1 + "id");
+        arg0.set(local_1, int64(id));
+        local_1 = (arg1 + "usage_points");
+        arg0.set(local_1, int64(usage_points));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 __nvgt_out_3_11;
+        int64 __nvgt_out_3_32;
+        local_1 = (arg1 + "id");
+        arg0.get(local_1, __nvgt_out_3_11);
+        id = int(__nvgt_out_3_11);
+        local_1 = (arg1 + "usage_points");
+        arg0.get(local_1, __nvgt_out_3_32);
+        usage_points = int(__nvgt_out_3_32);
+    }
+
+}

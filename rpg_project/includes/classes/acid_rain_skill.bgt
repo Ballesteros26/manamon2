@@ -1,0 +1,32 @@
+// includes/classes/acid_rain_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class acid_rain_skill : skill {
+
+    acid_rain_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        weather@ local_7;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(333);
+        this.target_self = true;
+        this.add_element(16);
+        this.set_description("The user causes acidic rain to fall from the sky. It damages all participating Manamon who are not poison type for several turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Acid Rain", local_3);
+        local_3 = string("");
+        local_4 = string("");
+        @local_7 = this.add_weather(9, -1, -1, local_4, local_3);
+    }
+
+}

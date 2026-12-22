@@ -1,0 +1,51 @@
+// includes/classes/angorge_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class angorge_manamon : character {
+
+    angorge_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(275);
+        local_3 = string("");
+        this.set_name("Angorge", false, local_3);
+        this.set_initial_stats(95.0, 60.0, 68.0, 110.0, 110.0, 66.0, 0.0);
+        this.base_experience = 160.0;
+        this.base_gold = 35.0;
+        this.add_elements(2, -1);
+        local_4 = (((this.name + " is mostly blue but retains some yellow stripes. Wider than it is tall, with four flat fins for direction and balance, ") + this.name) + " would possibly be undetectable if not for its large, lantern-like antenna. This antenna ends in a glowing yellow hook formation.");
+        this.set_description(local_4);
+        local_4 = (this.name + " tends to stay stationary, floating on the water's surface while using its long, hooked antenna to catch food along the riverbank or riverbed. Despite its lack of movement and steady eating habits, this Manamon oddly gains little weight.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(100);
+        this.set_height(0.37000000000000005);
+        this.set_weight(8.9);
+        this.add_ability(52, -1);
+        this.add_alternate_ability(60, -1);
+        this.add_skill(167, 1);
+        this.add_skill(105, 1);
+        this.add_skill(214, 8);
+        this.add_skill(223, 11);
+        this.add_skill(279, 14);
+        this.add_skill(41, 17);
+        this.add_skill(27, 22);
+        this.add_skill(353, 25);
+        this.add_skill(331, 29);
+        this.add_skill(42, 33);
+        this.add_skill(280, 36);
+        this.add_skill(335, 40);
+        this.add_skill(348, 43);
+        this.add_skill(277, 46);
+        this.add_skill(119, 53);
+        this.add_skill(388, 59);
+    }
+
+}

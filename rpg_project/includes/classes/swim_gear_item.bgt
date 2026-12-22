@@ -1,0 +1,23 @@
+// includes/classes/swim_gear_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class swim_gear_item : key_item, collect {
+
+    swim_gear_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 58;
+        local_3 = "Swim Gear";
+        this.set_name(local_3);
+        this.description = "Swimming gear of the highest quality. It insures swimming across even dangerous waters is safe.";
+        this.include_a = false;
+    }
+
+}

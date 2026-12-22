@@ -1,0 +1,45 @@
+// includes/classes/torchin_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class torchin_manamon : character {
+
+    torchin_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(216);
+        local_3 = string("");
+        this.set_name("Torchin", false, local_3);
+        this.set_initial_stats(76.0, 56.0, 50.0, 75.0, 53.0, 65.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 10.0;
+        this.set_rareness(160);
+        this.set_height(0.45);
+        this.set_weight(4.0);
+        this.add_elements(9, -1);
+        this.add_elements(1, -1);
+        local_4 = (((this.name + " quite literally looks like a torch. It has an ornate black handle that has a Victorian feel to it. There then is a cup like area that is attached to the long handle that emits a flame. In the flame you can see what resembles eyes. ") + this.name) + " also have two metal arms that have tinier versions of the flame and cup on the ends.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is actually an incredibly loving Manamon, which is unfortunate because it can never get very close to the humans that it loves so dearly. They learn quickly that if they try to hug or nuzzle their human that the human will get burnt. Instead, it settles on showing love through keeping its master warm during cold weather or at night.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(15, -1);
+        this.add_skill(264, 1);
+        this.add_skill(21, 1);
+        this.add_skill(34, 1);
+        this.add_skill(13, 9);
+        this.add_skill(179, 13);
+        this.add_skill(247, 18);
+        this.add_skill(252, 23);
+        this.add_skill(257, 28);
+        @local_24 = this.add_transformation(217, 0, 30, -1, -1);
+    }
+
+}

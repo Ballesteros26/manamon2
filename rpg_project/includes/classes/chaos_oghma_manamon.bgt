@@ -1,0 +1,35 @@
+// includes/classes/chaos_oghma_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chaos_oghma_manamon : character {
+
+    chaos_oghma_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000020);
+        local_3 = string("");
+        this.set_name("Chaos Oghma", false, local_3);
+        this.set_initial_stats(800.0, 180.0, 100.0, 180.0, 100.0, 1000.0, 0.0);
+        this.base_experience = 1234.0;
+        this.base_gold = 1234.0;
+        this.set_rareness(0);
+        this.set_height(1.0);
+        this.set_weight(92.5);
+        this.set_description("It's Oghma alright, but his appearance is distorted by the collapsing universe. Being the creator, he is essentially a god in this space.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_skill(416, 1);
+        this.add_skill(417, 1);
+        this.add_skill(418, 1);
+        this.add_skill(419, 1);
+        this.add_skill(420, 1);
+    }
+
+}

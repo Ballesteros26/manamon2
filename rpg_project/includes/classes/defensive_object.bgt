@@ -1,0 +1,32 @@
+// includes/classes/defensive_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class defensive_object : ability {
+
+    defensive_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 44;
+        local_3 = "Defensive";
+        this.set_name(local_3);
+        this.description = "When hit by a special attack with a type advantage, the Manamon makes the move hit their defense rather than their magic defense.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        double local_2;
+        local_2 = this.info.advantage_multiplier;
+        if (arg1.special_defense && (local_2 > 1.0)) {
+            arg1.set_special(arg1.special_attack, false);
+        }
+        return 1.0;
+    }
+
+}

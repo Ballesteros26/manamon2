@@ -1,0 +1,39 @@
+// includes/classes/benediction_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class benediction_object : ability {
+
+    benediction_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 0;
+        this.add_runs(4);
+        local_3 = "Benediction";
+        this.set_name(local_3);
+        this.description = "When the Manamon defeats an enemy in battle, it offers up a prayer of thanks. It is rewarded with an increase of one stage of strength.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_1;
+        character@ local_2;
+        string local_5;
+        string local_6;
+        @local_1 = this.info.attacker;
+        @local_2 = this.owner;
+        if (local_1 !is local_2) {
+            return;
+        }
+        local_5 = string("");
+        local_6 = string("");
+        this.change_stat(1, 1, null, false, local_6, local_5, false);
+    }
+
+}

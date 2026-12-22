@@ -1,0 +1,43 @@
+// includes/classes/gronk_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gronk_manamon : character {
+
+    gronk_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(80);
+        local_3 = string("");
+        this.set_name("Gronk", false, local_3);
+        this.set_initial_stats(52.0, 70.0, 65.0, 45.0, 70.0, 60.0, 0.0);
+        this.base_experience = 85.0;
+        this.base_gold = 8.0;
+        this.add_elements(15, -1);
+        this.add_elements(5, -1);
+        local_4 = (((((this.name + " is a stone spirit that takes the form of a fairy-like stone figure. ") + this.name) + " can alter its appearance by attaching stones, mud, or other earthy materials to itself. This enables ") + this.name) + " to use a variety of attacks.");
+        this.set_description(local_4);
+        local_4 = (((("In the past, " + this.name) + " were believed to be able to form animated stone statues which it could control with its magical powers. ") + this.name) + " can easily split stone with its powerful claws.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(160);
+        this.set_height(0.4);
+        this.set_weight(20.0);
+        this.add_ability(63, -1);
+        this.add_skill(42, 1);
+        this.add_skill(3, 1);
+        this.add_skill(0, 7);
+        this.add_skill(64, 11);
+        this.add_skill(27, 15);
+        this.add_skill(272, 19);
+        @local_24 = this.add_transformation(81, 0, 20, -1, -1);
+    }
+
+}

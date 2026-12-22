@@ -1,0 +1,23 @@
+// includes/classes/boss_extended_memory_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boss_extended_memory_object : ability {
+
+    boss_extended_memory_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 4;
+        local_3 = "Extended Memory";
+        this.set_name(local_3);
+        this.allowed_owner_skills = 999999;
+        this.description = (("The Manamon's amazing memory allows it to know " + int64(this.allowed_owner_skills)) + " attacks simultaneously.");
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/charge_tackle_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class charge_tackle_skill : skill {
+
+    charge_tackle_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(20);
+        this.set_type(36);
+        this.add_element(18);
+        this.accuracy = 100;
+        this.add_stat_change(1, 1, 90, true);
+        this.set_description("The user prepares itself to lunge at the foe. Although it does little damage, it is extremely likely to increase the user's strength by one stage.");
+        local_6 = string("");
+        local_7 = "Charge Tackle";
+        this.set_name(local_7, local_6);
+    }
+
+}

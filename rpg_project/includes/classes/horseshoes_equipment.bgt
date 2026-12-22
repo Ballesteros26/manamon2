@@ -1,0 +1,54 @@
+// includes/classes/horseshoes_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class horseshoes_equipment : equipment, collect {
+
+    horseshoes_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 147;
+        this.set_stat_boost(5, 0, 1.2);
+        this.add_required_species(142);
+        this.add_required_species(101);
+        this.add_required_species(102);
+        this.add_required_species(143);
+        this.add_required_species(266);
+        this.add_required_species(267);
+        this.add_required_species(268);
+        this.add_required_species(158);
+        local_6 = "Horseshoes";
+        this.set_name(local_6);
+        this.cost = 11000;
+        this.description = "These shoes can be worn by some equine Manamon. They increase the wearer's speed, as well as the accuracy and power of moves like Trample, Power Kick, and Steel Stomp.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.has_attribute(skill_kicking)) {
+            return 1.1;
+        }
+        return 1.0;
+    }
+
+    double modify_accuracy(skill@ arg0, double arg1)
+    {
+        double local_2;
+        local_2 = arg1;
+        if (arg0.is_damaging_move() && arg0.has_attribute(skill_kicking)) {
+            local_2 += 5.0;
+            if (local_2 > 100.0) {
+                local_2 = 100.0;
+            }
+        }
+        return local_2;
+    }
+
+}

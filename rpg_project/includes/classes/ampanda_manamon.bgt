@@ -1,0 +1,49 @@
+// includes/classes/ampanda_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ampanda_manamon : character {
+
+    ampanda_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(264);
+        local_3 = string("");
+        this.set_name("Ampanda", false, local_3);
+        this.set_initial_stats(45.0, 70.0, 67.0, 71.0, 63.0, 45.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 10.0;
+        this.set_rareness(130);
+        this.set_height(1.03);
+        this.set_weight(82.4);
+        this.add_elements(4, -1);
+        local_4 = (("Resembling a yellow and black panda cub, " + this.name) + " is a favorite amongst children because of its cuddly appearance. Excessively fuzzy with stubby limbs, this Manamon almost looks like a teddy bear. It is also quite rotund and is almost always found with a stalk of bamboo in its mouth.");
+        this.set_description(local_4);
+        local_3 = (((((("As " + this.name) + " chews its fibrous food, static electricity builds up in its body, raising and puffing out its black and yellow fur. Being in ") + get_possessive(this.name)) + " presence will make your hair stand on end. When too much charge has been built in its fur, ") + this.name) + " releases a powerful jolt of electricity.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(57, -1);
+        this.add_skill(263, 1);
+        this.add_skill(76, 1);
+        this.add_skill(132, 5);
+        this.add_skill(180, 9);
+        this.add_skill(83, 13);
+        this.add_skill(343, 17);
+        this.add_skill(36, 21);
+        this.add_skill(344, 24);
+        this.add_skill(244, 27);
+        this.add_skill(307, 32);
+        this.add_skill(227, 36);
+        this.add_skill(318, 40);
+        this.add_skill(106, 50);
+        @local_25 = this.add_transformation(265, 5, 30, 37, -1);
+    }
+
+}

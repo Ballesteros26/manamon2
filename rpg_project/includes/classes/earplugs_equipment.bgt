@@ -1,0 +1,26 @@
+// includes/classes/earplugs_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class earplugs_equipment : equipment, collect {
+
+    earplugs_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 9;
+        this.add_element_modifier(17, 0.7500000000000001, false);
+        this.add_element_modifier(14, 1.1500000000000001, false);
+        local_6 = "Earplugs";
+        this.set_name(local_6);
+        this.cost = 4000;
+        this.description = "Some nice, high quality earplugs. The wearer only takes three fourths of the damage from sound type attacks, but the wearer suffers a little more from standard attacks.";
+    }
+
+}

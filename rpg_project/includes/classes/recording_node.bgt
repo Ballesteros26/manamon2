@@ -1,0 +1,49 @@
+// includes/classes/recording_node.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class recording_node {
+    string note;
+    int ms;
+    bool stop;
+
+    recording_node() {
+        note = string();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        int64 local_4;
+        local_1 = (arg1 + "note");
+        arg0.set(local_1, note);
+        local_4 = int64(ms);
+        local_1 = (arg1 + "ms");
+        arg0.set(local_1, local_4);
+        local_1 = (arg1 + "stop");
+        arg0.set(local_1, stop);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_2;
+        string local_1;
+        bool __nvgt_ret_16;
+        int64 __nvgt_out_5_43;
+        bool __nvgt_ret_43;
+        int local_6;
+        bool __nvgt_out_3_66;
+        local_1 = (arg1 + "note");
+        __nvgt_ret_16 = arg0.get(local_1, local_2);
+        note = local_2;
+        local_1 = (arg1 + "ms");
+        __nvgt_ret_43 = arg0.get(local_1, __nvgt_out_5_43);
+        local_6 = int(__nvgt_out_5_43);
+        ms = local_6;
+        local_2 = (arg1 + "stop");
+        arg0.get(local_2, __nvgt_out_3_66);
+        stop = __nvgt_out_3_66;
+    }
+
+}

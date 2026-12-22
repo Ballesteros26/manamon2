@@ -1,0 +1,50 @@
+// includes/classes/ghoperto_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ghoperto_manamon : character {
+
+    ghoperto_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(113);
+        local_3 = string("");
+        this.set_name("Ghoperto", false, local_3);
+        this.set_initial_stats(84.0, 88.0, 78.0, 61.0, 100.0, 88.0, 0.0);
+        this.base_experience = 133.0;
+        this.base_gold = 18.0;
+        this.set_rareness(160);
+        this.set_height(1.6600000000000001);
+        this.set_weight(63.9);
+        this.add_elements(9, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a ghost. Its wide wings are a transparent shade of gray and its body is transparent black. It has four major fangs that and a tail that has a sharp barb at the tip. Each ear is as large as its head making them the largest part of its body - except the wings.");
+        this.set_description(local_4);
+        local_4 = (((("Its fangs are used to bite shadows. " + this.name) + " steals victims' energy by draining their shadow. Its fangs are virtually harmless used in any other way. ") + this.name) + " uses its large ears as a radar system. It is able to detect movement, walls, and obstacles in the distance without any light at all. It can also purportedly can sense objects and beings in the spirit world using its ears.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(22, -1);
+        this.add_alternate_ability(90, -1);
+        this.add_skill(173, 1);
+        this.add_skill(87, 1);
+        this.add_skill(74, 5);
+        this.add_skill(150, 8);
+        this.add_skill(7, 12);
+        this.add_skill(64, 16);
+        this.add_skill(30, 21);
+        this.add_skill(267, 25);
+        this.add_skill(92, 28);
+        this.add_skill(293, 32);
+        this.add_skill(111, 35);
+        this.add_skill(294, 39);
+        this.add_skill(184, 43);
+        this.add_skill(65, 48);
+    }
+
+}

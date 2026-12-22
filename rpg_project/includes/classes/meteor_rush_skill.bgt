@@ -1,0 +1,31 @@
+// includes/classes/meteor_rush_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class meteor_rush_skill : skill {
+
+    meteor_rush_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(81);
+        this.accuracy = 90;
+        this.set_special(true, true);
+        this.add_element(5);
+        this.add_stat_change(5, -1, 20, false);
+        this.set_description("The user causes two meteors to fall from the sky and slam into the foe. It may lower the foe's speed.");
+        local_6 = string("");
+        local_7 = "Meteor Rush";
+        this.set_name(local_7, local_6);
+    }
+
+}

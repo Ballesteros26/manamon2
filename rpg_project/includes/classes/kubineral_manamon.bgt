@@ -1,0 +1,44 @@
+// includes/classes/kubineral_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class kubineral_manamon : character {
+
+    kubineral_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(182);
+        local_3 = string("");
+        this.set_name("Kubineral", false, local_3);
+        this.set_initial_stats(63.0, 70.0, 53.0, 70.0, 53.0, 68.0, 0.0);
+        this.base_experience = 119.0;
+        this.base_gold = 29.0;
+        this.set_rareness(70);
+        this.set_height(0.14);
+        this.set_weight(0.05000000000000001);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a small fairy-like spirit. It looks like a minuscule girl with a dress woven from grass. Specs of gold are woven into the dress, though one would need a magnifying glass to see them. It is holding an odd bow and arrow type creation in its right hand, with one end of the contraption resting on its tiny shoulder.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is obsessed with gold, silver, and other precious things found in the earth. It collects mounds of its treasures and digs their hole deeper every now and again to insure nobody will find the beauties. It will wove bits of its treasure into its dress as a sign of accomplishment to its fellow Manamon.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(41, -1);
+        this.add_skill(22, 1);
+        this.add_skill(54, 1);
+        this.add_skill(9, 7);
+        this.add_skill(55, 16);
+        this.add_skill(155, 16);
+        this.add_skill(56, 18);
+        this.add_skill(237, 23);
+        this.add_skill(209, 27);
+        @local_24 = this.add_transformation(183, 0, 30, -1, -1);
+    }
+
+}

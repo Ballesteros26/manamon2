@@ -1,0 +1,95 @@
+// includes/classes/spike_generator.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class spike_generator : interact {
+
+    spike_generator() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 76;
+        this.solid = false;
+    }
+
+    void act_always()
+    {
+        location@ local_6;
+        location@ local_8;
+        interact@ local_12;
+        interact@ local_14;
+        if (this.action_timer.get_elapsed() > 400.0) {
+            @local_6 = make_unset_location(0, -2);
+            @local_8 = local_6;
+            this.find_good_position(local_8);
+            if ((local_6.x < 0) || (local_6.y < 0)) {
+                return;
+            }
+            this.action_timer.restart();
+            @local_8 = local_6;
+            @local_12 = global_interacts[current_map.add_object(77, local_8)];
+            local_12.make_temporary();
+            @local_14 = local_12;
+            current_map.start_interact(local_14, false);
+        }
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+    void find_good_position(location@ arg0)
+    {
+        vector[]@ local_1;
+        location@ local_4;
+        int local_2;
+        int local_6;
+        int local_7;
+        int local_8;
+        location@ local_12;
+        location@ local_15;
+        @local_1 = array<vector>();
+        @local_4 = player.get_location();
+        local_2 = local_4.x;
+        @local_4 = player.get_location();
+        local_6 = local_4.y;
+        local_7 = (local_2 - 5);
+        while (local_7 <= (local_2 + 5)) {
+            local_8 = (local_6 - 5);
+            for (; local_8 <= (local_6 + 5); local_8++) {
+                if ((((local_7 < this.position.x) || (local_7 > this.position.rx)) || (local_8 > this.position.y)) || (local_8 < this.position.by)) {
+                    continue;
+                }
+                if ((get_delta(local_7, local_2) + get_delta(local_8, local_6)) <= 2) {
+                    continue;
+                }
+                @local_12 = location_2d(local_7, local_8, -2, -2);
+                @local_4 = location_2d(-1, -1, -2, -2);
+                @local_15 = local_12;
+                if (current_map.solid_tile_in_location(local_15, false, false, local_4)) {
+                    continue;
+                }
+                @local_4 = local_12;
+                if (current_map.interact_in_location(local_4, false, false)) {
+                    continue;
+                }
+                vector local_17(float(local_7), float(local_8), 0.0);
+                local_1.insert_last(local_17);
+            }
+            local_7++;
+        }
+        if (local_1.is_empty()) {
+            arg0.fill(-1);
+            return;
+        }
+        vector local_18 = local_1[random(0, (local_1.get_length() - 1))];
+        arg0.x = int(local_18.x);
+        arg0.y = int(local_18.y);
+    }
+
+}

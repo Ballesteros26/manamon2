@@ -1,0 +1,26 @@
+// includes/classes/placebot_sword_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class placebot_sword_equipment : equipment, collect {
+
+    placebot_sword_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 47;
+        this.set_stat_boost(1, 0, 3.0);
+        this.add_required_species(144);
+        local_6 = "Placebot Sword";
+        this.set_name(local_6);
+        this.cost = 5000;
+        this.description = "A sword designed especially for Placebot. Although Placebot is the only Manamon who can use the sword, the sword greatly increases  the strength stat with no penalty.";
+    }
+
+}

@@ -1,0 +1,101 @@
+// includes/classes/encounter_modifier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class encounter_modifier : item, collect {
+    double multiplier;
+    int step_duration;
+    int start_steps;
+
+    encounter_modifier() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = false;
+        multiplier = 0.0;
+        this.battle_item = false;
+        this.item_classification = 0;
+        step_duration = 0;
+    }
+
+    bool use()
+    {
+        encounter_modifier@ local_1;
+        encounter_modifier@ local_2;
+        string local_7;
+        @local_1 = get_encounter_modifier();
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            local_7 = "You can't use this right now.";
+            speak(local_7, true, true, true);
+            return false;
+        }
+        this.play_item_sfx();
+        @local_1 = this;
+        add_global_item(local_1);
+        start_steps = int(total_steps);
+        return true;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        int64 local_6;
+        string local_3;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::serialize(local_2, local_1);
+        local_6 = int64(start_steps);
+        local_3 = (arg1 + "start_steps");
+        arg0.set(local_3, local_6);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        int64 __nvgt_out_5_27;
+        bool __nvgt_ret_27;
+        int local_7;
+        local_1 = arg1;
+        @local_2 = arg0;
+        item::deserialize(local_2, local_1);
+        local_3 = (arg1 + "start_steps");
+        __nvgt_ret_27 = arg0.get(local_3, __nvgt_out_5_27);
+        local_7 = int(__nvgt_out_5_27);
+        start_steps = local_7;
+    }
+
+    bool monitor()
+    {
+        string local_7;
+        string local_11;
+        if (total_steps >= int64((start_steps + step_duration))) {
+            play_story_se(true);
+            local_7 = this.name;
+            local_11 = (get_possessive(local_7) + " effects have expired.");
+            speak(local_11, true, true, true);
+            return true;
+        }
+        return false;
+    }
+
+    bool is_encounter_modifier()
+    {
+        return true;
+    }
+
+    void play_item_sfx()
+    {
+        string local_3;
+        local_3 = "encounter_down";
+        this.play_item_se(local_3, true);
+    }
+
+}

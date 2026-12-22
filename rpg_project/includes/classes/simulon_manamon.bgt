@@ -1,0 +1,49 @@
+// includes/classes/simulon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class simulon_manamon : character {
+
+    simulon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(133);
+        local_3 = string("");
+        this.set_name("Simulon", false, local_3);
+        this.set_initial_stats(100.0, 68.0, 127.0, 30.0, 120.0, 35.0, 0.0);
+        this.base_experience = 177.0;
+        this.base_gold = 39.0;
+        this.set_rareness(50);
+        this.set_height(4.0);
+        this.set_weight(1300.0);
+        this.add_elements(19, -1);
+        local_3 = (((this.name + " is a large bipedal creature made entirely of solid stone. It has a thick black rock formation covering its back from head to feet. The rest of its body is brown, except for the eyes which look as if they have been painted blue. It has a large stomach which does not shrink or expand to accommodate fat. It has a thin spike in the middle of each of its large fists. It has a face which will mold to an expression fitting to ") + get_possessive(this.name)) + " mood.");
+        this.set_description(local_3);
+        local_3 = (((((get_possessive(this.name) + " eye color is usually blue, but is determined by the chemical makeup of the environment in which it was conceived. ") + this.name) + " have been known to have brown eyes, green eyes, black eyes and even red eyes. ") + this.name) + " are said to go blind roughly one month before they die. The reason for this is unknown.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(55, -1);
+        this.add_skill(201, 1);
+        this.add_skill(126, 1);
+        this.add_skill(6, 1);
+        this.add_skill(121, 9);
+        this.add_skill(15, 14);
+        this.add_skill(189, 18);
+        this.add_skill(221, 21);
+        this.add_skill(199, 25);
+        this.add_skill(383, 28);
+        this.add_skill(157, 30);
+        this.add_skill(40, 35);
+        this.add_skill(24, 38);
+        this.add_skill(256, 42);
+        this.add_skill(64, 45);
+        this.add_skill(200, 53);
+        this.add_skill(368, 57);
+    }
+
+}

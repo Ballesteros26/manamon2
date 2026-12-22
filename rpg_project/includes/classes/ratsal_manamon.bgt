@@ -1,0 +1,46 @@
+// includes/classes/ratsal_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ratsal_manamon : character {
+
+    ratsal_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(46);
+        local_3 = string("");
+        this.set_name("Ratsal", false, local_3);
+        this.set_initial_stats(48.0, 58.0, 51.0, 43.0, 58.0, 68.0, 0.0);
+        this.base_experience = 75.0;
+        this.base_gold = 10.0;
+        this.set_rareness(185);
+        this.set_height(1.26);
+        this.set_weight(88.7);
+        this.add_elements(14, -1);
+        this.add_elements(16, -1);
+        local_4 = (this.name + " looks similar to a large rodent. It has a very small tail, black eyes, and well developed rear legs. Its front legs are tiny and virtually useless. It has long whiskers and extremely serrated fangs.");
+        this.set_description(local_4);
+        local_4 = (((get_possessive(this.name) + " whiskers allow it to sense movement from up to a mile away. It spends most of its time in and around its burrow. Its rear legs are so powerful that ") + this.name) + " can jump more than 7 M in the air.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(5, -1);
+        this.add_alternate_ability(96, -1);
+        this.add_skill(12, 1);
+        this.add_skill(207, 1);
+        this.add_skill(22, 8);
+        this.add_skill(220, 11);
+        this.add_skill(71, 15);
+        this.add_skill(270, 19);
+        this.add_skill(110, 24);
+        this.add_skill(58, 30);
+        @local_24 = this.add_transformation(47, 0, 33, -1, -1);
+    }
+
+}

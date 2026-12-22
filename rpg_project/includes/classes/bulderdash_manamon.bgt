@@ -1,0 +1,49 @@
+// includes/classes/bulderdash_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bulderdash_manamon : character {
+
+    bulderdash_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(299);
+        local_3 = string("");
+        this.set_name("Bulderdash", false, local_3);
+        this.set_initial_stats(62.0, 73.0, 64.0, 45.0, 60.0, 150.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 19.0;
+        this.set_rareness(100);
+        this.set_height(1.31);
+        this.set_weight(103.0);
+        this.add_elements(19, -1);
+        local_3 = (((("In its unfurled position, " + this.name) + " slightly resembles a rocky centipede. Its body is made up of a chain of brown rocks with flat bottoms and round tops. Each rock is crested with a large serrated fin, whose red color sticks out against ") + get_possessive(this.name)) + " otherwise drab features.");
+        this.set_description(local_3);
+        local_3 = (((((("When " + this.name) + " curls up into its wheel-like formation it can travel shockingly fast. Rolling along the ground like a saw blade, ") + this.name) + " chews up the ground before it and will sheer rocks in half. Several ") + this.name) + " working in unison have been used in the past to carve a path through mountains and cave systems.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(62, -1);
+        this.add_skill(103, 1);
+        this.add_skill(5, 1);
+        this.add_skill(201, 6);
+        this.add_skill(220, 11);
+        this.add_skill(373, 14);
+        this.add_skill(191, 18);
+        this.add_skill(383, 20);
+        this.add_skill(336, 23);
+        this.add_skill(126, 23);
+        this.add_skill(331, 26);
+        this.add_skill(304, 29);
+        this.add_skill(384, 32);
+        this.add_skill(371, 36);
+        this.add_skill(368, 41);
+        this.add_skill(313, 45);
+        this.add_skill(374, 48);
+    }
+
+}

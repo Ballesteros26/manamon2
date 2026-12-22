@@ -1,0 +1,42 @@
+// includes/classes/doving_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class doving_manamon : character {
+
+    doving_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(173);
+        local_3 = string("");
+        this.set_name("Doving", false, local_3);
+        this.set_initial_stats(40.0, 60.0, 50.0, 40.0, 45.0, 78.0, 0.0);
+        this.base_experience = 70.0;
+        this.base_gold = 5.0;
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a cross between a dove and a lovebird. It has heart shapes around its eyes. Its tail is long and tapered. It has two feet, three toes at the front of the foot and one in back. Its beak is rather short and appears dark when contrasted with the bright coloring of the face.");
+        this.set_description(local_4);
+        local_3 = (((((((((this.name + " are usually peaceful unless a rival appears interested in its mate. The rival is usually quickly dealt with. Rivals are rare though, as ") + this.name) + " mate for life. Only single ") + this.name) + " will go after another ") + get_possessive(this.name)) + " partner. ") + this.name) + " are also savage when hunting for their lover.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(240);
+        this.set_height(0.32000000000000006);
+        this.set_weight(3.18);
+        this.add_ability(42, -1);
+        this.add_alternate_ability(98, -1);
+        this.add_skill(6, 1);
+        this.add_skill(20, 1);
+        this.add_skill(85, 8);
+        this.add_skill(190, 12);
+        this.add_skill(194, 17);
+        @local_25 = this.add_transformation(174, 0, 21, -1, -1);
+    }
+
+}

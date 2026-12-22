@@ -1,0 +1,67 @@
+// includes/classes/recharge_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class recharge_object : ability {
+
+    recharge_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 58;
+        local_3 = "Recharge";
+        this.set_name(local_3);
+        this.description = "The manamon is immune to electric type attacks, and gains a stage in speed if hit by one.";
+        this.add_element_modifier(4, 0.0, false);
+        this.add_runs(16);
+        this.add_runs(13);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        object_info@ local_3;
+        object_info@ local_4;
+        turn@ local_5;
+        turn@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        skill@ local_9;
+        string local_12;
+        string local_13;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_3 = this.info;
+        @local_4 = null;
+        if (local_3 is local_4) {
+            return;
+        }
+        @local_5 = this.info.move;
+        @local_6 = null;
+        if (local_5 is local_6) {
+            return;
+        }
+        @local_7 = this.info.move.the_skill;
+        @local_8 = null;
+        if (local_7 is local_8) {
+            return;
+        }
+        @local_9 = this.info.move.the_skill;
+        if (local_9.has_element(4)) {
+            local_12 = string("");
+            local_13 = string("");
+            this.change_stat(5, 1, null, false, local_13, local_12, false);
+        }
+    }
+
+    void enter_battle()
+    {
+        this.give_element_modifiers();
+    }
+
+}

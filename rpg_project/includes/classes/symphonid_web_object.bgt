@@ -1,0 +1,98 @@
+// includes/classes/symphonid_web_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class symphonid_web_object : ability {
+    bool is_red;
+    bool web_is_broken;
+
+    symphonid_web_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000004;
+        this.add_runs(13);
+        this.add_runs(0);
+        this.add_runs(14);
+        local_3 = "Symphonid Web";
+        this.set_name(local_3);
+        this.description = "If you attack the manamon with a physical move when the web is red, you suffer damage, and if you attack it with special moves when it is white you will suffer damage.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_4;
+        string local_5;
+        string local_9;
+        sound@ local_12;
+        string local_11;
+        skill@ local_14;
+        skill@ local_15;
+        if ((this.info.runs == 0) || (this.info.runs == 14)) {
+            if (this.info.runs == 0) {
+                if (random(1, 100) <= 50) {
+                    is_red = true;
+                } else {
+                    is_red = false;
+                }
+            } else {
+                is_red = !is_red;
+            }
+            local_5 = "red";
+            if (!is_red) {
+                local_5 = "white";
+            }
+            local_9 = string("");
+            @local_12 = play_se("web_spin", true, 0.0, 0, local_9, false, 100.0);
+            local_11 = (((this.owner.display_name + " spins a ") + local_5) + " web.");
+            battle_message(local_11, false, true);
+            web_is_broken = false;
+            return;
+        }
+        if (web_is_broken) {
+            return;
+        }
+        @local_14 = this.info.move.the_skill;
+        @local_15 = null;
+        if (local_14 is local_15) {
+            return;
+        }
+        if ((local_14.special_attack && is_red) || (!local_14.special_attack && !is_red)) {
+            return;
+        }
+        if (!local_14.is_damaging_move()) {
+            return;
+        }
+        local_4 = int(percentage(arg2.stat[0].base, 350.0));
+        arg2.hurt(local_4, null, false, 1.0);
+        local_9 = string("");
+        @local_12 = play_se("web_snap", false, 0.0, 0, local_9, false, 100.0);
+        local_9 = string("");
+        @local_12 = play_se("superdamage", true, 0.0, 0, local_9, false, 100.0);
+        local_9 = (((("The web snapped, and the release of tention caused one of the strands to slam into " + arg2.display_name) + ", dealing ") + int64(local_4)) + " damage!");
+        battle_message(local_9, false, true);
+        web_is_broken = true;
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        character@ local_1;
+        character@ local_2;
+        character@ local_4;
+        character@ local_5;
+        @local_1 = arg0;
+        @local_2 = null;
+        @local_4 = arg0;
+        @local_5 = this.owner;
+        if ((local_1 is local_2) || ((local_4 is local_5) && (int(arg1.stat) == 4))) {
+            return false;
+        }
+        return true;
+    }
+
+}

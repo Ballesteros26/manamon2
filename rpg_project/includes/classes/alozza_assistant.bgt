@@ -1,0 +1,235 @@
+// includes/classes/alozza_assistant.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class alozza_assistant : person {
+    manapedia_evaluator@[] evaluators;
+
+    alozza_assistant() {
+        super();
+    }
+
+    void reset()
+    {
+        item@ local_3;
+        equipment@ local_4;
+        person::reset();
+        this.type = 80;
+        evaluators.resize(0);
+        @local_3 = generate_item(2, 1);
+        this.add_reward(5, 0, local_3);
+        @local_3 = generate_item(16, 1);
+        this.add_reward(15, 0, local_3);
+        @local_3 = generate_item(37, 1);
+        this.add_reward(45, 0, local_3);
+        @local_3 = generate_item(22, 1);
+        this.add_reward(50, 25, local_3);
+        @local_3 = generate_item(19, 1);
+        this.add_reward(70, 0, local_3);
+        @local_4 = create_equipment(69);
+        this.add_reward(90, 0, local_4);
+        @local_4 = create_equipment(64);
+        this.add_reward(100, 50, local_4);
+        @local_4 = create_equipment(143);
+        this.add_reward(100, 100, local_4);
+        @local_3 = generate_item(49, 1);
+        this.add_reward(200, 0, local_3);
+        @local_4 = create_equipment(42);
+        this.add_reward(250, 150, local_4);
+        @local_3 = generate_item(22, 10);
+        this.add_reward(307, 0, local_3);
+        @local_3 = generate_item(49, 5);
+        this.add_reward(307, 0, local_3);
+        @local_3 = generate_item(76, 1);
+        this.add_reward(0, 5, local_3);
+        @local_3 = generate_item(81, 1);
+        this.add_reward(0, 30, local_3);
+        @local_3 = generate_item(115, 1);
+        this.add_reward(0, 50, local_3);
+        @local_3 = generate_item(74, 1);
+        this.add_reward(0, 90, local_3);
+        @local_4 = create_equipment(127);
+        this.add_reward(0, 130, local_4);
+        @local_4 = create_equipment(128);
+        this.add_reward(0, 175, local_4);
+        @local_4 = create_equipment(124);
+        this.add_reward(0, 200, local_4);
+        @local_4 = create_equipment(125);
+        this.add_reward(0, 250, local_4);
+        @local_4 = create_equipment(126);
+        this.add_reward(0, 300, local_4);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        int local_3;
+        int local_8;
+        string local_1;
+        @local_2 = arg0;
+        interact::serialize(local_2, arg1);
+        local_3 = evaluators.get_length();
+        arg0.set((arg1 + "evaluators"), int64(local_3));
+        for (local_8 = 0; local_8 < local_3; local_8++) {
+            local_1 = ((arg1 + "evaluators_") + int64(local_8));
+            @local_2 = arg0;
+            evaluators[local_8].serialize(local_2, local_1);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        dictionary@ local_2;
+        int64 __nvgt_out_7_54;
+        bool __nvgt_ret_54;
+        int local_3;
+        int local_9;
+        string local_1;
+        @local_2 = arg0;
+        interact::deserialize(local_2, arg1);
+        if (arg0.exists((arg1 + "evaluators"))) {
+            __nvgt_ret_54 = arg0.get((arg1 + "evaluators"), __nvgt_out_7_54);
+            local_3 = int(__nvgt_out_7_54);
+        } else {
+            local_3 = 0;
+        }
+        evaluators.resize(local_3);
+        for (local_9 = 0; local_9 < local_3; local_9++) {
+            local_1 = ((arg1 + "evaluators_") + int64(local_9));
+            @local_2 = arg0;
+            evaluators[local_9].deserialize(local_2, local_1);
+        }
+    }
+
+    void interact_with_player()
+    {
+        string local_8;
+        sound@ local_13;
+        int local_14;
+        int local_15;
+        string local_12;
+        manapedia_evaluator@[]@ local_19;
+        int local_21;
+        int local_22;
+        manapedia_evaluator@ local_23;
+        if (this.modes[int(this.mode)].get_speech() != "") {
+            this.pause_on_act();
+            this.standard_act();
+            this.resume_on_act();
+            return;
+        }
+        this.pause_on_act();
+        if (!player.has_manapedia()) {
+            storyline_scroll("Let me see your Manapedia.", true, true, false);
+            local_8 = string("");
+            @local_13 = play_se("notice", true, 0.0, 0, local_8, false, 100.0);
+            storyline_scroll("What, you don't have a Manapedia?[/]Some tamer you are.[/]You can't just go to en.manapedia.org you know.", true, true, false);
+            this.resume_on_act();
+            return;
+        }
+        if (int(this.mode) == 1) {
+            storyline_scroll("Collecting all the Manamon in the manapedia is a challenging objective to undertake.[/]I wonder when you actually decided to go through with it.", true, true, false);
+            this.resume_on_act();
+            return;
+        }
+        local_14 = get_caught_manamon_count();
+        local_15 = get_seen_manamon_count();
+        local_12 = (((((("Hey " + player.name()) + ", let me take a look at your Manapedia.[/]You've seen ") + int64(local_15)) + " unique species of Manamon and you've captured ") + int64(local_14)) + " unique species of Manamon.");
+        storyline_scroll(local_12, true, true, false);
+        @local_19 = this.get_new_rewards();
+        if (!local_19.is_empty()) {
+            storyline_scroll("Let me reward you for your hard work.", true, true, false);
+        }
+        local_21 = local_19.get_length();
+        for (local_22 = 0; local_22 < local_21; local_22++) {
+            @local_23 = local_19[local_22];
+            this.receive_reward(local_23);
+        }
+        if ((local_15 == local_14) && (local_14 == 307)) {
+            this.seen_and_caught_all();
+        }
+        this.resume_on_act();
+    }
+
+    void receive_reward(manapedia_evaluator@ arg0)
+    {
+        string local_3;
+        collect@ local_5;
+        local_3 = string("");
+        @local_5 = arg0.reward;
+        get_item(local_5, false, local_3, true);
+        arg0.obtained = true;
+    }
+
+    void add_reward(int arg0, int arg1, collect@ arg2)
+    {
+        manapedia_evaluator@ local_1;
+        manapedia_evaluator@ local_3;
+        @local_1 = manapedia_evaluator();
+        local_1.seen_count = arg0;
+        local_1.caught_count = arg1;
+        @local_1.reward = arg2;
+        local_1.obtained = false;
+        @local_3 = local_1;
+        evaluators.insert_last(local_3);
+    }
+
+    manapedia_evaluator@[]@ get_new_rewards()
+    {
+        int local_1;
+        int local_3;
+        manapedia_evaluator@[]@ local_4;
+        int local_5;
+        int local_6;
+        manapedia_evaluator@ local_8;
+        local_1 = get_seen_manamon_count();
+        local_3 = get_caught_manamon_count();
+        @local_4 = array<manapedia_evaluator@>();
+        local_5 = evaluators.get_length();
+        local_6 = 0;
+        for (; local_6 < local_5; local_6++) {
+            if (evaluators[local_6].obtained) {
+                continue;
+            }
+            if ((evaluators[local_6].seen_count > local_1) || (evaluators[local_6].caught_count > local_3)) {
+                continue;
+            }
+            @local_8 = evaluators[local_6];
+            local_4.insert_last(local_8);
+        }
+        return local_4;
+    }
+
+    void seen_and_caught_all()
+    {
+        string local_14;
+        string local_10;
+        sound@ local_15;
+        character@ local_16;
+        character@ local_17;
+        play_me("special_item", 9997.0, true, true, true);
+        storyline_scroll("Wow![/]You collected all the Manamon![/]As you can imagine, this is very useful for the scientific community, we actually have a grant setup for people who manage to fill up their Manapedia.", true, true, false);
+        get_gold(5000000, default_gold_text, false);
+        local_14 = (("Of course I don't know how useful this will actually be to you " + get_gendered("Mister", "mizz", player.gender())) + " manamon master.[/]Anyway, congrats on another huge acomplishment.[/]Bye.");
+        storyline_scroll(local_14, true, true, false);
+        rest(1000);
+        local_10 = string("");
+        @local_15 = play_se("notice", true, 0.0, 0, local_10, false, 100.0);
+        storyline_scroll("Oh actually, before you leave, Alozza wanted me to ask you a question.[/]We've been observing a recently discovered phenomenon related to Jiminar.[/]Professor Vorage, an esteemed researcher from Quennsette, recently published a paper on Storm form Jiminar, a weird transformation that seems to come over the Jiminar line when they are exposed to large amounts of electricity, like during a severe thunderstorm.[/]We have always known that Jiminar will use their tails to conduct electricity during Thunderstorms, and we are unsure what the exact parameters have to be to replicate the transformation.[/]Alozza, however, did manage to replicate the transformation with one of her Jiminar.[/]She says she's really no closer to figuring out what is going on, but she is encouraged by seeing it in person.[/]She was hoping that you could take care of this Jiminar for her.", true, true, false);
+        @local_16 = create_manamon(50000005);
+        local_16.set_level(5, true, true, false);
+        if (can_obtain_manamon()) {
+            @local_17 = local_16;
+            obtain_creature(local_17, false, "Given to you by one of Alozza's assistants.", "%playername% received %manamonname%", false);
+            storyline_scroll("Thanks, Alozza really thinks highly of you.[/]She says she knew you could be great since before you started your journey.[/]Why do you think she was so calm after you broke the one simple rule she left you with?[/]She knew you would fight with the Manamon.[/]Manamon taming is just, who you are.", true, true, false);
+        } else {
+            local_14 = string("");
+            @local_15 = play_se("notice", true, 0.0, 0, local_14, false, 100.0);
+            local_14 = (("Oh, I'm sorry " + player.name()) + ", but your party is full and you have a full transportal.[/]I'll tell Alozza that you can't take it after all.");
+            storyline_scroll(local_14, true, true, false);
+        }
+        this.add_mode(1);
+    }
+
+}

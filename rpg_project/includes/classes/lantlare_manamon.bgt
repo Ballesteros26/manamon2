@@ -1,0 +1,47 @@
+// includes/classes/lantlare_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lantlare_manamon : character {
+
+    lantlare_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(217);
+        local_3 = string("");
+        this.set_name("Lantlare", false, local_3);
+        this.set_initial_stats(90.0, 70.0, 61.0, 90.0, 66.0, 77.0, 0.0);
+        this.base_experience = 149.0;
+        this.base_gold = 24.0;
+        this.set_rareness(80);
+        this.set_height(0.8);
+        this.set_weight(8.18);
+        this.add_elements(9, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " looks like a black, Victorian styled lantern. The caging at the top of this Manamon is ornate. It has a large circular handle on top. Inside the lantern rests a white candle which now has a pear of black eyes and a mouth on it. The flame that this candle burns is mysteriously blue.");
+        this.set_description(local_4);
+        local_3 = (((this.name + " is able to conceal the light produced from anyone it chooses. They often live in abandoned houses where they pose as lanterns if a human ever stumbles into the building. If you lie very still, you can see the lantern move. If you fall asleep, you may wake up to find that the lantern is now on your left, instead of your right, due to ") + get_possessive(this.name)) + " inattention.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(15, -1);
+        this.add_skill(264, 1);
+        this.add_skill(21, 1);
+        this.add_skill(34, 1);
+        this.add_skill(13, 9);
+        this.add_skill(179, 13);
+        this.add_skill(247, 18);
+        this.add_skill(252, 23);
+        this.add_skill(257, 28);
+        this.add_skill(293, 33);
+        this.add_skill(196, 37);
+        this.add_skill(294, 43);
+        this.add_skill(295, 47);
+    }
+
+}

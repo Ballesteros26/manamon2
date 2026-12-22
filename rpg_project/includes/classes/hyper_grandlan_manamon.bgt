@@ -1,0 +1,46 @@
+// includes/classes/hyper_grandlan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_grandlan_manamon : character {
+
+    hyper_grandlan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000021);
+        local_3 = string("");
+        local_4 = "Hyper Grandlan";
+        this.set_name(local_4, false, local_3);
+        this.set_initial_stats(500.0, 60.0, 80.0, 60.0, 93.0, 80.0, 0.0);
+        this.base_experience = 1510.0;
+        this.base_gold = 2400.0;
+        this.add_elements(15, -1);
+        this.add_elements(5, -1);
+        this.set_original_form(82, false);
+        this.set_rareness(30);
+        this.set_height(1.2);
+        this.set_weight(150.0);
+        this.add_ability(63, -1);
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_ability(100000003, -1);
+        this.add_ability(100000004, -1);
+        this.add_ability(100000012, -1);
+        this.add_ability(34, -1);
+        this.add_ability(79, -1);
+        this.add_megaboss_abilities();
+        this.add_skill(362, 1);
+        this.add_skill(84, 1);
+        this.add_skill(316, 1);
+        this.add_skill(295, 1);
+        this.add_skill(330, 1);
+    }
+
+}

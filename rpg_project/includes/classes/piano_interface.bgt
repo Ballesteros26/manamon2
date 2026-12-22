@@ -1,0 +1,167 @@
+// includes/classes/piano_interface.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class piano_interface {
+    int octave;
+    piano instrument;
+
+    piano_interface() {
+        octave = 4;
+    }
+
+    void play(string arg0 = "piano1")
+    {
+        instrument.set_filepath(arg0);
+        instrument.preload();
+        while (true) {
+            if (false) {
+                break;
+            }
+            waiting(true, true, 5, true);
+            instrument.check();
+            this.check_piano_keys();
+            if (key_pressed(KEY_ESCAPE)) {
+                this.close_piano();
+                return;
+            }
+            if (key_pressed(KEY_BACK)) {
+                this.close_piano();
+                return;
+            }
+        }
+    }
+
+    void check_piano_keys()
+    {
+        string local_7;
+        if (key_pressed(KEY_A)) {
+            local_7 = ("c" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_W)) {
+            local_7 = ("c#" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_S)) {
+            local_7 = ("d" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_E)) {
+            local_7 = ("d#" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_D)) {
+            local_7 = ("e" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_F)) {
+            local_7 = ("f" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_T)) {
+            local_7 = ("f#" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_G)) {
+            local_7 = ("g" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_Y)) {
+            local_7 = ("g#" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_H)) {
+            local_7 = ("a" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_U)) {
+            local_7 = ("a#" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_J)) {
+            local_7 = ("b" + int64(octave));
+            instrument.play(local_7);
+        }
+        if (key_pressed(KEY_K)) {
+            instrument.play("c5");
+        }
+        if (this.piano_check_key_up()) {
+            if (key_up(KEY_A)) {
+                local_7 = ("c" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_W)) {
+                local_7 = ("c#" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_S)) {
+                local_7 = ("d" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_E)) {
+                local_7 = ("d#" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_D)) {
+                local_7 = ("e" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_F)) {
+                local_7 = ("f" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_T)) {
+                local_7 = ("f#" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_G)) {
+                local_7 = ("g" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_Y)) {
+                local_7 = ("g#" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_H)) {
+                local_7 = ("a" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_U)) {
+                local_7 = ("a#" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_J)) {
+                local_7 = ("b" + int64(octave));
+                instrument.stop(local_7);
+            }
+            if (key_up(KEY_K)) {
+                local_7 = ("c" + int64((octave + 1)));
+                instrument.stop(local_7);
+            }
+        }
+    }
+
+    bool piano_check_key_up()
+    {
+        if (shift_keys_down()) {
+            return false;
+        }
+        return true;
+    }
+
+    void close_piano()
+    {
+        instrument.stop_all();
+        while (true) {
+            if (instrument.concluded()) {
+                break;
+            }
+            instrument.check();
+            waiting(true, true, 5, true);
+        }
+        instrument.remove_preloads();
+    }
+
+}

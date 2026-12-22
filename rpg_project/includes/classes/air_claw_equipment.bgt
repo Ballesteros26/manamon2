@@ -1,0 +1,25 @@
+// includes/classes/air_claw_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class air_claw_equipment : equipment, collect {
+
+    air_claw_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 105;
+        this.add_element_modifier(7, 1.25, true);
+        local_6 = "Air Claw";
+        this.set_name(local_6);
+        this.cost = 7500;
+        this.description = "This long thin claw weapon boosts air moves by 25 percent.";
+    }
+
+}

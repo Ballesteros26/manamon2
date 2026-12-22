@@ -1,0 +1,49 @@
+// includes/classes/steellion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class steellion_manamon : character {
+
+    steellion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(102);
+        local_3 = string("");
+        this.set_name("Steellion", false, local_3);
+        this.set_initial_stats(84.0, 89.0, 127.0, 27.0, 90.0, 53.0, 0.0);
+        this.base_experience = 134.0;
+        this.base_gold = 30.0;
+        this.set_rareness(30);
+        this.set_height(2.68);
+        this.set_weight(430.3);
+        this.add_elements(20, -1);
+        local_4 = (this.name + " is a large gray horse with thick, metallic skin. It has steel bars across its back which protect it from sneak attacks but also prevents other species reducing it to a mere vehicle. It has a sharp horn on its head like a unicorn. Its eyes are gray. It has a steel tail which seems to always be moving slightly. One smack from that and you're out of it.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " could not be ridden by humans in primitive times, so ") + this.name) + " were usually used to pull large objects. ") + this.name) + " are very sensitive to fire and hot weather. They will out right refuse to work or battle in temperatures higher than 28 degrees Celsius.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(20, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(3, 6);
+        this.add_skill(232, 11);
+        this.add_skill(43, 14);
+        this.add_skill(129, 19);
+        this.add_skill(122, 22);
+        this.add_skill(73, 24);
+        this.add_skill(175, 29);
+        this.add_skill(24, 32);
+        this.add_skill(119, 36);
+        this.add_skill(127, 43);
+        this.add_skill(176, 48);
+        this.add_skill(387, 52);
+        this.add_skill(177, 60);
+    }
+
+}

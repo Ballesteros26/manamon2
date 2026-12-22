@@ -1,0 +1,53 @@
+// includes/classes/escargma_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class escargma_manamon : character {
+
+    escargma_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(300);
+        local_3 = string("");
+        this.set_name("Escargma", false, local_3);
+        this.set_initial_stats(30.0, 80.0, 105.0, 110.0, 120.0, 50.0, 0.0);
+        this.base_experience = 153.0;
+        this.base_gold = 33.0;
+        this.add_elements(1, -1);
+        local_3 = (((this.name + " is a large red slug. All along its body are short feeler-like tentacles. Their color goes from deep red at the base to bright orange and eventually hot white at the tips. The bottom of ") + get_possessive(this.name)) + " gastropod is also white from the sheer heat of its body. Smoke billows from its massive mouth.");
+        this.set_description(local_3);
+        local_3 = (((get_possessive(this.name) + " body is incredibly hot, and made even hotter when it secretes its defensive fluid which can reach temperatures of 300 degrees celsius. When threatened, it can shoot jets of this liquid from its feelers in all directions. It can also be secreted from its belly. This liquid burns so hot that ") + this.name) + " starts to melt the ground beneath it, making it easier to glide along and make a quick escape.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(65);
+        this.set_height(1.3800000000000001);
+        this.set_weight(67.5);
+        this.add_ability(15, -1);
+        this.add_skill(327, 1);
+        this.add_skill(34, 1);
+        this.add_skill(13, 1);
+        this.add_skill(140, 6);
+        this.add_skill(393, 10);
+        this.add_skill(103, 14);
+        this.add_skill(247, 19);
+        this.add_skill(156, 20);
+        this.add_skill(252, 24);
+        this.add_skill(116, 27);
+        this.add_skill(312, 30);
+        this.add_skill(50, 32);
+        this.add_skill(259, 36);
+        this.add_skill(38, 39);
+        this.add_skill(329, 43);
+        this.add_skill(69, 45);
+        this.add_skill(205, 51);
+        this.add_skill(253, 54);
+        this.add_skill(338, 60);
+        this.add_skill(398, 70);
+    }
+
+}

@@ -1,0 +1,27 @@
+// includes/classes/encounter_down_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class encounter_down_item : encounter_modifier, collect {
+
+    encounter_down_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        string local_4;
+        encounter_modifier::reset();
+        this.type = 29;
+        this.multiplier = 0.0;
+        this.step_duration = 150;
+        this.name = "Encounter Down";
+        local_5 = ("A repelling spray which, when used, keeps feral Manamon from attacking for " + int64(this.step_duration));
+        local_4 = (local_5 + " steps.");
+        this.description = local_4;
+        this.cost = 150;
+    }
+
+}

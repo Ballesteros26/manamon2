@@ -1,0 +1,35 @@
+// includes/classes/spirit_sight_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class spirit_sight_status : status {
+
+    spirit_sight_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 32;
+        this.set_pseudo();
+        this.length = -1;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " seems to be having a vision.");
+        battle_message(local_5, false, true);
+    }
+
+    double negate_immunity(int arg0)
+    {
+        if (arg0 == 9) {
+            return 1.0;
+        }
+        return 0.0;
+    }
+
+}

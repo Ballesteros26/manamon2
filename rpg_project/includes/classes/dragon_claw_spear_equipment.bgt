@@ -1,0 +1,25 @@
+// includes/classes/dragon_claw_spear_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dragon_claw_spear_equipment : equipment, collect {
+
+    dragon_claw_spear_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 94;
+        this.add_element_modifier(6, 1.25, true);
+        local_6 = "Dragon Claw Spear";
+        this.set_name(local_6);
+        this.cost = 7500;
+        this.description = "A spear made from the deadly claws of ferocious dragons. It gives a 25% boost to dragon attacks.";
+    }
+
+}

@@ -1,0 +1,29 @@
+// includes/classes/holy_claw_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class holy_claw_skill : skill {
+
+    holy_claw_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 55;
+        this.set_max_up(20);
+        this.set_type(265);
+        this.accuracy = 100;
+        this.add_element(13);
+        this.set_description("A pure energy surrounds the user's claw as it rips into the opponent's body.");
+        local_3 = string("");
+        local_4 = "Holy Claw";
+        this.set_name(local_4, local_3);
+    }
+
+}

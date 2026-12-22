@@ -1,0 +1,32 @@
+// includes/classes/dive_bomb_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dive_bomb_skill : skill {
+
+    dive_bomb_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        damage_formula_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 55;
+        this.set_max_up(15);
+        this.set_type(238);
+        this.accuracy = 100;
+        this.add_element(7);
+        this.set_description("The user swoops down to attack the enemy. The power of this move is boosted by 80 percent if the user is wearing equipment that gives a speed boost.");
+        @local_4 = @dive_bomb_formula;
+        this.set_effect_points_formula(local_4);
+        local_3 = string("");
+        local_5 = "Dive Bomb";
+        this.set_name(local_5, local_3);
+    }
+
+}

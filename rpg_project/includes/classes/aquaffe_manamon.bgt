@@ -1,0 +1,41 @@
+// includes/classes/aquaffe_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class aquaffe_manamon : character {
+
+    aquaffe_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(4);
+        local_3 = string("");
+        this.set_name("Aquaffe", false, local_3);
+        this.set_initial_stats(60.0, 50.0, 55.0, 40.0, 60.0, 40.0, 0.0);
+        this.base_experience = 65.0;
+        this.base_gold = 6.0;
+        this.set_rareness(50);
+        this.set_height(0.33000000000000007);
+        this.set_weight(11.350000000000001);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks very much like a miniature giraffe, with the neck taking up nearly half of its entire height. It has a number of circle patches in its blue fur, with no apparent pattern. There are more circular patches on the right side than the left. Its nose is a darker shade of blue than the rest of its body, and its fur is longer than the typically short fur of a giraffe.");
+        this.set_description(local_4);
+        local_4 = (("Its body naturally produces and leaks water at such a rate that it is impossible to dry the creature's fur completely. At many points through out history, " + this.name) + " were considered divine in times of drought.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(29, -1);
+        this.add_skill(0, 1);
+        this.add_skill(2, 1);
+        this.add_skill(14, 7);
+        this.add_skill(331, 11);
+        this.add_skill(39, 14);
+        @local_24 = this.add_transformation(5, 0, 14, -1, -1);
+    }
+
+}

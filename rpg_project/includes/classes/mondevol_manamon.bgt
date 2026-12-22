@@ -1,0 +1,48 @@
+// includes/classes/mondevol_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mondevol_manamon : character {
+
+    mondevol_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(24);
+        local_3 = string("");
+        this.set_name("Mondevol", false, local_3);
+        this.set_initial_stats(120.0, 80.0, 79.0, 65.0, 77.0, 70.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 27.0;
+        this.set_rareness(50);
+        this.set_height(1.0);
+        this.set_weight(92.5);
+        this.add_elements(5, -1);
+        this.add_elements(4, -1);
+        this.set_male_rate(-1);
+        local_4 = (this.name + " is a humanoid robot. A small metal disk spins non-stop on its head. An intricate logo covers its back. It is black in coloration. Its eyes are blue and the disk on its head is a grayish-silver color. Its feet sometimes flicker red when it uses a powerful attack. It has rollers on its feet to allow it to move faster.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is a more compact more powerful version of its original model. Its life expectancy has been boosted significantly from the life expectancy of the prior installment. The company who developed the creature still could not isolate a rogue factor present in the prior form which caused its kind to escape from the factories where it was developed.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(4, -1);
+        this.add_skill(75, 1);
+        this.add_skill(15, 1);
+        this.add_skill(16, 7);
+        this.add_skill(76, 11);
+        this.add_skill(282, 15);
+        this.add_skill(19, 18);
+        this.add_skill(227, 21);
+        this.add_skill(5, 27);
+        this.add_skill(77, 36);
+        this.add_skill(17, 45);
+        this.add_skill(78, 57);
+        this.add_skill(351, 70);
+    }
+
+}

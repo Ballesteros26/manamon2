@@ -1,0 +1,22 @@
+// includes/classes/silt_key_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class silt_key_item : stadium_key, collect {
+
+    silt_key_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        stadium_key::reset();
+        this.type = 46;
+        local_3 = "Silt Key";
+        this.set_name(local_3);
+        this.description = "A key received for defeating the Brightwater city Stadium. It has the image of a bunch of gravel surrounding a bubbling pit of mud on it.";
+    }
+
+}

@@ -1,0 +1,31 @@
+// includes/classes/dive_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dive_skill : skill {
+
+    dive_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        charging_status@ local_6;
+        string local_3;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 85;
+        this.set_max_up(15);
+        this.set_type(279);
+        this.accuracy = 100;
+        this.add_element(2);
+        @local_6 = this.add_charging(true, 1, "%name% dove down deep.", true);
+        this.set_description("The user plunges beneath the water, likely evading the user's next move. In a whirlpool of quickly churning water, the user returns to the surface beneath the opponent.");
+        local_3 = string("");
+        local_7 = "Dive";
+        this.set_name(local_7, local_3);
+    }
+
+}

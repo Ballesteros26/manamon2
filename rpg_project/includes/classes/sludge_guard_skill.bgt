@@ -1,0 +1,29 @@
+// includes/classes/sludge_guard_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sludge_guard_skill : skill {
+
+    sludge_guard_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect_element_boost@ local_5;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(270);
+        this.target_self = true;
+        this.add_element(16);
+        this.set_description("The user manufactures a wall of gunk which reduces the damage dealt by magic moves for 10 turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Sludge Guard", local_3);
+        @local_5 = this.add_field_element_boost(5, 0.4, 2, 10, 10, "A wall of sludge surrounds the user.", "Sludge Guard's effect wore off.");
+    }
+
+}

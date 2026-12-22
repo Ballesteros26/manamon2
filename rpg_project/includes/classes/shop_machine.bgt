@@ -1,0 +1,37 @@
+// includes/classes/shop_machine.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shop_machine : shop {
+
+    shop_machine() {
+        super();
+    }
+
+    void reset()
+    {
+        shop::reset();
+        this.continue_shopping_text = "Do you want to continue shopping?";
+    }
+
+    void prepare_shop_menu()
+    {
+        menu_reset(false);
+        menu_properties.set_move_noise("vending_scroll");
+        menu_properties.set_confirm_noise("vending_confirm");
+        menu_properties.set_disabled_noise("vending_disable");
+        menu_properties.set_cancel_noise("vending_cancel");
+    }
+
+    string get_intro_text()
+    {
+        return "Shadow Canyon Shopping Assistant is loaded. Please make your selection.";
+    }
+
+    string get_second_intro_text()
+    {
+        return "Please make a selection.";
+    }
+
+}

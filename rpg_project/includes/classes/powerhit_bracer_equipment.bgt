@@ -1,0 +1,34 @@
+// includes/classes/powerhit_bracer_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class powerhit_bracer_equipment : equipment, collect {
+
+    powerhit_bracer_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 28;
+        this.set_stat_boost(2, -5, -1.0);
+        this.set_stat_boost(4, -5, -1.0);
+        local_6 = "Powerhit Bracer";
+        this.set_name(local_6);
+        this.cost = 7000;
+        this.description = "This rare piece of equipment cuts the damage taken by attacks with effect points higher than or equal to 90 by 25 percent. This does not count for moves which calculate their effect points dynamically, only for moves with static effect point values. It minimally lowers the wearer's defenses.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.effect_points >= 90) {
+            return 0.7500000000000001;
+        }
+        return 1.0;
+    }
+
+}

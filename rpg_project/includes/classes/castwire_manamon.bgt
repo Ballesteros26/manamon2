@@ -1,0 +1,44 @@
+// includes/classes/castwire_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class castwire_manamon : character {
+
+    castwire_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(201);
+        local_3 = string("");
+        this.set_name("Castwire", false, local_3);
+        this.set_initial_stats(60.0, 70.0, 80.0, 60.0, 70.0, 60.0, 0.0);
+        this.base_experience = 105.0;
+        this.base_gold = 15.0;
+        this.set_rareness(100);
+        this.set_height(0.6400000000000001);
+        this.set_weight(17.68);
+        this.add_elements(20, -1);
+        this.add_elements(8, -1);
+        local_4 = (("There's nothing too elaborate about this transformation of the Manamon Metalarve. " + this.name) + " is an oblong cocoon of wire that Metalarve wrapped itself in. The wires are thin and look haphazardly put together. The wires are also a very light silver. There are two black holes on this creature that are in place for its eyes.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is one Manamon that doesn't do too much. It is the awkward in between stage of Metalarve and Mantasteel, most try to transform their Manamon into their next form as fast as possible. This creature is incredibly good at defense, but that's sadly about it.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(71, -1);
+        this.add_skill(128, 1);
+        this.add_skill(10, 1);
+        this.add_skill(264, 9);
+        this.add_skill(26, 12);
+        this.add_skill(175, 17);
+        this.add_skill(395, 22);
+        this.add_skill(129, 24);
+        @local_24 = this.add_transformation(202, 0, 30, -1, -1);
+    }
+
+}

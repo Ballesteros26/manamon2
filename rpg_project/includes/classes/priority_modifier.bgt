@@ -1,0 +1,67 @@
+// includes/classes/priority_modifier.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class priority_modifier : status {
+    int priority_mod;
+
+    priority_modifier() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 24;
+        this.add_runs(14);
+        this.length = 1;
+        priority_mod = 1000000;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        status@[]@ local_3;
+        status@[]@ local_2;
+        int local_4;
+        int local_5;
+        status@ local_8;
+        priority_modifier@ local_7;
+        status::infect();
+        @local_3 = this.owner.statuses;
+        @local_2 = local_3;
+        local_4 = local_2.get_length();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            @local_8 = local_2[local_5];
+            @local_7 = this;
+            if ((local_2[local_5].type == this.type) && (local_8 !is local_7)) {
+                local_2[local_5].uninfect();
+                local_4--;
+                local_5--;
+            }
+        }
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        return true;
+    }
+
+}

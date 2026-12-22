@@ -1,0 +1,37 @@
+// includes/classes/placebot_arsenal_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class placebot_arsenal_equipment : equipment, collect {
+
+    placebot_arsenal_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 51;
+        this.add_skill(38);
+        this.add_skill(46);
+        this.add_skill(217);
+        this.add_skill(106);
+        this.add_required_species(144);
+        local_3 = "Placebot Arsenal";
+        this.set_name(local_3);
+        this.cost = 7000;
+        this.description = "A collection of nice add ons for the Manamon Placebot which allow it to use the moves Flame Blizzard, Storm Rush, Solar Cannon, and Lightning Bolt. In addition, these same moves will receive a huge power boost.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if ((((arg1.type == 38) || (arg1.type == 46)) || (arg1.type == 217)) || (arg1.type == 106)) {
+            return 2.0;
+        }
+        return 1.0;
+    }
+
+}

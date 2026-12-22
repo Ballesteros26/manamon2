@@ -1,0 +1,145 @@
+// includes/classes/barren_byron_behavior.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class barren_byron_behavior : status {
+    int counter;
+    bool fifty_percent;
+    bool twenty_five_percent;
+    int apocalypse_counter;
+
+    barren_byron_behavior() {
+        super();
+        counter = 0;
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 15000003;
+        this.add_runs(14);
+        this.add_runs(12);
+        this.add_runs(5);
+        this.persistent = true;
+        counter = 0;
+        fifty_percent = false;
+        twenty_five_percent = false;
+        apocalypse_counter = 1;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_31;
+        int local_1;
+        string local_14;
+        sound@ local_18;
+        string local_17;
+        turn@ local_20;
+        int[]@ local_21;
+        skill@ local_24;
+        skill@ local_23;
+        character@[]@ local_27;
+        character@[]@ local_28;
+        int local_29;
+        roulette_wheel_selector@ local_30;
+        int local_32;
+        int local_33;
+        roulette_node@ local_34;
+        character@ local_19;
+        secure_double@ local_37;
+        local_1 = int(get_percent(this.owner.stat[0].base, this.owner.stat[0].current));
+        if (!fifty_percent && (local_1 <= 50)) {
+            fifty_percent = true;
+            local_14 = string("");
+            @local_18 = play_se("boss/byron_upset", true, 0.0, 0, local_14, false, 100.0);
+        }
+        if (!twenty_five_percent && (local_1 <= 25)) {
+            twenty_five_percent = true;
+            local_17 = string("");
+            @local_18 = play_se("boss/byron_upset2", true, 0.0, 0, local_17, false, 100.0);
+        }
+        if (this.info.runs == 5) {
+            if (local_1 <= 50) {
+                if (apocalypse_counter >= 3) {
+                    if (!this.owner.has_status(28)) {
+                        apocalypse_counter = 1;
+                        @local_20 = this.owner.current_move;
+                        local_20.action = 3;
+                        local_20.clear_targets();
+                        int[] __nvgt_list_22_305 = {410, 412, 411};
+                        @local_21 = __nvgt_list_22_305;
+                        @local_24 = this.owner.get_skill(local_21[(your_starter - 1)]);
+                        @local_23 = local_24;
+                        @local_24 = local_23;
+                        local_20.set_skill(local_24);
+                        @local_27 = arg1;
+                        local_20.auto_set_targets(random(0, (arg1.get_length() - 1)), local_27, -1, -1, true);
+                        this.owner.set_no_move_selection();
+                        local_17 = string("");
+                        @local_18 = play_se("boss/byron_whipeout", true, 0.0, 0, local_17, false, 100.0);
+                    }
+                } else {
+                    apocalypse_counter += 1;
+                }
+            } else {
+                apocalypse_counter = 1;
+            }
+        }
+        if (this.info.runs != 14) {
+            return false;
+        }
+        counter += 1;
+        if (counter >= 5) {
+            counter = 0;
+            @local_27 = enemy_party;
+            @local_28 = local_27;
+            local_29 = 0;
+            for (; local_29 < 2; local_29++) {
+                @local_30 = roulette_wheel_selector();
+                local_31 = local_28.get_length();
+                local_32 = 0;
+                for (local_33 = 0; local_33 < local_31; local_33++) {
+                    if (local_28[local_33].is_dead()) {
+                        local_30.add_item(local_33, 1);
+                        local_32 = 1;
+                    }
+                }
+                if (local_32 != 0) {
+                    if (local_29 == 0) {
+                        local_17 = string("");
+                        @local_18 = play_se("boss/byron_revive", true, 0.0, 0, local_17, false, 100.0);
+                    }
+                    @local_34 = local_30.spin_wheel();
+                    local_33 = local_34.get_item_type();
+                    @local_19 = local_28[local_34.get_item_type()];
+                    heal_character(local_19);
+                    local_28[local_33].base_experience = 0.0;
+                    play_item_sound("revive", true);
+                    local_28[local_33].say_intro(true, true);
+                    rest(500);
+                    @local_19 = local_28[local_33];
+                    fight.introduce_to_battle(local_19);
+                    continue;
+                }
+                break;
+            }
+            local_33 = int(round(percentage(this.owner.stat[0].base, 10.0), 0));
+            if (local_33 < 1) {
+                local_33 = 1;
+            }
+            local_31 = int(this.owner.stat[0].current);
+            @local_19 = this.owner;
+            heal(local_19, local_33);
+            if (this.owner.stat[0].current.opCmp(double(local_31)) != 0) {
+                local_17 = string("");
+                @local_18 = play_se("heal2", false, 0.0, 0, local_17, false, 100.0);
+                @local_37 = @this.owner.stat[0].current;
+                local_17 = (((this.owner.display_name + " restored ") + (local_37 - double(local_31))) + " health.");
+                battle_message(local_17, false, true);
+            }
+        }
+        return false;
+    }
+
+}

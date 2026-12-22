@@ -1,0 +1,31 @@
+// includes/classes/unbound_dormanoid_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class unbound_dormanoid_manamon : character {
+
+    unbound_dormanoid_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(50000004);
+        local_3 = string("");
+        this.set_name("Unbound Dormanoid", false, local_3);
+        this.set_initial_stats(100.0, 120.0, 60.0, 80.0, 65.0, 90.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 30.0;
+        this.add_elements(10, -1);
+        this.set_description("The chained creature Dormanoid is now unbound from its chains.");
+        this.set_rareness(65);
+        this.set_height(0.81);
+        this.set_weight(51.39);
+        this.set_original_form(111, false);
+        this.add_ability(9, -1);
+    }
+
+}

@@ -1,0 +1,58 @@
+// includes/classes/soul_join_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class soul_join_object : ability {
+
+    soul_join_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 79;
+        this.add_runs(4);
+        local_3 = "Soul Join";
+        this.set_name(local_3);
+        this.description = "Its soul joins with the KOed Manamon's. When it KOs an opponent, the manamon regains 8 percent of its health.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_3;
+        character@ local_4;
+        int local_5;
+        int local_15;
+        character@ local_1;
+        string local_17;
+        sound@ local_21;
+        secure_double@ local_23;
+        string local_20;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_3 = this.info.attacker;
+        @local_4 = this.owner;
+        if (local_3 !is local_4) {
+            return;
+        }
+        local_5 = int(round(percentage(this.owner.stat[0].base, 8.0), 0));
+        if (local_5 < 1) {
+            local_5 = 1;
+        }
+        local_15 = int(this.owner.stat[0].current);
+        @local_1 = this.owner;
+        heal(local_1, local_5);
+        if (this.owner.stat[0].current.opCmp(double(local_15)) != 0) {
+            local_17 = string("");
+            @local_21 = play_se("heal", false, 0.0, 0, local_17, false, 100.0);
+            @local_23 = @this.owner.stat[0].current;
+            local_20 = (((this.owner.display_name + " restored ") + (local_23 - double(local_15))) + " health.");
+            battle_message(local_20, false, true);
+        }
+    }
+
+}

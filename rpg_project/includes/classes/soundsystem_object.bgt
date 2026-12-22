@@ -1,0 +1,195 @@
+// includes/classes/soundsystem_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class soundsystem_object {
+    sound@ the_sound;
+    tweener@ volume_slider;
+    tweener@ pitch_slider;
+    int pool_slot;
+    string pool_filename;
+
+    soundsystem_object() {
+        pool_filename = string();
+        pool_slot = -1;
+    }
+
+    void reset(bool arg0 = false)
+    {
+        sound@ local_1;
+        sound@ local_2;
+        if (arg0) {
+            @local_1 = the_sound;
+            @local_2 = null;
+            if (local_1 !is local_2) {
+                the_sound.close();
+            }
+        }
+        @the_sound = local_1;
+        pool_slot = -1;
+        @volume_slider = null;
+        @pitch_slider = null;
+    }
+
+    bool update()
+    {
+        sound@ local_1;
+        sound@ local_2;
+        tweener@ local_6;
+        tweener@ local_7;
+        @local_1 = the_sound;
+        @local_2 = null;
+        if ((local_1 is local_2) && (pool_slot > -1)) {
+            return this.update_pool();
+        }
+        if (!the_sound.get_playing() || !the_sound.get_active()) {
+            return true;
+        }
+        @local_6 = volume_slider;
+        @local_7 = null;
+        if (local_6 !is local_7) {
+            the_sound.set_volume(volume_slider.get_value());
+            if (volume_slider.concluded()) {
+                the_sound.set_volume(volume_slider.get_value());
+                if (this.fading_volume_out() && (the_sound.get_volume() <= -60.0)) {
+                    the_sound.stop();
+                }
+                @volume_slider = local_6;
+            }
+        }
+        @local_7 = pitch_slider;
+        @local_6 = null;
+        if (local_7 !is local_6) {
+            the_sound.set_pitch(pitch_slider.get_value());
+            if (pitch_slider.concluded()) {
+                the_sound.set_pitch(pitch_slider.get_value());
+                @pitch_slider = local_6;
+            }
+        }
+        @local_7 = volume_slider;
+        @local_6 = null;
+        @local_7 = pitch_slider;
+        @local_6 = null;
+        if ((local_7 is local_6) && (local_7 is local_6)) {
+            return true;
+        }
+        return false;
+    }
+
+    void stop()
+    {
+        if (volume_slider !is null) {
+            volume_slider.reset();
+            @volume_slider = null;
+        }
+        if (pitch_slider !is null) {
+            pitch_slider.reset();
+            @pitch_slider = null;
+        }
+    }
+
+    bool update_pool()
+    {
+        tweener@ local_1;
+        tweener@ local_2;
+        @local_1 = volume_slider;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            if (pool.items[pool_slot].filename != pool_filename) {
+            }
+            pool.update_sound_start_values(pool_slot, pool.items[pool_slot].start_pan, float(volume_slider.get_value()), pool.items[pool_slot].start_pitch);
+            if (volume_slider.concluded()) {
+                pool.update_sound_start_values(pool_slot, pool.items[pool_slot].start_pan, float(volume_slider.get_value()), pool.items[pool_slot].start_pitch);
+                @volume_slider = local_2;
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    bool fading_volume_out()
+    {
+        tweener@ local_1;
+        tweener@ local_2;
+        double local_5;
+        double local_7;
+        @local_1 = volume_slider;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        local_5 = volume_slider.starting_value;
+        local_7 = volume_slider.final_value;
+        if (local_5 > local_7) {
+            return true;
+        }
+        return false;
+    }
+
+    void force_and_stop()
+    {
+        tweener@ local_1;
+        tweener@ local_2;
+        @local_1 = volume_slider;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            the_sound.set_volume(volume_slider.get_final_value());
+            if (the_sound.get_volume() <= -60.0) {
+                the_sound.stop();
+            }
+        }
+        @local_2 = pitch_slider;
+        @local_1 = null;
+        if (local_2 !is local_1) {
+            the_sound.set_pitch(pitch_slider.get_final_value());
+        }
+        this.stop();
+    }
+
+    bool concluded()
+    {
+        if (!this.volume_concluded() || !this.pitch_concluded()) {
+            return false;
+        }
+        return true;
+    }
+
+    bool volume_concluded()
+    {
+        if (volume_slider !is null) {
+            return false;
+        }
+        return true;
+    }
+
+    bool pitch_concluded()
+    {
+        if (pitch_slider !is null) {
+            return false;
+        }
+        return true;
+    }
+
+    void pause_fades()
+    {
+        if (volume_slider !is null) {
+            volume_slider.pause();
+        }
+        if (pitch_slider !is null) {
+            pitch_slider.pause();
+        }
+    }
+
+    void resume_fades()
+    {
+        if (volume_slider !is null) {
+            volume_slider.resume();
+        }
+        if (pitch_slider !is null) {
+            pitch_slider.resume();
+        }
+    }
+
+}

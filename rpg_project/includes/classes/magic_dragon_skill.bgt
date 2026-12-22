@@ -1,0 +1,31 @@
+// includes/classes/magic_dragon_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class magic_dragon_skill : skill {
+
+    magic_dragon_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 80;
+        this.set_max_up(5);
+        this.set_type(216);
+        this.accuracy = 85;
+        this.add_element(5);
+        this.add_element(6);
+        this.add_attribute(skill_no_touch_foe);
+        this.set_description("In a flash of white light, a tall dragon appears on the field and unleashes a great bolt of energy.");
+        local_4 = string("");
+        local_5 = "Magic Dragon";
+        this.set_name(local_5, local_4);
+    }
+
+}

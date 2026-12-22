@@ -1,0 +1,40 @@
+// includes/classes/dishearten_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dishearten_object : ability {
+
+    dishearten_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 11;
+        this.add_runs(0);
+        local_3 = "Dishearten";
+        this.set_name(local_3);
+        this.description = "When the Manamon first appears, all foes evasiveness stats are decreased by a stage.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_1;
+        int local_3;
+        string local_5;
+        string local_6;
+        character@ local_8;
+        local_1 = arg1.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_5 = string("");
+            local_6 = string("");
+            @local_8 = arg1[local_3];
+            this.change_stat(8, -1, local_8, true, local_6, local_5, false);
+        }
+        fight.process_stat_change_message_queue();
+    }
+
+}

@@ -1,0 +1,36 @@
+// includes/classes/masters_scroll_third_edition_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class masters_scroll_third_edition_item : exp_item, collect {
+
+    masters_scroll_third_edition_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        exp_item::reset();
+        this.type = 124;
+        local_3 = "Master's Scroll, Third Edition";
+        this.set_name(local_3);
+        this.description = "An item that, when held by the current Manamon Master's manamon, will grant them triple the earned experience, or double the experience in the case the Manamon is switched out.";
+        this.cost = 2000000;
+    }
+
+    double modify_experience(double arg0, bool arg1)
+    {
+        double local_5;
+        if (!beat_game) {
+            return item::modify_experience(arg0, arg1);
+        }
+        local_5 = 200.0;
+        if (arg1) {
+            local_5 = 100.0;
+        }
+        return arg0 + percentage(arg0, local_5);
+    }
+
+}

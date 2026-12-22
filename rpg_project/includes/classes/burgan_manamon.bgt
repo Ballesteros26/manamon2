@@ -1,0 +1,47 @@
+// includes/classes/burgan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class burgan_manamon : character {
+
+    burgan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(83);
+        local_3 = string("");
+        this.set_name("Burgan", false, local_3);
+        this.set_initial_stats(45.0, 40.0, 64.0, 60.0, 75.0, 80.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 15.0;
+        this.add_elements(12, -1);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " is a blue fish with white fins. It always carries a small chunk of ice on its back, jutting out slightly over its head. The ice is triangular. Its eyes are blue and protrude creepily from its face.");
+        this.set_description(local_4);
+        local_4 = (("It uses the ice on its back to deal damage. It can also take in and expel water to deal damage. It rarely comes to the surface of its water habitat, preferring temperatures of around -23 degrees celsius. On very cold winter days, " + this.name) + " can be seen swimming in groups.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(160);
+        this.set_height(0.77);
+        this.set_weight(0.9);
+        this.add_ability(16, -1);
+        this.add_skill(104, 1);
+        this.add_skill(235, 1);
+        this.add_skill(6, 10);
+        this.add_skill(339, 13);
+        this.add_skill(64, 16);
+        this.add_skill(318, 19);
+        this.add_skill(158, 22);
+        this.add_skill(167, 25);
+        this.add_skill(336, 29);
+        @local_24 = this.add_transformation(84, 0, 32, -1, -1);
+        @local_24 = this.add_transformation(85, 1, 32, -1, -1);
+    }
+
+}

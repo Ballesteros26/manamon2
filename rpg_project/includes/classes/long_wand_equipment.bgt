@@ -1,0 +1,26 @@
+// includes/classes/long_wand_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class long_wand_equipment : equipment, collect {
+
+    long_wand_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 75;
+        this.set_stat_boost(1, -15, -1.0);
+        this.set_stat_boost(3, 15, -1.0);
+        local_6 = "Long Wand";
+        this.set_name(local_6);
+        this.cost = 8500;
+        this.description = "A long and smooth handled wand. The hair of some highly magical manamon is embedded in the wood, which is what gives the wand its magic powers.";
+    }
+
+}

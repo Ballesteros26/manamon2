@@ -1,0 +1,42 @@
+// includes/classes/rhythm_campaign_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class campaign_item {
+        rhythm::world_entry@ entry;
+        double pitch;
+
+        campaign_item() {
+            this.reset();
+        }
+
+        void reset()
+        {
+            @entry = null;
+            pitch = 100.0;
+        }
+
+        void set_game(string arg0)
+        {
+            rhythm::world_entry@ local_1;
+            string local_2;
+            rhythm::world_entry@ local_4;
+            @local_1 = rhythm::world_entry();
+            local_2 = arg0;
+            local_1.load_basic(local_2);
+            local_1.is_campaign = true;
+            @local_4 = local_1;
+            @entry = local_4;
+        }
+
+        void play()
+        {
+            entry.load(entry.filename);
+            entry.the_song.pitch = pitch;
+            entry.play(true, false);
+        }
+
+    }
+}

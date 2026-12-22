@@ -1,0 +1,23 @@
+// includes/classes/soulless_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class soulless_object : ability {
+
+    soulless_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 31;
+        this.set_name("Soulless");
+        this.description = "The Manamon is immune to recurring health draining attacks such as Implant and De-soul.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(17);
+        this.add_status_immunity(13);
+    }
+
+}

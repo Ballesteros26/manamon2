@@ -1,0 +1,23 @@
+// includes/classes/sacred_relic_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sacred_relic_item : key_item, collect {
+
+    sacred_relic_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 38;
+        local_3 = "Sacred Relic";
+        this.set_name(local_3);
+        this.description = "A replica of an ancient relic used by the third stadium leader in his stadium.";
+        this.static_quantity = false;
+    }
+
+}

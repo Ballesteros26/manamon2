@@ -1,0 +1,42 @@
+// includes/classes/bed.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bed : interact {
+
+    bed() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 3;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.0999999046325684;
+    }
+
+    void init()
+    {
+        if (this.position.rx < 0) {
+            this.position.rx = (this.position.x + 1);
+        }
+        if (this.position.by < 0) {
+            this.position.by = (this.position.y - 1);
+        }
+        this.sound_file = "bed";
+        interact::init();
+    }
+
+    void act()
+    {
+        this.set_examined();
+        this.pause_on_act();
+        if (!this.manage_events()) {
+            sleep_in_bed();
+        }
+        this.resume_on_act();
+    }
+
+}

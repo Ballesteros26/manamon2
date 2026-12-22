@@ -1,0 +1,47 @@
+// includes/classes/bamboom_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bamboom_manamon : character {
+
+    bamboom_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(265);
+        local_3 = string("");
+        this.set_name("Bamboom", false, local_3);
+        this.set_initial_stats(60.0, 100.0, 78.0, 105.0, 75.0, 55.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 26.0;
+        this.set_rareness(75);
+        this.set_height(1.55);
+        this.set_weight(89.4);
+        this.add_elements(4, -1);
+        local_4 = (("This yellow and black panda-like Manamon is rather large but quite friendly looking. Its fur is usually standing on end, puffing out, making " + this.name) + " appear fatter than it is. It always has a long stalk of bamboo protruding from its mouth, the end of which is lit like a fuse.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is constantly chewing bamboo, and as it does this, the end of the bamboo lights up like a fuse. Static electricity builds up and is drawn into the creature's body as it chews. Once the \"fuse\" is depleted, their is enough charge stored within ") + this.name) + " to create an electrical explosion with the power of dynamite.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(57, -1);
+        this.add_skill(263, 1);
+        this.add_skill(76, 1);
+        this.add_skill(132, 5);
+        this.add_skill(180, 9);
+        this.add_skill(83, 13);
+        this.add_skill(343, 17);
+        this.add_skill(36, 21);
+        this.add_skill(344, 24);
+        this.add_skill(244, 27);
+        this.add_skill(307, 32);
+        this.add_skill(227, 36);
+        this.add_skill(318, 40);
+        this.add_skill(77, 50);
+    }
+
+}

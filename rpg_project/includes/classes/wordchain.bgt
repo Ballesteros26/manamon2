@@ -1,0 +1,494 @@
+// includes/classes/wordchain.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wordchain : minigame {
+    bool playing;
+    string[] chainlist;
+    string[] chain;
+    string user;
+    int menu_cursor;
+    int top_cursor;
+    int bottom_cursor;
+    int top_letter_cursor;
+    int bottom_letter_cursor;
+    int mode;
+    int total;
+    int time;
+    timer clock;
+    int clocksound;
+
+    wordchain() {
+        user = string();
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Wordchain.";
+        this.info = "You will be given two words, one at the beginning of a line of connected words, and one at the end.[/]Each individual word is somehow related to the word after it, usually because it is part of a common phrase, for example, river and bed are related, because river bed is a word in its own right.[/]Your job is to figure out all the missing words to go from the first word in the chain to the last word in the chain.[/]You have a minute to find all the missing words.[/]Use the up and down arrows to review the chain as it stands.[/]Use tab to choose which end of the chain you are working with, the word before the end of the chain or the one after the first word in the chain.[/]Use backspace to delete a character.[/]Use enter to validate an answer.";
+        this.token_cost = 4;
+    }
+
+    uint play()
+    {
+        string local_5;
+        this.prepare_sounds();
+        if (!this.prepare()) {
+            return 0;
+        }
+        speak("The first word in the chain is...", true, true, true);
+        this.play_sound("start", false);
+        rest(random(700, 1200));
+        local_5 = this.get_word(0, false);
+        speak(local_5, true, true, true);
+        this.start_timer();
+        this.change_mode();
+        while (true) {
+            if (!playing) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            this.monitor();
+            waiting(true, true, 5, true);
+        }
+        return this.get_score();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/wordchain/";
+        string[] __nvgt_list_2_64 = {"correct", "incorrect", "start", "timeout", "use"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_64;
+        this.add_preloads(local_3);
+    }
+
+    bool prepare()
+    {
+        string local_2;
+        string local_3;
+        string[]@ local_4;
+        local_2 = "\t\"Oghma-blaDCC3221001010142\x00Unable to locate primary audio device\x00The key you entered is invalid\x00Would you like to gives %manamonname% a nickname?";
+        local_3 = "minigames/data/chains.dat";
+        @local_4 = this.get_chains(local_3, local_2);
+        chainlist = local_4;
+        if (chainlist.get_length() <= 0) {
+            return false;
+        }
+        @local_4 = this.get_chain();
+        chain = local_4;
+        if (chain.is_empty()) {
+            return false;
+        }
+        user = "";
+        menu_cursor = -1;
+        top_cursor = 1;
+        bottom_cursor = (chain.get_length() - 2);
+        top_letter_cursor = 1;
+        bottom_letter_cursor = 1;
+        mode = -1;
+        playing = true;
+        return true;
+    }
+
+    void start_timer()
+    {
+        string local_3;
+        total = 60;
+        time = total;
+        clock.restart();
+        local_3 = "time";
+        clocksound = this.play_sound(local_3, true);
+    }
+
+    void monitor()
+    {
+        this.check_keys();
+        this.check_characters();
+        this.check_timer();
+    }
+
+    void check_keys()
+    {
+        if (key_pressed(KEY_UP)) {
+            this.move_up();
+        }
+        if (key_pressed(KEY_DOWN)) {
+            this.move_down();
+        }
+        if (key_pressed(KEY_TAB)) {
+            this.change_mode();
+        }
+        if (key_pressed(KEY_RETURN)) {
+            this.validate();
+        }
+        if (key_pressed(KEY_BACK)) {
+            this.delete();
+        }
+    }
+
+    void check_characters()
+    {
+        string local_1;
+        string local_6;
+        local_1 = get_characters();
+        if (local_1.length() != 1) {
+            return;
+        }
+        if (!string_is_alphabetic(local_1)) {
+            return;
+        }
+        local_6 = local_1;
+        speak(local_6, false, true, true);
+        user += local_1;
+    }
+
+    void check_timer()
+    {
+        if (clock.get_elapsed() < 1000.0) {
+            return;
+        }
+        clock.restart();
+        time -= 1;
+        if (time <= 0) {
+            this.timeout();
+        }
+    }
+
+    void move_up()
+    {
+        if ((menu_cursor - 1) < 0) {
+            return;
+        }
+        menu_cursor--;
+        this.speak_cursor();
+    }
+
+    void move_down()
+    {
+        int local_1;
+        int local_3;
+        local_1 = (menu_cursor + 1);
+        local_3 = chain.get_length();
+        if (local_1 >= local_3) {
+            return;
+        }
+        menu_cursor = local_1;
+        this.speak_cursor();
+    }
+
+    void speak_cursor()
+    {
+        string local_7;
+        local_7 = this.get_word(menu_cursor, false);
+        speak(local_7, false, true, true);
+        get_characters();
+    }
+
+    void change_mode()
+    {
+        mode += 1;
+        if ((mode < 0) || (mode > 1)) {
+            mode = 0;
+        }
+        this.speak_mode();
+    }
+
+    void speak_mode()
+    {
+        string local_10;
+        if (mode == 0) {
+            local_10 = ("After " + this.get_word((top_cursor - 1), false));
+            speak(local_10, false, true, true);
+        }
+        if (mode == 1) {
+            local_10 = ("Before " + this.get_word((bottom_cursor + 1), false));
+            speak(local_10, false, true, true);
+        }
+    }
+
+    void delete()
+    {
+        string local_6;
+        if (user == "") {
+            return;
+        }
+        user = string_trim_right(user, 1);
+        local_6 = (string_right(user, 1) + " deleted.");
+        speak(local_6, false, true, true);
+    }
+
+    void validate()
+    {
+        string local_4;
+        if (this.get_guessing_position() < 0) {
+            return;
+        }
+        if (user == "") {
+            return;
+        }
+        get_characters();
+        local_4 = user;
+        user = "";
+        if (!this.valid_link(local_4)) {
+            this.play_sound("incorrect", false);
+            this.next_letter();
+            return;
+        }
+        this.play_sound("correct", false);
+        this.next_word();
+        if (this.chain_complete()) {
+            this.timeout();
+        }
+    }
+
+    bool valid_link(string arg0)
+    {
+        string local_3;
+        int local_4;
+        if (arg0.length() < 1) {
+            return false;
+        }
+        local_3 = string_to_lower_case(arg0);
+        arg0 = local_3;
+        local_4 = this.get_guessing_position();
+        if (local_4 < 0) {
+            return false;
+        }
+        local_3 = this.get_word(local_4, true);
+        if (arg0 != local_3) {
+            return false;
+        }
+        return true;
+    }
+
+    string[] get_chains(string arg0, string arg1 = "")
+    {
+        string[]@ local_1;
+        string local_4;
+        file@ local_2;
+        string local_6;
+        string[]@ local_10;
+        string[]@ local_13;
+        @local_1 = array<string>();
+        local_4 = arg0;
+        @local_2 = open_file(local_4, true);
+        local_6 = local_2.read(0.0);
+        local_2.close();
+        if (local_6 == "") {
+            @local_10 = array<string>();
+            @local_10 = local_1;
+            return local_10;
+        }
+        if (arg1 != "") {
+            local_6 = string_decrypt(local_6, string_hash(arg1, 2, true));
+        }
+        if (local_6 == "") {
+            @local_10 = array<string>();
+            @local_10 = local_1;
+            return local_10;
+        }
+        local_6 = string_to_lower_case(local_6);
+        @local_13 = string_split(local_6, "\r\n", false);
+        @local_1 = local_13;
+        @local_10 = array<string>();
+        @local_10 = local_1;
+        return local_10;
+    }
+
+    string[] get_chain()
+    {
+        string[]@ local_1;
+        string[]@ local_2;
+        int local_5;
+        string[]@ local_8;
+        string[]@ local_9;
+        @local_1 = array<string>();
+        @local_2 = array<string>();
+        @local_2 = chainlist;
+        while (true) {
+            if (local_1.get_length() > 2) {
+                break;
+            }
+            if (local_2.is_empty()) {
+                break;
+            }
+            local_5 = random(0, (local_2.get_length() - 1));
+            @local_8 = string_split(local_2[local_5], " ", true);
+            @local_1 = local_8;
+            local_2.remove_at(local_5);
+        }
+        @local_9 = array<string>();
+        @local_9 = local_1;
+        return local_9;
+    }
+
+    string get_word(int arg0, bool arg1 = false)
+    {
+        string local_3;
+        if ((arg0 < 0) || (arg0 >= chain.get_length())) {
+            return "";
+        }
+        local_3 = chain[arg0];
+        if (arg1) {
+            return local_3;
+        }
+        if (arg0 < top_cursor) {
+            return local_3;
+        }
+        if (arg0 > bottom_cursor) {
+            return local_3;
+        }
+        if (local_3.length() <= 3) {
+            return this.blank_word(local_3, 0);
+        }
+        if (arg0 == top_cursor) {
+            return this.blank_word(local_3, top_letter_cursor);
+        }
+        if (arg0 == bottom_cursor) {
+            return this.blank_word(local_3, bottom_letter_cursor);
+        }
+        return this.blank_word(local_3, 0);
+    }
+
+    string blank_word(string arg0, int arg1)
+    {
+        string local_3;
+        string local_2;
+        string local_5;
+        if (arg1 >= arg0.length()) {
+            return arg0;
+        }
+        local_3 = arg0;
+        local_2 = this.spell(local_3, arg1);
+        local_5 = (("Unknown word containing " + int64(arg0.length())) + " letters");
+        if (local_2.length() != 0) {
+            local_5 += (("(" + local_2) + ")");
+        }
+        return local_5;
+    }
+
+    string spell(string arg0, int arg1)
+    {
+        string local_2;
+        int local_3;
+        string local_4;
+        string local_5;
+        if (arg1 <= 0) {
+            return "";
+        }
+        local_2 = "";
+        for (local_3 = 0; local_3 < arg0.length(); local_3++) {
+            if (local_3 < arg1) {
+                local_4 = arg0[local_3];
+                local_5 = (local_4 + ", ");
+                local_2 += local_5;
+            }
+            if (local_3 >= arg1) {
+                local_2 += "blank, ";
+            }
+        }
+        local_5 = string_trim_right(local_2, 2);
+        return local_5;
+    }
+
+    int get_score()
+    {
+        return int(((double(this.completed_links()) * 1.5) * double((time / 3))));
+    }
+
+    void timeout()
+    {
+        string local_4;
+        this.game.destroy_sound(clocksound);
+        local_4 = "timeout";
+        this.play_wait(local_4);
+        playing = false;
+    }
+
+    void next_letter()
+    {
+        int local_1;
+        string local_4;
+        int local_5;
+        local_1 = this.get_guessing_position();
+        if (local_1 < 0) {
+            return;
+        }
+        local_4 = this.get_word(local_1, true);
+        local_5 = local_4.length();
+        if (mode == 0) {
+            this.apply_top_letter(local_5);
+        }
+        if (mode == 1) {
+            this.apply_bottom_letter(local_5);
+        }
+    }
+
+    void apply_top_letter(int arg0)
+    {
+        arg0 -= 2;
+        if (top_letter_cursor > arg0) {
+            return;
+        }
+        top_letter_cursor += 1;
+    }
+
+    void apply_bottom_letter(int arg0)
+    {
+        arg0 -= 2;
+        if (bottom_letter_cursor > arg0) {
+            return;
+        }
+        bottom_letter_cursor += 1;
+    }
+
+    void next_word()
+    {
+        if (mode == 0) {
+            top_cursor += 1;
+            top_letter_cursor = 1;
+        }
+        if (mode == 1) {
+            bottom_cursor -= 1;
+            bottom_letter_cursor = 1;
+        }
+    }
+
+    int get_guessing_position()
+    {
+        if (mode == 0) {
+            return top_cursor;
+        }
+        if (mode == 1) {
+            return bottom_cursor;
+        }
+        return -1;
+    }
+
+    bool chain_complete()
+    {
+        if (this.completed_links() == chain.get_length()) {
+            return true;
+        }
+        return false;
+    }
+
+    int completed_links()
+    {
+        int local_1;
+        int local_5;
+        int local_6;
+        local_1 = (chain.get_length() - 1);
+        local_5 = (local_1 - bottom_cursor);
+        local_6 = (top_cursor + local_5);
+        return local_6;
+    }
+
+}

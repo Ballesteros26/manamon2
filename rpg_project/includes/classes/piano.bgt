@@ -1,0 +1,168 @@
+// includes/classes/piano.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class piano {
+    private note@[] notes;
+    string filepath;
+    sound_pool piano_pool(500);
+    private recording_node@[] recording;
+    private timer last_command;
+    preload_manager preloads;
+
+    piano() {
+        filepath = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        notes.resize(0);
+        garbage_collect(0);
+        this.initialize();
+    }
+
+    void initialize()
+    {
+        recording.resize(0);
+        last_command.restart();
+        last_command.pause();
+    }
+
+    void play(string arg0)
+    {
+        int local_1;
+        recording_node@ local_5;
+        recording_node@ local_8;
+        local_1 = this.new_note();
+        notes[local_1].set_filepath(filepath);
+        if (!notes[local_1].set(arg0)) {
+            return;
+        }
+        notes[local_1].play();
+        @local_5 = recording_node();
+        local_5.note = arg0;
+        local_5.ms = int(last_command.get_elapsed());
+        local_5.stop = false;
+        @local_8 = local_5;
+        recording.insert_last(local_8);
+        last_command.restart();
+    }
+
+    void stop(string arg0)
+    {
+        string local_2;
+        int local_1;
+        recording_node@ local_5;
+        recording_node@ local_8;
+        local_2 = arg0;
+        local_1 = this.find_note(local_2);
+        if (local_1 == -1) {
+            return;
+        }
+        notes[local_1].stop();
+        @local_5 = recording_node();
+        local_5.note = arg0;
+        local_5.ms = int(last_command.get_elapsed());
+        local_5.stop = true;
+        @local_8 = local_5;
+        recording.insert_last(local_8);
+        last_command.restart();
+    }
+
+    void stop_all()
+    {
+        int local_1;
+        int local_3;
+        local_1 = notes.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            notes[local_3].stop();
+        }
+    }
+
+    void check()
+    {
+        int local_1;
+        int local_4;
+        for (local_1 = 0; local_1 < notes.get_length(); local_1++) {
+            notes[local_1].check();
+            local_4 = notes[local_1].get_state();
+            if (local_4 == 0) {
+                notes.remove_at(local_1);
+                local_1--;
+            }
+        }
+    }
+
+    bool concluded()
+    {
+        int local_1;
+        int local_3;
+        int local_5;
+        local_1 = notes.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_5 = notes[local_3].get_state();
+            if (local_5 != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int find_note(string arg0)
+    {
+        string local_1;
+        int local_3;
+        local_1 = string_to_lower_case(arg0);
+        for (local_3 = 0; local_3 < notes.get_length(); local_3++) {
+            if ((local_1 == string_to_lower_case(notes[local_3].get_name())) && (notes[local_3].get_state() == 2)) {
+                return local_3;
+            }
+        }
+        return -1;
+    }
+
+    private int new_note()
+    {
+        int local_1;
+        note@ local_5;
+        sound_pool@ local_6;
+        note@ local_3;
+        for (local_1 = 0; local_1 < notes.get_length(); local_1++) {
+            if (notes[local_1].get_state() == 0) {
+                return local_1;
+            }
+        }
+        @local_5 = note();
+        @local_6 = @piano_pool;
+        @local_5.music_pool = local_6;
+        @local_3 = local_5;
+        notes.insert_last(local_3);
+        return notes.get_length() - 1;
+    }
+
+    void set_filepath(string arg0)
+    {
+        filepath = arg0;
+    }
+
+    void preload()
+    {
+        string[]@ local_1;
+        int local_3;
+        string local_8;
+        string[] __nvgt_list_2_146 = {"A#4", "A4", "B4", "C#4", "C4", "C5", "D#4", "D4", "E4", "F#4", "F4", "G#4", "G4", "get_files.bgt"};
+        @local_1 = __nvgt_list_2_146;
+        for (local_3 = 0; local_3 < local_1.get_length(); local_3++) {
+            local_8 = ((("piano/" + filepath) + "/") + local_1[local_3]);
+            preloads.add(local_8);
+        }
+    }
+
+    void remove_preloads()
+    {
+        preloads.remove_all();
+    }
+
+}

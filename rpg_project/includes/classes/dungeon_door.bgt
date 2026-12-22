@@ -1,0 +1,23 @@
+// includes/classes/dungeon_door.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dungeon_door : door {
+
+    dungeon_door() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 3.5;
+        this.pan_step = 3.687000036239624;
+        this.sound_file = "dungeon_door";
+        this.action_file = "dungeon_door";
+        this.type = 15;
+        this.pause_entering_transition = 1000;
+    }
+
+}

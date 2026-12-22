@@ -1,0 +1,30 @@
+// includes/classes/bugbite_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bugbite_skill : skill {
+
+    bugbite_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(35);
+        this.set_type(10);
+        this.accuracy = 100;
+        this.add_element(8);
+        this.add_attribute(skill_biting);
+        this.set_description("The user sinks their teeth into the opponent.");
+        local_4 = string("");
+        local_5 = "Bugbite";
+        this.set_name(local_5, local_4);
+    }
+
+}

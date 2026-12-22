@@ -1,0 +1,45 @@
+// includes/classes/zinbat_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class zinbat_manamon : character {
+
+    zinbat_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(25);
+        local_3 = string("");
+        this.set_name("Zinbat", false, local_3);
+        this.set_initial_stats(40.0, 60.0, 30.0, 55.0, 40.0, 55.0, 0.0);
+        this.base_experience = 68.0;
+        this.base_gold = 5.0;
+        this.set_rareness(210);
+        this.set_height(0.6500000000000001);
+        this.set_weight(3.63);
+        this.add_elements(5, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a long, brightly colored bat with equally bright diamond-shaped jewels on its wings.");
+        this.set_description(local_4);
+        local_4 = (this.name + " are said to have an obsession with the moon. Despite this, they are mostly found in caves and are rarely seen by travelers to be exposed to the moon's light. They have been known to send unhealthy thoughts to travelers by way of telepathy.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(43, -1);
+        this.add_skill(22, 1);
+        this.add_skill(20, 1);
+        this.add_skill(74, 6);
+        this.add_skill(386, 10);
+        this.add_skill(21, 13);
+        this.add_skill(8, 16);
+        this.add_skill(19, 18);
+        this.add_skill(372, 23);
+        @local_24 = this.add_transformation(26, 0, 24, -1, -1);
+    }
+
+}

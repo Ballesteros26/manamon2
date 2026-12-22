@@ -1,0 +1,39 @@
+// includes/classes/hyper_tarboo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_tarboo_manamon : character {
+
+    hyper_tarboo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000022);
+        local_3 = string("");
+        local_4 = "Hyper Tarboo";
+        this.set_name(local_4, false, local_3);
+        this.set_initial_stats(8000.0, 79.0, 82.0, 82.0, 82.0, 37.0, 0.0);
+        this.base_experience = 3000.0;
+        this.base_gold = 3500.0;
+        this.add_elements(2, -1);
+        this.add_elements(17, -1);
+        this.set_original_form(149, false);
+        this.set_rareness(30);
+        this.set_height(5.26);
+        this.set_weight(850.6);
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_ability(100000025, -1);
+        this.add_skill(53, 1);
+        this.add_skill(208, 1);
+        this.add_skill(46, 1);
+    }
+
+}

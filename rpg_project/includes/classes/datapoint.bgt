@@ -1,0 +1,120 @@
+// includes/classes/datapoint.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class datapoint {
+    bool set;
+    location@ position;
+    string region_name;
+    string internal_name;
+    int id;
+    string display_name;
+
+    datapoint() {
+        region_name = string();
+        internal_name = string();
+        display_name = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        location@ local_2;
+        location@ local_3;
+        set = false;
+        @local_2 = position;
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            position.fill(-2);
+        } else {
+            @local_3 = make_unset_location(0, -2);
+            @position = local_3;
+        }
+        region_name = "";
+        internal_name = "";
+        display_name = "";
+        id = 1;
+    }
+
+    bool same_datapoint(datapoint@ arg0)
+    {
+        location@ local_2;
+        @local_2 = position;
+        if ((arg0.position.equals(local_2, true) && (arg0.internal_name == internal_name)) && (arg0.region_name == region_name)) {
+            return true;
+        }
+        return false;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_2;
+        dictionary@ local_3;
+        local_2 = (arg1 + "position");
+        @local_3 = arg0;
+        position.serialize(local_3, local_2);
+        arg0.set((arg1 + "internal_name"), internal_name);
+        arg0.set((arg1 + "region_name"), region_name);
+        arg0.set((arg1 + "set"), set);
+        arg0.set((arg1 + "display_name"), display_name);
+        arg0.set((arg1 + "id"), int64(id));
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_2;
+        dictionary@ local_3;
+        string __nvgt_out_5_48;
+        bool __nvgt_ret_48;
+        string __nvgt_out_5_80;
+        bool __nvgt_ret_80;
+        bool __nvgt_out_6_109;
+        string __nvgt_out_1_133;
+        bool __nvgt_ret_133;
+        int64 __nvgt_out_9_160;
+        local_2 = (arg1 + "position");
+        @local_3 = arg0;
+        position.deserialize(local_3, local_2);
+        __nvgt_ret_48 = arg0.get((arg1 + "internal_name"), __nvgt_out_5_48);
+        internal_name = __nvgt_out_5_48;
+        __nvgt_ret_80 = arg0.get((arg1 + "region_name"), __nvgt_out_5_80);
+        region_name = __nvgt_out_5_80;
+        arg0.get((arg1 + "set"), __nvgt_out_6_109);
+        set = __nvgt_out_6_109;
+        __nvgt_ret_133 = arg0.get((arg1 + "display_name"), __nvgt_out_1_133);
+        display_name = __nvgt_out_1_133;
+        arg0.get((arg1 + "id"), __nvgt_out_9_160);
+        id = int(__nvgt_out_9_160);
+    }
+
+    location@ get_position()
+    {
+        return position;
+    }
+
+    void set_position(location@ arg0)
+    {
+        arg0.copy_base_values_to(position);
+    }
+
+    void set_values(datapoint@ arg0)
+    {
+        location@ local_2;
+        set = arg0.set;
+        @local_2 = arg0.get_position();
+        this.set_position(local_2);
+        region_name = arg0.region_name;
+        internal_name = arg0.internal_name;
+        if (arg0.id != 1) {
+            id = arg0.id;
+        }
+        display_name = arg0.display_name;
+    }
+
+    string get_map_path()
+    {
+        return (region_name + "->") + internal_name;
+    }
+
+}

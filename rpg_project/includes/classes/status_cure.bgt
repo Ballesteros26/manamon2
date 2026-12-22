@@ -1,0 +1,107 @@
+// includes/classes/status_cure.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class status_cure : item, collect {
+    int[] status_types;
+    private int cure_count;
+    bool cures_all;
+
+    status_cure() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        this.battle_item = true;
+        this.item_classification = 1;
+        cure_count = 0;
+        status_types.resize(0);
+        cures_all = false;
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        int local_4;
+        status@ local_5;
+        status@ local_7;
+        int local_8;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        cure_count = 0;
+        if (cures_all) {
+            local_4 = 0;
+            for (; local_4 < 46; local_4++) {
+                @local_5 = create_status(local_4);
+                @local_7 = null;
+                if (local_5 is local_7) {
+                    continue;
+                }
+                if (this.cures_status(local_4)) {
+                    continue;
+                }
+                if (local_5.is_primary_status()) {
+                    status_types.insert_last(local_4);
+                }
+            }
+        }
+        local_4 = status_types.get_length();
+        for (local_8 = 0; local_8 < local_4; local_8++) {
+            @local_7 = this.user.get_status(status_types[local_8]);
+            @local_5 = local_7;
+            @local_7 = null;
+            if (local_5 !is local_7) {
+                cure_count += 1;
+            }
+        }
+        if (cure_count <= 0) {
+            this.item_speak("It won't have any effect");
+            return false;
+        }
+        for (local_8 = 0; local_8 < local_4; local_8++) {
+            this.user.remove_status(status_types[local_8]);
+        }
+        this.play_item_se("heal", true);
+        this.speak_success();
+        return true;
+    }
+
+    void speak_success()
+    {
+        string local_1;
+        string local_6;
+        local_1 = "ailment";
+        if (cure_count > 1) {
+            local_1 += "s";
+        }
+        local_6 = (((((this.user.display_name + " uses the ") + this.name) + ", curing the ") + local_1) + ".");
+        this.item_speak(local_6);
+    }
+
+    void add_status_type(int arg0)
+    {
+        status_types.insert_last(arg0);
+    }
+
+    bool cures_status(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = status_types.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (status_types[local_3] == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

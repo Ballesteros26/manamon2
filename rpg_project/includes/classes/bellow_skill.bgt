@@ -1,0 +1,41 @@
+// includes/classes/bellow_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bellow_skill : skill {
+
+    bellow_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(20);
+        this.set_type(219);
+        this.accuracy = 100;
+        this.add_element(17);
+        @local_6 = this.add_status(23, 100, false, 5, 5);
+        this.play_intro_at_pitch = 100;
+        this.set_description("The user loudly bellows, distracting the foe. The foe is unable to land critical hits for 5 turns.");
+        local_8 = string("");
+        local_9 = "Bellow";
+        this.set_name(local_9, local_8);
+    }
+
+    void play_intro(bool arg0 = true)
+    {
+        int local_1;
+        for (local_1 = 1; local_1 <= 2; local_1++) {
+            skill::play_intro(false);
+            rest(300);
+        }
+        skill::play_intro(true);
+    }
+
+}

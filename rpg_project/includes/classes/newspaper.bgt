@@ -1,0 +1,27 @@
+// includes/classes/newspaper.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class newspaper : interact {
+
+    newspaper() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        string local_4;
+        interact::reset();
+        this.type = 23;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.0999999046325684;
+        this.sound_file = "newspaper";
+        this.save_additional_info = true;
+        local_2 = get_news_story();
+        local_4 = ("It is a newspaper.[/]The headline reads as follows.[/]" + local_2);
+        this.speech = local_4;
+    }
+
+}

@@ -1,0 +1,46 @@
+// includes/classes/bamboustica_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bamboustica_manamon : character {
+
+    bamboustica_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(167);
+        local_3 = string("");
+        this.set_name("Bamboustica", false, local_3);
+        this.set_initial_stats(90.0, 75.0, 68.0, 90.0, 75.0, 105.0, 0.0);
+        this.base_experience = 168.0;
+        this.base_gold = 35.0;
+        this.add_elements(3, -1);
+        this.add_elements(17, -1);
+        this.set_description("It is a large green reptile. It is smaller than most dragons, and lacks the thick skin and scales. It has large eyes with no lids. Its large stinger arches over its back ominously. It has  lobsterlike pincers on its front legs. It has a bulge on its neck which allows it to make loud chirping sounds. Its back is covered in wriggling green organisms.");
+        local_3 = (("The wriggling organisms on its back are actually not organisms at all. Its rapidly growing bamboo, which when it reaches a certain length is either absorbed into the body or is knocked off of the Manamon by another bamboo growth. It takes about ten to fifteen seconds for the bamboo to go from seedling to its full growth. It uses odd chirping noises to communicate with others in its species, and many believe it can communicate with plant life. People who first encounter " + this.name) + " either say it looks like a dinosaur or a dragon.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(50);
+        this.set_height(3.0);
+        this.set_weight(210.1);
+        this.add_ability(19, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(98, 8);
+        this.add_skill(103, 14);
+        this.add_skill(89, 16);
+        this.add_skill(225, 20);
+        this.add_skill(155, 24);
+        this.add_skill(226, 27);
+        this.add_skill(50, 30);
+        this.add_skill(227, 35);
+        this.add_skill(228, 43);
+        this.add_skill(229, 50);
+        this.add_skill(230, 57);
+    }
+
+}

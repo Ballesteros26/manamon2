@@ -1,0 +1,41 @@
+// includes/classes/centi_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class centi_manamon : character {
+
+    centi_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(177);
+        local_3 = string("");
+        this.set_name("Centi", false, local_3);
+        this.set_initial_stats(50.0, 60.0, 55.0, 55.0, 59.0, 65.0, 0.0);
+        this.base_experience = 73.0;
+        this.base_gold = 6.0;
+        this.add_elements(8, -1);
+        local_4 = (this.name + " is an elongated creature with one pair of legs per body segment. It has around 100 body segments and 200 legs. It has a body coloration that combines shades of red and brown. It has sharp pincers at the front of its head.");
+        this.set_description(local_4);
+        local_4 = (this.name + " prefers to be around damp areas. It is often found in swampy terrain, underground, or outside when it is raining. It is extremely fast and can survive a free fall from any height due to its light body relative to its size.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(195);
+        this.set_height(0.5);
+        this.set_weight(12.6);
+        this.add_ability(40, -1);
+        this.add_skill(10, 1);
+        this.add_skill(5, 1);
+        this.add_skill(163, 7);
+        this.add_skill(204, 13);
+        this.add_skill(176, 16);
+        @local_24 = this.add_transformation(178, 0, 19, -1, -1);
+    }
+
+}

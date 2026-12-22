@@ -1,0 +1,69 @@
+// includes/classes/rinzina_essence_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rinzina_essence_manamon : character {
+
+    rinzina_essence_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000029);
+        local_3 = string("");
+        this.set_name("Rinzina Essence", false, local_3);
+        this.set_initial_stats(500.0, 100.0, 100.0, 100.0, 100.0, 100.0, 0.0);
+        this.base_experience = 15000.0;
+        this.base_gold = 100000.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.set_description("Rinzina Essence is a low resolution representation of several entities. The image keeps shifting. One second it is a young-ish looking woman with hypnotizingly deep blue eyes, the same woman but with several fatal injuries, and a demonic semblance of what may be the same woman, but it is hard to tell.");
+        this.add_primary_boss_abilities();
+        this.add_secondary_boss_abilities();
+        this.add_megaboss_abilities();
+        this.add_skill(61, 1);
+        this.add_skill(48, 1);
+        this.add_skill(326, 1);
+        this.add_skill(321, 1);
+        this.add_skill(420, 1);
+        this.add_skill(421, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        int local_8;
+        turn@ local_14;
+        character@ local_15;
+        @local_1 = arg2;
+        @local_2 = null;
+        @local_1 = this.last_skill;
+        @local_2 = null;
+        if (((local_1 !is local_2) && (local_1 !is local_2)) && (arg2.type == this.last_skill.type)) {
+            return -1.0;
+        }
+        local_8 = int(get_percent(this.stat[0].base, this.stat[0].current));
+        @local_1 = arg2;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (arg2.type == 421)) {
+            if (local_8 <= 50) {
+                return 1000000.0;
+            }
+            return -1.0;
+        }
+        if (local_8 <= 50) {
+            return -1.0;
+        }
+        @local_14 = arg3;
+        @local_2 = arg2;
+        @local_15 = arg0;
+        return character::calculate_score(local_15, arg1, local_2, local_14);
+    }
+
+}

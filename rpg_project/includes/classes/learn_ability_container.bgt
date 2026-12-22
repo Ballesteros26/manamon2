@@ -1,0 +1,63 @@
+// includes/classes/learn_ability_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class learn_ability_container {
+    learn_ability_list@[] options;
+    int level;
+
+    learn_ability_container() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        options.resize(0);
+        level = -1;
+    }
+
+    learn_ability_list@ get_last_list()
+    {
+        learn_ability_list@ local_2;
+        learn_ability_list@ local_3;
+        if (options.is_empty()) {
+            @local_2 = learn_ability_list();
+            @local_3 = local_2;
+            options.insert_last(local_3);
+        }
+        @local_3 = options[(options.get_length() - 1)];
+        return local_3;
+    }
+
+    learn_ability_list@ make_new_list()
+    {
+        options.insert_last(learn_ability_list());
+        return learn_ability_list();
+    }
+
+    int[]@ get_abilities(int arg0)
+    {
+        return options[arg0].abilities;
+    }
+
+    int get_random_ability_index()
+    {
+        roulette_wheel_selector@ local_1;
+        int local_2;
+        int local_4;
+        roulette_node@ local_6;
+        @local_1 = roulette_wheel_selector();
+        local_2 = options.get_length();
+        local_4 = 0;
+        for (; local_4 < local_2; local_4++) {
+            if (options[local_4].probability <= 0) {
+                continue;
+            }
+            local_1.add_item(local_4, options[local_4].probability);
+        }
+        @local_6 = local_1.spin_wheel();
+        return local_6.get_item_type();
+    }
+
+}

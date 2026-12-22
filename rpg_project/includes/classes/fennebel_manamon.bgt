@@ -1,0 +1,40 @@
+// includes/classes/fennebel_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fennebel_manamon : character {
+
+    fennebel_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(179);
+        local_3 = string("");
+        this.set_name("Fennebel", false, local_3);
+        this.set_initial_stats(57.0, 70.0, 60.0, 60.0, 68.0, 55.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 5.0;
+        this.add_elements(17, -1);
+        this.set_description("This tiny gray creature has topnotch ears; its ears alone make up a third of its height. Its ears are cavernous, pointed, and filled with delicate little hairs. Most would consider this fennec fox looking creature to be extremely cute with its tiny snout and big brown eyes. Its coat is thick and fluffy, making it look pudgier than it actually is. They also have darker gray spots covering their entire coat. You can barely see its tiny little tail due to all the fluff.");
+        local_3 = (((("This creature's whole world revolves around sound. They use those ears to locate the prey they are trying to catch by tuning in to the prey's heartbeat. They even use their ears to communicate through echolocation. You can find these creatures in rather large packs with one female Shadyena as their queen. The older members of the pack use echolocation to warn the young " + this.name) + " of danger. The same high pitched screech the ") + this.name) + " uses in echolocation is shattering to most other creatures and they use that to battle.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(160);
+        this.set_height(0.30000000000000004);
+        this.set_weight(6.35);
+        this.add_ability(43, -1);
+        this.add_skill(0, 1);
+        this.add_skill(94, 1);
+        this.add_skill(23, 6);
+        this.add_skill(28, 10);
+        this.add_skill(244, 15);
+        this.add_skill(139, 19);
+        @local_24 = this.add_transformation(180, 0, 24, -1, -1);
+    }
+
+}

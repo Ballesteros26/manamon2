@@ -1,0 +1,42 @@
+// includes/classes/floor_vent.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class floor_vent : interact {
+
+    floor_vent() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "vent";
+        this.type = 2;
+        this.solid = false;
+        this.speech = "It is a vent.[/]Cold air is blowing from it.";
+        this.pan_step = 4.949999809265137;
+        this.volume_step = 4.0;
+        this.set_importance(0, 0);
+    }
+
+    void init()
+    {
+        tile@ local_1;
+        int local_4;
+        int local_5;
+        tile@ local_3;
+        location@ local_7;
+        @local_1 = get_tile_by_id(12);
+        for (local_4 = this.position.x; local_4 <= this.position.rx; local_4++) {
+            for (local_5 = this.position.by; local_5 <= this.position.y; local_5++) {
+                @local_3 = local_1;
+                @local_7 = location_2d(local_4, local_5, -2, -2);
+                current_map.set_tile(local_7, local_3);
+            }
+        }
+        interact::init();
+    }
+
+}

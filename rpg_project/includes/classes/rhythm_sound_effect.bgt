@@ -1,0 +1,97 @@
+// includes/classes/rhythm_sound_effect.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class sound_effect {
+        string sfx_path;
+        string extension;
+        sound@[] sounds;
+        string path;
+
+        sound_effect() {
+            path = string();
+            sfx_path = (rhythm::system.get_audio_path() + "general/");
+            extension = ".wav";
+            this.reset();
+        }
+
+        void reset()
+        {
+            int local_1;
+            int local_3;
+            sound@ local_4;
+            sound@ local_5;
+            path = sfx_path;
+            local_1 = sounds.get_length();
+            local_3 = 0;
+            for (; local_3 < local_1; local_3++) {
+                @local_4 = sounds[local_3];
+                @local_5 = null;
+                if (local_4 is local_5) {
+                    continue;
+                }
+                sounds[local_3].stop();
+                sounds[local_3].close();
+            }
+            sounds.resize(0);
+        }
+
+        sound@ play(string arg0, bool arg1 = false, float arg2 = 0, int arg3 = 0, bool arg4 = false)
+        {
+            sound@ local_1;
+            string local_5;
+            sound@ local_9;
+            this.clean_sounds();
+            @local_1 = sound();
+            if (!arg4) {
+                local_5 = ((path + arg0) + extension);
+                local_1.load(rhythm::system.obfuscate_sound_file(local_5));
+            } else {
+                local_5 = ((path + arg0) + extension);
+                local_1.stream(rhythm::system.obfuscate_sound_file(local_5));
+            }
+            local_1.set_pan(double(arg2));
+            local_1.set_volume(double(arg3));
+            local_1.play();
+            @local_9 = local_1;
+            sounds.insert_last(local_9);
+            while (true) {
+                if (!(arg1 && local_1.get_playing())) {
+                    break;
+                }
+                rhythm::system.waiting();
+            }
+            return local_1;
+        }
+
+        bool playing()
+        {
+            int local_1;
+            int local_3;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (sounds[local_3].get_playing()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        void clean_sounds()
+        {
+            int local_1;
+            int local_3;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (!sounds[local_3].get_playing()) {
+                    sounds.remove_at(local_3);
+                    local_3--;
+                    local_1--;
+                }
+            }
+        }
+
+    }
+}

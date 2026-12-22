@@ -1,0 +1,26 @@
+// includes/classes/fairy_suit2_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fairy_suit2_equipment : equipment, collect {
+
+    fairy_suit2_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 82;
+        this.add_element_modifier(5, 0.5, false);
+        this.add_element_modifier(6, 1.25, false);
+        local_6 = "Fairy Suit V2.0";
+        this.set_name(local_6);
+        this.cost = 6000;
+        this.description = "A suit designed to lessen the damage taken from Magic type attacks. The wearer suffers only half of the damage from magic attacks but as a penalty, the wearer suffers 25 percent more damage from dragon attacks. This suit gives more of a benefit than its previous model, but unfortunately the dragon weakness is still present.";
+    }
+
+}

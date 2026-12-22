@@ -1,0 +1,28 @@
+// includes/classes/thick_feathers_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class thick_feathers_object : ability {
+
+    thick_feathers_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 73;
+        local_3 = "Thick Feathers";
+        this.set_name(local_3);
+        this.description = "Its thick feathers protect it from some of the damage dealt by ice moves.";
+        this.add_element_modifier(12, 0.7500000000000001, false);
+    }
+
+    void enter_battle()
+    {
+        this.give_element_modifiers();
+    }
+
+}

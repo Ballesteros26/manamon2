@@ -1,0 +1,28 @@
+// includes/classes/mount_cindar_torch_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mount_cindar_torch_equipment : equipment, collect {
+
+    mount_cindar_torch_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 41;
+        this.set_stat_boost(3, -15, -1.0);
+        this.set_stat_boost(1, -10, -1.0);
+        this.add_skill(196);
+        this.add_required_element(1);
+        local_6 = "Mount Cindar Torch";
+        this.set_name(local_6);
+        this.cost = 10000;
+        this.description = "A powerful flame thrower designed with elements found on Mount Cindar, a volcanic mountain found in Tangeria. The wielder may use the move Torch. It may only be wielded by Flame type Manamon.";
+    }
+
+}

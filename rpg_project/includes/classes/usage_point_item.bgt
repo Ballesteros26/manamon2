@@ -1,0 +1,92 @@
+// includes/classes/usage_point_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class usage_point_item : item, collect {
+    bool all_moves;
+    double percent;
+
+    usage_point_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        this.battle_item = true;
+        this.item_classification = 1;
+        all_moves = false;
+        percent = 0.0;
+    }
+
+    bool use()
+    {
+        character@ local_1;
+        character@ local_2;
+        skill@[]@ local_10;
+        skill@ local_7;
+        skill@[]@ local_12;
+        skill@[]@ local_4;
+        int local_6;
+        int local_13;
+        int local_14;
+        string local_15;
+        @local_1 = this.user;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return false;
+        }
+        if (!all_moves) {
+            @local_1 = this.user;
+            local_6 = select_skill("Select the move you wish to use this item on.", local_1, null, true);
+            if (local_6 <= -1) {
+                return false;
+            }
+            @local_10 = array<skill@>();
+            @local_7 = this.user.skills[local_6];
+            local_10.insert_last(local_7);
+            @local_12 = local_10;
+            @local_4 = local_12;
+        } else {
+            @local_12 = this.user.skills;
+            @local_4 = local_12;
+        }
+        local_6 = 0;
+        local_13 = local_4.get_length();
+        for (local_14 = 0; local_14 < local_13; local_14++) {
+            if (local_4[local_14].missing_usage_points()) {
+                local_6 = 1;
+            }
+        }
+        if (local_6 == 0) {
+            this.item_speak("The item will have no affect.");
+            return false;
+        }
+        this.play_item_sfx();
+        for (local_14 = 0; local_14 < local_13; local_14++) {
+            local_4[local_14].usage_points = int((double(local_4[local_14].usage_points) + percentage(double(local_4[local_14].base_usage_points), percent)));
+            if (local_4[local_14].usage_points > local_4[local_14].base_usage_points) {
+                local_4[local_14].usage_points = local_4[local_14].base_usage_points;
+            }
+        }
+        if (local_4.get_length() == 1) {
+            local_15 = (get_possessive(local_4[0].name) + " usage points have been restored.");
+        }
+        if (local_15 == "") {
+            local_15 = (get_possessive(this.user.name) + " moves' usage points have been restored!");
+        }
+        this.item_speak(local_15);
+        return true;
+    }
+
+    void play_item_sfx()
+    {
+        string local_3;
+        local_3 = "heal";
+        this.play_item_se(local_3, true);
+        this.item_wait(250);
+    }
+
+}

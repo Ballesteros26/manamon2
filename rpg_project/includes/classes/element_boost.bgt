@@ -1,0 +1,105 @@
+// includes/classes/element_boost.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class element_boost : status {
+    element_modifier@[] modifiers;
+
+    element_boost() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 8;
+        this.add_runs(7);
+        this.set_pseudo();
+        modifiers.resize(0);
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        int local_2;
+        int local_3;
+        element_modifier@ local_4;
+        status::infect();
+        local_2 = modifiers.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            @local_4 = modifiers[local_3];
+            this.owner.element_modifiers.insert_last(local_4);
+        }
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void uninfect()
+    {
+        int local_1;
+        int local_3;
+        element_modifier@ local_6;
+        element_modifier@[]@ local_5;
+        int local_4;
+        status::uninfect();
+        local_1 = modifiers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_6 = modifiers[local_3];
+            @local_5 = this.owner.element_modifiers;
+            local_4 = get_element_modifier_index(local_5, local_6);
+            if (local_4 > -1) {
+                this.owner.element_modifiers.remove_at(local_4);
+            }
+        }
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.creating_skill.name;
+        local_6 = (get_possessive(local_1) + " effects wore off.");
+        battle_message(local_6, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        element_boost@ local_6;
+        local_1 = arg0.statuses.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (arg0.statuses[local_3].type != this.type) {
+                continue;
+            }
+            @local_6 = cast<element_boost@>(arg0.statuses[local_3]);
+            if (local_6.creating_skill.type == this.creating_skill.type) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void add_element_boost(int arg0, double arg1, bool arg2 = true)
+    {
+        element_modifier@ local_1;
+        @local_1 = element_modifier();
+        local_1.element = arg0;
+        local_1.multiplier = arg1;
+        local_1.target_self = arg2;
+        modifiers.insert_last(local_1);
+    }
+
+}

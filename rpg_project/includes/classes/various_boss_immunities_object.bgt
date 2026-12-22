@@ -1,0 +1,26 @@
+// includes/classes/various_boss_immunities_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class various_boss_immunities_object : ability {
+
+    various_boss_immunities_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 100000018;
+        this.set_name("various_boss_immunities");
+        this.description = "It is immune to lots of things.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(15);
+        this.add_status_immunity(33);
+        this.add_status_immunity(30);
+        this.add_status_immunity(26);
+        this.add_status_immunity(40);
+    }
+
+}

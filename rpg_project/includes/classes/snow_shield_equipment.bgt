@@ -1,0 +1,25 @@
+// includes/classes/snow_shield_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class snow_shield_equipment : equipment, collect {
+
+    snow_shield_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 29;
+        this.add_element_modifier(12, 0.8, false);
+        local_6 = "Snow Shield";
+        this.set_name(local_6);
+        this.cost = 6500;
+        this.description = "A shield designed to lessen the damage of ice attacks by twenty percent.";
+    }
+
+}

@@ -1,0 +1,43 @@
+// includes/classes/oquake_machine_counter_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class oquake_machine_counter_object : ability {
+
+    oquake_machine_counter_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000007;
+        this.add_runs(13);
+        local_3 = "Quake Machine Counter";
+        this.set_name(local_3);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_2;
+        turn@ local_1;
+        character@[]@ local_7;
+        int local_9;
+        turn@ local_4;
+        @local_2 = this.owner;
+        @local_1 = create_counter_turn(53, local_2);
+        @local_7 = arg1;
+        local_1.auto_set_targets(0, local_7, -1, -1, true);
+        @local_7 = arg0;
+        local_9 = find_manamon_by_type(local_7, 100000005);
+        if (local_9 >= 0) {
+            @local_2 = arg0[local_9];
+            local_1.set_target(local_2);
+        }
+        @local_4 = local_1;
+        handle_counter_move(local_4);
+    }
+
+}

@@ -1,0 +1,52 @@
+// includes/classes/maustodon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class maustodon_manamon : character {
+
+    maustodon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_2;
+        character::reset();
+        this.set_type(287);
+        local_3 = string("");
+        this.set_name("Maustodon", false, local_3);
+        this.set_initial_stats(115.0, 110.0, 76.0, 72.0, 72.0, 55.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 23.0;
+        this.set_rareness(50);
+        this.set_height(2.96);
+        this.set_weight(153.1);
+        this.add_elements(10, -1);
+        this.add_elements(12, -1);
+        local_2 = get_possessive(this.name);
+        local_3 = (((this.name + " resembles a mammoth's skeleton which is covered in a layer of crystalline ice. Its long sharp tusks glitter like diamonds and are cut just as sharply. ") + local_2) + " glacial armor is not as thick or rough as Elephrost's, giving it a much more polished appearance.");
+        this.set_description(local_3);
+        local_2 = (this.name + " has much greater freedom of movement than Elephrost. Given its size, ");
+        local_2 = ((local_2 + get_possessive(this.name)) + " stride is massive, allowing it to cover a lot of ground in a short amount of time, while ultimately still not being a very fast Manamon. This, coupled with its fierce tusks, make ");
+        local_2 = ((local_2 + get_possessive(this.name)) + " charge attacks particularly devastating.");
+        this.set_manapedia_entry(local_2);
+        this.add_ability(80, -1);
+        this.add_skill(176, 1);
+        this.add_skill(94, 1);
+        this.add_skill(360, 8);
+        this.add_skill(40, 12);
+        this.add_skill(146, 15);
+        this.add_skill(277, 19);
+        this.add_skill(158, 22);
+        this.add_skill(116, 27);
+        this.add_skill(341, 30);
+        this.add_skill(361, 35);
+        this.add_skill(362, 40);
+        this.add_skill(53, 46);
+        this.add_skill(342, 52);
+        this.add_skill(80, 58);
+    }
+
+}

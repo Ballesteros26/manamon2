@@ -1,0 +1,82 @@
+// includes/classes/manapedia_sort_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manapedia_sort_object {
+    int sort_type;
+    bool descending;
+
+    manapedia_sort_object() {
+    }
+
+    bool only_display_captured()
+    {
+        if ((sort_type == 2) || (sort_type == 1)) {
+            return true;
+        }
+        return false;
+    }
+
+    string get_ascend_text()
+    {
+        if (sort_type <= 2) {
+            if (sort_type >= 0) {
+                switch (sort_type) {
+                    case 0:
+                        return "A to Z";
+                    case 1:
+                        return "Shortest to Tallest";
+                    case 2:
+                        return "lightest to heaviest";
+                }
+            }
+        }
+        return "Ascending";
+    }
+
+    string get_descend_text()
+    {
+        if (sort_type <= 2) {
+            if (sort_type >= 0) {
+                switch (sort_type) {
+                    case 0:
+                        return "Z to A";
+                    case 1:
+                        return "Tallest to Shortest";
+                    case 2:
+                        return "heaviest to Lightest";
+                }
+            }
+        }
+        return "descending";
+    }
+
+    string get_sql()
+    {
+        string local_1;
+        local_1 = "order by ";
+        if (sort_type == 0) {
+            local_1 += "name";
+        } else {
+            if (sort_type == 1) {
+                local_1 += "height";
+            } else {
+                if (sort_type == 2) {
+                    local_1 += "weight";
+                } else {
+                    if (sort_type == 3) {
+                        local_1 += "manamon_id";
+                    }
+                }
+            }
+        }
+        if (!descending) {
+            local_1 += " asc";
+        } else {
+            local_1 += " desc";
+        }
+        return local_1;
+    }
+
+}

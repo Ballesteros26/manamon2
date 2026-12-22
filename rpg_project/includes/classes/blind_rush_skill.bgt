@@ -1,0 +1,33 @@
+// includes/classes/blind_rush_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class blind_rush_skill : skill {
+
+    blind_rush_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 130;
+        this.set_max_up(5);
+        this.set_type(117);
+        this.critical_rate = 40;
+        @local_6 = this.add_status(26, 30, false, -1, -1);
+        this.add_element(18);
+        this.add_stat_change(7, -1, 100, true);
+        this.accuracy = 65;
+        this.set_description("The user blindly rushes at the foe and performs a powerful chop and kick. Although the move is very inaccurate and lowers the user's accuracy by a stage, it is highly likely to get a critical hit and reasonably likely to make the foe recoil.");
+        local_8 = string("");
+        local_9 = "Blind Rush";
+        this.set_name(local_9, local_8);
+    }
+
+}

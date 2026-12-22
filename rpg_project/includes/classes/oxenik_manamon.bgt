@@ -1,0 +1,50 @@
+// includes/classes/oxenik_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class oxenik_manamon : character {
+
+    oxenik_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(196);
+        local_3 = string("");
+        this.set_name("Oxenik", false, local_3);
+        this.set_initial_stats(74.0, 52.0, 90.0, 48.0, 90.0, 50.0, 0.0);
+        this.base_experience = 116.0;
+        this.base_gold = 16.0;
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a bull with an average sized black horn, as well as a much smaller red horn. It has the appearance of wearing a business suit, including footware which resembles a cross between work shoes for oxen and formal human shoes. As a result, much of its body is covered. Its ears are oddly shaped and are largely ornamental, as this Manamon is deaf.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("It isn't actually wearing a business suit, as one can easily find out by reaching to touch its flank. This is a projection which prevents foes from seeing the poisonous barbs on its body. Its blood is acidic, so even if the foe misses one of the poisonous barbs by chance, they may still be burned if they draw blood.");
+        this.set_rareness(90);
+        this.set_height(1.47);
+        this.set_weight(511.6);
+        this.set_male_rate(100);
+        this.add_ability(70, -1);
+        this.add_ability(7, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(264, 5);
+        this.add_skill(4, 11);
+        this.add_skill(186, 14);
+        this.add_skill(270, 19);
+        this.add_skill(358, 21);
+        this.add_skill(93, 25);
+        this.add_skill(122, 28);
+        this.add_skill(95, 32);
+        this.add_skill(211, 36);
+        this.add_skill(110, 42);
+        this.add_skill(259, 47);
+        @local_24 = this.add_transformation(197, 1, 80, -1, -1);
+    }
+
+}

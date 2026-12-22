@@ -1,0 +1,262 @@
+// includes/classes/treadmill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class treadmill : minigame {
+    int player;
+    int top;
+    int start_speed;
+    int speed;
+    int steps;
+    int variant;
+    timer movement;
+    timer treadmill;
+    timer level;
+    int hum;
+
+    treadmill() {
+        super();
+        hum = -1;
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to your very own treadmill!";
+        this.info = "Your treadmill will gradually take you through the steps of slow strolling to fast-paced running.[/]Can you reach its top speed without falling off?[/]Tap the up arrow at the speed you feel you should be walking.[/]If you walk too slow, you will fall off the back.[/]If you walk too fast, you will trip up and go flying and bouncing off the front.";
+        this.token_cost = 3;
+    }
+
+    uint play()
+    {
+        string local_6;
+        sound_pool@ local_7;
+        this.prepare_sounds();
+        top = random(12, 20);
+        player = (top / 2);
+        start_speed = random(450, 500);
+        speed = start_speed;
+        steps = 0;
+        variant = 0;
+        this.play_variant(1);
+        while (true) {
+            if (!this.player_in_tact()) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            this.monitor();
+            waiting(true, true, 5, true);
+        }
+        this.stop_loop();
+        local_6 = this.get_impact();
+        this.play_wait(local_6);
+        @local_7 = @this.game;
+        fade_out_environment(local_7, 0.5, -60.0, true);
+        local_6 = this.get_message();
+        speak(local_6, true, true, true);
+        return this.get_score();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_1;
+        int local_3;
+        string[]@ local_9;
+        this.path = "sounds/minigame/treadmill/";
+        string[] __nvgt_list_2_54 = {"meter", "warning", "fall_backwards", "fall_forwards"};
+        @local_1 = __nvgt_list_2_54;
+        for (local_3 = 1; local_3 <= 6; local_3++) {
+            local_1.insert_last(("treadmill" + int64(local_3)));
+        }
+        for (local_3 = 1; local_3 <= 8; local_3++) {
+            local_1.insert_last(("step" + int64(local_3)));
+        }
+        @local_9 = array<string>();
+        @local_9 = local_1;
+        this.add_preloads(local_9);
+        this.stop_loop();
+    }
+
+    void monitor()
+    {
+        this.check_keys();
+        this.move_backwards();
+        this.check_timer();
+    }
+
+    void check_keys()
+    {
+        if (key_pressed(KEY_UP)) {
+            this.move_forwards();
+        }
+    }
+
+    void move_forwards()
+    {
+        if (this.moving_too_fast()) {
+            player = top;
+        }
+        player += 1;
+        this.step();
+        movement.restart();
+        this.warn();
+    }
+
+    void move_backwards()
+    {
+        double local_5;
+        local_5 = double(speed);
+        if (treadmill.get_elapsed() < local_5) {
+            return;
+        }
+        player -= 1;
+        steps += 1;
+        if ((steps % 10) == 0) {
+            this.click();
+        }
+        treadmill.restart();
+        this.warn();
+    }
+
+    void check_timer()
+    {
+        if (level.get_elapsed() < 30000.0) {
+            return;
+        }
+        this.new_level();
+        level.restart();
+    }
+
+    void new_level()
+    {
+        int local_1;
+        double local_5;
+        local_1 = 1;
+        if (speed < 150) {
+            return;
+        }
+        local_5 = double(speed);
+        speed = int((local_5 - (local_5 / 15.0)));
+        if (speed < 400) {
+            local_1 = 2;
+        }
+        if (speed < 350) {
+            local_1 = 3;
+        }
+        if (speed < 300) {
+            local_1 = 4;
+        }
+        if (speed < 258) {
+            local_1 = 5;
+        }
+        if (speed < 222) {
+            local_1 = 6;
+        }
+        this.play_variant(local_1);
+    }
+
+    void stop_loop()
+    {
+        if (hum > -1) {
+            this.game.destroy_sound(hum);
+        }
+        hum = -1;
+    }
+
+    void play_variant(int arg0)
+    {
+        string local_8;
+        if ((arg0 < 1) || (arg0 > 6)) {
+            return;
+        }
+        if (variant == arg0) {
+            return;
+        }
+        variant = arg0;
+        this.stop_loop();
+        local_8 = (((this.path + "treadmill") + int64(arg0)) + ".wav");
+        hum = this.game.play_stationary(local_8, true, false);
+    }
+
+    void click()
+    {
+        string local_3;
+        local_3 = "meter";
+        this.play_sound(local_3, false);
+    }
+
+    void warn()
+    {
+        string local_3;
+        if (!this.nearing_edge()) {
+            return;
+        }
+        local_3 = "warning";
+        this.play_sound(local_3, false);
+    }
+
+    bool nearing_edge()
+    {
+        if ((player <= 2) || (player >= (top - 2))) {
+            return true;
+        }
+        return false;
+    }
+
+    bool player_in_tact()
+    {
+        if (player < 0) {
+            return false;
+        }
+        if (player > top) {
+            return false;
+        }
+        return true;
+    }
+
+    bool moving_too_fast()
+    {
+        if (movement.get_elapsed() < (double(speed) / 1.2)) {
+            return true;
+        }
+        return false;
+    }
+
+    string get_impact()
+    {
+        if (player < 0) {
+            return "fall_backwards";
+        }
+        if (player > top) {
+            return "fall_forwards";
+        }
+        return "";
+    }
+
+    string get_message()
+    {
+        if (player < 0) {
+            return "You fell backwards off the treadmill. That'll be a painful black eye in the morning.";
+        }
+        if (player > top) {
+            return "You went smashing into the safety barrier and bounced off the front of the treadmill...Actually, why am I telling you this? You're likely unconscious!";
+        }
+        return "";
+    }
+
+    int get_score()
+    {
+        return int((double((start_speed - speed)) / 2.0));
+    }
+
+    void step()
+    {
+        string local_9;
+        local_9 = ("step" + int64(random(1, 8)));
+        this.play_sound(local_9, false);
+    }
+
+}

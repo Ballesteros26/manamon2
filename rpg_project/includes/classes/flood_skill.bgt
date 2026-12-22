@@ -1,0 +1,30 @@
+// includes/classes/flood_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flood_skill : skill {
+
+    flood_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 85;
+        this.set_max_up(13);
+        this.set_type(280);
+        this.always_hits = true;
+        this.set_special(true, true);
+        this.add_element(2);
+        this.set_description("Four walls of water rush toward the foe. The move never misses.");
+        local_4 = string("");
+        local_5 = "Flood";
+        this.set_name(local_5, local_4);
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/electric_shock_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class electric_shock_skill : skill {
+
+    electric_shock_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 40;
+        this.set_max_up(30);
+        this.set_type(16);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(4);
+        @local_6 = this.add_status(3, 10, false, -1, -1);
+        this.set_description("The user produces a small amount of electricity and directs it at the foe. It may paralyze.");
+        local_8 = string("");
+        local_9 = "Electric Shock";
+        this.set_name(local_9, local_8);
+    }
+
+}

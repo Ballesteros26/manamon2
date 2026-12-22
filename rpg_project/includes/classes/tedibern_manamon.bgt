@@ -1,0 +1,42 @@
+// includes/classes/tedibern_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tedibern_manamon : character {
+
+    tedibern_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(77);
+        local_3 = string("");
+        this.set_name("Tedibern", false, local_3);
+        this.set_initial_stats(50.0, 70.0, 55.0, 65.0, 50.0, 56.0, 0.0);
+        this.base_experience = 80.0;
+        this.base_gold = 5.0;
+        this.add_elements(1, -1);
+        this.set_description("A cute, cuddly bear, warm to the touch and well tempered. When angered, its fur stands on end and embers fall from the fur. It has brown eyes which turn red when it is angered.");
+        local_3 = (this.name + " have a body heat between 40 and 60 degrees Celsius. When it is angry, the temperature is on the higher end of the spectrum, and on the lower end when it is happy. It takes roughly half a second for tedibern's body temperature to go from its lowest to highest healthy temperature.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(150);
+        this.set_height(1.1);
+        this.set_weight(1.36);
+        this.add_ability(15, -1);
+        this.add_skill(1, 1);
+        this.add_skill(132, 3);
+        this.add_skill(112, 9);
+        this.add_skill(381, 12);
+        this.add_skill(37, 15);
+        this.add_skill(219, 19);
+        this.add_skill(58, 22);
+        this.add_skill(4, 26);
+        @local_24 = this.add_transformation(78, 0, 30, -1, -1);
+    }
+
+}

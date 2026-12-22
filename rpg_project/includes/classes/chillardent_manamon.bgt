@@ -1,0 +1,47 @@
+// includes/classes/chillardent_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chillardent_manamon : character {
+
+    chillardent_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(176);
+        local_3 = string("");
+        this.set_name("Chillardent", false, local_3);
+        this.set_initial_stats(95.0, 88.0, 53.0, 66.0, 53.0, 88.0, 0.0);
+        this.base_experience = 141.0;
+        this.base_gold = 21.0;
+        this.add_elements(14, -1);
+        local_4 = (this.name + " is a silver-gray coated Chinchilla Rabbit. Like many rabbits, it has long ears. Its ears droop down most of the time, but during tense situations they flop about. It has a long bushy tail, unlike its prior form. It looks like it has several puff balls along the length of the tail. Its face makes it appear as if its smiling happily.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is shy, but not as shy as Frolop. Being more confident in its ability to protect itself, it will allow another non-aggressive creature to get much closer to it. Its ears flop about in intense situations, and twitch a bit if it is nervous.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(140);
+        this.set_height(0.7200000000000001);
+        this.set_weight(19.18);
+        this.add_ability(27, -1);
+        this.add_skill(0, 1);
+        this.add_skill(132, 1);
+        this.add_skill(220, 5);
+        this.add_skill(165, 12);
+        this.add_skill(5, 17);
+        this.add_skill(40, 23);
+        this.add_skill(241, 25);
+        this.add_skill(26, 28);
+        this.add_skill(64, 31);
+        this.add_skill(221, 38);
+        this.add_skill(191, 43);
+        this.add_skill(157, 48);
+        this.add_skill(205, 55);
+    }
+
+}

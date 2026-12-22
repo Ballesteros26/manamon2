@@ -1,0 +1,25 @@
+// includes/classes/elemental_node.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class elemental_node {
+    int[] elements;
+    int counter;
+    string[] names;
+
+    elemental_node() {
+    }
+
+    int opCmp(elemental_node@ arg0)
+    {
+        if (counter > arg0.counter) {
+            return 1;
+        }
+        if (counter == arg0.counter) {
+            return 0;
+        }
+        return -1;
+    }
+
+}

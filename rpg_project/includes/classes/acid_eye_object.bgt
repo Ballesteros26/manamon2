@@ -1,0 +1,30 @@
+// includes/classes/acid_eye_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class acid_eye_object : ability {
+
+    acid_eye_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 95;
+        local_3 = "Acid Eye";
+        this.set_name(local_3);
+        this.description = "It is twice as likely to land a critical hit when in acid rain.";
+    }
+
+    double get_offensive_critical_hit_modifier(turn@ arg0)
+    {
+        if (fight.battlefield.has_effect(9)) {
+            return 2.0;
+        }
+        return 1.0;
+    }
+
+}

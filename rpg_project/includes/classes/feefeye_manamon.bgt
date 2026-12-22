@@ -1,0 +1,48 @@
+// includes/classes/feefeye_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class feefeye_manamon : character {
+
+    feefeye_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(106);
+        local_3 = string("");
+        this.set_name("Feefeye", false, local_3);
+        this.set_initial_stats(58.0, 70.0, 50.0, 25.0, 47.0, 15.0, 0.0);
+        this.base_experience = 75.0;
+        this.base_gold = 13.0;
+        this.set_rareness(130);
+        this.set_height(1.98);
+        this.set_weight(140.0);
+        this.add_elements(18, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is an adolescent giant. It has all of the features a human does except only one eye. Its head is bald and has bright blue eyes. It wears red leather pants and often carries a small club around.");
+        this.set_description(local_4);
+        local_4 = (("Even though " + this.name) + " is not a fully grown giant, it is still way stronger than a human of equal size. Its grip and stomping power is unparalleled. It has a hard time seeing because it lacks depth perception due to its one eye.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(64, -1);
+        this.add_skill(115, 1);
+        this.add_skill(13, 4);
+        this.add_skill(264, 8);
+        this.add_skill(249, 11);
+        this.add_skill(36, 14);
+        this.add_skill(195, 17);
+        this.add_skill(72, 21);
+        this.add_skill(179, 24);
+        this.add_skill(156, 28);
+        this.add_skill(368, 31);
+        this.add_skill(176, 35);
+        @local_24 = this.add_transformation(107, 0, 36, -1, -1);
+    }
+
+}

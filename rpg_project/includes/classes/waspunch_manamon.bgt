@@ -1,0 +1,49 @@
+// includes/classes/waspunch_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class waspunch_manamon : character {
+
+    waspunch_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(262);
+        local_3 = string("");
+        this.set_name("Waspunch", false, local_3);
+        this.set_initial_stats(50.0, 95.0, 60.0, 50.0, 60.0, 60.0, 0.0);
+        this.base_experience = 105.0;
+        this.base_gold = 14.0;
+        this.set_rareness(120);
+        this.set_height(0.9400000000000001);
+        this.set_weight(30.4);
+        this.add_elements(8, -1);
+        this.add_elements(18, -1);
+        local_3 = (((this.name + " looks like a large wingless wasp standing upright. Its two black legs are thicker and more powerful than its four black arms. Black stripes line ") + get_possessive(this.name)) + " yellow-orange body and its yellow-orange head is covered in a black pattern resembling a mask. The lower half of its body juts out at the back and ends in a straight black stinger.");
+        this.set_description(local_3);
+        local_4 = (((((this.name + " subdues its foes by wrestling them to the ground. Its multiple arms allow for complex grappling techniques that are difficult for the opponent to break. Once ") + get_possessive(this.name)) + " enemy is restrained it delivers a painful stab with its stinger - the enemy is then weakened, allowing ") + this.name) + " to crush it even further.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(78, -1);
+        this.add_skill(185, 1);
+        this.add_skill(24, 1);
+        this.add_skill(74, 6);
+        this.add_skill(336, 10);
+        this.add_skill(304, 13);
+        this.add_skill(309, 16);
+        this.add_skill(238, 19);
+        this.add_skill(71, 21);
+        this.add_skill(296, 25);
+        this.add_skill(225, 29);
+        this.add_skill(310, 32);
+        this.add_skill(194, 35);
+        @local_25 = this.add_transformation(263, 0, 38, -1, -1);
+    }
+
+}

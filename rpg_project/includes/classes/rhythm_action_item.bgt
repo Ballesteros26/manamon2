@@ -1,0 +1,78 @@
+// includes/classes/rhythm_action_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class action_item {
+        int action_type;
+        int[] keys;
+        rhythm::key_state_container@ key_states;
+
+        action_item() {
+            action_type = -1;
+        }
+
+        bool act()
+        {
+            int local_3;
+            int local_4;
+            int local_5;
+            if (action_type == 0) {
+                local_3 = keys.get_length();
+                local_4 = 0;
+                for (local_5 = 0; local_5 < local_3; local_5++) {
+                    if (key_states.key_pressed(keys[local_5], true)) {
+                        local_4 = 1;
+                    }
+                }
+                return local_4 != 0;
+            }
+            if (action_type == 1) {
+                local_3 = keys.get_length();
+                local_4 = 0;
+                for (local_5 = 0; local_5 < local_3; local_5++) {
+                    if (key_states.key_down(keys[local_5])) {
+                        local_4 = 1;
+                    }
+                }
+                return local_4 != 0;
+            }
+            if (action_type == 2) {
+                local_3 = keys.get_length();
+                local_4 = 0;
+                for (local_5 = 0; local_5 < local_3; local_5++) {
+                    if (key_states.key_released(keys[local_5], true)) {
+                        local_4 = 1;
+                    }
+                }
+                return local_4 != 0;
+            }
+            return false;
+        }
+
+        bool still_valid()
+        {
+            int local_3;
+            int local_4;
+            int local_5;
+            if (action_type == 1) {
+                local_3 = keys.get_length();
+                local_4 = 0;
+                for (local_5 = 0; local_5 < local_3; local_5++) {
+                    if (key_states.key_down(keys[local_5])) {
+                        local_4 = 1;
+                    }
+                }
+                return local_4 != 0;
+            }
+            return false;
+        }
+
+        void set_key_states(key_state_container@ arg0)
+        {
+            @key_states = arg0;
+        }
+
+    }
+}

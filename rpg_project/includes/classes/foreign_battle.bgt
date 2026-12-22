@@ -1,0 +1,797 @@
+// includes/classes/foreign_battle.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class foreign_battle {
+    wireless_manager wireless;
+    online_tamer_container@[] tamer_containers;
+    int self_slot;
+    bool received_self_slot;
+    bool received_seed;
+    string random_seed;
+    int side;
+    rules_network_battle rules;
+
+    foreign_battle() {
+        random_seed = string();
+        self_slot = 0;
+        received_self_slot = false;
+        received_seed = false;
+    }
+
+    void reset()
+    {
+        int local_1;
+        int local_3;
+        int local_5;
+        local_1 = tamer_containers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @tamer_containers[local_3] = null;
+        }
+        tamer_containers.resize(0);
+        self_slot = 0;
+        received_self_slot = false;
+        received_seed = false;
+        random_seed = "";
+        local_3 = online.peers.get_length();
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            @online.peers[local_5].the_tamer = null;
+        }
+        side = 0;
+        rules.reset();
+    }
+
+    void start()
+    {
+        wireless_manager@ local_2;
+        character@[]@ local_5;
+        string local_9;
+        string local_10;
+        string local_11;
+        random_seed = "";
+        wireless.room_prepend = "bat_";
+        wireless.set_allowed_peers(1);
+        @local_2 = @wireless;
+        @online = local_2;
+        if (wireless.setup()) {
+            this.setup_connections();
+            wireless.started = true;
+        }
+        if (!wireless.peers.is_empty()) {
+            while (true) {
+                if (false) {
+                    break;
+                }
+                @local_5 = your_party;
+                heal_all(local_5);
+                this.setup_parties();
+                if (online.communication_terminated()) {
+                    break;
+                }
+                pause_network();
+                local_9 = "question";
+                local_10 = "Yes[nc]No";
+                local_11 = "Do you want to save the battle recording?";
+                if (multiple_choice(local_11, local_10, local_9, false, true, true) == 1) {
+                    save_recording_screen();
+                    @recorder = null;
+                }
+                resume_network();
+                if (!this.rematch()) {
+                    break;
+                }
+            }
+        }
+        wireless.shutdown();
+    }
+
+    void setup_connections()
+    {
+        initialize_connections(@wireless);
+    }
+
+    void setup_parties()
+    {
+        int local_1;
+        string local_12;
+        battle_recorder@ local_14;
+        battle_recorder@ local_15;
+        tamer@ local_17;
+        thundercloud_network_event@ local_18;
+        thundercloud_network_event@ local_19;
+        rules_network_battle@ local_20;
+        for (local_1 = 0; local_1 < your_party.get_length(); local_1++) {
+            if (!your_party[local_1].already_checked_deviant) {
+                local_12 = (((("error dev " + int64(local_1)) + " - ") + your_party[local_1].name) + ". Invalid dev state");
+                speak(local_12, true, true, false);
+            }
+            your_party[local_1].set_deviant(false);
+        }
+        this.reset();
+        @local_14 = battle_recorder();
+        @local_15 = local_14;
+        @recorder = local_15;
+        side = 0;
+        if (!online.is_server) {
+            side = 1;
+        }
+        local_1 = 0;
+        if (!online.is_server) {
+            local_1 = online.get_server_peer_id();
+        }
+        @local_17 = player.tamer;
+        this.send_tamer_data(local_1, 0, side, local_17);
+        @local_17 = player.tamer;
+        recorder.give_tamer(local_17, side);
+        if (online.is_server) {
+            received_self_slot = true;
+            received_seed = true;
+        }
+        while (true) {
+            if (false) {
+                break;
+            }
+            online.request_event(false);
+            @local_18 = thundercloud_network_event();
+            @local_19 = @online.event;
+            local_18 = local_19;
+            online.handle_disconnect_event(local_18, true);
+            if (online.communication_terminated()) {
+                return;
+            }
+            @local_18 = thundercloud_network_event();
+            @local_19 = @online.event;
+            local_18 = local_19;
+            this.handle_tamer_setup_events(local_18);
+            waiting(true, true, 5, true);
+            online.handle_last_event_disconnect();
+            this.handle_queued_tamer_setup_events();
+            if (((this.all_tamers_received() && received_self_slot) && received_seed) && this.received_all_settings()) {
+                break;
+            }
+        }
+        if (online.is_server) {
+            this.send_out_collected_tamer_infos();
+            this.send_out_seeds();
+            @local_20 = @rules;
+            setup_rules(local_20);
+            if (online.communication_terminated()) {
+                return;
+            }
+            local_12 = ("rules:" + rules.serialize_to_string());
+            online.send_event(0, local_12);
+            rest(500);
+        }
+        this.wireless_battle();
+    }
+
+    void send_tamer_data(int arg0, int arg1, int arg2, tamer@ arg3)
+    {
+        tamer@ local_1;
+        string local_3;
+        @local_1 = arg3;
+        local_3 = this.formulate_tamer_message(arg1, arg2, local_1);
+        online.send_event(arg0, local_3);
+    }
+
+    string formulate_tamer_message(int arg0, int arg1, tamer@ arg2)
+    {
+        tamer@ local_6;
+        @local_6 = arg2;
+        return (((("tamer:" + int64(arg0)) + ":side:") + int64(arg1)) + ":tamerdata:") + this.get_tamer_data(local_6);
+    }
+
+    string get_tamer_data(tamer@ arg0)
+    {
+        dictionary@ local_1;
+        string local_4;
+        dictionary@ local_2;
+        @local_1 = dictionary();
+        local_4 = string("");
+        @local_2 = local_1;
+        arg0.serialize(local_2, local_4);
+        @local_2 = local_1;
+        local_1.delete_all();
+        return serialize(local_2);
+    }
+
+    tamer@ deserialize_received_tamer(string arg0)
+    {
+        dictionary@ local_1;
+        tamer@ local_3;
+        string local_6;
+        dictionary@ local_2;
+        character@[]@ local_7;
+        int local_8;
+        int local_9;
+        character@ local_10;
+        @local_1 = deserialize(arg0);
+        @local_3 = tamer();
+        local_6 = string("");
+        @local_2 = local_1;
+        local_3.deserialize(local_2, local_6, false);
+        local_3.foreign_tamer = true;
+        local_3.controlled = false;
+        @local_7 = local_3.party;
+        local_8 = local_7.get_length();
+        for (local_9 = 0; local_9 < local_8; local_9++) {
+            @local_10 = local_7[local_9];
+            this.fix_opponent_manamon(local_10);
+        }
+        local_1.delete_all();
+        return local_3;
+    }
+
+    void handle_queued_tamer_setup_events()
+    {
+        int local_1;
+        int local_3;
+        thundercloud_network_event@ local_6;
+        thundercloud_network_event@ local_7;
+        local_1 = online.queue.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_6 = thundercloud_network_event();
+            @local_7 = @online.queue[local_3];
+            local_6 = local_7;
+            if (this.handle_tamer_setup_events(local_6)) {
+                online.queue.remove_at(local_3);
+                local_3--;
+                local_1--;
+            }
+        }
+    }
+
+    bool handle_tamer_setup_events(thundercloud_network_event arg0)
+    {
+        string local_4;
+        string local_5;
+        thundercloud_network_event@ local_10;
+        online.text_messaging();
+        if (arg0.type == event_receive) {
+            local_4 = get_message_type(arg0.message);
+            if (!online.is_server && (local_4 == "giveslot")) {
+                self_slot = int(string_to_number(get_message_contents(arg0.message)));
+                received_self_slot = true;
+                return true;
+            }
+            if ((!received_seed && !online.is_server) && (local_4 == "randomseed")) {
+                local_5 = get_message_contents(arg0.message);
+                this.deserialize_seed(local_5, true);
+                received_seed = true;
+                return true;
+            }
+            if (local_4 == "rules") {
+                local_5 = get_message_contents(arg0.message);
+                rules.deserialize_from_string(local_5);
+                return true;
+            }
+            if (local_4 == "tamer") {
+                @local_10 = thundercloud_network_event();
+                local_10 = arg0;
+                this.handle_tamer_message(local_10);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void handle_tamer_message(thundercloud_network_event arg0)
+    {
+        string[]@ local_4;
+        string[]@ local_2;
+        online_tamer_container@ local_8;
+        wireless_manager_item@ local_12;
+        string local_7;
+        tamer@ local_15;
+        online_tamer_container@ local_16;
+        @local_4 = string_split(arg0.message, ":", true);
+        @local_2 = array<string>();
+        @local_2 = local_4;
+        if (local_2.get_length() != 6) {
+            error("Invalid tamer message.");
+        }
+        @local_8 = online_tamer_container();
+        @local_12 = online.peers[online.get_peer_index(arg0.peer_id)];
+        @local_8.peer_info = local_12;
+        local_8.side = int(string_to_number(local_2[3]));
+        local_8.side_slot = int(string_to_number(local_2[1]));
+        local_7 = local_2[(local_2.get_length() - 1)];
+        @local_15 = this.deserialize_received_tamer(local_7);
+        @local_8.peer_info.the_tamer = local_15;
+        @local_16 = local_8;
+        tamer_containers.insert_last(local_16);
+        @local_15 = local_8.peer_info.the_tamer;
+        recorder.give_tamer(local_15, this.get_other_side(side));
+    }
+
+    bool all_tamers_received()
+    {
+        int local_2;
+        int local_3;
+        tamer@ local_4;
+        tamer@ local_5;
+        if (tamer_containers.is_empty()) {
+            return false;
+        }
+        local_2 = tamer_containers.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            @local_4 = tamer_containers[local_3].peer_info.the_tamer;
+            @local_5 = null;
+            if (local_4 is local_5) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void send_out_collected_tamer_infos()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        int local_5;
+        int local_6;
+        int local_7;
+        tamer@ local_8;
+        string local_10;
+        local_1 = 1;
+        local_3 = 0;
+        local_4 = tamer_containers.get_length();
+        local_5 = 0;
+        for (; local_5 < local_4; local_5++) {
+            local_6 = tamer_containers[local_5].side;
+            local_7 = local_1;
+            if (local_6 == 1) {
+                local_7 = local_3;
+            }
+            @local_8 = tamer_containers[local_5].peer_info.the_tamer;
+            local_10 = this.formulate_tamer_message(local_7, local_6, local_8);
+            this.send_to_all_peers_except(local_10, tamer_containers[local_5].peer_info.peer_id);
+            local_10 = ("giveslot:" + int64(local_7));
+            online.send_event(tamer_containers[local_5].peer_info.peer_id, local_10);
+            if (local_6 == 0) {
+                local_1++;
+                continue;
+            }
+            local_3++;
+        }
+    }
+
+    void send_to_all_peers_except(string arg0, int arg1)
+    {
+        int local_1;
+        int local_3;
+        string local_5;
+        local_1 = online.peers.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (online.peers[local_3].peer_id == arg1) {
+                continue;
+            }
+            local_5 = arg0;
+            online.send_event(online.peers[local_3].peer_id, local_5);
+        }
+    }
+
+    void send_out_seeds()
+    {
+        string local_4;
+        local_4 = ("randomseed:" + this.serialize_seed());
+        online.send_event(0, local_4);
+    }
+
+    void wireless_battle()
+    {
+        int local_5;
+        foreign_battle@ local_1;
+        tamer@ local_3;
+        tamer@ local_4;
+        rules_network_battle@ local_14;
+        battle@ local_16;
+        @local_1 = this;
+        @local_3 = tamer_containers[0].peer_info.the_tamer;
+        @local_4 = player.tamer;
+        rules.modify_parties(local_4, local_3, local_1);
+        if (!online.is_server) {
+            if (!random_set_state(random_seed)) {
+                alert("failed", ((("Failed to seed random generator with \"" + random_seed) + "\"\n") + get_last_error_text()));
+                exit();
+            }
+            assert((random_seed == random_get_state()));
+        }
+        local_5 = online.count_queued_items_of_type("randomseed");
+        if (local_5 > 0) {
+            alert("data", ("This number should be 0 but it actually is " + int64(local_5)));
+        }
+        this.verify_seed_equality(true);
+        @local_14 = @rules;
+        recorder.give_battle_setup_values(random_seed, local_14);
+        @local_1 = this;
+        @local_4 = tamer_containers[0].peer_info.the_tamer;
+        @local_3 = player.tamer;
+        @local_16 = rules.generate_battle(local_3, local_4, local_1);
+        allow_inventory_access = false;
+        local_16.allow_loss = true;
+        if (!online.is_server) {
+            local_16.you_send_first = true;
+        }
+        local_16.start();
+        allow_inventory_access = true;
+    }
+
+    void fix_opponent_manamon(character@ arg0)
+    {
+        arg0.set_controlled(false);
+        arg0.foreign_battler = true;
+    }
+
+    turn@ wait_for_opponent(character@ arg0)
+    {
+        timer@ local_2;
+        int local_3;
+        thundercloud_network_event@ local_11;
+        thundercloud_network_event@ local_12;
+        character@ local_13;
+        turn@ local_14;
+        turn@ local_1;
+        @local_2 = timer();
+        local_3 = 0;
+        set_quick_network_speed(2000);
+        while (true) {
+            if (false) {
+                break;
+            }
+            if ((local_3 == 0) && (local_2.get_elapsed() >= 20000.0)) {
+                set_quick_network_speed(5000);
+                local_3++;
+            }
+            if ((local_3 == 1) && (local_2.get_elapsed() >= 40000.0)) {
+                set_quick_network_speed(7000);
+                local_3++;
+            }
+            if ((local_3 == 2) && (local_2.get_elapsed() >= 60000.0)) {
+                set_quick_network_speed(10000);
+                local_3++;
+            }
+            online.text_messaging();
+            online.request_event(false);
+            @local_11 = thundercloud_network_event();
+            @local_12 = @online.event;
+            local_11 = local_12;
+            online.handle_disconnect_event(local_11, true);
+            @local_13 = arg0;
+            @local_11 = thundercloud_network_event();
+            @local_12 = @online.event;
+            local_11 = local_12;
+            @local_14 = this.handle_next_move_event(local_11, local_13);
+            @local_1 = local_14;
+            @local_14 = null;
+            if (local_1 !is local_14) {
+                set_normal_network_speed();
+                return local_1;
+            }
+            if (online.communication_terminated()) {
+                set_normal_network_speed();
+                return local_14;
+            }
+            waiting(true, true, 5, true);
+            online.handle_queued_disconnect_events();
+            if (online.communication_terminated()) {
+                set_normal_network_speed();
+                return local_14;
+            }
+            @local_13 = arg0;
+            @local_14 = this.handle_queued_move_events(local_13);
+            @local_1 = local_14;
+            @local_14 = null;
+            if (local_1 !is local_14) {
+                set_normal_network_speed();
+                return local_1;
+            }
+        }
+        set_normal_network_speed();
+        return local_14;
+    }
+
+    turn@ handle_queued_move_events(character@ arg0)
+    {
+        int local_2;
+        int local_4;
+        character@ local_6;
+        thundercloud_network_event@ local_7;
+        thundercloud_network_event@ local_8;
+        turn@ local_9;
+        turn@ local_1;
+        local_2 = online.queue.get_length();
+        for (local_4 = 0; local_4 < local_2; local_4++) {
+            @local_6 = arg0;
+            @local_7 = thundercloud_network_event();
+            @local_8 = @online.queue[local_4];
+            local_7 = local_8;
+            @local_9 = this.handle_next_move_event(local_7, local_6);
+            @local_1 = local_9;
+            @local_9 = null;
+            if (local_1 !is local_9) {
+                online.queue.remove_at(local_4);
+                return local_1;
+            }
+        }
+        return local_9;
+    }
+
+    turn@ handle_next_move_event(thundercloud_network_event arg0, character@ arg1)
+    {
+        turn@ local_6;
+        dictionary@ local_8;
+        dictionary@ local_7;
+        character@ local_9;
+        string local_4;
+        turn@ local_10;
+        turn@ local_12;
+        if (arg0.type == event_receive) {
+            if (get_message_type(arg0.message) == "move") {
+                @local_6 = turn();
+                @local_8 = deserialize(get_message_contents(arg0.message));
+                @local_7 = local_8;
+                @local_9 = arg1;
+                local_4 = string("");
+                @local_8 = local_7;
+                local_6.deserialize(local_8, local_4, local_9);
+                @local_10 = turn();
+                local_10 = local_6;
+                recorder.add_move(this.get_other_side(side), local_10);
+                local_7.delete_all();
+                @local_12 = local_6;
+                return local_12;
+            }
+        }
+        return null;
+    }
+
+    void send_move(turn@ arg0)
+    {
+        turn@ local_1;
+        dictionary@ local_4;
+        string local_6;
+        dictionary@ local_7;
+        @local_1 = turn();
+        local_1 = arg0;
+        recorder.add_move(side, local_1);
+        @local_4 = dictionary();
+        local_6 = string("");
+        @local_7 = local_4;
+        arg0.serialize(local_7, local_6);
+        @local_7 = local_4;
+        local_6 = ("move:" + serialize(local_7));
+        online.send_event(0, local_6);
+        local_4.delete_all();
+    }
+
+    int get_next_manamon(tamer@ arg0)
+    {
+        int local_5;
+        character@[]@ local_1;
+        character@ local_2;
+        character@ local_3;
+        thundercloud_network_event@ local_7;
+        thundercloud_network_event@ local_8;
+        @local_1 = arg0.party;
+        @local_2 = get_next_inactive_manamon(local_1);
+        @local_3 = null;
+        if (local_2 is local_3) {
+            return -1;
+        }
+        while (true) {
+            if (false) {
+                break;
+            }
+            online.request_event(false);
+            @local_7 = thundercloud_network_event();
+            @local_8 = @online.event;
+            local_7 = local_8;
+            online.handle_disconnect_event(local_7, true);
+            if (online.communication_terminated()) {
+                return -2;
+            }
+            @local_7 = thundercloud_network_event();
+            @local_8 = @online.event;
+            local_7 = local_8;
+            local_5 = this.handle_next_manamon_event(local_7);
+            if (local_5 >= 0) {
+                recorder.add_replacement(this.get_other_side(side), local_5);
+                return local_5;
+            }
+            waiting(true, true, 5, true);
+            online.handle_queued_disconnect_events();
+            if (online.communication_terminated()) {
+                return -2;
+            }
+            local_5 = this.handle_queued_next_manamon_events();
+            if (local_5 >= 0) {
+                recorder.add_replacement(this.get_other_side(side), local_5);
+                return local_5;
+            }
+        }
+        return -2;
+    }
+
+    int handle_queued_next_manamon_events()
+    {
+        int local_3;
+        int local_1;
+        int local_4;
+        thundercloud_network_event@ local_6;
+        thundercloud_network_event@ local_7;
+        local_1 = online.queue.get_length();
+        for (local_4 = 0; local_4 < local_1; local_4++) {
+            @local_6 = thundercloud_network_event();
+            @local_7 = @online.queue[local_4];
+            local_6 = local_7;
+            local_3 = this.handle_next_manamon_event(local_6);
+            if (local_3 > -1) {
+                online.queue.remove_at(local_4);
+                return local_3;
+            }
+        }
+        return -1;
+    }
+
+    int handle_next_manamon_event(thundercloud_network_event arg0)
+    {
+        if (arg0.type == event_receive) {
+            if (get_message_type(arg0.message) == "newmanamon") {
+                return int(string_to_number(get_message_contents(arg0.message)));
+            }
+        }
+        return -1;
+    }
+
+    void last_error_check()
+    {
+        string local_6;
+        if (get_last_error() != 0) {
+            local_6 = ("Last error is " + get_last_error_text());
+            error(local_6);
+        }
+    }
+
+    string serialize_seed()
+    {
+        string local_1;
+        dictionary@ local_3;
+        dictionary@ local_5;
+        local_1 = random_get_state();
+        @local_3 = dictionary();
+        local_3.set("random_seed", local_1);
+        random_seed = local_1;
+        @local_5 = local_3;
+        local_3.delete_all();
+        return serialize(local_5);
+    }
+
+    string deserialize_seed(string arg0, bool arg1 = true)
+    {
+        dictionary@ local_1;
+        string __nvgt_out_4_19;
+        @local_1 = deserialize(arg0);
+        local_1.get("random_seed", __nvgt_out_4_19);
+        if (arg1) {
+            random_seed = __nvgt_out_4_19;
+        }
+        local_1.delete_all();
+        return __nvgt_out_4_19;
+    }
+
+    bool rematch()
+    {
+        string local_8;
+        string local_9;
+        int local_3;
+        int local_12;
+        int local_13;
+        menu_reset(false);
+        menu_properties.set_check_for_disconnects(false);
+        local_8 = string(false);
+        local_9 = "Yes[nc]No";
+        local_3 = multiple_choice("Do you want to have a rematch?", local_9, local_8, true, false, true);
+        if ((local_3 == 2) || (local_3 == -10)) {
+            return false;
+        }
+        online.send_event(0, "rebattle:0");
+        while (true) {
+            if (false) {
+                break;
+            }
+            waiting(true, true, 5, true);
+            online.handle_queued_disconnect_events();
+            if (online.communication_terminated()) {
+                return false;
+            }
+            local_12 = online.queue.get_length();
+            for (local_13 = 0; local_13 < local_12; local_13++) {
+                if (get_message_type(online.queue[local_13].message) == "rebattle") {
+                    online.queue.remove_at(local_13);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    void verify_seed_equality(bool arg0 = false)
+    {
+        string local_5;
+        int local_10;
+        int local_11;
+        thundercloud_network_event@ local_14;
+        thundercloud_network_event@ local_12;
+        string local_16;
+        if (!arg0) {
+            return;
+        }
+        local_5 = ("seedverify:" + this.serialize_seed());
+        online.send_event(0, local_5);
+        set_quick_network_speed(500);
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (online.communication_terminated()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+            local_10 = online.queue.get_length();
+            local_11 = 0;
+            for (; local_11 < local_10; local_11++) {
+                @local_14 = @online.queue[local_11];
+                @local_12 = local_14;
+                if (local_12.type != event_receive) {
+                    continue;
+                }
+                if (get_message_type(local_12.message) != "seedverify") {
+                    continue;
+                }
+                local_5 = get_message_contents(local_12.message);
+                local_16 = this.deserialize_seed(local_5, false);
+                if (local_16 != random_get_state()) {
+                    speak("Error! The RNG seeds have become desynchronized! This is a bug that effectively ruins the battle. An alert box will pop up after this message. Press enter to close the message box and then press f10. If the game says \"Debug log exported\", then you did it correctly. After this, take the wireless_battle.txt file from the Manamon folder and send it to me.", true, true, true);
+                    alert("Seed error", (("The seeds no longer are equivalent. Seed fingerprint: " + int64(crc32(local_16))) + ". An attempt has been made to reunify the seeds, so see if the battle is synchronized or whether the damage to the battle session is irreversible."));
+                    if (!online.is_server) {
+                        random_seed = local_16;
+                        random_set_state(random_seed);
+                    }
+                }
+                online.remove_queued_item(local_11);
+                set_normal_network_speed();
+                return;
+            }
+        }
+        set_normal_network_speed();
+    }
+
+    bool received_all_settings()
+    {
+        if (online.is_server) {
+            return true;
+        }
+        if (rules.setup) {
+            return true;
+        }
+        return false;
+    }
+
+    int get_other_side(int arg0)
+    {
+        if (arg0 == 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    void set_network_object(thundercloud_network@ arg0)
+    {
+        wireless.set_network_object(arg0);
+    }
+
+}

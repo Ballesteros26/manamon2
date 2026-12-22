@@ -1,0 +1,249 @@
+// includes/classes/move_scene.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class move_scene {
+    location@ start_position;
+    location@ end_position;
+    float pan_step;
+    float volume_step;
+    bool stationary;
+    int base_speed;
+    int speed;
+    int deviation;
+    interact@ moving_object;
+    pathfinder@ finder;
+    vector[]@ path;
+    timer step_limit;
+    int current_path_index;
+
+    move_scene() {
+        this.reset();
+    }
+
+    move_scene(location@ arg0, location@ arg1, int arg2 = 250, int arg3 = 0) {
+        this.reset();
+        this.set_path(arg0, arg1, arg2, arg3);
+    }
+
+    void reset()
+    {
+        location@ local_1;
+        location@ local_2;
+        pathfinder@ local_5;
+        @local_1 = start_position;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            start_position.fill(-2);
+        } else {
+            @local_2 = make_unset_location(0, -2);
+            @start_position = local_2;
+        }
+        @local_1 = end_position;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            end_position.fill(-2);
+        } else {
+            @local_1 = make_unset_location(0, -2);
+            @end_position = local_1;
+        }
+        pan_step = -2.0;
+        volume_step = -2.0;
+        base_speed = 100;
+        deviation = 0;
+        @local_5 = locator;
+        @finder = local_5;
+        stationary = false;
+    }
+
+    void set_sound_values(float arg0 = - 2, float arg1 = - 2)
+    {
+        if (arg0 > 0.0) {
+            pan_step = arg0;
+        }
+        if (arg1 > 0.0) {
+            volume_step = arg1;
+        }
+    }
+
+    void set_path(location@ arg0, location@ arg1, int arg2 = - 1, int arg3 = - 1)
+    {
+        arg0.copy_base_values_to(start_position);
+        arg1.copy_base_values_to(end_position);
+        if (arg2 > -1) {
+            base_speed = arg2;
+        }
+        if (arg3 >= 0) {
+            deviation = arg3;
+        }
+    }
+
+    void setup_run()
+    {
+        vector[]@ local_1;
+        double local_4;
+        @local_1 = this.find_path();
+        @path = local_1;
+        current_path_index = 0;
+        this.set_next_speed();
+        local_4 = double(speed);
+        step_limit.force(local_4);
+    }
+
+    void run()
+    {
+        this.start();
+        this.poll_until_completion();
+    }
+
+    void poll_until_completion()
+    {
+        while (true) {
+            if (this.poll()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+    }
+
+    void start()
+    {
+        this.setup_run();
+    }
+
+    bool poll()
+    {
+        interact@ local_7;
+        interact@ local_8;
+        if (path.is_empty()) {
+            return true;
+        }
+        if (step_limit.get_elapsed() <= double(speed)) {
+            return false;
+        }
+        this.play_step();
+        @local_7 = moving_object;
+        @local_8 = null;
+        if ((local_7 !is local_8) && (moving_object.type != 67)) {
+            this.set_position();
+        } else {
+            @local_7 = moving_object;
+            @local_8 = null;
+            if ((local_7 !is local_8) && (moving_object.type == 67)) {
+                this.handle_player();
+            }
+        }
+        current_path_index += 1;
+        this.set_next_speed();
+        step_limit.restart();
+        if (current_path_index >= path.get_length()) {
+            path.resize(0);
+            return true;
+        }
+        return false;
+    }
+
+    void play_step()
+    {
+        interact@ local_1;
+        interact@ local_2;
+        int local_6;
+        int local_7;
+        location@ local_10;
+        @local_1 = moving_object;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (moving_object.type == 67)) {
+            return;
+        }
+        local_6 = pool.pan_step;
+        local_7 = pool.volume_step;
+        if (pan_step > -2.0) {
+            pool.pan_step = pan_step;
+        }
+        if (volume_step > -2.0) {
+            pool.volume_step = volume_step;
+        }
+        vector local_9(path[current_path_index]);
+        @local_10 = vector_to_location(local_9);
+        current_map.play_footstep(local_10, stationary);
+        pool.pan_step = local_6;
+        pool.volume_step = local_7;
+    }
+
+    vector[] find_path()
+    {
+        string local_2;
+        vector[]@ local_7;
+        local_2 = string("");
+        @local_7 = finder.find(start_position.x, start_position.y, end_position.x, end_position.y, local_2);
+        return local_7;
+    }
+
+    void create_path_map()
+    {
+        int local_3;
+        local_3 = current_map.world[0].get_length();
+        finder.create_map(current_map.world.get_length(), local_3);
+    }
+
+    void set_next_speed()
+    {
+        speed = random((base_speed - deviation), (base_speed + deviation));
+    }
+
+    int get_number_of_steps_taken()
+    {
+        return current_path_index;
+    }
+
+    void set_moving_object(interact@ arg0)
+    {
+        location@ local_5;
+        location@ local_4;
+        @moving_object = arg0;
+        if (moving_object.type == 67) {
+            @local_5 = start_position;
+            @local_4 = moving_object.get_location();
+            local_4.copy_base_values_to(local_5);
+        }
+    }
+
+    void set_position()
+    {
+        location@ local_4;
+        vector local_3(path[current_path_index]);
+        @local_4 = vector_to_location(local_3);
+        moving_object.set_new_position(local_4);
+    }
+
+    void handle_player()
+    {
+        location@ local_1;
+        location@ local_5;
+        int local_7;
+        int local_6;
+        player_object@ local_8;
+        vector local_4(path[current_path_index]);
+        @local_1 = vector_to_location(local_4);
+        @local_5 = player.get_location();
+        local_7 = local_5.x;
+        @local_5 = player.get_location();
+        if (local_1.x > local_7) {
+            local_6 = 3;
+        } else {
+            if (local_1.x < local_7) {
+                local_6 = 2;
+            } else {
+                if (local_1.y < local_5.y) {
+                    local_6 = 1;
+                } else {
+                    local_6 = 0;
+                }
+            }
+        }
+        @local_8 = cast<player_object@>(moving_object);
+        local_8.walk(local_6, true);
+    }
+
+}

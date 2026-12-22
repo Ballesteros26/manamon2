@@ -1,0 +1,52 @@
+// includes/classes/dormanoid_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dormanoid_manamon : character {
+
+    dormanoid_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(111);
+        local_3 = string("");
+        this.set_name("Dormanoid", false, local_3);
+        this.set_initial_stats(100.0, 98.0, 60.0, 60.0, 65.0, 70.0, 0.0);
+        this.base_experience = 160.0;
+        this.base_gold = 24.0;
+        this.add_elements(10, -1);
+        local_4 = (this.name + " looks human-like to a large degree. It has thick chains around its ankles and handcuff looking chains around its hands. It has no ears and is stooped over like a very elderly man. It carries a large poll made of bone which it leans on.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " have legendary strength when completely unbound. If the chains are surgically removed from its body, its strength usually triples. The bone cane it carries is formed from the last creature it killed. A ") + this.name) + " without a cane will kill the first creature it runs across that has a skeleton in order to create its bone cane. When it has its cane, it is usually docile unless provoked.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(65);
+        this.set_height(0.81);
+        this.set_weight(51.39);
+        this.add_ability(9, -1);
+        this.add_skill(6, 1);
+        this.add_skill(32, 1);
+        this.add_skill(281, 5);
+        this.add_skill(182, 9);
+        this.add_skill(332, 13);
+        this.add_skill(163, 16);
+        this.add_skill(146, 21);
+        this.add_skill(316, 24);
+        this.add_skill(266, 28);
+        this.add_skill(116, 31);
+        this.add_skill(119, 35);
+        this.add_skill(183, 38);
+        this.add_skill(287, 42);
+        this.add_skill(317, 45);
+        this.add_skill(80, 49);
+        this.add_skill(364, 52);
+        this.add_skill(378, 55);
+        this.add_skill(397, 60);
+    }
+
+}

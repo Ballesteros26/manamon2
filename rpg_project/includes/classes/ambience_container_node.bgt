@@ -1,0 +1,302 @@
+// includes/classes/ambience_container_node.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ambience_container_node {
+    string filename;
+    sound@ noise;
+    soundsystem_object@ async_fade_monitor;
+    double volume;
+    bool turn_off_for_weather;
+    world_weather@ weather;
+    bool active;
+    bool temporary;
+    bool paused;
+    bool stopped;
+
+    ambience_container_node() {
+        filename = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        sound@ local_2;
+        sound@ local_1;
+        filename = "";
+        @noise = null;
+        @local_2 = sound();
+        @local_1 = local_2;
+        @noise = local_1;
+        @async_fade_monitor = null;
+        volume = 0.0;
+        turn_off_for_weather = false;
+        @weather = null;
+        active = true;
+        temporary = false;
+        paused = false;
+        stopped = true;
+    }
+
+    bool allowed_to_save()
+    {
+        if (weather is null) {
+            return true;
+        }
+        return false;
+    }
+
+    bool is_weather()
+    {
+        return weather !is null;
+    }
+
+    void prepare_noise()
+    {
+        sound@ local_1;
+        sound@ local_2;
+        sound@ local_4;
+        @local_1 = noise;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_4 = sound();
+            @local_1 = local_4;
+            @noise = local_1;
+            stopped = true;
+        }
+    }
+
+    void create_from_node(ambience_container_node@ arg0)
+    {
+        world_weather@ local_4;
+        world_weather@ local_5;
+        filename = arg0.filename;
+        volume = arg0.volume;
+        turn_off_for_weather = arg0.turn_off_for_weather;
+        active = arg0.active;
+        temporary = arg0.temporary;
+        paused = arg0.paused;
+        stopped = arg0.stopped;
+        @local_4 = arg0.weather;
+        @local_5 = null;
+        if (local_4 !is local_5) {
+            @local_4 = arg0.weather;
+            @weather = local_4;
+        }
+    }
+
+    void load_sound()
+    {
+        string local_4;
+        this.prepare_noise();
+        local_4 = (filename + ".wav");
+        noise.stream(obfuscate_sound_file(local_4));
+        stopped = true;
+    }
+
+    void play(double arg0 = 0)
+    {
+        this.play_internal(int((volume + arg0)));
+    }
+
+    void play_internal(int arg0)
+    {
+        this.prepare_noise();
+        if (!noise.get_active()) {
+            this.load_sound();
+        }
+        if (noise.get_playing()) {
+            return;
+        }
+        noise.set_volume(double(arg0));
+        paused = false;
+        stopped = false;
+        noise.play_looped();
+    }
+
+    void pause()
+    {
+        noise.pause();
+        paused = true;
+    }
+
+    void stop()
+    {
+        sound@ local_1;
+        sound@ local_2;
+        @local_1 = noise;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (noise.get_playing()) {
+            noise.stop();
+        }
+        @local_1 = noise;
+        audio.abort_fades_on_sound(local_1);
+        @async_fade_monitor = null;
+        stopped = true;
+    }
+
+    void close()
+    {
+        sound@ local_1;
+        sound@ local_2;
+        @local_1 = noise;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (noise.get_active()) {
+            noise.close();
+        }
+        @local_1 = noise;
+        audio.abort_fades_on_sound(local_1);
+        @async_fade_monitor = null;
+        stopped = true;
+    }
+
+    bool trade_off(ambience_container@ arg0, ambience_container_node@ arg1)
+    {
+        int local_2;
+        int local_3;
+        int local_4;
+        sound@ local_8;
+        world_weather@ local_10;
+        world_weather@ local_11;
+        ambience_container_node@ local_9;
+        if (!arg1.playing()) {
+            return false;
+        }
+        local_2 = 0;
+        local_3 = arg0.nodes.get_length();
+        for (local_4 = 0; local_4 < local_3; local_4++) {
+            if (arg1.filename == arg0.nodes[local_4].filename) {
+                @local_8 = arg1.noise;
+                arg0.nodes[local_4].swap_sound(local_8);
+                @local_10 = arg0.nodes[local_4].weather;
+                @local_11 = null;
+                if (local_10 !is local_11) {
+                    arg0.nodes[local_4].weather.set_ambience_slot(local_4);
+                    @local_9 = arg0.nodes[local_4];
+                    @arg0.nodes[local_4].weather.ambience_node = local_9;
+                }
+                @local_10 = arg1.weather;
+                @local_11 = null;
+                if (local_10 !is local_11) {
+                    arg1.weather.set_ambience_slot(local_4);
+                }
+                local_2 = 1;
+            }
+        }
+        if (local_2 != 0) {
+            @noise = local_8;
+            stopped = true;
+        }
+        return local_2 != 0;
+    }
+
+    void swap_sound(sound@ arg0)
+    {
+        @noise = arg0;
+        noise.set_volume(volume);
+    }
+
+    bool playing()
+    {
+        if (noise !is null) {
+            return noise.get_playing();
+        }
+        return false;
+    }
+
+    void fade(double arg0, double arg1, double arg2)
+    {
+        sound@ local_4;
+        if (arg0 == 9998.0) {
+            arg0 = volume;
+        }
+        if (arg1 == 9998.0) {
+            arg1 = volume;
+        }
+        @local_4 = noise;
+        ::fade(local_4, arg0, arg1, arg2, true);
+    }
+
+    void async_fade(double arg0, double arg1, double arg2, bool arg3 = false)
+    {
+        sound@ local_4;
+        soundsystem_object@ local_6;
+        if (arg0 == 9998.0) {
+            arg0 = volume;
+        }
+        if (arg1 == 9998.0) {
+            arg1 = volume;
+        }
+        if (arg3) {
+            audio.fade_mode = 1;
+        }
+        @local_4 = noise;
+        @local_6 = audio.fade(local_4, arg0, arg1, int(arg2));
+        @async_fade_monitor = local_6;
+        audio.fade_mode = 0;
+    }
+
+    bool async_fade_in_progress()
+    {
+        if (async_fade_monitor is null) {
+            return false;
+        }
+        if (async_fade_monitor.concluded()) {
+            return false;
+        }
+        return true;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        arg0.set((arg1 + "filename"), filename);
+        arg0.set((arg1 + "volume"), volume);
+        arg0.set((arg1 + "turn_off_for_weather"), turn_off_for_weather);
+        arg0.set((arg1 + "active"), active);
+        arg0.set((arg1 + "temporary"), temporary);
+        arg0.set((arg1 + "paused"), paused);
+        arg0.set((arg1 + "stopped"), stopped);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        double local_5;
+        string local_2;
+        string local_1;
+        bool __nvgt_ret_16;
+        bool __nvgt_out_3_64;
+        bool __nvgt_out_6_85;
+        bool __nvgt_out_3_106;
+        bool __nvgt_out_6_127;
+        bool __nvgt_out_3_148;
+        local_1 = (arg1 + "filename");
+        __nvgt_ret_16 = arg0.get(local_1, local_2);
+        filename = local_2;
+        local_1 = (arg1 + "volume");
+        arg0.get(local_1, local_5);
+        volume = local_5;
+        local_2 = (arg1 + "turn_off_for_weather");
+        arg0.get(local_2, __nvgt_out_3_64);
+        turn_off_for_weather = __nvgt_out_3_64;
+        local_1 = (arg1 + "active");
+        arg0.get(local_1, __nvgt_out_6_85);
+        active = __nvgt_out_6_85;
+        local_2 = (arg1 + "temporary");
+        arg0.get(local_2, __nvgt_out_3_106);
+        temporary = __nvgt_out_3_106;
+        local_1 = (arg1 + "paused");
+        arg0.get(local_1, __nvgt_out_6_127);
+        paused = __nvgt_out_6_127;
+        local_2 = (arg1 + "stopped");
+        arg0.get(local_2, __nvgt_out_3_148);
+        stopped = __nvgt_out_3_148;
+    }
+
+}

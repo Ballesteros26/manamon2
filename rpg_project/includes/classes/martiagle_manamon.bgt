@@ -1,0 +1,48 @@
+// includes/classes/martiagle_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class martiagle_manamon : character {
+
+    martiagle_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(17);
+        local_3 = string("");
+        this.set_name("Martiagle", false, local_3);
+        this.set_initial_stats(64.0, 100.0, 64.0, 61.0, 55.0, 89.0, 0.0);
+        this.base_experience = 162.0;
+        this.base_gold = 31.0;
+        this.set_rareness(75);
+        this.set_height(1.3900000000000001);
+        this.set_weight(42.09);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a dark gray-brown eagle. It is very large. Its wingspan is roughly six feet, nearly two meters. It has white spots on its belly. Its beak is large and formidable. Its claws are razor sharp.");
+        this.set_description(local_4);
+        local_3 = (((((this.name + " are believed to have evolved from the Martial Eagle a few million years ago. Although ") + get_possessive(this.name)) + " body is small, it can carry objects several times larger and heavier than itself. Some mail delivery services have used ") + this.name) + " in the past due to its high intellect and unprecedented memory.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(43, -1);
+        this.add_alternate_ability(103, -1);
+        this.add_skill(8, 1);
+        this.add_skill(5, 1);
+        this.add_skill(20, 7);
+        this.add_skill(62, 13);
+        this.add_skill(304, 17);
+        this.add_skill(11, 20);
+        this.add_skill(63, 24);
+        this.add_skill(336, 29);
+        this.add_skill(64, 31);
+        this.add_skill(68, 36);
+        this.add_skill(65, 39);
+        this.add_skill(372, 43);
+        this.add_skill(66, 48);
+    }
+
+}

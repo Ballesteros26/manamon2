@@ -1,0 +1,48 @@
+// includes/classes/sculpton_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sculpton_manamon : character {
+
+    sculpton_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(132);
+        local_3 = string("");
+        this.set_name("Sculpton", false, local_3);
+        this.set_initial_stats(85.0, 50.0, 92.0, 23.0, 86.0, 28.0, 0.0);
+        this.base_experience = 147.0;
+        this.base_gold = 30.0;
+        this.set_rareness(100);
+        this.set_height(2.0);
+        this.set_weight(205.0);
+        this.add_elements(19, -1);
+        local_3 = (((this.name + " is a bipedal creature made entirely of solid stone. It has no tail. It has a large stomach which does not shrink or expand to accommodate fat. It has a thin spike in the middle of each of its fists. Its eyes show an expression of fear, regardless of ") + get_possessive(this.name)) + " mood or feelings.");
+        this.set_description(local_3);
+        local_3 = (("Now more fit for the caves than its prior form, " + this.name) + " can climb walls and even walk across the ceiling  of a cave by embedding its knuckle spikes into the stone. It will drop unexpectedly from the roof, instantly killing any creature below.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(55, -1);
+        this.add_skill(126, 1);
+        this.add_skill(6, 1);
+        this.add_skill(345, 6);
+        this.add_skill(121, 9);
+        this.add_skill(15, 14);
+        this.add_skill(189, 18);
+        this.add_skill(221, 21);
+        this.add_skill(199, 25);
+        this.add_skill(383, 28);
+        this.add_skill(157, 30);
+        this.add_skill(40, 35);
+        this.add_skill(24, 38);
+        this.add_skill(256, 42);
+        @local_25 = this.add_transformation(133, 0, 45, -1, -1);
+    }
+
+}

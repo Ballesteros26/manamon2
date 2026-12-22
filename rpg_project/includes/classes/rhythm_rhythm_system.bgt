@@ -1,0 +1,317 @@
+// includes/classes/rhythm_rhythm_system.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class rhythm_system {
+        string save_directory;
+        pack_file@ pack;
+        bool computer_controlled;
+        rhythm::song@ current_song;
+        bool debug_keys;
+
+        rhythm_system() {
+            save_directory = (get_DIRECTORY_APPDATA() + "\\Vgstorm.com\\Arrhythmia2/");
+            computer_controlled = false;
+            debug_keys = false;
+            this.set_global_system();
+        }
+
+        rhythm_system(bool arg0) {
+            save_directory = (get_DIRECTORY_APPDATA() + "\\Vgstorm.com\\Arrhythmia2/");
+            computer_controlled = false;
+            debug_keys = false;
+            this.set_global_system();
+            if (arg0) {
+                this.start();
+            }
+        }
+
+        void handle_pack()
+        {
+            pack_file@ local_1;
+            pack_file@ local_2;
+            string local_5;
+            @local_1 = pack_file();
+            @local_2 = local_1;
+            @pack = local_2;
+            pack.open("assets.dat");
+            if (get_SCRIPT_COMPILED()) {
+                local_5 = "assets.dat";
+                set_sound_storage(local_5);
+                set_sound_decryption_key("rhythmstuff", true);
+            }
+        }
+
+        void initialize()
+        {
+            rhythm::rhythm_ui@ local_1;
+            rhythm::rhythm_ui@ local_2;
+            rhythm::sound_effect@ local_4;
+            @local_1 = rhythm::ui;
+            @local_2 = null;
+            if (local_1 is local_2) {
+                this.make_ui();
+            }
+            rhythm::ui.make_menu();
+            this.setup_world();
+            this.setup_campaigns();
+            this.preload_general_sounds();
+            @local_4 = rhythm::sound_effect();
+            @rhythm::se = local_4;
+            this.load();
+        }
+
+        void start()
+        {
+            this.handle_pack();
+            this.initialize();
+        }
+
+        void save()
+        {
+            string local_1;
+            file@ local_5;
+            dictionary@ local_7;
+            dictionary@ local_8;
+            local_1 = string_trim_right(save_directory, 1);
+            if (!directory_exists(local_1)) {
+                directory_create(local_1);
+            }
+            @local_5 = file();
+            local_5.open((save_directory + "data.dat"), "wb");
+            @local_7 = dictionary();
+            @local_8 = local_7;
+            this.serialize_all(local_8);
+            @local_8 = local_7;
+            local_5.write(string_encrypt(serialize(local_8), "rhek"));
+        }
+
+        void load()
+        {
+            this.deserialize_all(this.get_save_data_dictionary());
+        }
+
+        dictionary@ get_save_data_dictionary()
+        {
+            file@ local_1;
+            dictionary@ local_9;
+            dictionary@ local_8;
+            @local_1 = file();
+            local_1.open((save_directory + "data.dat"), "rb");
+            @local_9 = deserialize(string_decrypt(local_1.read(0.0), "rhek"));
+            @local_8 = dictionary();
+            local_8 = local_9;
+            @local_9 = local_8;
+            return local_9;
+        }
+
+        void serialize_all(dictionary@ arg0)
+        {
+            int local_4;
+            int local_5;
+            string local_9;
+            dictionary@ local_10;
+            rhythm::challenge@ local_12;
+            rhythm::challenge@ local_13;
+            arg0.set("current_world", int64(rhythm::ui.current_world));
+            local_4 = rhythm::ui.worlds.get_length();
+            arg0.set("worlds", int64(local_4));
+            for (local_5 = 0; local_5 < local_4; local_5++) {
+                local_9 = ("worlds_" + int64(local_5));
+                @local_10 = arg0;
+                rhythm::ui.worlds[local_5].serialize(local_10, local_9);
+            }
+            @local_12 = rhythm::ui.next_challenge;
+            @local_13 = null;
+            if (local_12 is local_13) {
+                arg0.set("nullchallenge", 0);
+                return;
+            }
+            arg0.delete("nullchallenge");
+            @local_10 = arg0;
+            rhythm::ui.next_challenge.serialize(local_10, "next_challenge");
+        }
+
+        void deserialize_all(dictionary@ arg0)
+        {
+            int local_5;
+            int64 __nvgt_out_3_12;
+            int64 __nvgt_out_3_63;
+            int local_6;
+            string local_10;
+            dictionary@ local_11;
+            rhythm::challenge@ local_13;
+            rhythm::challenge@ local_14;
+            if (arg0.exists("current_world")) {
+                arg0.get("current_world", __nvgt_out_3_12);
+                rhythm::ui.current_world = int(__nvgt_out_3_12);
+            } else {
+                rhythm::ui.current_world = 0;
+            }
+            if (!arg0.exists("worlds")) {
+                return;
+            }
+            arg0.get("worlds", __nvgt_out_3_63);
+            local_5 = int(__nvgt_out_3_63);
+            local_6 = 0;
+            for (; local_6 < local_5; local_6++) {
+                if (local_6 >= rhythm::ui.worlds.get_length()) {
+                    alert("Notice", "World removed.");
+                    continue;
+                }
+                local_10 = ("worlds_" + int64(local_6));
+                @local_11 = arg0;
+                rhythm::ui.worlds[local_6].deserialize(local_11, local_10);
+            }
+            if (!arg0.exists("nullchallenge")) {
+                @local_13 = rhythm::challenge();
+                @local_14 = local_13;
+                @rhythm::ui.next_challenge = local_14;
+                @local_11 = arg0;
+                rhythm::ui.next_challenge.deserialize(local_11, "next_challenge");
+            }
+        }
+
+        void make_ui()
+        {
+            @rhythm::ui = rhythm::rhythm_ui();
+        }
+
+        void setup_world()
+        {
+            rhythm::parser@ local_1;
+            string local_3;
+            string local_4;
+            rhythm::world@[]@ local_5;
+            @local_1 = rhythm::parser();
+            local_3 = "world.txt";
+            local_4 = this.get_data_filename(local_3);
+            local_1.read_file(local_4);
+            @local_5 = local_1.parse_world();
+            @rhythm::ui.worlds = local_5;
+            @local_5 = rhythm::ui.worlds;
+            rhythm::ui.worlds[0].unlock();
+        }
+
+        void setup_campaigns()
+        {
+            rhythm::parser@ local_1;
+            string local_3;
+            string local_4;
+            rhythm::campaign@[]@ local_5;
+            @local_1 = rhythm::parser();
+            local_3 = "campaigns.txt";
+            local_4 = this.get_data_filename(local_3);
+            local_1.read_file(local_4);
+            @local_5 = local_1.parse_campaigns();
+            @rhythm::ui.campaigns = local_5;
+        }
+
+        void preload_general_sounds()
+        {
+            this.preload_add("general/ok.wav");
+            this.preload_add("general/results.wav");
+            this.preload_add("general/superb.wav");
+            this.preload_add("general/try_again.wav");
+            this.preload_add("general/tut_success.wav");
+            this.preload_add("general/tut_final.wav");
+            this.preload_add("general/big_select.wav");
+            this.preload_add("general/challenge_fail.wav");
+            this.preload_add("general/over_challenge.wav");
+            this.preload_add("general/notify_challenge.wav");
+        }
+
+        void set_menu(string arg0)
+        {
+            rhythm::ui.menu.set_callback(@rhythm::rhythm_callback, arg0);
+        }
+
+        void preload_add(string arg0)
+        {
+            string local_1;
+            string local_3;
+            local_1 = arg0;
+            local_3 = this.get_audio_filename(local_1);
+            rhythm::preload_add(local_3);
+        }
+
+        string get_audio_path()
+        {
+            return "audio/";
+        }
+
+        string get_data_path()
+        {
+            return "level/";
+        }
+
+        void set_global_system()
+        {
+            @rhythm::system = this;
+        }
+
+        void set_current_song(song@ arg0)
+        {
+            @current_song = arg0;
+        }
+
+        string get_prepend_for_fx()
+        {
+            return "";
+        }
+
+        string get_append_for_fx()
+        {
+            return "";
+        }
+
+        string get_data_filename(string arg0)
+        {
+            return this.get_data_path() + arg0;
+        }
+
+        string get_audio_filename(string arg0)
+        {
+            return this.get_audio_path() + arg0;
+        }
+
+        string obfuscate_sound_file(string arg0)
+        {
+            return arg0;
+        }
+
+        string obfuscate_data_file(string arg0)
+        {
+            return arg0;
+        }
+
+        void waiting()
+        {
+            rhythm::monitor_callback@ local_4;
+            rhythm::monitor_callback@ local_5;
+            wait(3);
+            if (key_down(KEY_LMENU) && key_pressed(KEY_F4)) {
+                exit();
+            }
+            @local_4 = rhythm::global_monitor_callback;
+            @local_5 = null;
+            if (local_4 !is local_5) {
+                rhythm::global_monitor_callback();
+            }
+        }
+
+        parser@ get_parser(string arg0)
+        {
+            rhythm::parser().read_file(arg0);
+            return rhythm::parser();
+        }
+
+        string get_bgm_dir()
+        {
+            return "bgm/";
+        }
+
+    }
+}

@@ -1,0 +1,45 @@
+// includes/classes/manja_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manja_manamon : character {
+
+    manja_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(51);
+        local_3 = string("");
+        this.set_name("Manja", false, local_3);
+        this.set_initial_stats(35.0, 58.0, 50.0, 60.0, 50.0, 80.0, 0.0);
+        this.base_experience = 74.0;
+        this.base_gold = 9.0;
+        this.set_rareness(160);
+        this.set_height(1.3800000000000001);
+        this.set_weight(65.0);
+        this.add_elements(18, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " is humanoid and has been likened to a ninja warrior in both appearance and nature. It fights in skin tight black robes and wields two shadow daggers. Its whole body, from head to toe, is black which makes it extremely stealthy in the shadows. The only visible parts of its body, underneath the robes, are its two red eyes.");
+        this.set_description(local_4);
+        local_4 = (("Its daggers are actually parts of " + get_possessive(this.name)) + " body. They can retract into its body and be conjured again at any moment. The daggers can pierce any solid object. The daggers are rumored to leave curses in the victims that they pierce.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(61, -1);
+        this.add_skill(114, 1);
+        this.add_skill(3, 1);
+        this.add_skill(26, 5);
+        this.add_skill(115, 11);
+        this.add_skill(24, 16);
+        this.add_skill(116, 22);
+        this.add_skill(309, 25);
+        this.add_skill(80, 27);
+        @local_25 = this.add_transformation(52, 0, 28, -1, -1);
+    }
+
+}

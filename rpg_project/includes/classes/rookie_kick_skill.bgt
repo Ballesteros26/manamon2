@@ -1,0 +1,31 @@
+// includes/classes/rookie_kick_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rookie_kick_skill : skill {
+
+    rookie_kick_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 50;
+        this.set_max_up(20);
+        this.set_type(115);
+        this.critical_rate = 12;
+        this.add_element(18);
+        this.accuracy = 90;
+        this.add_attribute(skill_kicking);
+        this.set_description("The user attacks the foe with an inexperienced kick.");
+        local_4 = string("");
+        local_5 = "Rookie Kick";
+        this.set_name(local_5, local_4);
+    }
+
+}

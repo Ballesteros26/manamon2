@@ -1,0 +1,94 @@
+// includes/classes/person.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class person : interact {
+
+    person() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "person";
+        this.type = 6;
+        this.pan_step = 1.9950000047683716;
+        this.volume_step = 3.5;
+        this.moving_volume_step = 1.5;
+        this.moving_pan_step = 1.75;
+    }
+
+    void act()
+    {
+        this.interact_with_player();
+    }
+
+    void act_always()
+    {
+        if (!this.can_object_act()) {
+            if (this.can_move()) {
+                if (this.too_far_away(20, null)) {
+                    return;
+                }
+                this.object_move();
+            }
+            return;
+        }
+        this.interact_with_player();
+    }
+
+    void play_footstep_sound(location@ arg0, bool arg1 = false)
+    {
+        int local_1;
+        int local_3;
+        location@ local_4;
+        local_1 = pool.volume_step;
+        local_3 = pool.pan_step;
+        pool.volume_step = this.moving_volume_step;
+        pool.pan_step = this.moving_pan_step;
+        @local_4 = arg0;
+        current_map.play_footstep(local_4, arg1);
+        pool.volume_step = local_1;
+        pool.pan_step = local_3;
+    }
+
+    bool can_object_act()
+    {
+        location@ local_3;
+        if (this.object_allowed_to_interact_with_player()) {
+            @local_3 = player.get_location();
+            if (this.is_in_sight(local_3)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool object_allowed_to_interact_with_player()
+    {
+        return true;
+    }
+
+    void make_moving()
+    {
+        location@ local_3;
+        this.set_act_always(true, -9999999);
+        @local_3 = make_unset_location(0, 0);
+        this.set_sight(local_3);
+    }
+
+    void interact_with_player()
+    {
+        this.pause_on_act();
+        this.standard_act();
+        this.resume_on_act();
+    }
+
+    bool allow_explicit_interaction()
+    {
+        return true;
+    }
+
+}

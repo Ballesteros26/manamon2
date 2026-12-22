@@ -1,0 +1,29 @@
+// includes/classes/electric_shield_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class electric_shield_skill : skill {
+
+    electric_shield_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect_element_boost@ local_10;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(82);
+        this.target_self = true;
+        this.add_element(4);
+        this.set_description("The user puts up a barrier which reduces the damage dealt by electric type moves for 10 turns.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Electric Shield", local_3);
+        @local_10 = this.add_field_element_boost(4, 0.4, 2, 10, 10, "A wall of electricity forms.", "Electric Shield's effect wore off.");
+    }
+
+}

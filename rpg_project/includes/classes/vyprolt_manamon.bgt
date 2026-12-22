@@ -1,0 +1,49 @@
+// includes/classes/vyprolt_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vyprolt_manamon : character {
+
+    vyprolt_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(190);
+        local_3 = string("");
+        this.set_name("Vyprolt", false, local_3);
+        this.set_initial_stats(55.0, 77.0, 94.0, 90.0, 78.0, 60.0, 0.0);
+        this.base_experience = 145.0;
+        this.base_gold = 29.0;
+        this.set_rareness(60);
+        this.set_height(1.28);
+        this.set_weight(37.64);
+        this.add_elements(20, -1);
+        this.add_elements(4, -1);
+        local_3 = (((((this.name + " is made of the same lightweight metal as its prior form, except its colors are reversed. ") + get_possessive(this.name)) + " body is predominately yellow with gray coloring running down its stomach and onto its face. ") + this.name) + " has the same area of scales around its head. The area around its head is the same yellow color, but with spots and stripes of various white and gray colors. It also has three metal fangs on both sides of its mouth. It hovers a few inches off the ground, usually flexing its coils when idle.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " seldom ever lie flat out, most of the time it curves its body up so it looks like it is standing. ") + this.name) + " are masters at staring contests. If you make eye contact with this creature you will not be able to look away. They use this skill to their advantage during battle and will strike when their opponent is in somewhat of a daze.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(25, -1);
+        this.add_skill(140, 1);
+        this.add_skill(128, 1);
+        this.add_skill(76, 7);
+        this.add_skill(163, 11);
+        this.add_skill(83, 15);
+        this.add_skill(261, 19);
+        this.add_skill(22, 22);
+        this.add_skill(24, 25);
+        this.add_skill(346, 28);
+        this.add_skill(144, 31);
+        this.add_skill(262, 36);
+        this.add_skill(77, 41);
+        this.add_skill(382, 44);
+        this.add_skill(157, 46);
+        this.add_skill(21, 51);
+    }
+
+}

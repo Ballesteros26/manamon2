@@ -1,0 +1,25 @@
+// includes/classes/scorch_ointment_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class scorch_ointment_item : status_cure, collect {
+
+    scorch_ointment_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        status_cure::reset();
+        local_2 = "Scorch Ointment";
+        this.set_name(local_2);
+        this.type = 4;
+        this.cost = 50;
+        this.item_classification = 1;
+        this.add_status_type(2);
+        this.description = "An ointment which can be rubbed on the skin to cure the scorch status.";
+    }
+
+}

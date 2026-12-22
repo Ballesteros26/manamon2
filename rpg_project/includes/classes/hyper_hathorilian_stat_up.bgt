@@ -1,0 +1,130 @@
+// includes/classes/hyper_hathorilian_stat_up.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_hathorilian_stat_up : status {
+    bool seventy_five_percent;
+    bool fifty_percent;
+    bool twenty_five_percent;
+
+    hyper_hathorilian_stat_up() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 15000004;
+        this.add_runs(17);
+        this.add_runs(5);
+        this.persistent = true;
+        seventy_five_percent = false;
+        fifty_percent = false;
+        twenty_five_percent = false;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        hyper_hathorilian_manamon@ local_2;
+        int local_1;
+        int local_4;
+        secure_double@ local_15;
+        string local_17;
+        sound@ local_21;
+        int local_23;
+        int local_24;
+        string local_20;
+        @local_2 = cast<hyper_hathorilian_manamon@>(this.owner);
+        local_1 = local_2.form;
+        local_4 = int(get_percent(this.owner.stat[0].base, this.owner.stat[0].current));
+        if (local_1 == 2) {
+            if (!fifty_percent && (local_4 <= 50)) {
+                this.upgrade_all_stats(1);
+                fifty_percent = true;
+            }
+            if (!seventy_five_percent && (local_4 <= 75)) {
+                this.upgrade_all_stats(2);
+                seventy_five_percent = true;
+            }
+            if (!twenty_five_percent && (local_4 <= 25)) {
+                this.upgrade_all_stats(2);
+                twenty_five_percent = true;
+            }
+        }
+        @local_15 = @this.owner.stat[0].current;
+        if ((local_1 == 1) && (local_15.opCmp(1.0) == 0)) {
+            @local_2 = cast<hyper_hathorilian_manamon@>(this.owner);
+            local_2.form += 1;
+            local_17 = string("");
+            @local_21 = play_se("scene/hyper_hathorilian_form_change", true, 0.0, 0, local_17, false, 100.0);
+            this.owner.say(0, true, 100.0);
+            this.owner.stat[0].current = this.owner.stat[0].base;
+            local_23 = this.owner.stat.get_length();
+            for (local_24 = 0; local_24 < local_23; local_24++) {
+                this.owner.stat[local_24].set_stage_to_zero();
+            }
+        }
+        @local_15 = @this.owner.stat[0].current;
+        if ((local_1 == 2) && (local_15.opCmp(1.0) == 0)) {
+            local_20 = string("");
+            @local_21 = play_se("scene/hyper_hathorilian_form_change", true, 0.0, 0, local_20, false, 100.0);
+            speak("Wait, Oghma, stop this right now!", true, true, false);
+            fight.set_outcome(7);
+            return false;
+        }
+        if (this.info.runs == 5) {
+            if (local_4 < 10) {
+                this.upgrade_all_stats(0);
+            }
+        }
+        return false;
+    }
+
+    void upgrade_all_stats(int arg0 = 0)
+    {
+        stat_change_message@ local_13;
+        stat_change_message@ local_12;
+        int[]@ local_3;
+        int[]@ local_5;
+        int[]@ local_1;
+        int local_6;
+        stat_change_helper@[]@ local_7;
+        int local_8;
+        stat_change_helper@ local_10;
+        string local_15;
+        string local_16;
+        stat_change_helper@[]@ local_11;
+        character@ local_17;
+        if (arg0 == 0) {
+            int[] __nvgt_list_4_40 = {1, 2, 3, 4, 5};
+            @local_3 = __nvgt_list_4_40;
+            @local_5 = local_3;
+            @local_1 = local_5;
+        }
+        if (arg0 == 1) {
+            int[] __nvgt_list_4_79 = {1, 3};
+            @local_3 = __nvgt_list_4_79;
+            @local_5 = local_3;
+            @local_1 = local_5;
+        }
+        if (arg0 == 2) {
+            int[] __nvgt_list_4_118 = {2, 4};
+            @local_3 = __nvgt_list_4_118;
+            @local_5 = local_3;
+            @local_1 = local_5;
+        }
+        local_6 = local_1.get_length();
+        @local_7 = array<stat_change_helper@>();
+        for (local_8 = 0; local_8 < local_6; local_8++) {
+            @local_10 = create_stat_change(local_1[local_8], 1);
+            local_7.insert_last(local_10);
+        }
+        local_15 = string("");
+        local_16 = string("");
+        @local_11 = local_7;
+        @local_17 = this.owner;
+        this.owner.modify_stat_stages(local_17, local_11, local_16, local_15, false, false, local_13, local_12);
+    }
+
+}

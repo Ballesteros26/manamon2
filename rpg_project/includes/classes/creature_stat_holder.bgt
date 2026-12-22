@@ -1,0 +1,27 @@
+// includes/classes/creature_stat_holder.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class creature_stat_holder {
+    string name;
+    int counter;
+
+    creature_stat_holder() {
+        name = string();
+        name = "";
+        counter = 0;
+    }
+
+    int opCmp(creature_stat_holder@ arg0)
+    {
+        if (counter > arg0.counter) {
+            return 1;
+        }
+        if (counter == arg0.counter) {
+            return 0;
+        }
+        return -1;
+    }
+
+}

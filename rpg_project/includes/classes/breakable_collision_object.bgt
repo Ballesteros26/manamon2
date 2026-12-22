@@ -1,0 +1,34 @@
+// includes/classes/breakable_collision_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class breakable_collision_object : interact_collision {
+    string break_sound;
+
+    breakable_collision_object() {
+        break_sound = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact_collision::reset();
+        this.type = 44;
+        break_sound = "";
+        this.solid = true;
+    }
+
+    void impact(interact@ arg0)
+    {
+        string local_3;
+        string local_8;
+        local_3 = string("");
+        local_8 = break_sound;
+        this.play_sound(local_8, false, 1.75, 1.75, -2.0, local_3, false);
+        rest(50);
+        this.check_events();
+        this.set_inactive();
+    }
+
+}

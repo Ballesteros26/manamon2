@@ -1,0 +1,28 @@
+// includes/classes/holy_medallion_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class holy_medallion_equipment : equipment, collect {
+
+    holy_medallion_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        item@ local_7;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 136;
+        this.add_ability(10000004, true);
+        this.set_stat_boost(3, 0, 1.25);
+        local_6 = "Holy Medallion";
+        this.set_name(local_6);
+        this.cost = 15000;
+        @local_7 = create_item(28);
+        this.description = (local_7.get_description() + " It increases the magic attack stat by 25 percent, but the user suffers 10 percent backlash damage on its moves.");
+    }
+
+}

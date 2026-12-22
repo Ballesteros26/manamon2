@@ -1,0 +1,30 @@
+// includes/classes/flash_scale_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flash_scale_skill : skill {
+
+    flash_scale_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(15);
+        this.set_type(348);
+        this.target_self = true;
+        this.add_stat_change(8, 1, 100, false);
+        this.add_stat_change(5, 1, 100, false);
+        this.add_element(6);
+        this.set_description("The user causes its body to light up to a frighteningly high intensity. The user's evasion and speed is boosted.");
+        local_6 = string("");
+        local_7 = "Flash Scale";
+        this.set_name(local_7, local_6);
+    }
+
+}

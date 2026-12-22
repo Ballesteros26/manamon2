@@ -1,0 +1,29 @@
+// includes/classes/wing_slash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wing_slash_skill : skill {
+
+    wing_slash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(20);
+        this.set_type(194);
+        this.add_element(7);
+        this.set_description("A fierce slash from the user's wing damages the foe.");
+        this.accuracy = 100;
+        local_3 = string("");
+        local_4 = "Wing Slash";
+        this.set_name(local_4, local_3);
+    }
+
+}

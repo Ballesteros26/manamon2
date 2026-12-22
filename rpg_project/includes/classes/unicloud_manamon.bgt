@@ -1,0 +1,44 @@
+// includes/classes/unicloud_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class unicloud_manamon : character {
+
+    unicloud_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(266);
+        local_3 = string("");
+        this.set_name("Unicloud", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 47.0, 60.0, 47.0, 55.0, 0.0);
+        this.base_experience = 70.0;
+        this.base_gold = 9.0;
+        this.set_rareness(170);
+        this.set_height(0.99);
+        this.set_weight(41.6);
+        this.add_elements(4, -1);
+        this.add_elements(13, -1);
+        local_3 = (((this.name + " is a blue and white horse-like Manamon with a golden yellow horn on its forehead. ") + get_possessive(this.name)) + " front half is blue while its hind quarters are white. The two colors are separated by a lightning bolt-shaped line. Its hooves are the same golden yellow color as its horn.");
+        this.set_description(local_3);
+        local_3 = (this.name + " lives at high altitudes, usually far away from civilization. They conduct electricity through their head horn which is stored in their body for both defensive purposes but also to be used to boost their speed in times of danger. They can store a large amount of lightning energy, which is then released in powerful bursts.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(58, -1);
+        this.add_skill(175, 1);
+        this.add_skill(76, 1);
+        this.add_skill(266, 7);
+        this.add_skill(285, 10);
+        this.add_skill(336, 14);
+        this.add_skill(90, 17);
+        this.add_skill(83, 21);
+        this.add_skill(180, 23);
+        @local_25 = this.add_transformation(267, 0, 25, -1, -1);
+    }
+
+}

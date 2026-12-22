@@ -1,0 +1,30 @@
+// includes/classes/tail_smack_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tail_smack_skill : skill {
+
+    tail_smack_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 20;
+        this.set_max_up(30);
+        this.set_type(305);
+        this.add_element(14);
+        this.add_stat_change(2, -1, 100, false);
+        this.set_description("The user smacks the foe with its powerful tail. It always lowers the foe's defense.");
+        this.accuracy = 100;
+        local_6 = string("");
+        local_7 = "Tail Smack";
+        this.set_name(local_7, local_6);
+    }
+
+}

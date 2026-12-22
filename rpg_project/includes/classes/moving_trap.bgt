@@ -1,0 +1,33 @@
+// includes/classes/moving_trap.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class moving_trap : trap {
+
+    moving_trap() {
+        super();
+    }
+
+    void reset()
+    {
+        trap::reset();
+        this.type = 34;
+        this.solid = false;
+        this.pan_step = 3.950000047683716;
+        this.volume_step = 3.0;
+        this.percent_damage = 50.0;
+        this.flat_damage = 0.0;
+        this.hit_rate = 500.0;
+        this.save_local_position = true;
+    }
+
+    void act_always()
+    {
+        this.object_move();
+        if (this.is_inside(player.get_location())) {
+            trap::deal_damage();
+        }
+    }
+
+}

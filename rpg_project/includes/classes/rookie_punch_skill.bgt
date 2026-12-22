@@ -1,0 +1,31 @@
+// includes/classes/rookie_punch_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rookie_punch_skill : skill {
+
+    rookie_punch_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 30;
+        this.set_max_up(25);
+        this.set_type(114);
+        this.add_element(18);
+        this.accuracy = 100;
+        this.critical_rate = 12;
+        this.add_attribute(skill_punching);
+        this.set_description("The user throws a weak punch at the foe.");
+        local_4 = string("");
+        local_5 = "Rookie Punch";
+        this.set_name(local_5, local_4);
+    }
+
+}

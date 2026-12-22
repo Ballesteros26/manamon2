@@ -1,0 +1,49 @@
+// includes/classes/dramegon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dramegon_manamon : character {
+
+    dramegon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(74);
+        local_3 = string("");
+        this.set_name("Dramegon", false, local_3);
+        this.set_initial_stats(77.0, 90.0, 75.0, 85.0, 75.0, 63.0, 0.0);
+        this.base_experience = 153.0;
+        this.base_gold = 23.0;
+        this.add_elements(6, -1);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " has the body of a bird and the head of a dragon. It has twilight blue feathers that absorb water and coral horns on its head. It has a long neck and a large dark patch on the underside of its torso. Its feet are shaped like flippers making it able to both fly and swim.");
+        this.set_description(local_4);
+        local_4 = (("Along with " + get_possessive(this.name)) + " ability to both fly and swim, it also can absorb water. When it absorbs water, it can grow up to 10 times its starting size. When in the air with absorbed water, it can cause a water tornado to start from its black patch on its stomach.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(70);
+        this.set_height(6.21);
+        this.set_weight(153.4);
+        this.add_ability(13, -1);
+        this.add_skill(1, 1);
+        this.add_skill(105, 4);
+        this.add_skill(150, 8);
+        this.add_skill(3, 12);
+        this.add_skill(30, 16);
+        this.add_skill(237, 19);
+        this.add_skill(151, 24);
+        this.add_skill(104, 27);
+        this.add_skill(44, 31);
+        this.add_skill(278, 34);
+        this.add_skill(152, 37);
+        this.add_skill(193, 40);
+        this.add_skill(153, 45);
+        this.add_skill(154, 54);
+    }
+
+}

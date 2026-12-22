@@ -1,0 +1,52 @@
+// includes/classes/ohmeleon_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ohmeleon_manamon : character {
+
+    ohmeleon_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(270);
+        local_3 = string("");
+        this.set_name("Ohmeleon", false, local_3);
+        this.set_initial_stats(68.0, 65.0, 66.0, 80.0, 80.0, 64.0, 0.0);
+        this.base_experience = 143.0;
+        this.base_gold = 22.0;
+        this.set_rareness(50);
+        this.set_height(0.33000000000000007);
+        this.set_weight(32.1);
+        this.add_elements(4, -1);
+        local_4 = (("This florescent blue lizard is covered in psychedelic green and yellow patterns. Its large eyes are pure white and glow. " + this.name) + " has a long white and blue striped tongue which also glows. Its tail curls slightly at the end into a tight spiral.");
+        this.set_description(local_4);
+        local_4 = (("Although " + this.name) + " spends most of its time on the ground, foraging, they are rather adept climbers. These omnivorous Manamon will hunt far and wide and low and high in the night to satisfy their needs. Though typically not aggressive, they will stun their foes by flaring their luminescent hides and attack if threatened.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(8, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(305, 6);
+        this.add_skill(76, 9);
+        this.add_skill(220, 12);
+        this.add_skill(318, 14);
+        this.add_skill(346, 17);
+        this.add_skill(195, 20);
+        this.add_skill(103, 24);
+        this.add_skill(347, 27);
+        this.add_skill(344, 31);
+        this.add_skill(348, 34);
+        this.add_skill(349, 40);
+        this.add_skill(153, 43);
+        this.add_skill(77, 47);
+        this.add_skill(281, 52);
+        @local_24 = this.add_transformation(271, 0, 55, -1, -1);
+    }
+
+}

@@ -1,0 +1,44 @@
+// includes/classes/blaizond_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class blaizond_manamon : character {
+
+    blaizond_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(124);
+        local_3 = string("");
+        this.set_name("Blaizond", false, local_3);
+        this.set_initial_stats(75.0, 112.0, 70.0, 78.0, 100.0, 70.0, 0.0);
+        this.base_experience = 146.0;
+        this.base_gold = 25.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a quadruped dog-like creature. It has a dark orange muzzle and bright red fur on the rest of its body. Its fur is fluffy all over the body, but in no place more so than the upper stomach and lower chest. It has a ring of red fire around its muzzle.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " have a fiery body and a fiery soul. ") + this.name) + " becomes very angry when it sees larger Manamon attacking smaller Manamon and will come to the smaller Manamon's defense. ") + this.name) + " are largely herbivores, but will sometimes seek out prey much larger than itself.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(50);
+        this.set_height(0.8800000000000001);
+        this.set_weight(15.6);
+        this.add_ability(65, -1);
+        this.add_skill(1, 1);
+        this.add_skill(132, 1);
+        this.add_skill(4, 7);
+        this.add_skill(113, 12);
+        this.add_skill(20, 18);
+        this.add_skill(34, 24);
+        this.add_skill(196, 30);
+        this.add_skill(133, 36);
+        this.add_skill(247, 43);
+        this.add_skill(35, 49);
+    }
+
+}

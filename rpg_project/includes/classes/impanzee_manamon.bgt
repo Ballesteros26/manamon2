@@ -1,0 +1,44 @@
+// includes/classes/impanzee_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class impanzee_manamon : character {
+
+    impanzee_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(255);
+        local_3 = string("");
+        this.set_name("Impanzee", false, local_3);
+        this.set_initial_stats(60.0, 60.0, 50.0, 25.0, 40.0, 50.0, 0.0);
+        this.base_experience = 76.0;
+        this.base_gold = 7.0;
+        this.set_rareness(170);
+        this.set_height(0.8800000000000001);
+        this.set_weight(10.7);
+        this.add_elements(14, -1);
+        this.add_elements(18, -1);
+        local_3 = (((this.name + " has the appearance of a small yellow ape. It has a few stripes of red coloration along its back and its outer arms. These arms are quite long, especially compared to the rest of its body. ") + get_possessive(this.name)) + " feet, palms and face are a soft gray color.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " likes to spend its time swinging about the forest canopy. They are known to be quite competitive and when not racing one another across the treetops, they will spar on the forest floor. Not deterred by their small stature, ") + this.name) + " are unfailingly brave.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(77, -1);
+        this.add_alternate_ability(94, -1);
+        this.add_skill(114, 1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 6);
+        this.add_skill(304, 10);
+        this.add_skill(36, 14);
+        this.add_skill(58, 17);
+        this.add_skill(80, 20);
+        @local_25 = this.add_transformation(256, 0, 20, -1, -1);
+    }
+
+}

@@ -1,0 +1,85 @@
+// includes/classes/melton_farm_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class melton_farm_item : flier_item, collect {
+
+    melton_farm_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        item::reset();
+        local_2 = "Melton Farm Flier";
+        this.set_name(local_2);
+        this.type = 1;
+        this.cost = -1;
+        this.flier_text = "Melton's Farm has fruit to sell.[/]Was your harvest not significant enough to feed your family this winter?[/]We've got plenty over here at Melton's farm![/]Only 50 gold for a fruit basket.[/]Complete contents inside.";
+        this.description = "A flier advertising the sale at Melton's farm.";
+    }
+
+    bool use()
+    {
+        map@ local_4;
+        int local_8;
+        int local_9;
+        int local_10;
+        int local_11;
+        int local_12;
+        interact@ local_16;
+        interact@ local_17;
+        field_flier@ local_18;
+        field_flier@ local_19;
+        map@ local_7;
+        if (!flier_item::use()) {
+            return false;
+        }
+        @local_4 = map_from_name("vensek");
+        local_8 = 0;
+        local_9 = local_4.interacts.get_length();
+        local_10 = 0;
+        while (local_10 < local_9) {
+            local_11 = 0;
+            local_12 = 0;
+            for (; local_12 < local_9; local_12++) {
+                if ((local_4.interacts[local_10].type != 10) || (local_4.interacts[local_12].type != 10)) {
+                    continue;
+                }
+                @local_16 = local_4.interacts[local_10];
+                @local_17 = local_4.interacts[local_12];
+                if (local_16 is local_17) {
+                    continue;
+                }
+                @local_18 = cast<field_flier@>(local_4.interacts[local_10]);
+                if (local_18.origin_item.type != 1) {
+                    continue;
+                }
+                @local_19 = cast<field_flier@>(local_4.interacts[local_12]);
+                @local_18 = local_19;
+                if (local_18.origin_item.type != 1) {
+                    continue;
+                }
+                if ((get_delta(local_4.interacts[local_10].get_x(), local_4.interacts[local_12].get_x()) + get_delta(local_4.interacts[local_10].get_y(), local_4.interacts[local_12].get_y())) < 7) {
+                    @local_7 = local_4;
+                    if (get_melton_farm_fliers_on_map(local_7) >= 7) {
+                        storyline_scroll("Some of my fliers are too close together.", true, true, false);
+                    }
+                    return true;
+                }
+                if (local_11 == 0) {
+                    local_8++;
+                    local_11 = 1;
+                }
+            }
+            local_10++;
+        }
+        if (local_8 < 7) {
+            return true;
+        }
+        return true;
+    }
+
+}

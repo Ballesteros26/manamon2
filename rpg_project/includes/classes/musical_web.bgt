@@ -1,0 +1,50 @@
+// includes/classes/musical_web.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class musical_web : interact {
+    int critic_slot;
+    string note;
+
+    musical_web() {
+        note = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 59;
+        this.solid = false;
+        this.pan_step = 4.0;
+        this.volume_step = 7.0;
+        this.set_importance(4, 0);
+        this.sound_file = "musical_web";
+        note = "";
+    }
+
+    void act()
+    {
+        location@ local_2;
+        string local_8;
+        string local_12;
+        musical_critic@ local_15;
+        @local_2 = player.get_location();
+        if (!this.is_inside(local_2)) {
+            return;
+        }
+        pool.behind_pitch_decrease = 0.0;
+        local_8 = string("");
+        local_12 = ("musical_web_sounds/" + note);
+        this.play_sound(local_12, false, -2.0, -2.0, 100.0, local_8, false);
+        if (!global_interacts[critic_slot].active || (int(global_interacts[critic_slot].mode) > 0)) {
+            return;
+        }
+        if (!this.control_keys_were_down) {
+            @local_15 = cast<musical_critic@>(global_interacts[critic_slot]);
+            local_15.add_note(note);
+        }
+    }
+
+}

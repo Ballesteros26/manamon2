@@ -1,0 +1,57 @@
+// includes/classes/ms_drive_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ms_drive_item : key_item, collect {
+
+    ms_drive_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 96;
+        local_3 = "MS Drive";
+        this.set_name(local_3);
+        this.description = "A rectangular, solid steel device. It has a USB connector on its bottom, like a flash drive. Two large letters, an M and an S, appear on one side of the device.";
+        this.field_item = true;
+    }
+
+    bool use()
+    {
+        string local_8;
+        string local_11;
+        int local_9;
+        map@ local_4;
+        location@ local_12;
+        if ((int(global_interacts[dark_supercomputer_slot].mode) < 2) || !current_map.has_id(5)) {
+            this.item_speak("The MS Drive does not seem to perform any useful action right now.");
+            return false;
+        }
+        local_8 = string("");
+        local_11 = "Please select destination.";
+        local_9 = multiple_choice(local_11, "Oghma's House[nc]Requia Gallery", local_8, true, true, true);
+        if (local_9 == 1) {
+            @local_4 = map_from_name("kiarre->oghmas_house");
+            @local_12 = location_2d(9, 10, -2, -2);
+            teleport(local_12, local_4, "interacts/warp");
+            this.exit_bag = true;
+        }
+        if (local_9 == 2) {
+            this.exit_bag = true;
+            @local_4 = map_from_name("kiarre->requia_gallery");
+            @local_12 = location_2d(9, 10, -2, -2);
+            teleport(local_12, local_4, "interacts/warp");
+        }
+        return false;
+    }
+
+    string get_quantity_adjective()
+    {
+        return "the";
+    }
+
+}

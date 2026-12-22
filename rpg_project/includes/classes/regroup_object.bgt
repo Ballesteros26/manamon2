@@ -1,0 +1,53 @@
+// includes/classes/regroup_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class regroup_object : ability {
+
+    regroup_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 90;
+        this.add_runs(13);
+        local_3 = "Regroup";
+        this.set_name(local_3);
+        this.description = "If hit by a move dealing 50 percent or more of the user's full health, its defenses are sharply boosted.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int[]@ local_13;
+        int local_15;
+        stat_change_helper@[]@ local_16;
+        int local_17;
+        stat_change_helper@ local_19;
+        string local_21;
+        string local_22;
+        stat_change_helper@[]@ local_23;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        if (this.info.damage_dealt < percentage(this.owner.stat[0].base, 50.0)) {
+            return;
+        }
+        int[] __nvgt_list_14_82 = {2, 4};
+        @local_13 = __nvgt_list_14_82;
+        local_15 = local_13.get_length();
+        @local_16 = array<stat_change_helper@>();
+        for (local_17 = 0; local_17 < local_15; local_17++) {
+            @local_19 = create_stat_change(local_13[local_17], 2);
+            local_16.insert_last(local_19);
+        }
+        local_21 = string("");
+        local_22 = string("");
+        @local_23 = local_16;
+        this.change_stat(local_23, null, false, local_22, local_21, false);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/stone_pyramid_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_pyramid_skill : skill {
+
+    stone_pyramid_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(18);
+        this.set_type(254);
+        this.accuracy = 95;
+        this.add_element(19);
+        this.add_stat_change(5, -1, 20, false);
+        this.set_description("The user rapidly creates a large stone structure around the foe. The haste with which it was built causes it to collapse, crushing the opponent. It may lower the opponent's speed.");
+        local_6 = string("");
+        local_7 = "Stone Pyramid";
+        this.set_name(local_7, local_6);
+    }
+
+}

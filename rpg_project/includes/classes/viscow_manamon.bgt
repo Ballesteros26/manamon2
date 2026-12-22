@@ -1,0 +1,44 @@
+// includes/classes/viscow_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class viscow_manamon : character {
+
+    viscow_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(195);
+        local_3 = string("");
+        this.set_name("Viscow", false, local_3);
+        this.set_initial_stats(55.0, 45.0, 77.0, 35.0, 77.0, 44.0, 0.0);
+        this.base_experience = 70.0;
+        this.base_gold = 6.0;
+        this.add_elements(16, -1);
+        local_4 = (this.name + " is a quadrupedal calf with a maturing horn beginning to poke out of its forehead. It has small cloven hooves. It has an almost exclusively purple body except for its horn which is black. It has large, oddly shaped ears, however this Manamon is completely deaf.");
+        this.set_description(local_4);
+        local_4 = (("This Manamon is fully capable of taking care of itself from the second it is born. Its developing horn is poisonous, but not as poisonous as it will become as " + this.name) + " grows older. Its hooves also carry poison. Its blood is acidic, so if attacked, its blood will burn through the infiltrating object.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(150);
+        this.set_height(0.81);
+        this.set_weight(20.0);
+        this.set_male_rate(100);
+        this.add_ability(70, -1);
+        this.add_ability(7, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(264, 5);
+        this.add_skill(4, 11);
+        this.add_skill(186, 14);
+        this.add_skill(270, 19);
+        @local_24 = this.add_transformation(196, 0, 20, -1, -1);
+    }
+
+}

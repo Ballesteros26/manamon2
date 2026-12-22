@@ -1,0 +1,50 @@
+// includes/classes/araknite_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class araknite_manamon : character {
+
+    araknite_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(253);
+        local_3 = string("");
+        this.set_name("Araknite", false, local_3);
+        this.set_initial_stats(70.0, 90.0, 85.0, 95.0, 80.0, 88.0, 0.0);
+        this.base_experience = 160.0;
+        this.base_gold = 23.0;
+        this.add_elements(1, -1);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " looks like a large scorpian with three glowing orange eyes set in its head like jewels. This black coloration is almost uniform with the exception of the tips of its pincers and legs and the large orange stinger at the end of its tail. Running down the tail to the base of its back is a transparent vein which glows with lava-like venom.");
+        this.set_description(local_4);
+        local_3 = (((this.name + " is a nocturnal hunter. In the dark, it is easily spotted by the bright orange venom in its tail, warding off potential attackers and ensuring it remains undisturbed. ") + get_possessive(this.name)) + " molten venom can melt steel and concentrated doses have even been known to dissolve diamond.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(0.24000000000000002);
+        this.set_weight(13.5);
+        this.set_rareness(80);
+        this.add_ability(91, -1);
+        this.add_alternate_ability(51, -1);
+        this.add_skill(112, 1);
+        this.add_skill(2, 3);
+        this.add_skill(20, 6);
+        this.add_skill(315, 11);
+        this.add_skill(327, 15);
+        this.add_skill(118, 21);
+        this.add_skill(31, 24);
+        this.add_skill(328, 28);
+        this.add_skill(95, 32);
+        this.add_skill(329, 35);
+        this.add_skill(253, 40);
+        this.add_skill(330, 46);
+        this.add_skill(34, 53);
+        this.add_skill(42, 56);
+    }
+
+}

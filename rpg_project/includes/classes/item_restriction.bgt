@@ -1,0 +1,59 @@
+// includes/classes/item_restriction.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class item_restriction {
+    item_restriction_entry@[] entries;
+
+    item_restriction() {
+    }
+
+    void add_restriction(int arg0, int arg1)
+    {
+        item_restriction_entry@ local_1;
+        @local_1 = item_restriction_entry();
+        local_1.type = arg0;
+        local_1.value = arg1;
+        entries.insert_last(local_1);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int local_6;
+        string local_8;
+        dictionary@ local_9;
+        local_1 = entries.get_length();
+        arg0.set((arg1 + "entries"), int64(local_1));
+        for (local_6 = 0; local_6 < local_1; local_6++) {
+            local_8 = ((arg1 + "entries_") + int64(local_6));
+            @local_9 = arg0;
+            entries[local_6].serialize(local_9, local_8);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int64 __nvgt_out_5_20;
+        bool __nvgt_ret_20;
+        int local_7;
+        item_restriction_entry@ local_8;
+        item_restriction_entry@ local_9;
+        string local_11;
+        dictionary@ local_12;
+        __nvgt_ret_20 = arg0.get((arg1 + "entries"), __nvgt_out_5_20);
+        local_1 = int(__nvgt_out_5_20);
+        entries.resize(int(__nvgt_out_5_20));
+        for (local_7 = 0; local_7 < local_1; local_7++) {
+            @local_8 = item_restriction_entry();
+            @local_9 = local_8;
+            @entries[local_7] = local_9;
+            local_11 = ((arg1 + "entries_") + int64(local_7));
+            @local_12 = arg0;
+            entries[local_7].deserialize(local_12, local_11);
+        }
+    }
+
+}

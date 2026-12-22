@@ -1,0 +1,66 @@
+// includes/classes/stable_health_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stable_health_object : ability {
+
+    stable_health_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 35;
+        local_3 = "Stable Health";
+        this.set_name(local_3);
+        this.description = "The Manamon is immune to moves which deal damage independently of Effect Points, such as Daring Comeback, Soul Split and Piledriver. This does not effect moves which have dynamic effect points such as Aqua Zap, Charge of Fury, etc. It also makes the Manamon immune to one hit KO attacks.";
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        int local_1;
+        damage_formula_override@ local_3;
+        damage_formula_override@ local_4;
+        string local_6;
+        string local_7;
+        string local_8;
+        local_1 = 0;
+        @local_3 = arg0.alternate_damage_formula;
+        @local_4 = @user_level_damage;
+        if (local_3 is local_4) {
+            local_1 = 1;
+        }
+        @local_3 = arg0.alternate_damage_formula;
+        @local_4 = @always_40_damage;
+        if (local_3 is local_4) {
+            local_1 = 1;
+        }
+        @local_3 = arg0.alternate_damage_formula;
+        @local_4 = @daring_comeback_damage;
+        if (local_3 is local_4) {
+            local_1 = 1;
+        }
+        if (arg0.effect == 6) {
+            if (!arg0.is_super_move()) {
+                local_1 = 1;
+            }
+        }
+        if (arg0.percent_damage_to_deal > 0) {
+            local_1 = 1;
+        }
+        if (local_1 == 0) {
+            return false;
+        }
+        local_6 = this.owner.display_name;
+        local_7 = get_possessive(local_6);
+        local_8 = (local_7 + " ");
+        local_7 = (local_8 + this.name);
+        local_8 = (local_7 + " ability prevented any affect.");
+        arg1 = local_8;
+        return true;
+    }
+
+}

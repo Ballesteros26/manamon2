@@ -1,0 +1,27 @@
+// includes/classes/pesticide_wrap_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pesticide_wrap_equipment : equipment, collect {
+
+    pesticide_wrap_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 117;
+        this.add_element_modifier(8, 0.8, false);
+        local_6 = "Pesticide Wrap";
+        this.set_name(local_6);
+        this.cost = 5000;
+        this.add_required_element(3);
+        this.add_ability(10000002, true);
+        this.description = "This cloth wrap reduces the damage of insect moves by 20%, and the offending Manamon will suffer a little damage if the insect move was physical. It can only be worn by plant types.";
+    }
+
+}

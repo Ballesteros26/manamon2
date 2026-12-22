@@ -1,0 +1,209 @@
+// includes/classes/conveyor_belt.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class conveyor_belt : interact {
+    int direction;
+    int original_direction;
+    int speed;
+    bool player_on_conveyor;
+    bool lock_all_movement;
+
+    conveyor_belt() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 68;
+        this.sound_file = "conveyor_belt";
+        direction = -1;
+        speed = 200;
+        this.solid = false;
+        this.pan_step = 5.0;
+        this.volume_step = 5.0;
+        original_direction = -1;
+        player_on_conveyor = false;
+        this.register_prevent_act_type(75);
+        this.can_override_tiles = true;
+        this.set_importance(0, 0);
+        lock_all_movement = false;
+    }
+
+    void act_always()
+    {
+        location@ local_3;
+        int local_1;
+        @local_3 = player.get_location();
+        local_1 = (this.is_inside(local_3) ? 1 : 0);
+        if (player_on_conveyor && (local_1 == 0)) {
+            this.leave_conveyor_belt(false);
+            return;
+        }
+        if ((local_1 != 0) && !player_on_conveyor) {
+            this.get_on_conveyor_belt();
+            return;
+        }
+        if (local_1 != 0) {
+            if (this.action_timer.get_elapsed() >= double(speed)) {
+                this.action_timer.restart();
+                this.action_timer.pause();
+                this.move_player();
+                this.action_timer.restart();
+            }
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_6;
+        dictionary@ local_7;
+        if (direction != original_direction) {
+            arg0.set((arg1 + "direction"), int64(direction));
+            arg0.set((arg1 + "original_direction"), int64(original_direction));
+        }
+        arg0.set((arg1 + "player_on_conveyor"), player_on_conveyor);
+        arg0.set((arg1 + "lock_all_movement"), lock_all_movement);
+        local_6 = arg1;
+        @local_7 = arg0;
+        interact::serialize(local_7, local_6);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_4_29;
+        int64 __nvgt_out_4_50;
+        bool __nvgt_out_2_73;
+        bool __nvgt_out_5_94;
+        string local_6;
+        dictionary@ local_7;
+        if (arg0.exists((arg1 + "direction"))) {
+            arg0.get((arg1 + "direction"), __nvgt_out_4_29);
+            direction = int(__nvgt_out_4_29);
+            arg0.get((arg1 + "original_direction"), __nvgt_out_4_50);
+            original_direction = int(__nvgt_out_4_50);
+        }
+        arg0.get((arg1 + "player_on_conveyor"), __nvgt_out_2_73);
+        player_on_conveyor = __nvgt_out_2_73;
+        arg0.get((arg1 + "lock_all_movement"), __nvgt_out_5_94);
+        lock_all_movement = __nvgt_out_5_94;
+        local_6 = arg1;
+        @local_7 = arg0;
+        interact::deserialize(local_7, local_6);
+    }
+
+    void exit_area(map@ arg0)
+    {
+        interact::exit_area(arg0);
+        if (player_on_conveyor) {
+            this.leave_conveyor_belt(true);
+        }
+    }
+
+    tile@ get_tile_override(location@ arg0)
+    {
+        tile@ local_3;
+        if (this.is_inside(arg0)) {
+            @local_3 = get_tile_by_id(12);
+            return local_3;
+        }
+        return null;
+    }
+
+    void set_permissions()
+    {
+        this.set_act_always(true, -9999999);
+    }
+
+    void move_player()
+    {
+        location@ local_1;
+        location@ local_4;
+        @local_1 = make_unset_location(0, -2);
+        @local_4 = local_1;
+        if (!player.anticipate_new_position(direction, local_4, true, true, true)) {
+            return;
+        }
+        player.set_original_values(true);
+        @local_4 = local_1;
+        player.set_new_position(local_4);
+        player.last_moved_direction = direction;
+        player.moved_to_tile(true, true, false, false);
+        @local_4 = player.get_location();
+        if (player_on_conveyor && !this.is_inside(local_4)) {
+            this.leave_conveyor_belt(false);
+        }
+    }
+
+    void get_on_conveyor_belt()
+    {
+        int[]@ local_2;
+        if (player.currently_on_conveyor_belt) {
+            return;
+        }
+        this.play_get_on_conveyor_belt_sound();
+        @local_2 = this.get_forbidden_movement();
+        player.forbid_movement(local_2);
+        player_on_conveyor = true;
+        player.disable_game_keys = true;
+        player.currently_on_conveyor_belt = true;
+    }
+
+    void play_get_on_conveyor_belt_sound()
+    {
+        string local_4;
+        local_4 = "sounds/interacts/get_on_conveyor.wav";
+        pool.play_stationary(local_4, false, false);
+    }
+
+    void play_get_off_conveyor_belt_sound()
+    {
+        string local_4;
+        local_4 = "sounds/interacts/leave_conveyor.wav";
+        pool.play_stationary(local_4, false, false);
+    }
+
+    void leave_conveyor_belt(bool arg0 = false)
+    {
+        if (!arg0) {
+            this.play_get_off_conveyor_belt_sound();
+        }
+        player.allow_movement();
+        player_on_conveyor = false;
+        player.disable_game_keys = false;
+        player.currently_on_conveyor_belt = false;
+    }
+
+    void change_direction(int arg0)
+    {
+        direction = arg0;
+    }
+
+    int[] get_forbidden_movement()
+    {
+        int[]@ local_2;
+        int[]@ local_4;
+        if (lock_all_movement) {
+            int[] __nvgt_list_3_36 = {2, 3, 0, 1};
+            @local_2 = __nvgt_list_3_36;
+            @local_4 = array<int>();
+            @local_4 = local_2;
+            return local_4;
+        }
+        if ((direction == 2) || (direction == 3)) {
+            int[] __nvgt_list_3_94 = {2, 3};
+            @local_2 = __nvgt_list_3_94;
+            @local_4 = array<int>();
+            @local_4 = local_2;
+            return local_4;
+        }
+        int[] __nvgt_list_3_129 = {0, 1};
+        @local_2 = __nvgt_list_3_129;
+        @local_4 = array<int>();
+        @local_4 = local_2;
+        return local_4;
+    }
+
+}

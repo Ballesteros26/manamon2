@@ -1,0 +1,45 @@
+// includes/classes/drabao_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class drabao_manamon : character {
+
+    drabao_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(120);
+        local_3 = string("");
+        this.set_name("Drabao", false, local_3);
+        this.set_initial_stats(44.0, 61.0, 45.0, 49.0, 63.0, 56.0, 0.0);
+        this.base_experience = 92.0;
+        this.base_gold = 13.0;
+        this.set_rareness(80);
+        this.set_height(1.26);
+        this.set_weight(3.8);
+        this.add_elements(6, -1);
+        local_4 = (this.name + " is a small serpent dragon with a long, coiled, serpentine body, four legs and small wings. Its scales are sharp and colored a dark shade of green. Its tongue is fork shaped and teeth are razor sharp.");
+        this.set_description(local_4);
+        local_4 = (this.name + " sleeps throughout most of the year - only waking to feed. Its wings are not fully grown and are barely strong enough to keep it a flight for more than 30 seconds at a time.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(12, -1);
+        this.add_skill(13, 1);
+        this.add_skill(14, 1);
+        this.add_skill(76, 9);
+        this.add_skill(192, 14);
+        this.add_skill(347, 19);
+        this.add_skill(176, 22);
+        this.add_skill(193, 26);
+        this.add_skill(395, 31);
+        this.add_skill(172, 34);
+        @local_24 = this.add_transformation(121, 0, 35, -1, -1);
+    }
+
+}

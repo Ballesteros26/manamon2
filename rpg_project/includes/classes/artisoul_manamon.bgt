@@ -1,0 +1,49 @@
+// includes/classes/artisoul_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class artisoul_manamon : character {
+
+    artisoul_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(254);
+        local_3 = string("");
+        this.set_name("Artisoul", false, local_3);
+        this.set_initial_stats(80.0, 80.0, 80.0, 80.0, 80.0, 75.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 22.0;
+        this.add_elements(14, -1);
+        local_4 = (((this.name + " looks like a giant, white bodied, brown faced hedgehog. It is covered in spines which seem to leak some sort of fluid. It has no visible ears but still seems capable of receiving auditory information in some manner. It has four toes on each of its four feet, though ") + this.name) + " frequently are born with at least one extra toe on one of its feet. It has no visible tail, though if you inspect it very closely you can find a short stubby tail hidden among its spines.");
+        this.set_description(local_4);
+        local_4 = (("That fluid leaking from its spines is actually a form of ink. " + this.name) + " is an artistic manamon who forcefully detaches its spines to create paint brushes. Its paintings are said to come to life, but this has never been illustrated or proven, leading most people to dismiss these myths.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(100);
+        this.set_height(0.48000000000000004);
+        this.set_weight(3.18);
+        this.add_ability(82, -1);
+        this.add_skill(6, 1);
+        this.add_skill(0, 1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 5);
+        this.add_skill(58, 9);
+        this.add_skill(100, 12);
+        this.add_skill(103, 15);
+        this.add_skill(163, 18);
+        this.add_skill(202, 20);
+        this.add_skill(304, 23);
+        this.add_skill(129, 26);
+        this.add_skill(157, 29);
+        this.add_skill(119, 34);
+        this.add_skill(281, 37);
+        this.add_skill(282, 37);
+    }
+
+}

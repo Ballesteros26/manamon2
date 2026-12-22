@@ -1,0 +1,25 @@
+// includes/classes/yellow_star_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class yellow_star_equipment : equipment, collect {
+
+    yellow_star_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 37;
+        local_3 = "Yellow Star";
+        this.set_name(local_3);
+        this.add_element_modifier(4, 1.25, true);
+        this.cost = 8000;
+        this.description = "A yellow lance with a star shaped handle. It boosts the power of electric moves by twenty-five percent.";
+    }
+
+}

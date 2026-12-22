@@ -1,0 +1,49 @@
+// includes/classes/fauntozaur_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fauntozaur_manamon : character {
+
+    fauntozaur_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(6);
+        local_3 = string("");
+        this.set_name("Fauntozaur", false, local_3);
+        this.set_initial_stats(105.0, 75.0, 85.0, 80.0, 85.0, 74.0, 0.0);
+        this.base_experience = 170.0;
+        this.base_gold = 40.0;
+        this.set_rareness(50);
+        this.set_height(2.48);
+        this.set_weight(100.0);
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks like a fully matured giraffe. Its neck, although very flexible, seems to be coated with thick marine scales which give protection to the neck as well as making it a formidable weapon. Its neck is about 50 inches, or 1.27 meters. Its fur is primarily blue, accept for the fur around its legs which is pitch black.");
+        this.set_description(local_4);
+        local_4 = (((((this.name + " remain very flexible even under high pressure from the depth of the ocean. ") + this.name) + " enjoy floating a meter or so below the water and sticking its head above water to look around. Many seamen have mistaken ") + this.name) + " for a sea serpent, owing to the incredibly long neck.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(29, -1);
+        this.add_skill(0, 1);
+        this.add_skill(2, 1);
+        this.add_skill(14, 7);
+        this.add_skill(331, 11);
+        this.add_skill(39, 14);
+        this.add_skill(40, 17);
+        this.add_skill(42, 21);
+        this.add_skill(41, 25);
+        this.add_skill(364, 29);
+        this.add_skill(43, 32);
+        this.add_skill(230, 35);
+        this.add_skill(44, 39);
+        this.add_skill(45, 44);
+        this.add_skill(221, 47);
+        this.add_skill(46, 52);
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/guerrerrol_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class guerrerrol_manamon : character {
+
+    guerrerrol_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(99);
+        local_3 = string("");
+        this.set_name("Guerrerrol", false, local_3);
+        this.set_initial_stats(88.0, 85.0, 65.0, 65.0, 73.0, 88.0, 0.0);
+        this.base_experience = 135.0;
+        this.base_gold = 26.0;
+        this.set_rareness(80);
+        this.set_height(2.1);
+        this.set_weight(174.7);
+        this.add_elements(3, -1);
+        this.add_elements(18, -1);
+        local_4 = (this.name + " looks like a silverback gorilla, with forearms that are un-proportionately large compared to the rest of its body. Both its fur and eyes are bright white and it has 3 inch fangs that constantly protrude from its mouth. Its hands are bright green and it's able to generate a vine-like material from them. Two leaves stick up from its shoulders.");
+        this.set_description(local_4);
+        local_4 = (((("It usually moves around by knuckle-walking, although over great distances they have been known to travel through the vines in trees. Due to " + this.name) + " being able to create vines through its hands, and the vines being edible, ") + this.name) + " never has to worry about not finding food.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(19, -1);
+        this.add_skill(97, 1);
+        this.add_skill(114, 4);
+        this.add_skill(47, 8);
+        this.add_skill(115, 13);
+        this.add_skill(234, 17);
+        this.add_skill(119, 22);
+        this.add_skill(169, 27);
+        this.add_skill(371, 30);
+        this.add_skill(170, 33);
+        this.add_skill(72, 37);
+        this.add_skill(392, 40);
+        this.add_skill(43, 44);
+        this.add_skill(171, 50);
+    }
+
+}

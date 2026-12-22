@@ -1,0 +1,45 @@
+// includes/classes/portrait_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class portrait_object : ability {
+    bool changed_element;
+
+    portrait_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 82;
+        local_3 = "Portrait";
+        this.set_name(local_3);
+        this.add_runs(0);
+        this.description = "It takes on the elemental type of its foe when it first enters battle. If there are multiple foes, it will take on the type of a random foe.";
+        changed_element = false;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_3;
+        int[]@ local_8;
+        string local_10;
+        if (!changed_element) {
+            changed_element = true;
+            @local_3 = arg1[random(0, (arg1.get_length() - 1))];
+            this.owner.elements = local_3.elements;
+            @local_8 = this.owner.elements;
+            local_10 = (((this.owner.display_name + " becomes ") + list_elements(local_8)) + " type!");
+            battle_message(local_10, false, true);
+        }
+    }
+
+    void remove_from_field_maintenance()
+    {
+        changed_element = false;
+    }
+
+}

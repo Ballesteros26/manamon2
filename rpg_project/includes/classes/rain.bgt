@@ -1,0 +1,26 @@
+// includes/classes/rain.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rain : weather {
+
+    rain() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        string local_6;
+        weather::reset();
+        this.type = 4;
+        this.add_element(2, 1.5);
+        this.add_element(1, 0.5);
+        this.bgs = "rain";
+        local_5 = "The rainy weather has subsided.";
+        local_6 = "It started to rain!";
+        this.set_texts(local_6, local_5);
+    }
+
+}

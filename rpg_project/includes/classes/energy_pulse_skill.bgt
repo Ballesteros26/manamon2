@@ -1,0 +1,30 @@
+// includes/classes/energy_pulse_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class energy_pulse_skill : skill {
+
+    energy_pulse_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 85;
+        this.set_max_up(15);
+        this.set_type(283);
+        this.accuracy = 100;
+        this.set_special(true, true);
+        this.add_element(5);
+        this.set_description("A wave of energy is generated which raps itself around the foe and explodes.");
+        local_4 = string("");
+        local_5 = "Energy Pulse";
+        this.set_name(local_5, local_4);
+    }
+
+}

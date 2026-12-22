@@ -1,0 +1,50 @@
+// includes/classes/myaneko_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class myaneko_manamon : character {
+
+    myaneko_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(91);
+        local_3 = string("");
+        this.set_name("Myaneko", false, local_3);
+        this.set_initial_stats(220.0, 70.0, 15.0, 75.0, 15.0, 100.0, 0.0);
+        this.base_experience = 190.0;
+        this.base_gold = 25.0;
+        this.set_rareness(70);
+        this.set_height(2.58);
+        this.set_weight(60.0);
+        this.add_elements(13, -1);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " is an upright walking cat. It has pure black fur, wears a golden crown around its head, and has razor sharp claws. Its tall ears and whiskers are black and its tail is made of pure gold. It also has a golden aura surrounding it at all times.");
+        this.set_description(local_4);
+        local_4 = (((((((this.name + " is a divine feline. Many people believe ") + this.name) + " offers good luck, some claiming owning a ") + this.name) + " would lead to supernatural financial prosperity. ") + this.name) + " is said to be lucky in many other ways as well, since it always seems to be able to avoid danger from other feral Manamon.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(0, -1);
+        this.add_alternate_ability(53, 4);
+        this.add_skill(0, 1);
+        this.add_skill(136, 5);
+        this.add_skill(139, 10);
+        this.add_skill(164, 14);
+        this.add_skill(283, 17);
+        this.add_skill(55, 21);
+        this.add_skill(56, 24);
+        this.add_skill(155, 27);
+        this.add_skill(102, 30);
+        this.add_skill(165, 35);
+        this.add_skill(233, 38);
+        this.add_skill(67, 42);
+        this.add_skill(141, 46);
+        this.add_skill(131, 51);
+    }
+
+}

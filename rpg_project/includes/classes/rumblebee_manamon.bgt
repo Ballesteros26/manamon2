@@ -1,0 +1,54 @@
+// includes/classes/rumblebee_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rumblebee_manamon : character {
+
+    rumblebee_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(263);
+        local_3 = string("");
+        this.set_name("Rumblebee", false, local_3);
+        this.set_initial_stats(68.0, 115.0, 74.0, 58.0, 64.0, 75.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 23.0;
+        this.set_rareness(70);
+        this.set_height(1.46);
+        this.set_weight(38.5);
+        this.add_elements(8, -1);
+        this.add_elements(18, -1);
+        local_3 = (((this.name + " looks like an upright wasp with two legs, four arms and a set of translucent body-length wings. ") + get_possessive(this.name)) + " body is primarily yellow with black stripes and markings. The markings on its face form an intricate mask not unlike that of a luchador wrestler.");
+        this.set_description(local_3);
+        local_3 = (((((get_possessive(this.name) + " grip is incredibly powerful. If one is unlucky enough to get caught by its grapple, struggling will only tighten the Manamon's vice-like control. Although ") + this.name) + " will attempt to take a fight to the ground for a decisive victory, it is more than capable of holding its own in an upright battle. Its wings allow ") + this.name) + " to perform various aerial wrestling moves.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(78, -1);
+        this.add_skill(191, 1);
+        this.add_skill(185, 1);
+        this.add_skill(24, 1);
+        this.add_skill(74, 6);
+        this.add_skill(336, 10);
+        this.add_skill(304, 13);
+        this.add_skill(309, 16);
+        this.add_skill(238, 19);
+        this.add_skill(71, 21);
+        this.add_skill(296, 25);
+        this.add_skill(225, 29);
+        this.add_skill(310, 32);
+        this.add_skill(194, 35);
+        this.add_skill(163, 38);
+        this.add_skill(297, 43);
+        this.add_skill(332, 46);
+        this.add_skill(240, 49);
+        this.add_skill(62, 52);
+        this.add_skill(392, 56);
+        this.add_skill(307, 66);
+    }
+
+}

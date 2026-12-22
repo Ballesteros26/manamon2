@@ -1,0 +1,49 @@
+// includes/classes/eksponge_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eksponge_manamon : character {
+
+    eksponge_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(151);
+        local_3 = string("");
+        this.set_name("Eksponge", false, local_3);
+        this.set_initial_stats(60.0, 50.0, 108.0, 70.0, 108.0, 85.0, 0.0);
+        this.base_experience = 145.0;
+        this.base_gold = 23.0;
+        this.add_elements(2, -1);
+        local_4 = (((this.name + " is a medium sized sea sponge. It has a hard outer body with holes in it allowing water to flow through to the soft material within. ") + this.name) + " have small flippers, allowing them to swim, something regular Sea Sponges cannot do. It can also grow legs for land travel if put in the right situation.");
+        this.set_description(local_4);
+        local_4 = (this.name + " generates water constantly and feeds the water through itself, allowing it to be self-sufficient without the need for an external water supply. It needs the water for nutrients and also to flush out unwanted objects. While on land, it is able to take in limited nutrients from air. The more humid the air, the better.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(80);
+        this.set_height(0.8500000000000001);
+        this.set_weight(15.77);
+        this.add_ability(17, -1);
+        this.add_alternate_ability(29, -1);
+        this.add_skill(140, 1);
+        this.add_skill(96, 5);
+        this.add_skill(223, 9);
+        this.add_skill(105, 15);
+        this.add_skill(15, 18);
+        this.add_skill(336, 22);
+        this.add_skill(152, 25);
+        this.add_skill(133, 30);
+        this.add_skill(151, 36);
+        this.add_skill(163, 40);
+        this.add_skill(44, 45);
+        this.add_skill(166, 50);
+        @local_24 = this.add_transformation(261, 0, 50, -1, -1);
+    }
+
+}

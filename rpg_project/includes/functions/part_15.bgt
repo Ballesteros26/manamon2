@@ -1,0 +1,896 @@
+// includes/functions/part_15.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+location@ range_2d(int arg0, int arg1, int arg2, int arg3)
+{
+    location@ local_1;
+    @local_1 = location_2d(arg0, arg2, arg1, arg3);
+    return local_1;
+}
+
+location@ range_3d(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    location@ local_1;
+    @local_1 = location_3d(arg0, arg2, arg4, arg1, arg3, arg5);
+    return local_1;
+}
+
+location@ location_entire_map()
+{
+    location@ local_5;
+    @local_5 = location_2d(0, -3, -4, 0);
+    return local_5;
+}
+
+location@ location_square(int arg0, int arg1, int arg2)
+{
+    location@ local_3;
+    @local_3 = location_2d(arg0, arg1, (arg0 + arg2), (arg1 - arg2));
+    return local_3;
+}
+
+thundercloud_network@ make_tc_network()
+{
+    thundercloud_network().set_server_error_handler(@tc_error_handler);
+    return thundercloud_network();
+}
+
+minigame@ create_minigame(int arg0)
+{
+    minigame@ local_1;
+    if (arg0 == 0) {
+        @local_1 = slot_machine();
+    }
+    if (arg0 == 1) {
+        @local_1 = manaflex();
+    }
+    if (arg0 == 2) {
+        @local_1 = coin_collector();
+    }
+    if (arg0 == 3) {
+        @local_1 = manamem();
+    }
+    if (arg0 == 4) {
+        @local_1 = monseye();
+    }
+    if (arg0 == 5) {
+        @local_1 = highlow();
+    }
+    if (arg0 == 6) {
+        @local_1 = spacemon();
+    }
+    if (arg0 == 7) {
+        @local_1 = mathmon();
+    }
+    if (arg0 == 9) {
+        @local_1 = hacker();
+    }
+    if (arg0 == 10) {
+        @local_1 = downfall();
+    }
+    if (arg0 == 11) {
+        @local_1 = anagrams();
+    }
+    if (arg0 == 8) {
+        @local_1 = hangmon();
+    }
+    if (arg0 == 12) {
+        @local_1 = wordchain();
+    }
+    if (arg0 == 13) {
+        @local_1 = chronometry();
+    }
+    if (arg0 == 14) {
+        @local_1 = treadmill();
+    }
+    return local_1;
+}
+
+string a_or_an(string arg0, bool arg1 = false, bool arg2 = false)
+{
+    string local_1;
+    string local_2;
+    string local_3;
+    string local_5;
+    int local_7;
+    string local_9;
+    local_5 = string_left(arg0, 1);
+    local_3 = local_5;
+    local_5 = string_to_lower_case(local_3);
+    local_3 = local_5;
+    local_5 = string_to_lower_case(arg0);
+    local_7 = 0;
+    if (local_5 == "u p restorative") {
+        local_7 = 1;
+    }
+    if (((((((local_3 == "a") || (local_3 == "e")) || (local_3 == "i")) || (local_3 == "o")) || (local_3 == "u")) || (local_5 == "herb")) && (local_7 == 0)) {
+        local_2 = "an";
+    } else {
+        local_2 = "a";
+    }
+    if (local_5 == "up restorative") {
+        local_2 = "a";
+    }
+    if (!arg2) {
+        local_9 = (" " + arg0);
+        local_2 += local_9;
+    }
+    if (arg1) {
+        local_9 = string_trim_right(local_2, 1);
+        local_5 = string_to_upper_case(local_9);
+        local_1 = local_5;
+        local_5 = string_left(local_2, 1);
+        local_1 += local_5;
+    } else {
+        local_1 = local_2;
+    }
+    return local_1;
+}
+
+string get_singular_name(character@ arg0)
+{
+    string local_3;
+    string local_4;
+    if (arg0.is_name) {
+        return arg0.name;
+    }
+    local_3 = arg0.name;
+    local_4 = a_or_an(local_3, false, false);
+    return local_4;
+}
+
+string get_plural(string arg0)
+{
+    string local_1;
+    string local_3;
+    local_1 = string_to_lower_case(arg0);
+    local_3 = string_right(arg0, 1);
+    if (local_1 == "smelling salts") {
+        return arg0;
+    }
+    if (local_1 == "thief") {
+        return "thieves";
+    }
+    if (local_1 == "knife") {
+        return "knives";
+    }
+    if (((local_3 == "h") || (local_3 == "x")) || (local_3 == "s")) {
+        return arg0 + "es";
+    }
+    if (local_1 == "gold") {
+        return arg0;
+    }
+    return arg0 + "s";
+}
+
+string get_possessive(string arg0)
+{
+    string local_4;
+    if (string_right(arg0, 1) == "s") {
+        local_4 = (arg0 + "'");
+    } else {
+        local_4 = (arg0 + "'s");
+    }
+    return local_4;
+}
+
+string set_char_at_index(string arg0, int arg1, string arg2)
+{
+    arg0.erase(arg1, 1);
+    arg0.insert(arg1, arg2);
+    return arg0;
+}
+
+bool use_screen_reader()
+{
+    if ((screen_reader && (voice.reader > -2)) && !voice.sapi_only) {
+        return true;
+    }
+    return false;
+}
+
+void intro_cutscene()
+{
+    string local_7;
+    sound@ local_10;
+    location@ local_11;
+    map@ local_13;
+    if (get_SCRIPT_COMPILED() || !key_down(KEY_F)) {
+        local_7 = string("");
+        @local_10 = play_se("scene/transition_3", false, 0.0, 0, local_7, false, 100.0);
+        rest(1700);
+        speak("Male voice: My dreams are being realized.", true, true, false);
+        rest(750);
+        speak("First this, nightmarish vista, but I can fix it, it won't be like this for long.", true, true, false);
+        rest(300);
+        speak("I just need more power.", true, true, false);
+        rest(500);
+        speak("Fate smiles upon me, or perhaps I accomplished this feat as a result of just my own genius.", true, true, false);
+        rest(700);
+        speak("Scary thought, but it doesn't matter. The fact is it is finally complete, she is finally here, and we are, we are...", true, true, false);
+        rest(2000);
+        speak("I shall speak to her.", true, true, false);
+    }
+    @local_11 = location_2d(50, 50, -2, -2);
+    player.set_new_position(local_11);
+    @local_13 = map_from_name("requiem->requiem_of_always");
+    @initial_map = local_13;
+    menu_properties.set_available(false);
+}
+
+void requiem_of_always(interact@ arg0)
+{
+    fade(music, 9999.0, -5.0, 10.0, true);
+    global_allow_volume_change = false;
+    arg0.add_mode(1);
+}
+
+void requiem_first_scene(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("scene/transition_1", false, 0.0, 0, local_5, false, 100.0);
+    rest(1700);
+    storyline_scroll("Do you hear me?[/]A male voice echoes throughout the area.[/]A young girl crouches in the blackness.[/]Can you hear me? The voice questions anxiously.[/]I hear you. The girl replies.[/]Did you put me here?[/]I don't want to be here.[/]Her voice becomes high pitched and panicky.[/]Get me out of here![/]No, I can't![/]The male voice shouts, and the voice breaks as if its owner may cry.[/]You are not outside of this.[/]You are only inside.[/]What do you mean![/]The girl shouts through her tears.[/]Please, please, just wait.[/]You'll love it.[/]I'm only doing what you told me to.[/]I told you to?[/]The girl seems uncertain.[/]She pauses.[/]I'm sure whatever I said, I didn't mean this, I'm scared![/]No, no, I've worked too hard, I've made too much progress to let you go![/]The man now sounds panicky as well.[/]His tone shifts to one of pleading, begging.[/]Just wait, it will be perfect, kingdoms, castles, servants, everything you want.[/]It will be a heaven for you.[/]She cries and does not argue.[/]She just sobs.[/]Finally she whispers, \"you won't listen to me, your mind is made up.\"[/]The man speaks just once more, and he speaks in a low voice, barely above a whisper.[/]You will love it here.[/]I promise.", true, true, false);
+    arg0.add_mode(1);
+}
+
+void requiem_second_scene(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    soundsystem_object@ local_15;
+    local_5 = string("");
+    @local_10 = play_se("scene/transition_2", false, 0.0, 0, local_5, false, 100.0);
+    rest(1500);
+    storyline_scroll("I am alone.[/]But he said I won't be for long.[/]Perhaps I can take that.[/]But the darkness, the darkness.[/]Not just the darkness that surrounds me, the darkness in his heart.[/]I feel it, consuming him.[/]And consuming me.[/]This world of darkness, of evil.[/]Why am I a part of it?", true, true, false);
+    @local_10 = music;
+    @local_15 = audio.fade(local_10, music.get_volume(), -100.0, 5000);
+    local_5 = string("");
+    @local_10 = play_se("scene/impact_1", true, 0.0, 0, local_5, false, 100.0);
+    audio.let_all_conclude();
+    global_allow_volume_change = true;
+    menu_properties.set_available(true);
+    rest(1000);
+    normal_intro();
+}
+
+void normal_intro()
+{
+    text_validator@ local_11;
+    string local_9;
+    sound@ local_17;
+    connection@ local_24;
+    connection@ local_25;
+    map@ local_26;
+    location@ local_27;
+    change_music("world04", true);
+    storyline_scroll("Hello![/]Welcome to the world of Manamon![/]Manamon are similar to animals, except they have magical abilities.[/]Some are cute and cuddly, some are fierce and monstrous, and many Manamon fall somewhere in the middle.[/]I am a Manamon researcher, a Manamologist if we want to be specific.[/]Oh, but I think I've forgotten something?[/]I'm always doing that.[/]Oh yes![/]Me![/]Who am I?[/]I am Alozza.[/]But I think I've gone on long enough about myself.[/]How about you tell me a little about yourself?", true, true, false);
+    if (multiple_choice("Are you a boy or a girl?", "Boy[nc]Girl", "question", false, true, true) == 1) {
+        player.tamer.gender = 0;
+    } else {
+        player.tamer.gender = 1;
+    }
+    storyline_scroll("Thanks![/]Now, what's your name again?", true, true, false);
+    while (true) {
+        @local_11 = create_name_validator(true, 15);
+        player.tamer.name = get_input("Type your name.", local_11);
+        local_9 = player.name();
+        if (!is_good_name(local_9)) {
+            storyline_scroll("Now now, let's be somewhat serious, OK?", true, true, false);
+            continue;
+        }
+        local_9 = (("Your name is " + player.name()) + "?");
+        if (multiple_choice(local_9, "Yes[nc]No", "question", false, true, true) == 2) {
+            continue;
+        }
+        break;
+    }
+    player.tamer.generate_tamer_id();
+    storyline_scroll("Alright, now that's done, I guess all I can do is wish you good luck as you embark on your Manamon adventure in Kiarre!", true, true, false);
+    forbid_music_changes = true;
+    pause_new_interacts = true;
+    @local_17 = music;
+    fade(local_17, music.get_volume(), -60.0, 5000.0, true);
+    @local_24 = connection();
+    local_24.speak_new_area = false;
+    @local_25 = local_24;
+    local_9 = string("");
+    @local_26 = map_from_name("kiarre->alozzas_research_facility");
+    @local_27 = location_2d(8, 11, -2, -2);
+    teleport(local_27, local_26, local_9, local_25);
+}
+
+void call_from_mom(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    string local_9;
+    soundsystem_object@ local_18;
+    string local_19;
+    local_5 = string("");
+    @local_10 = play_se("scene/cell_ring", true, 0.0, 0, local_5, false, 100.0);
+    local_9 = string("");
+    @local_10 = play_se("scene/cell_answer", true, 0.0, 0, local_9, false, 100.0);
+    local_9 = (("Hello?[/]Hello, " + player.name()) + "? My mother asked.[/]Yeah. I replied.[/]I'll be there to pick you up in about fifteen minutes, will that be alright? She asked.[/]Sure mom, no problem. I said.[/]See you then. She said, making a kissy noise.[/]Mom. I said indignantly.[/]Bye-bye sweetie. She said.");
+    storyline_scroll(local_9, true, true, false);
+    local_5 = string("");
+    @local_10 = play_se("scene/cell_end", true, 0.0, 0, local_5, false, 100.0);
+    arg0.add_mode(1);
+    forbid_music_changes = false;
+    pause_new_interacts = false;
+    load_bgm("alozza", false);
+    music.set_volume(-60.0);
+    play_bgm(9996.0);
+    @local_10 = music;
+    @local_18 = audio.fade(local_10, music.get_volume(), 9996.0, 5000);
+    rest(500);
+    local_19 = (((((("Sorry about that. I said to the figure emerging from the back room.[/]No problem " + player.name()) + ". The figure said, moving some boxes aside.[/]Your mother?[/]Yep. I answered.[/]I see. She said.[/]I wanted to thank you again Alozza. I said.[/]I really appreciate your help.[/]Well you should have gone on your Manamon journey years and years ago ") + player.name()) + ". Alozza said disapprovingly.[/]But mothers like to be very protective of their little ") + get_gendered("boys", "girls", player.gender())) + ", I suppose.[/]I've wanted to go on a Manamon journey since I could walk. I laughed.[/]You have a real knack for it, too, from what I can tell. She grinned.[/]Which reminds me.");
+    storyline_scroll(local_19, true, true, false);
+    rest(1000);
+    local_5 = string("");
+    @local_10 = play_se("bagmove", true, 0.0, 0, local_5, false, 100.0);
+    rest(500);
+    local_5 = string("");
+    @local_10 = play_se("bagmove", false, 0.0, 0, local_5, false, 100.0);
+    rest(250);
+    local_9 = string("");
+    @local_10 = play_se("bagmove", true, 0.0, 0, local_9, false, 100.0);
+    rest(250);
+    storyline_scroll("Cool! I said.[/]Alozza pulled three Mananets out of her bag.[/]You won't have seen either of these three before. She remarked.[/]I stood there for a second.[/]Well? She asked.[/]For me? I asked.[/]Until we meet tomorrow, whichever one you want will be yours.[/]Wow, cool! I said enthusiastically.[/]Now, I want you to practice some of the general care tips we talked about today. She said sternly.[/]Don't fight with it.[/]They're all very young and not very strong yet, at least not as strong as the Manamon we used against each other in our test battles.[/]Go on now, pick.", true, true, false);
+    audio.let_all_conclude();
+    arg0.add_mode(1);
+}
+
+void choosing_grekko(interact@ arg0)
+{
+    your_starter = 1;
+    get_starter(choose_manamon(165), arg0);
+}
+
+void choosing_kiduddle(interact@ arg0)
+{
+    your_starter = 2;
+    get_starter(choose_manamon(162), arg0);
+}
+
+void choosing_lavrog(interact@ arg0)
+{
+    your_starter = 3;
+    get_starter(choose_manamon(159), arg0);
+}
+
+void get_starter(character@ arg0, interact@ arg1)
+{
+    character@ local_1;
+    character@ local_2;
+    string local_6;
+    string local_4;
+    string local_5;
+    sound@ local_16;
+    map@ local_17;
+    location@ local_19;
+    character@ local_26;
+    string local_10;
+    string local_28;
+    datapoint@ local_30;
+    datapoint@ local_31;
+    @local_1 = arg0;
+    @local_2 = null;
+    if (local_1 is local_2) {
+        return;
+    }
+    arg0.nickname = "don't let the player nickname you.";
+    @local_1 = arg0;
+    obtain_creature(local_1, false, "Received from Alozza", "%playername% received %manamonname%", false);
+    arg0.nickname = "";
+    local_6 = string("");
+    arg0.set_display_name(local_6);
+    global_interacts[flame_starter_slot].set_inactive();
+    global_interacts[water_starter_slot].set_inactive();
+    global_interacts[plant_starter_slot].set_inactive();
+    local_4 = (("What a good choice! Alozza exclaimed, throwing her fist in the air.[/]" + arg0.name) + ", just the one I would have chosen!");
+    storyline_scroll(local_4, true, true, false);
+    rest(3000);
+    local_5 = string("");
+    @local_16 = play_se("scene/car_horn", true, 0.0, 0, local_5, false, 100.0);
+    rest(500);
+    storyline_scroll("That'll be your mom, I suppose. Alozza said.[/]Yeah, I think so. I replied.[/]There was an awkward moment of silence.[/]I didn't want to go; my time here learning about Manamon was the only thing I focused on these days.[/]I had wanted to go on a journey for so long, and though learning about Manamon theory wasn't the same, it was the next best thing.[/]And the idea that the prospects for going on my own journey were now so tangible, it felt like I was being let down by the return to dull normality that car horn always brought with it.", true, true, false);
+    arg0.say(0, true, 100.0);
+    rest(100);
+    local_4 = ("My face brightened as I remembered my homework, " + arg0.name);
+    local_6 = (local_4 + ".[/]This wouldn't be a return to normality at all.");
+    storyline_scroll(local_6, true, true, false);
+    fade_out_music_and_ambience(3000, true, -60);
+    global_interacts[starter_block_slot].set_mode(1);
+    global_interacts[alozza_stairs_block_slot].set_mode(1);
+    global_interacts[alozza_slot].set_mode(1);
+    @local_17 = map_from_name("lellapol_village");
+    @local_19 = location_2d(7, 7, -2, -2);
+    local_17.move_player_to_map(local_19, false, null);
+    local_17.play_map_ambience(-60.0, true);
+    ambience.fade(9999.0, 9998.0, 4500.0, false, false);
+    local_17.play_map_music(false);
+    rest(2000);
+    @local_26 = your_party[0];
+    local_4 = get_gendered("little fella", "cutie", local_26.gender);
+    local_10 = (("Well, hey there " + local_4) + ".");
+    storyline_scroll(local_10, true, true, false);
+    local_26.say(0, true, 100.0);
+    rest(300);
+    local_26.say(0, true, 100.0);
+    rest(300);
+    local_10 = ("Hey " + player.name());
+    local_4 = (local_10 + "! A young girl by the name of Crisselle yelled, skipping up to me.[/]Heya, what's going on. She said.[/]Whoa, is that your very own Manamon?[/]Well, sorta. I explained.[/]Alozza is letting me borrow it as a homework assignment.[/]Cooleo! She said.[/]Criselle was three and a half years younger than me, and her prospects for beginning her own journey in a timely manner were quite high.[/]Her mother had moved to another country, nobody quite knew which, several years ago,.[/]Her father was a very relaxed kind of parent and pretty much let Criselle experience the world for herself and make her own decisions, something which had earned Criselle the reputation of a trouble maker.[/]Your so cute, aren't you! Criselle gushed, bending down to pet my ");
+    local_10 = (local_4 + local_26.name);
+    local_4 = (local_10 + ".");
+    storyline_scroll(local_4, true, true, false);
+    local_26.say(0, true, 100.0);
+    rest(300);
+    local_10 = ("Its adorable![/]" + get_gendered("He", "She", local_26.gender));
+    local_4 = (local_10 + " is cute, isn't ");
+    local_10 = get_gendered("He", "She", local_26.gender);
+    local_4 = ((local_4 + local_10) + ". I said smiling.");
+    storyline_scroll(local_4, true, true, false);
+    rest(250);
+    local_17.change_weather(4);
+    storyline_scroll("Oh man, its raining! Criselle wined.[/]Well that's just great.[/]Now what will I do all day.[/]I wouldn't complain about the rain, or have you forgotten we're in a drought. I said, frowning.[/]Oh yeah. Criselle said, embarrassed.[/]But it didn't have to rain today, did it.[/]Seems it did, and the sooner the better I say. I said.[/]Yeah, I suppose. She admitted.", true, true, false);
+    local_28 = string("");
+    @local_16 = play_se("notice", true, 0.0, 0, local_28, false, 100.0);
+    local_4 = ("Oh hey![/]Now you've got your own Manamon, let's go explore the Cave of Fates.[/]No Criselle, I'm not supposed to fight with " + local_26.name);
+    local_10 = (local_4 + ". I protested.[/]Its not strong enough yet.[/]Are you kidding me? Criselle said.[/]The Manamon in that cave are weak, ");
+    local_4 = (local_10 + local_26.name);
+    local_10 = (local_4 + " would be able to take them down in one hit, wouldn't you ");
+    local_4 = get_gendered("little guy", "girl", local_26.gender);
+    local_10 = ((local_10 + local_4) + ".");
+    storyline_scroll(local_10, true, true, false);
+    local_26.say(0, true, 100.0);
+    storyline_scroll("Well, OK. I relented.[/]Terrific! She said bouncing up and down.[/]Last one there's a rotten egg!", true, true, false);
+    local_17.finalize_transition(true, true);
+    @local_30 = datapoint();
+    local_30.internal_name = "your_room";
+    local_30.region_name = current_map.in_region.internal_name;
+    local_30.set = true;
+    @local_19 = location_2d(5, 5, -2, -2);
+    local_30.set_position(local_19);
+    @local_31 = local_30;
+    set_death_point(local_31);
+}
+
+void dont_leave(interact@ arg0)
+{
+    string local_8;
+    local_8 = (player.name() + ", don't leave.[/]You need to take one of these Manamon with you.");
+    storyline_scroll(local_8, true, true, false);
+    player.restore_position();
+}
+
+void visiting_the_cave_of_fates(interact@ arg0)
+{
+    int local_2;
+    string local_8;
+    sound@ local_13;
+    character@[]@ local_15;
+    character@ local_14;
+    battle@ local_18;
+    location@ local_21;
+    location@ local_22;
+    move_scene@ local_20;
+    map@ local_29;
+    string local_32;
+    rest(200);
+    for (local_2 = 1; local_2 <= 3; local_2++) {
+        player.force_walk(0);
+        rest(400);
+    }
+    storyline_scroll("Wow! Criselle said in awe of the display.[/]It was a normal cave.[/]Rocky walls, rocky floor.[/]But lights glittered from prominent rocks in the walls casting an ethereal light over the cave.[/]The next thing we noticed was that the prominent light producing rocks were moving.[/]Usually slowly, but over time they would speed up for a bit, before slowing down again.[/]This naturally gave the impression the lights were moving.[/]Cool! Criselle said moving her hand to touch one of the rocks.[/]Don't touch it! I said with a tone indicating I felt this was obvious.[/]Why not scaerdy pants.[/]No, seriously Criselle, I don't think you should touch it. I said again.[/]Why not, what harm could it do? Criselle asked skeptically.[/]I don't know, I've just got a bad feeling about it, that's all. I said.[/]And we're not even supposed to be hear.[/]Lighten up, we are here. Criselle said, sighing.[/]Let's go further in.", true, true, false);
+    for (local_2 = 1; local_2 <= 7; local_2++) {
+        rest(300);
+        player.force_walk(0);
+    }
+    local_8 = string("");
+    @local_13 = play_se("scene/distant_thud", false, 0.0, 0, local_8, false, 100.0);
+    rest(400);
+    storyline_scroll("Eek. Criselle squeaked.[/]What is it? I asked.[/]Do you not have ears? She asked.[/]Yeah, of course I have ears. I replied.[/]Well dumb ass, use them. She hissed.[/]That crashing noise.[/]I don't like it.[/]Who's being the scared one now?[/]Shut up! She whispered, clamping her hand over my mouth.[/]Its coming toward us.", true, true, false);
+    local_8 = string("");
+    @local_13 = play_se("scene/picsor_closer", true, 0.0, 0, local_8, false, 100.0);
+    storyline_scroll("She gripped my shoulder forcefully.[/]Look, can you see it?[/]See w-- I said but stopped.[/]Its a Manamon.[/]A Picsor. She said.[/]Is it a nice dog? I asked, knowing the negative answer.[/]Uh, no. She said indicating this question was beyond ridiculous.[/]What are we going to do! I hissed back.[/]Maybe it won't see us. Criselle muttered.", true, true, false);
+    play_manamon_sfx(168, true, 0, 0);
+    rest(100);
+    storyline_scroll("Its seen us. Criselle said in a much louder voice.", true, true, false);
+    @local_15 = your_party;
+    @local_14 = your_party[0];
+    local_8 = (("You'll have to use your " + local_14.name) + " to fight it.[/]But Alozza said-- I was interrupted.[/]Teacher's pet! She growled.[/]Are you going to do what Alozza said or save both of our lives![/]It won't kill us.[/]It might not, but we'll be in serious trouble. She asserted.[/]Oh, well alright Criselle. I said reluctantly.[/]How do you get me into these things.[/]Stop yapping! Criselle demanded.");
+    storyline_scroll(local_8, true, true, false);
+    create_enemy(168, 3, 1);
+    @local_18 = normal_battle(false);
+    local_18.allow_loss = true;
+    local_18.start();
+    rest(250);
+    storyline_scroll("Yikes! I said, trying to catch my breath.[/]You look like your about to wet your pants! Criselle said accusingly.[/]I've never been attacked by a feral Manamon before. I said.", true, true, false);
+    if (local_18.outcome == 2) {
+        local_8 = (("Never? She giggled.[/]And to lose your first battle with one.[/]Hehe, you'll be laughing about this in a couple years, how humiliating.[/]My face turned bright red.[/]Shut up. I said weakly.[/]I'm not supposed to be using " + local_14.name) + " in battles anyway.");
+        storyline_scroll(local_8, true, true, false);
+    } else {
+        local_8 = (("And I'm not supposed to be using " + local_14.name) + " in battles!");
+        storyline_scroll(local_8, true, true, false);
+    }
+    storyline_scroll("Yeah yeah yeah, lighten up. Criselle said in a bored tone.[/]You wouldn't be saying that if it was your Manamon taming license that was at stake. I said defensively.[/]Sure I would. She said rolling her eyes.[/]Well yeah, I forgot who I was talking to. I said.", true, true, false);
+    rest(500);
+    @local_21 = location_2d_zeroed(2, 0, 0, 0);
+    @local_21 = player.get_modified_location(local_21);
+    @local_22 = location_2d_zeroed(-3, 0, 0, 0);
+    @local_22 = player.get_modified_location(local_22);
+    @local_20 = move_scene(local_22, local_21, 185, 0);
+    local_20.set_sound_values(2.0, 2.0);
+    local_20.run();
+    rest(1000);
+    storyline_scroll("Oh come on, I'm bored with this place now. She said matter-of-factly.", true, true, false);
+    @local_13 = music;
+    fade(local_13, music.get_volume(), -60.0, 1800.0, true);
+    @local_29 = map_from_name("lellapol_village");
+    @local_21 = location_2d(20, 38, -2, -2);
+    local_29.move_player_to_map(local_21, false, null);
+    local_29.play_map_ambience(-60.0, true);
+    ambience.fade(9999.0, 9998.0, 4500.0, false, false);
+    local_29.play_map_music(false);
+    @local_15 = your_party;
+    heal_all(local_15);
+    rest(2000);
+    for (local_2 = 1; local_2 <= 3; local_2++) {
+        player.force_walk(1);
+        rest(random(500, 800));
+    }
+    local_32 = (("And what were you doing in that cave? A rather elderly woman named MS. Davidson said austerely.[/]Just looking around. Criselle said innocently.[/]Children aren't meant to go there. She said sharply.[/]Unless you have a Manamon.[/]But " + get_gendered("he", "she", player.gender())) + " does have one! Criselle protested.[/]And a taming license? She said briskly.[/]Criselle fell silent.[/]I trust you weren't attacked? Ms. Davidson inquired.[/]No mam. Criselle said.[/]Well. She said, clearing her throat.[/]No harm done then.[/]But see you stay away from that cave![/]It isn't safe.");
+    storyline_scroll(local_32, true, true, false);
+    @local_21 = location_2d(17, 26, -2, -2);
+    @local_22 = location_2d(20, 33, -2, -2);
+    local_20.set_path(local_22, local_21, 385, -1);
+    local_20.set_sound_values(1.5, 1.5);
+    local_20.run();
+    storyline_scroll("Sheesh, what an old witch. Criselle said loftily.[/]I don't really want to stay here and catch cold. I said.[/]I'm going to head back home.[/]Fine with me, see ya later! Criselle said.", true, true, false);
+    arg0.add_mode(1);
+    global_interacts[alozzas_here_slot].set_mode(1);
+    global_interacts[cave_of_fates_block_slot].set_mode(1);
+    local_29.finalize_transition(true, true);
+}
+
+void cave_of_fates_block(interact@ arg0)
+{
+    if (int(global_interacts[alozzas_here_slot].mode) <= 1) {
+        storyline_scroll("I'd better not go back in just now.", true, true, false);
+    } else {
+        storyline_scroll("Wait![/]I told Alozza I wouldn't go in here.[/]I don't know why she doesn't want me in the Cave of Fates, but its probably for the best that I leave this area alone.", true, true, false);
+    }
+    player.restore_position();
+}
+
+void ms_davidson(interact@ arg0)
+{
+    int local_4;
+    calendar@ local_1;
+    string local_3;
+    string local_8;
+    string local_9;
+    @local_1 = get_current_time();
+    local_4 = local_1.get_weekday();
+    if (local_4 <= 7) {
+        if (local_4 >= 1) {
+            switch (local_4) {
+                case 1:
+                    local_3 = "I'm too old to travel these days.";
+                    break;
+                case 2:
+                case 3:
+                    local_3 = "Nothing good will come of hanging out with Criselle, mark my words.[/]That family's trouble, every last one of em.";
+                    break;
+                case 4:
+                    local_3 = "I don't much like Thursdays.[/]I used to have lunch with my father every Thursday until he passed on 5 years ago.";
+                    break;
+                case 5:
+                    local_3 = "Yeah, its a small house, but I don't mind.[/]It never takes much to please an old woman.";
+                    break;
+                case 6:
+                    local_8 = "sunshine";
+                    local_3 = (("You know how old I am " + get_gendered("sunnyboy", local_8, player.gender())) + "?[/]I'm almost 85 years old.[/]Oh don't look so shocked.");
+                    break;
+                case 7:
+                    local_3 = "Back in my day you could by an herb for 50 gold.";
+            }
+        }
+    }
+    local_9 = ("Ms. Davidson: " + local_3);
+    storyline_scroll(local_9, true, true, false);
+}
+
+void alozzas_here(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    character@ local_11;
+    string local_9;
+    character@ local_17;
+    map@ local_18;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    @local_11 = your_party[0];
+    local_9 = (((("I noticed alozza emerging from my mother's room.[/]That's right Fran. Alozza called cheerily through my mother's door as she exited.[/]Aha![/]There you are " + player.name()) + "![/]Hey Alozza! I said happily.[/]What are you doing here?[/]Well, apparently your mother was having a talk with Ms. Davidson and she told your mother that you had been in the cave of fates. Alozza said sternly.[/]You've been battling, haven't you.[/]Word travels fast. I said, my eyes downcast.[/]I didn't mean to fight.[/]The Picsor just attacked me.[/]What, and ") + local_11.name) + " was able to fight it?");
+    storyline_scroll(local_9, true, true, false);
+    local_11.say(0, true, 100.0);
+    local_5 = (((((("We worked well as a team. I said.[/]Well, I can tell " + local_11.name) + " has really begun to bond with you. Alozza said thoughtfully.[/]And it was able to stand up to a feral Manamon in the Cave of Fates.[/]You know what ") + player.name()) + "? She asked.[/]What. I asked sheepishly.[/]I think your ready to receive your taming license. She said, grinning.[/]Wahat? I asked, astonished.[/]There's no point in continuing our training. Alozza said.[/]You've been held back from your journey long enough.[/]But I... I said incredulously.[/]Disobeyed me, I know. She said.[/]But you didn't mean to.[/]And in doing so, you've really brought out the power in your Manamon.[/]That's the mark of a good tamer.[/]Just promise me one thing.[/]Anything! I said excitedly.[/]Never go back to the cave of Fates, OK? Alozza asked.[/]Its a deal. I said smiling.[/]Well then! Alozza said clapping her hands together.[/]All that's left is to make it official.[/]Come to my research facility in elatia city and I'll make sure all the paperwork's in order.[/]I know your used to riding in your mom's car, but your going to make the journey on foot this time with your faithful companion ") + local_11.name) + ".[/]Its just through Elatia path.[/]I'll see you then, OK?[/]OK! I said.");
+    storyline_scroll(local_5, true, true, false);
+    arg0.add_mode(1);
+    @local_17 = local_11;
+    nickname_screen(local_17);
+    local_9 = string("");
+    local_11.set_display_name(local_9);
+    @local_18 = map_from_name("lellapol_village");
+    local_18.change_weather(5);
+    global_interacts[dont_leave_lellapol_slot].set_mode(1);
+}
+
+void dont_leave_lellapol(interact@ arg0)
+{
+    string local_6;
+    local_6 = "I'd better not leave the village just now.";
+    storyline_scroll(local_6, true, true, false);
+    player.restore_position();
+}
+
+void receiving_your_taming_license(interact@ arg0)
+{
+    string local_9;
+    item@ local_14;
+    string local_11;
+    local_9 = (("Hello " + player.name()) + "! Alozza said.[/]I see you made it here all in one peace, eh?[/]Just fine, thanks. I replied.[/]I never expected to start my journey today.[/]Well I'm excited for you. Alozza smiled.[/]This day is way, way overdo.");
+    storyline_scroll(local_9, true, true, false);
+    if (multiple_choice("Now, do you know about the Stadium Challenge?", "Of course[nc]Umm, no?", "question", false, true, true) == 1) {
+        storyline_scroll("Just making sure.", true, true, false);
+    } else {
+        storyline_scroll("The stadium challenge is a challenge almost every Manamon tamer takes.[/]Basically, there are 7 stadiums dotted around Kiarre, and you need to beat all seven leaders.[/]For each victory, you'll get a key.[/]That key can then be used to unlock the Master Stadium, where you have the opportunity to become the Master Stadium trophy holder.[/]Few tamers succeed, but its every tamer's dream to be the next trophy holder.", true, true, false);
+    }
+    storyline_scroll("I'm excited for all the challenges that will come with my journey. I said.[/]Well then, I can see your ready to get right out of the door and begin, so I'll be as brief as I can.", true, true, false);
+    rest(750);
+    storyline_scroll("She reached into a stack of papers, taking out a small card.[/]This is your license.", true, true, false);
+    local_9 = string("");
+    @local_14 = generate_item(73, 1);
+    get_item(local_14, false, local_9, true);
+    rest(500);
+    local_11 = (("She reached into a drawer and brought out a tiny computer.[/]This, my " + get_gendered("boy", "girl", player.gender())) + " is a Manapedia! She said, pointing to the computer.[/]It stores information about all the different Manamon you've encountered, and allows access to even more information if you've captured that Manamon before.[/]Take it is yours.");
+    storyline_scroll(local_11, true, true, false);
+    local_9 = string("");
+    @local_14 = generate_item(120, 1);
+    get_item(local_14, false, local_9, true);
+    storyline_scroll("And I'd be remiss if I didn't give you a couple Mananets to help fill out your party.", true, true, false);
+    local_11 = string("");
+    @local_14 = generate_item(10, 7);
+    get_item(local_14, false, local_11, true);
+    storyline_scroll("These should be enough Mananets to get you started.[/]You can only have 6 Manamon in your party at a time, so you'll need at least 5 of these to have a full team.[/]I've given you a few extra, though, because throwing a Mananet isn't always enough to capture the creature.[/]You need to bring its health down significantly, and then throw the net.[/]Even then your not guaranteed to capture the Manamon, especially if it is strong.[/]And, with that, I'll let you go.[/]Thanks again Alozza, I really owe you one! I said grinning.[/]No problem. She said.[/]Make me proud!", true, true, false);
+    global_interacts[alozza_slot].set_mode(2);
+}
+
+void alozza_stairs_block(interact@ arg0)
+{
+    string local_8;
+    local_8 = (player.name() + ", you get distracted so easily![/]Come back over here!");
+    storyline_scroll(local_8, true, true, false);
+    player.restore_position();
+}
+
+void alozza_book_base(string arg0, string[] arg1)
+{
+    string local_7;
+    string local_12;
+    int local_13;
+    int local_14;
+    int local_15;
+    string local_10;
+    string local_9;
+    local_7 = (("Its a bookshelf.[/]The book " + arg0) + " catches your eye.");
+    storyline_scroll(local_7, true, true, false);
+    if (multiple_choice("Read the book?", "Yes[nc]No", "question", false, true, true) == 2) {
+        return;
+    }
+    local_13 = 0;
+    do {
+        if (arg1.get_length() == 1) {
+            local_12 = arg1[0];
+        } else {
+            menu_reset(false);
+            local_14 = arg1.get_length();
+            for (local_15 = 0; local_15 < local_14; local_15++) {
+                local_13 = string_contains(arg1[local_15], "\n", 1);
+                local_10 = string(local_15);
+                local_9 = string_left(arg1[local_15], local_13);
+                menu_add_item(local_9, local_10, false);
+            }
+            local_15 = menu_run_extended("Please select the chapter you would like to read.", true, 1, true, true, true);
+            if (local_15 == 0) {
+                return;
+            }
+            local_12 = arg1[int(string_to_number(menu_get_item_name(local_15)))];
+        }
+        local_12 = string_trim_left(local_12, local_13);
+        local_12 = make_scrolling(local_12);
+        storyline_scroll(local_12, true, true, false);
+    } while (arg1.get_length() > 1);
+}
+
+void book_training_your_manamon(interact@ arg0)
+{
+    string[]@ local_1;
+    string[]@ local_3;
+    string local_5;
+    @local_1 = array<string>();
+    local_1.insert_last("When your Manamon go up a level, they will usually gain training points. You need to make sure they get to defeat some Manamon, because if the Manamon doesn't actually battle, it won't gain training points. Why do you need training points? They allow you to build up stats on the Manamon that you think are not as good as they should be, or let you make your manamon's strong points even better! To use the training points, go to the party menu by pressing escape or x, and then selecting your party. Then, select the Manamon you wish to train. Select the train option from the menu that appears. From here, you can select the stat you want to give training points to. If you want a balanced Manamon, you can go ahead and select the option that will evenly distribute the points to all of your stats. Upgrades aren't always immediately noticeable, in fact often, especially on lower leveled Manamon, you won't notice the effect they have. Many times the training points will cause stats to increase by more than they otherwise would have when leveling up. Still, it isn't unheard of for your training points to make an immediate difference to your stats. One thing's for sure, don't be short sighted and forget to use the training points, because that could cost you a battle down the road.");
+    @local_3 = array<string>();
+    @local_3 = local_1;
+    local_5 = "Training Your Manamon, by Danielle Abby";
+    alozza_book_base(local_5, local_3);
+}
+
+void oghma(interact@ arg0)
+{
+    int local_7;
+    battle@ local_11;
+    ambience_container@ local_13;
+    character@[]@ local_15;
+    string local_9;
+    sound@ local_18;
+    storyline_scroll("Hey, kid! A man said.[/]He looked like he was in his early thirties.[/]Long brown hair, green eyes, and looked over dressed for a stroll under the blazing sun.", true, true, false);
+    change_music("oggy", true);
+    storyline_scroll("Tell me what you see here, kid. He said.[/]Errm, sand? I said uncertainly.[/]Sand. He agreed.[/]Do you know what used to be here?[/]Umm, no, sorry. I said timidly.[/]This used to be a babbling brook. He said sighing.[/]This is what the drought has done to the once vibrant nation of Kiarre.", true, true, false);
+    local_7 = multiple_choice("How do you wish to respond?", "There are other brooks that haven't been dried up.[nc]What's the big deal about a little brook?[nc]Really? How horrible!", "question", false, true, true);
+    if (local_7 == 1) {
+        storyline_scroll("That's not the point, kid! The stranger said a little frustrated.", true, true, false);
+    }
+    if (local_7 == 2) {
+        storyline_scroll("A little brook? He said with amazement.[/]A little brook?[/]Yeah, a little brook. I repeated.[/]That's not the point my young friend, not the point!", true, true, false);
+    }
+    if (local_7 == 3) {
+        storyline_scroll("It is refreshing to meet someone as insightful as yourself. The man said, a smile forming.", true, true, false);
+    }
+    storyline_scroll("This brook was beautiful.[/]Art from nature itself, something that can never be recreated by human hands.[/]Beauty, the drought is taking beauty away from our world.[/]When the brooks, rivers, lakes and streams cease to speak their solemn verse, I know that I have seen the worse.[/]Umm, alright. I said, bewildered.[/]My name is Oghma. The man said.[/]But please, call me oggy.[/]Uh OK Oggy. I said slowly.[/]I am a poet, artist, and songwriter. Oghma said.[/]And your a Manamon tamer.[/]Yes, that's right. I said.[/]Manamon taming. He said resting his chin on his palm.[/]There's a certain art to that, isn't there.[/]The way tamer and Manamon work together to reach an ultimate goal.[/]Most will fail, but the most unlikely of men and women are the ones to take the glory, and the spoiled arrogant hotshots are lost somewhere along the way.[/]Sure, I guess. I said.[/]Show me, show me the art in progress. He said, striking an odd pose.[/]The masterpiece is not meant to be seen until it is complete,\r\nbut one artist to another, please, show me what you are becoming!", true, true, false);
+    @local_11 = battle_tamer(39, "oghma", 0, 1, false);
+    local_11.bgm = "oggy_battle";
+    @local_13 = @current_map.map_ambience;
+    local_11.set_ambience(local_13);
+    local_11.set_tamer_victory_music();
+    local_11.start();
+    storyline_scroll("This was one of your first battles, wasn't it? Oggy asked.[/]Well, sorta. I said.[/]Most of my battles have been with Alozza during my training to become a tamer.[/]Since then its mostly been feral fights.[/]I see. He said, seeming lost in thought.[/]With out a doubt your heading for konduan city.[/]That's where I live.[/]I hope we bump into each other there.[/]You've still got a ways to go before reaching your destination, so please, let me lend you a hand.", true, true, false);
+    @local_15 = your_party;
+    heal_all(local_15);
+    local_9 = string("");
+    @local_18 = play_se("heal", false, 0.0, 0, local_9, false, 100.0);
+    @local_18 = music;
+    fade(local_18, music.get_volume(), -60.0, 2500.0, true);
+    current_map.play_map_music(false);
+    arg0.add_mode(1);
+}
+
+void blocking_siccitas_road(interact@ arg0)
+{
+    if (int(global_interacts[alozza_slot].mode) > 1) {
+        storyline_scroll("Let me see your taming license kid.[/]Ah, that all checks out, come on through.", true, true, false);
+        arg0.add_mode(1);
+        return;
+    }
+    storyline_scroll("Sorry kid, either show me your taming license or a note from your guardian allowing you past this point.", true, true, false);
+    player.restore_position();
+}
+
+void meeting_byron(interact@ arg0)
+{
+    interact@ local_4;
+    change_music("byron_encounter", false);
+    storyline_scroll("What are you looking at. The boy said.[/]He looked about a year younger than me, his bright red hair cut extremely short.[/]Nothing, I'm just looking around the city. I said.[/]I'd like to go into the Art Museum.[/]Are you a new tamer? He asked.[/]Yes. I said slowly.[/]Hmph, what a loser. He said dismissively.[/]Why am I a loser? I asked affronted.[/]You're what, 14, 15, 16 at the most? He asked condescendingly.[/]And your only just getting started.[/]Well how long have you been taming! I retorted.[/]His arrogance was getting under my skin.[/]I'm no tamer. He laughed as if the notion were ridiculous.[/]Sure, I have Manamon, I battle with them, but I'd never participate in stadium challenges.[/]I've got better things to do.[/]And I'd be willing to bet just about anything that I'm still a better battler than you.", true, true, false);
+    arg0.add_mode(1);
+    @local_4 = arg0;
+    battling_byron(local_4);
+}
+
+void battling_byron(interact@ arg0)
+{
+    string local_3;
+    battle@ local_15;
+    location@ local_18;
+    location@ local_19;
+    move_scene@ local_17;
+    change_music("byron_encounter", false);
+    storyline_scroll("Let me prove to you that I am a better tamer than you by far. He said.", true, true, false);
+    if (multiple_choice("How do you want to respond?", "Alright, bring it on![nc]I'm really not interested in battling right now.", "question", false, true, true) == 2) {
+        local_3 = (("Oh, I see. He said smirking.[/]What a " + get_gendered("panzy", "wimp", player.gender())) + ".");
+        storyline_scroll(local_3, true, true, false);
+        current_map.play_map_music(false);
+        return;
+    }
+    @local_15 = battle_tamer(41, "byron", your_starter, 1, false);
+    local_15.bgm = "byron_battle";
+    local_15.set_tamer_victory_music();
+    local_15.start();
+    storyline_scroll("You beat me. He said, still sounding arrogant and superior.[/]You seem pretty happy.[/]How much of a loser are you, have you never won a battle before, is that what it is?[/]I was speechless.", true, true, false);
+    rest(1000);
+    storyline_scroll("Idiot. He said, rolling his eyes.", true, true, false);
+    @local_18 = location_2d(45, 56, -2, -2);
+    @local_19 = arg0.get_location();
+    @local_17 = move_scene(local_19, local_18, 1100, 0);
+    local_17.set_sound_values(2.0, 2.0);
+    local_17.run();
+    current_map.play_map_music(false);
+    arg0.set_inactive();
+}
+
+void buy_a_ticket(interact@ arg0)
+{
+    string local_5;
+    sound@ local_10;
+    local_5 = string("");
+    @local_10 = play_se("notice", true, 0.0, 0, local_5, false, 100.0);
+    storyline_scroll("You need a ticket to go in the museum.", true, true, false);
+    player.restore_position();
+}
+
+void buy_ticket_from_person(interact@ arg0)
+{
+    string local_6;
+    sound@ local_13;
+    string local_8;
+    battle@ local_17;
+    storyline_scroll("Hello, welcome to the Kiarre Art Museum.", true, true, false);
+    if (multiple_choice("Do you want to buy a ticket?", "Yes[nc]No", "question", false, true, true) == 2) {
+        storyline_scroll("Alright, then.", true, true, false);
+        return;
+    }
+    storyline_scroll("Alright, that'll be 1000 Gold.", true, true, false);
+    local_6 = string("");
+    @local_13 = play_se("scene/tiny_explosion", false, 0.0, 0, local_6, false, 100.0);
+    change_music("panic", true);
+    rest(220);
+    local_8 = (("What the! Someone shouted.[/]It came from over there. The woman I had been speaking with said.[/]Cough cough.[/]I can't see a thing. Someone said whilst choking.[/]Its a smoke bomb. Yet another unseen voice said.[/]Open up the door, let some of the smoke out.[/]After twenty seconds more, we were able to see again.[/]There were several men in masks running around.[/]Leave that priceless painting alone! A voice said.[/]Oghma, the eccentric artist I met on Siccitas Road, ran out and tackled one of the thieves who was about to cast aside a painting of flowers.[/]Oggy! I shouted.[/]" + player.name()) + "! He replied happily.[/]Come help me with this guy.[/]Sure thing. I said.");
+    storyline_scroll(local_8, true, true, false);
+    register_partner(39, "oghma", 1, false);
+    current_bgm = "";
+    music.stop();
+    @local_17 = battle_tamer(40, "owen", 0, -1, true);
+    current_map.bgm = "museum_thieves";
+    current_map.play_map_music(false);
+    local_8 = (("Thanks " + player.name()) + ". Oghma said.[/]We make an artistic duo.[/]This wasn't a one man job though, there are thieves everywhere![/]Please, help me save the art.[/]Let's go together and find these thieves.[/]If you get hurt in a battle, I'll heal your team completely afterward.");
+    storyline_scroll(local_8, true, true, false);
+    global_interacts[art_museum_need_ticket_slot].set_mode(1);
+    global_interacts[oggy_rejoins_slot].set_mode(1);
+    global_interacts[oggy_leaves_you_slot].set_mode(1);
+    arg0.add_mode(1);
+}
+
+void oggy_leaves_you(interact@ arg0)
+{
+    string local_3;
+    sound@ local_11;
+    tamer@ local_5;
+    if (player.tamer.has_partner(39, "oghma", 1)) {
+        arg0.typical_pause();
+        local_3 = string("");
+        @local_11 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+        storyline_scroll("I should stay here and protect the art.[/]Go back without me.", true, true, false);
+        @local_5 = player.tamer.partners[0];
+        deregister_partner(local_5, true);
+        arg0.typical_resume();
+    }
+}
+
+void oggy_rejoins(interact@ arg0)
+{
+    string local_3;
+    sound@ local_11;
+    if (!player.tamer.has_partner(39, "oghma", 1)) {
+        arg0.typical_pause();
+        local_3 = string("");
+        @local_11 = play_se("notice", true, 0.0, 0, local_3, false, 100.0);
+        storyline_scroll("Your back![/]The thieves are still here, let's go!", true, true, false);
+        register_partner(39, "oghma", 1, false);
+        arg0.typical_resume();
+    }
+}

@@ -1,0 +1,59 @@
+// includes/classes/journey_log.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class journey_log {
+    journey_log_entry@[] entries;
+
+    journey_log() {
+    }
+
+    void add_entry(int arg0, string arg1)
+    {
+        journey_log_entry@ local_2;
+        @local_2 = journey_log_entry();
+        local_2.text = arg1;
+        local_2.time = calendar();
+        entries.insert_last(local_2);
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int local_6;
+        string local_8;
+        dictionary@ local_9;
+        local_1 = entries.get_length();
+        arg0.set((arg1 + "entries"), int64(local_1));
+        for (local_6 = 0; local_6 < local_1; local_6++) {
+            local_8 = ((arg1 + "entries_") + int64(local_6));
+            @local_9 = arg0;
+            entries[local_6].serialize(local_9, local_8);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_1;
+        int64 __nvgt_out_5_20;
+        bool __nvgt_ret_20;
+        int local_7;
+        journey_log_entry@ local_8;
+        journey_log_entry@ local_9;
+        string local_11;
+        dictionary@ local_12;
+        __nvgt_ret_20 = arg0.get((arg1 + "entries"), __nvgt_out_5_20);
+        local_1 = int(__nvgt_out_5_20);
+        entries.reserve(int(__nvgt_out_5_20));
+        for (local_7 = 0; local_7 < local_1; local_7++) {
+            @local_8 = journey_log_entry();
+            @local_9 = local_8;
+            entries.insert_last(local_9);
+            local_11 = ((arg1 + "entries_") + int64(local_7));
+            @local_12 = arg0;
+            entries[local_7].deserialize(local_12, local_11);
+        }
+    }
+
+}

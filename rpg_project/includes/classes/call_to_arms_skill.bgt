@@ -1,0 +1,30 @@
+// includes/classes/call_to_arms_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class call_to_arms_skill : skill {
+
+    call_to_arms_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(15);
+        this.set_type(211);
+        this.add_element(17);
+        this.target_self = true;
+        this.add_stat_change(1, 1, 100, false);
+        this.add_stat_change(2, 1, 100, false);
+        this.set_description("The user lets out a soft cry which raises its strength and defense by a stage.");
+        local_6 = string("");
+        local_7 = "Call to Arms";
+        this.set_name(local_7, local_6);
+    }
+
+}

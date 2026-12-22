@@ -1,0 +1,72 @@
+// includes/classes/mana_conversion_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mana_conversion_object : ability {
+
+    mana_conversion_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 1;
+        local_3 = "Mana Conversion";
+        this.set_name(local_3);
+        this.description = "The manamon is immune to magic type attacks, and gains a stage in strength or magic attack if hit by one. The boost depends on whether the attacker used a physical or special move.";
+        this.add_element_modifier(5, 0.0, false);
+        this.add_runs(16);
+        this.add_runs(13);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        object_info@ local_3;
+        object_info@ local_4;
+        turn@ local_5;
+        turn@ local_6;
+        skill@ local_7;
+        skill@ local_8;
+        skill@ local_9;
+        int local_10;
+        string local_13;
+        string local_14;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_3 = this.info;
+        @local_4 = null;
+        if (local_3 is local_4) {
+            return;
+        }
+        @local_5 = this.info.move;
+        @local_6 = null;
+        if (local_5 is local_6) {
+            return;
+        }
+        @local_7 = this.info.move.the_skill;
+        @local_8 = null;
+        if (local_7 is local_8) {
+            return;
+        }
+        @local_9 = this.info.move.the_skill;
+        local_10 = 1;
+        if (local_9.special_attack) {
+            local_10 = 3;
+        }
+        if (local_9.has_element(5)) {
+            local_13 = string("");
+            local_14 = string("");
+            this.change_stat(local_10, 1, null, false, local_14, local_13, false);
+        }
+    }
+
+    void enter_battle()
+    {
+        this.give_element_modifiers();
+    }
+
+}

@@ -1,0 +1,28 @@
+// includes/classes/heavy_blade_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class heavy_blade_equipment : equipment, collect {
+
+    heavy_blade_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 11;
+        this.set_stat_boost(1, 0, 1.5);
+        this.set_stat_boost(5, 0, 0.1);
+        this.set_stat_boost(2, 0, 0.8);
+        this.set_stat_boost(4, 0, 0.8);
+        local_6 = "Heavy Blade";
+        this.set_name(local_6);
+        this.cost = 7500;
+        this.description = "A heavy, powerful blade. Though it greatly increases the user's strength, its speed becomes almost non-existent and its defenses also suffer large percentage decreases.";
+    }
+
+}

@@ -1,0 +1,38 @@
+// includes/classes/water_current.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class water_current : conveyor_belt {
+
+    water_current() {
+        super();
+    }
+
+    void reset()
+    {
+        conveyor_belt::reset();
+        this.type = 79;
+        this.sound_file = "water_current";
+    }
+
+    tile@ get_tile_override(location@ arg0)
+    {
+        return null;
+    }
+
+    void play_get_on_conveyor_belt_sound()
+    {
+        string local_4;
+        local_4 = "sounds/interacts/start_current.wav";
+        pool.play_stationary(local_4, false, false);
+    }
+
+    void play_get_off_conveyor_belt_sound()
+    {
+        string local_4;
+        local_4 = "sounds/interacts/stop_current.wav";
+        pool.play_stationary(local_4, false, false);
+    }
+
+}

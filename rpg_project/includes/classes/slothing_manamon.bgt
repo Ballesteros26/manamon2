@@ -1,0 +1,44 @@
+// includes/classes/slothing_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slothing_manamon : character {
+
+    slothing_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(247);
+        local_3 = string("");
+        this.set_name("Slothing", false, local_3);
+        this.set_initial_stats(69.0, 82.0, 70.0, 82.0, 70.0, 40.0, 0.0);
+        this.base_experience = 87.0;
+        this.base_gold = 10.0;
+        this.set_rareness(150);
+        this.set_height(0.78);
+        this.set_weight(20.41);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is almost always found lying flat on its stomach, a behavior very un-sloth-like. Instead of having a fur coat, this creature looks like its body is completely covered in a fluffy moss. It has three short, brown claws that poke out of the end of all of its paws. It also has a nubby, brown tail.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("For a creature that resembles a sloth, this Manamon seems to move a lot. It will either be rapidly climbing up trees or crawling all over the ground, it hasn't quite figured out how to make its back legs work yet. Its mossy fur is home to a thriving ecosystem of miniature life.");
+        this.add_ability(49, -1);
+        this.add_skill(6, 1);
+        this.add_skill(47, 1);
+        this.add_skill(207, 1);
+        this.add_skill(205, 9);
+        this.add_skill(170, 13);
+        this.add_skill(234, 17);
+        this.add_skill(172, 20);
+        this.add_skill(122, 23);
+        this.add_skill(171, 26);
+        @local_24 = this.add_transformation(248, 0, 30, -1, -1);
+    }
+
+}

@@ -1,0 +1,32 @@
+// includes/classes/chaos_drench_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chaos_drench_skill : skill {
+
+    chaos_drench_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(-1);
+        this.set_type(419);
+        this.accuracy = 100;
+        this.always_hits = true;
+        this.set_special(true, true);
+        @local_6 = this.add_status(1, 100, false, -1, -1);
+        local_8 = string("");
+        local_9 = "Chaos Drench";
+        this.set_name(local_9, local_8);
+        this.set_ranges(10, 10);
+    }
+
+}

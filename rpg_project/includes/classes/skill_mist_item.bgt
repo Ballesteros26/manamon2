@@ -1,0 +1,35 @@
+// includes/classes/skill_mist_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class skill_mist_item : group_item, collect {
+
+    skill_mist_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        group_item::reset();
+        this.type = 118;
+        local_3 = "Skill Mist";
+        this.set_name(local_3);
+        this.description = "This item restores all the usage points to all skills on all Manamon in your party.";
+        this.item_type = 48;
+        this.include_a = false;
+        this.item_classification = 1;
+        this.cost = 5000;
+        this.battle_item = false;
+        this.field_item = true;
+    }
+
+    void speak_success()
+    {
+        string local_2;
+        local_2 = "Your usage points have been restored!";
+        this.item_speak(local_2);
+    }
+
+}

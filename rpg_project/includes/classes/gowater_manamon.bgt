@@ -1,0 +1,47 @@
+// includes/classes/gowater_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gowater_manamon : character {
+
+    gowater_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(163);
+        local_3 = string("");
+        this.set_name("Gowater", false, local_3);
+        this.set_initial_stats(65.0, 75.0, 70.0, 70.0, 63.0, 60.0, 0.0);
+        this.base_experience = 131.0;
+        this.base_gold = 22.0;
+        this.add_elements(2, -1);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is a goat. Its horns are blue and have large bubbles at the end of them. Its short tail also has a bubble at the tip. It has slit-like pupils which seem to gleam. It has longer hair on its back and stomach which obscures a slippery scaly body. It has hypersensitive ears which allow it to hear very quiet sounds both on land and in the water. It has a large mouth and spout-like nose.");
+        this.set_description(local_4);
+        local_3 = (((("A " + this.name) + "'s scaly body is displeasing to the eye, but it never has to be seen due to its long hair. This is thought to be important for courtship. It cannot breathe under water, but it can convert water to oxygen, long enough to stay submerged for thirty minutes. The bubbles at the end of its horns and tail are believed to be maintained by excess water generation within ") + get_possessive(this.name)) + " body.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(50);
+        this.set_height(1.3900000000000001);
+        this.set_weight(45.5);
+        this.add_ability(29, -1);
+        this.add_skill(6, 1);
+        this.add_skill(207, 1);
+        this.add_skill(222, 7);
+        this.add_skill(14, 12);
+        this.add_skill(22, 17);
+        this.add_skill(175, 18);
+        this.add_skill(9, 21);
+        this.add_skill(56, 24);
+        this.add_skill(167, 27);
+        this.add_skill(122, 30);
+        @local_25 = this.add_transformation(164, 0, 33, -1, -1);
+    }
+
+}

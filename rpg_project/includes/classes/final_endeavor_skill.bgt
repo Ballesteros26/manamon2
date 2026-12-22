@@ -1,0 +1,31 @@
+// includes/classes/final_endeavor_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class final_endeavor_skill : skill {
+
+    final_endeavor_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_6;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 60;
+        this.set_max_up(-1);
+        this.set_type(403);
+        this.accuracy = 100;
+        this.always_hits = true;
+        this.add_element(23);
+        this.set_description("After it is too exhausted to use any more attacks, it tries one last technique to try and defeat the opponent. It suffers a large amount of backlash damage.");
+        this.full_health_backlash = 30.0;
+        local_3 = string("");
+        local_6 = "Final Endeavor";
+        this.set_name(local_6, local_3);
+    }
+
+}

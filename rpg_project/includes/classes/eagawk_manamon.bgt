@@ -1,0 +1,47 @@
+// includes/classes/eagawk_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class eagawk_manamon : character {
+
+    eagawk_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(16);
+        local_3 = string("");
+        this.set_name("Eagawk", false, local_3);
+        this.set_initial_stats(55.0, 67.0, 59.0, 45.0, 42.0, 73.0, 0.0);
+        this.base_experience = 115.0;
+        this.base_gold = 18.0;
+        this.set_rareness(100);
+        this.set_height(0.78);
+        this.set_weight(10.07);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a medium sized eagle. Its beak is bright red and its feathers are dark brown. A growth of feathers around the head resembles a king's crown, and a stick in its right claw resembles a king's scepter.");
+        this.set_description(local_4);
+        local_3 = (((("A widely held urban legend is that, because of its appearance, " + this.name) + " earned its nickname king of the air. In truth, ancient civilizations actually mimicked ") + get_possessive(this.name)) + " appearance because of the creature's beauty.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(43, -1);
+        this.add_alternate_ability(103, -1);
+        this.add_skill(8, 1);
+        this.add_skill(5, 1);
+        this.add_skill(20, 7);
+        this.add_skill(62, 13);
+        this.add_skill(304, 17);
+        this.add_skill(11, 20);
+        this.add_skill(63, 24);
+        this.add_skill(336, 29);
+        this.add_skill(64, 31);
+        this.add_skill(68, 36);
+        @local_25 = this.add_transformation(17, 0, 39, -1, -1);
+    }
+
+}

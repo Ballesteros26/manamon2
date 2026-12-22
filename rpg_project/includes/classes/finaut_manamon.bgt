@@ -1,0 +1,46 @@
+// includes/classes/finaut_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class finaut_manamon : character {
+
+    finaut_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(93);
+        local_3 = string("");
+        this.set_name("Finaut", false, local_3);
+        this.set_initial_stats(48.0, 50.0, 50.0, 60.0, 70.0, 49.0, 0.0);
+        this.base_experience = 67.0;
+        this.base_gold = 6.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks like a lake trout. It has a growth of black skin over one of its bulging eyes, and its forked tail is abnormally large. It has large claws on an arm-like appendage on its left side. The claws are hook-like.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " are one of the few small fish to be feared by much larger fish. A swipe from its left claws can gut a fish as efficiently as a fisherman would. ") + this.name) + " rarely hunt for food themselves, preferring to steal their sustenance from weaker fish. They have also been known to form gangs.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(220);
+        this.set_height(0.7000000000000001);
+        this.set_weight(9.4);
+        this.add_ability(17, -1);
+        this.add_alternate_ability(52, -1);
+        this.add_skill(6, 1);
+        this.add_skill(104, 1);
+        this.add_skill(132, 5);
+        this.add_skill(318, 9);
+        this.add_skill(386, 9);
+        this.add_skill(14, 13);
+        this.add_skill(155, 18);
+        this.add_skill(274, 23);
+        this.add_skill(140, 25);
+        @local_24 = this.add_transformation(94, 0, 30, -1, -1);
+    }
+
+}

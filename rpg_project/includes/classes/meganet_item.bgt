@@ -1,0 +1,24 @@
+// includes/classes/meganet_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class meganet_item : capture_item, collect {
+
+    meganet_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        capture_item::reset();
+        this.type = 23;
+        local_3 = "Meganet";
+        this.set_name(local_3);
+        this.cost = 350;
+        this.description = "An oddly designed net compressed to a ball of string. When thrown, it will ensnare the opponent and it may be captured. It is more likely to catch a Manamon than the Mananet.";
+        this.multiplier = 1.5;
+    }
+
+}

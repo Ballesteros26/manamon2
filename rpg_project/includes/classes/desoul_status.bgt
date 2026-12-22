@@ -1,0 +1,32 @@
+// includes/classes/desoul_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class desoul_status : health_drain {
+
+    desoul_status() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        health_drain::reset();
+        this.type = 13;
+        local_3 = "De-soul";
+        this.set_name(local_3);
+        this.percent_to_heal = 50.0;
+        this.percent_damage_to_deal = 10.0;
+    }
+
+    void speak_infect_text()
+    {
+        string local_1;
+        string local_6;
+        local_1 = this.owner.display_name;
+        local_6 = (get_possessive(local_1) + " energy is being sucked away.");
+        battle_message(local_6, false, true);
+    }
+
+}

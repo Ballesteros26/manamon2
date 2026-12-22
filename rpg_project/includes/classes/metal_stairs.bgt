@@ -1,0 +1,24 @@
+// includes/classes/metal_stairs.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class metal_stairs : connection {
+
+    metal_stairs() {
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.volume_step = 2.5;
+        this.pan_step = 2.746999979019165;
+        this.sound_file = "metal_stairs";
+        this.action_file = "metal_stairs";
+        this.type = 48;
+        this.door_state = 4;
+        this.pause_entering_transition = 1150;
+    }
+
+}

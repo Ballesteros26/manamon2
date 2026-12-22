@@ -1,0 +1,354 @@
+// includes/classes/landscape.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class landscape : interact {
+    bool sliding;
+    int ice_slide_slot;
+    int[] attributes;
+    bool posbug;
+
+    landscape() {
+        super();
+        posbug = false;
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "";
+        this.type = 40;
+        this.solid = false;
+        this.temporary = true;
+        sliding = false;
+        ice_slide_slot = -1;
+    }
+
+    void init()
+    {
+        this.position.rx = -4;
+        this.position.y = -3;
+        interact::init();
+    }
+
+    bool should_pause_noise(int arg0)
+    {
+        if ((ice_slide_slot > -1) && pool.sound_is_playing(ice_slide_slot)) {
+            return true;
+        }
+        return false;
+    }
+
+    void pause_noise()
+    {
+        if (ice_slide_slot > -1) {
+            pool.pause_sound(ice_slide_slot);
+        }
+    }
+
+    void resume_noise()
+    {
+        if (ice_slide_slot > -1) {
+            pool.resume_sound(ice_slide_slot);
+        }
+    }
+
+    void act()
+    {
+        this.act_on_key_press();
+    }
+
+    void act_step(location@ arg0 = null)
+    {
+        tile@[][]@ local_5;
+        location@ local_8;
+        tile@ local_10;
+        int local_6;
+        find_tile@[]@ local_11;
+        if ((arg0.x < 0) || (arg0.y < 0)) {
+            return;
+        }
+        @local_5 = current_map.world;
+        @local_8 = player.get_location();
+        @local_10 = current_map.tile_at(local_8);
+        local_6 = local_10.id;
+        @local_8 = arg0;
+        @local_10 = current_map.tile_at(local_8);
+        if ((local_10.id == 27) && (local_6 != 27)) {
+            @local_11 = sonars;
+            find_tiles(local_11);
+            leave_deep_water();
+        }
+        if (sliding && (local_6 != 55)) {
+            this.stop_sliding();
+        }
+        if (!sliding && (local_6 == 55)) {
+            this.start_sliding();
+        }
+    }
+
+    void act_always()
+    {
+        if (sliding) {
+            this.slide_on_ice();
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_5;
+        dictionary@ local_6;
+        arg0.set((arg1 + "type"), int64(this.type));
+        arg0.set((arg1 + "temporary"), this.temporary);
+        local_5 = arg1;
+        @local_6 = arg0;
+        this.save_position(local_6, local_5);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_3_11;
+        string local_6;
+        dictionary@ local_7;
+        arg0.get((arg1 + "type"), __nvgt_out_3_11);
+        this.type = int(__nvgt_out_3_11);
+        local_6 = arg1;
+        @local_7 = arg0;
+        this.load_position(local_7, local_6);
+    }
+
+    void set_examined()
+    {
+    }
+
+    void get_examine_information()
+    {
+    }
+
+    void enter_area()
+    {
+        tile@ local_4;
+        @local_4 = current_map.tile_at(player.get_location());
+        if (local_4.id == 55) {
+            this.start_sliding();
+        }
+    }
+
+    void exit_area(map@ arg0)
+    {
+        this.stop_sliding();
+    }
+
+    bool can_collide(interact@ arg0)
+    {
+        return false;
+    }
+
+    bool fade_instead_of_pause(int arg0)
+    {
+        return false;
+    }
+
+    bool is_landscape()
+    {
+        return true;
+    }
+
+    void reset_pool_slots()
+    {
+        interact::reset_pool_slots();
+        ice_slide_slot = -1;
+    }
+
+    void set_permissions()
+    {
+        this.set_act_explicit(true, -2);
+        this.set_act_step(true, 100);
+        this.set_act_always(true, -9999999);
+    }
+
+    void act_on_key_press()
+    {
+        if (!this.interact_with_tiles()) {
+            this.attribute_act();
+        }
+    }
+
+    bool interact_with_tiles()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        location@ local_8;
+        location@ local_9;
+        tile@ local_12;
+        string local_16;
+        local_1 = 0;
+        vector local_5 = get_facing_position();
+        local_3 = int(local_5.x);
+        local_4 = int(local_5.y);
+        if ((local_3 < 0) || (local_4 < 0)) {
+            return local_1 != 0;
+        }
+        if (local_4 >= current_map.level_height) {
+            return local_1 != 0;
+        }
+        if (local_3 >= current_map.level_width) {
+            return local_1 != 0;
+        }
+        @local_8 = location_2d(local_3, local_4, -2, -2);
+        @local_9 = local_8;
+        @local_12 = current_map.tile_at(local_9);
+        if (local_12.id == 27) {
+            @local_9 = local_8;
+            if (interact_with_deep_water(local_9)) {
+                local_1 = 1;
+            }
+        }
+        if (local_12.id == 55) {
+            if (player.has_ice_shoes) {
+                return local_1 != 0;
+            }
+            pause_game(true, 6);
+            local_16 = "This ice looks too dangerous to cross.";
+            storyline_scroll(local_16, true, true, false);
+            resume_game(true, 6);
+            local_1 = 1;
+        }
+        return local_1 != 0;
+    }
+
+    void attribute_act()
+    {
+        string local_5;
+        map@ local_2;
+        location@ local_7;
+        tile@ local_8;
+        location@ local_13;
+        string local_18;
+        sound@ local_19;
+        sound@ local_20;
+        string local_17;
+        map@ local_4;
+        if (this.is_underwater()) {
+            local_5 = current_map.get_above_water_name();
+            @local_2 = map_from_name(local_5);
+            local_2.load_map_file(false);
+            @local_7 = player.get_location();
+            @local_8 = local_2.tile_at(local_7);
+            @local_13 = location_2d(-1, -1, -2, -2);
+            @local_7 = player.get_location();
+            if ((local_8.id != 27) || !local_2.is_allowed_here(local_7, false, true, true, local_13)) {
+                this.pause_on_act();
+                storyline_scroll("You can't surface here.", true, true, false);
+                this.resume_on_act();
+                return;
+            }
+            this.pause_on_act();
+            local_18 = "Would you like to resurface?";
+            if (multiple_choice(local_18, "Yes[nc]No", "question", false, true, true) == 1) {
+                @local_19 = play_move(279, false, 0, 0, "move");
+                @local_20 = local_19;
+                pause_until_complete_percent(local_20, 85);
+                local_17 = string("");
+                @local_4 = local_2;
+                @local_13 = player.get_location();
+                teleport(local_13, local_4, local_17);
+                this.resume_on_act();
+                return;
+            }
+            this.resume_on_act();
+        }
+    }
+
+    void act_on_hit_wall(int arg0)
+    {
+        if (sliding) {
+            this.stop_sliding();
+        }
+    }
+
+    void act_on_hit_interact(interact@ arg0)
+    {
+        if (sliding) {
+            this.stop_sliding();
+        }
+    }
+
+    void start_sliding()
+    {
+        string local_5;
+        if (player.last_moved_direction < 0) {
+            return;
+        }
+        this.action_timer.restart();
+        sliding = true;
+        local_5 = (footstep_fx_path + "/ice/slide.wav");
+        ice_slide_slot = pool.play_stationary(local_5, true, false);
+    }
+
+    void stop_sliding()
+    {
+        sliding = false;
+        if (ice_slide_slot >= 0) {
+            pool.destroy_sound(ice_slide_slot);
+            ice_slide_slot = -1;
+        }
+    }
+
+    bool forbid_player_movement(int arg0)
+    {
+        if (sliding) {
+            return true;
+        }
+        return false;
+    }
+
+    void slide_on_ice()
+    {
+        location@ local_6;
+        location@ local_8;
+        if (player.movement.move_timer.get_elapsed() >= 125.0) {
+            player.movement.move_timer.restart();
+            @local_6 = make_unset_location(0, -2);
+            @local_8 = local_6;
+            if (!player.anticipate_new_position(player.last_moved_direction, local_8, true, true, true)) {
+                return;
+            }
+            player.set_original_values(true);
+            @local_8 = local_6;
+            player.set_new_position(local_8);
+            player.moved_to_tile(true, true, false, false);
+        }
+    }
+
+    bool allow_menu_access()
+    {
+        if (sliding) {
+            return false;
+        }
+        return true;
+    }
+
+    bool allow_explicit_interaction()
+    {
+        return true;
+    }
+
+    void set_landscape_attributes(int[]@ arg0)
+    {
+        attributes = arg0;
+    }
+
+    bool is_underwater()
+    {
+        int local_2;
+        local_2 = attributes.find(0);
+        if (local_2 > -1) {
+            return true;
+        }
+        return false;
+    }
+
+}

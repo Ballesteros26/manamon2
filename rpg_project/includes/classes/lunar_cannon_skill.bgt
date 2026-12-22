@@ -1,0 +1,32 @@
+// includes/classes/lunar_cannon_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class lunar_cannon_skill : skill {
+
+    lunar_cannon_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        consecutive_boost@ local_7;
+        string local_4;
+        string local_8;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 115;
+        this.set_max_up(10);
+        this.set_type(260);
+        this.set_special(true, true);
+        this.accuracy = 90;
+        this.add_element(13);
+        this.set_description("The user creates a hot shaft of light using a supernatural power gathered from moonlight. The move becomes weaker and weaker when used in succession. The damage also returns to normal if the move misses.");
+        @local_7 = this.set_consecutive_multiplier(0.8, 5, false);
+        local_4 = string("");
+        local_8 = "Lunar Cannon";
+        this.set_name(local_8, local_4);
+    }
+
+}

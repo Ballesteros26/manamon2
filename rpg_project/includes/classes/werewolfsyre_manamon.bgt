@@ -1,0 +1,52 @@
+// includes/classes/werewolfsyre_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class werewolfsyre_manamon : character {
+
+    werewolfsyre_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(170);
+        local_3 = string("");
+        this.set_name("Werewolfsyre", false, local_3);
+        this.set_initial_stats(100.0, 125.0, 65.0, 79.0, 65.0, 75.0, 0.0);
+        this.base_experience = 125.0;
+        this.base_gold = 17.0;
+        this.set_rareness(50);
+        this.set_height(1.8800000000000001);
+        this.set_weight(80.55);
+        this.add_elements(14, -1);
+        this.add_elements(11, -1);
+        local_3 = (((this.name + " resembles wolfsyre in many ways, but it is now bipedal and human-like than Wolfsyre. It stands with an extreme hunch in its back. The backside of this creature has untamed, messy hair while the hair on its front side is much shorter. This creature's fur is completely black, except for rings of white fur around its eyes and patches of white on its paws. Each of ") + get_possessive(this.name)) + " teeth looks like a tiny blade coming out of its mouth. Its eyes are a striking shade of red.");
+        this.set_description(local_3);
+        local_4 = (((this.name + " is a werewolf. Though, rather than being a creature that transforms at given times, it is rather a wolf which has many human attributes as well as its wolf attributes. Its a monster of a Manamon. It is a highly impulsive and reactive creature. The smallest taunt will send this creature over the edge and will end with ") + get_possessive(this.name)) + " razor sharp teeth digging into the offending Manamon. Overall, they are very untrusting creatures that will deem you an enemy until you prove that you are trustworthy.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(68, -1);
+        this.add_ability(49, -1);
+        this.add_alternate_ability(97, -1);
+        this.add_ability(49, -1);
+        this.add_skill(382, 1);
+        this.add_skill(6, 1);
+        this.add_skill(232, 1);
+        this.add_skill(94, 5);
+        this.add_skill(198, 10);
+        this.add_skill(22, 15);
+        this.add_skill(222, 21);
+        this.add_skill(231, 25);
+        this.add_skill(284, 29);
+        this.add_skill(119, 33);
+        this.add_skill(36, 35);
+        this.add_skill(165, 38);
+        this.add_skill(233, 43);
+        this.add_skill(116, 50);
+    }
+
+}

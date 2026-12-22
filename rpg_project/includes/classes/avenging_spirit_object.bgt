@@ -1,0 +1,61 @@
+// includes/classes/avenging_spirit_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class avenging_spirit_object : ability {
+
+    avenging_spirit_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 22;
+        this.add_runs(13);
+        local_3 = "Avenging Spirit";
+        this.set_name(local_3);
+        this.description = "If hit by a super effective move when at or below half health, or if the super effective move results in the user having 50 percent or less of its health remaining, its defenses and speed will increase by 1 stage.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_3;
+        double local_5;
+        skill@ local_8;
+        int[]@ local_20;
+        int local_22;
+        stat_change_helper@[]@ local_23;
+        int local_24;
+        stat_change_helper@ local_25;
+        string local_27;
+        string local_28;
+        stat_change_helper@[]@ local_29;
+        if (this.owner.is_dead()) {
+            return;
+        }
+        @local_3 = this.info.move.the_skill;
+        local_5 = 1.0;
+        @local_8 = null;
+        if (local_3 !is local_8) {
+            local_5 = this.info.advantage_multiplier;
+        }
+        if ((local_5 > 1.0) && (round(get_percent(this.owner.stat[0].base, this.owner.stat[0].current), 0) <= 50.0)) {
+            int[] __nvgt_list_21_166 = {2, 4, 5};
+            @local_20 = __nvgt_list_21_166;
+            local_22 = local_20.get_length();
+            @local_23 = array<stat_change_helper@>();
+            for (local_24 = 0; local_24 < local_22; local_24++) {
+                @local_25 = create_stat_change(local_20[local_24], 1);
+                local_23.insert_last(local_25);
+            }
+            local_27 = string("");
+            local_28 = string("");
+            @local_29 = local_23;
+            this.change_stat(local_29, null, false, local_28, local_27, false);
+        }
+    }
+
+}

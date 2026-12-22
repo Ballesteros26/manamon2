@@ -1,0 +1,45 @@
+// includes/classes/houndorf_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class houndorf_manamon : character {
+
+    houndorf_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(139);
+        local_3 = string("");
+        this.set_name("Houndorf", false, local_3);
+        this.set_initial_stats(45.0, 60.0, 44.0, 70.0, 65.0, 75.0, 0.0);
+        this.base_experience = 93.0;
+        this.base_gold = 15.0;
+        this.add_elements(12, -1);
+        local_4 = (this.name + " is wolf-like. It has a deep thick fur which is brown in summer and white in winter. It has thick hair on the pads of its feet. It has pointy ears and icicles hang from them like earrings.");
+        this.set_description(local_4);
+        local_4 = (this.name + " can safely run full speed on icy surfaces. When it bites, its saliva freezes, in casing the bitten area in ice. It frequently discovers buried objects under snow.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(90);
+        this.set_height(1.1400000000000001);
+        this.set_weight(61.0);
+        this.add_ability(28, -1);
+        this.add_skill(6, 1);
+        this.add_skill(3, 1);
+        this.add_skill(22, 8);
+        this.add_skill(5, 13);
+        this.add_skill(202, 19);
+        this.add_skill(360, 22);
+        this.add_skill(162, 25);
+        this.add_skill(111, 29);
+        this.add_skill(158, 33);
+        @local_24 = this.add_transformation(140, 0, 37, -1, -1);
+    }
+
+}

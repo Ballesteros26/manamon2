@@ -1,0 +1,46 @@
+// includes/classes/shrubbreek_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shrubbreek_manamon : character {
+
+    shrubbreek_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(281);
+        local_3 = string("");
+        this.set_name("Shrubbreek", false, local_3);
+        this.set_initial_stats(45.0, 80.0, 45.0, 90.0, 45.0, 70.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 7.0;
+        this.set_rareness(145);
+        this.set_height(0.7500000000000001);
+        this.set_weight(1.8);
+        this.add_elements(3, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " is humanoid. It looks as if it is wearing a bush for a whig. A large growth hangs from this bushy head and falls over its face until roughly the neck area. Its lower body is a sickly green color, while its upper body is a more healthy earthy brown and green.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " were thought to be the spirits of trees that were felled in a way that caused the tree much pain. The truth is simply that ") + this.name) + " loves living inside of dead trees, so they would often jump out of recently felled trees to scare travelers by.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(79, -1);
+        this.add_skill(107, 1);
+        this.add_skill(294, 1);
+        this.add_skill(264, 5);
+        this.add_skill(235, 9);
+        this.add_skill(276, 13);
+        this.add_skill(173, 16);
+        this.add_skill(98, 21);
+        this.add_skill(234, 25);
+        this.add_skill(87, 28);
+        @local_24 = this.add_transformation(282, 0, 28, -1, -1);
+    }
+
+}

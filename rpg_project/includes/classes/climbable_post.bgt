@@ -1,0 +1,22 @@
+// includes/classes/climbable_post.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class climbable_post : climbable {
+
+    climbable_post() {
+        super();
+    }
+
+    void reset()
+    {
+        climbable::reset();
+        this.sound_file = "post";
+        this.type = 70;
+        this.intro_text = "It's a metal post.";
+        this.volume_step = 3.799999952316284;
+        this.pan_step = 4.0;
+    }
+
+}

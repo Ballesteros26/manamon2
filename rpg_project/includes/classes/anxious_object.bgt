@@ -1,0 +1,33 @@
+// includes/classes/anxious_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class anxious_object : ability {
+
+    anxious_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 72;
+        local_3 = "Anxious";
+        this.set_name(local_3);
+        this.description = "The user's speed and evasion are slightly increased.";
+    }
+
+    int get_stat_boost(int arg0)
+    {
+        if (arg0 == 8) {
+            return 5;
+        }
+        if (arg0 == 5) {
+            return int(percentage(this.owner.stat[arg0].base, 5.0));
+        }
+        return 0;
+    }
+
+}

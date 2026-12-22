@@ -1,0 +1,55 @@
+// includes/classes/banyardan_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class banyardan_manamon : character {
+
+    banyardan_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        string local_2;
+        character::reset();
+        this.set_type(9);
+        local_3 = string("");
+        this.set_name("Banyardan", false, local_3);
+        this.set_initial_stats(75.0, 93.0, 80.0, 95.0, 85.0, 77.0, 0.0);
+        this.base_experience = 190.0;
+        this.base_gold = 30.0;
+        this.set_rareness(50);
+        this.set_height(2.15);
+        this.set_weight(118.7);
+        this.add_elements(3, -1);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " is quadruped with a large body. Its large back is home to various smaller plants. It has two long curved branches sticking out from its head which look like and are used as horns.");
+        this.set_description(local_4);
+        local_2 = get_possessive(this.name);
+        local_2 = ((("The garden like collection of plants on " + local_2) + " back give ") + this.name);
+        local_2 = (((local_2 + " a significant amount of power. If a plant is picked by a human, ") + this.name) + " suffers extreme pain and may lose the ability to fight for a time. Although very useful to farmers, the use of ");
+        local_2 = ((local_2 + get_possessive(this.name)) + " plants for any purpose is illegal.");
+        this.set_manapedia_entry(local_2);
+        this.add_ability(19, -1);
+        this.add_skill(0, 1);
+        this.add_skill(207, 1);
+        this.add_skill(11, 7);
+        this.add_skill(26, 11);
+        this.add_skill(47, 15);
+        this.add_skill(271, 19);
+        this.add_skill(48, 23);
+        this.add_skill(68, 25);
+        this.add_skill(49, 28);
+        this.add_skill(51, 28);
+        this.add_skill(50, 33);
+        this.add_skill(315, 35);
+        this.add_skill(52, 42);
+        this.add_skill(332, 45);
+        this.add_skill(217, 48);
+        this.add_skill(53, 56);
+    }
+
+}

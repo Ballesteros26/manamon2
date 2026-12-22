@@ -1,0 +1,17 @@
+// includes/classes/double_magic_defense.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class double_magic_defense : field_effect {
+
+    double_magic_defense() {
+        super();
+    }
+
+    void reset()
+    {
+        this.type = 1;
+    }
+
+}

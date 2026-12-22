@@ -1,0 +1,49 @@
+// includes/classes/sponginate_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sponginate_manamon : character {
+
+    sponginate_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(261);
+        local_3 = string("");
+        this.set_name("Sponginate", false, local_3);
+        this.set_initial_stats(70.0, 56.0, 112.0, 73.0, 115.0, 85.0, 0.0);
+        this.base_experience = 166.0;
+        this.base_gold = 29.0;
+        this.add_elements(2, -1);
+        this.set_description("This sponge manamon is very peculiar. It is the transformation of the Manamon Eksponge. It has shed its hard coating and is now entirely made of soft, spongy material. Its entire body is varying shades of fuchsia and the only sort of facial characteristic it has is a mouth, which is an odd shade of orange. It has the same two fins as its previous transformation, but now it has a dorsal fin as well. Its body is most often found in a huge, half sphere shape, though it can change its shape in small ways by gathering or expelling water.");
+        local_3 = (("This Manamon can store water that it generates or absorbs for a long period of time; some even say that " + this.name) + " could live on land for a year without ever touching water. The more water they are storing within themselves the more inflated this creature looks. Also, since it no longer has a hard shell, this creature will shift its body into various shapes depending on the situation, by moving the water around in its spongy body.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(40);
+        this.set_height(1.12);
+        this.set_weight(23.34);
+        this.add_ability(17, -1);
+        this.add_alternate_ability(29, -1);
+        this.add_skill(140, 1);
+        this.add_skill(96, 5);
+        this.add_skill(223, 9);
+        this.add_skill(105, 15);
+        this.add_skill(15, 18);
+        this.add_skill(336, 22);
+        this.add_skill(152, 25);
+        this.add_skill(133, 30);
+        this.add_skill(151, 36);
+        this.add_skill(163, 40);
+        this.add_skill(44, 45);
+        this.add_skill(166, 50);
+        this.add_skill(278, 55);
+        this.add_skill(229, 59);
+        this.add_skill(331, 64);
+        this.add_skill(399, 70);
+    }
+
+}

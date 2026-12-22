@@ -1,0 +1,33 @@
+// includes/classes/super_guardian_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class super_guardian_equipment : equipment, collect {
+
+    super_guardian_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 42;
+        this.set_stat_boost(5, -10, -1.0);
+        local_6 = "Super Guardian";
+        this.set_name(local_6);
+        this.cost = 10000;
+        this.description = "A shield which cuts the damage of moves with 60 or less effect points in half.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.effect_points <= 60) {
+            return 0.5;
+        }
+        return 1.0;
+    }
+
+}

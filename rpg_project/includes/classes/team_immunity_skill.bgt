@@ -1,0 +1,30 @@
+// includes/classes/team_immunity_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class team_immunity_skill : skill {
+
+    team_immunity_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        field_effect@ local_9;
+        skill::reset();
+        this.effect = 7;
+        this.set_max_up(15);
+        this.set_type(386);
+        this.target_self = true;
+        this.add_element(5);
+        this.set_description("All of the Manamon on the user's team become immune to enemy-inflicted statuses.");
+        this.accuracy = 100;
+        local_3 = string("");
+        this.set_name("Team Immunity", local_3);
+        local_3 = (get_possessive(this.name) + " effects have faded.");
+        @local_9 = this.add_field_effect(11, 1, 5, 5, "Its team is being protected from status ailments!", local_3);
+    }
+
+}

@@ -1,0 +1,51 @@
+// includes/classes/mortrex_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mortrex_manamon : character {
+
+    mortrex_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(105);
+        local_3 = string("");
+        this.set_name("Mortrex", false, local_3);
+        this.set_initial_stats(66.0, 70.0, 83.0, 88.0, 87.0, 85.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 33.0;
+        this.set_rareness(20);
+        this.set_height(1.1500000000000001);
+        this.set_weight(0.010000000000000002);
+        this.add_elements(9, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " looks like a transparent skeleton. It wears a mask which widens near the bottom into a cloak of shimmering light which surrounds its upper body. It holds sharp, lethal looking objects in its hands.");
+        this.set_description(local_4);
+        local_4 = (((("The sharp lethal objects it holds are said to be administers of death. Just like a needle administers medicine, its objects are said to kill those they penetrate. " + this.name) + " often scares tamers by suddenly gliding through solid walls. Some people believe ") + this.name) + " is death itself, incarnated as a Manamon.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(16, -1);
+        this.add_skill(173, 1);
+        this.add_skill(137, 1);
+        this.add_skill(276, 8);
+        this.add_skill(28, 11);
+        this.add_skill(32, 15);
+        this.add_skill(67, 19);
+        this.add_skill(284, 22);
+        this.add_skill(179, 25);
+        this.add_skill(227, 28);
+        this.add_skill(178, 32);
+        this.add_skill(295, 37);
+        this.add_skill(320, 41);
+        this.add_skill(174, 44);
+        this.add_skill(116, 48);
+        this.add_skill(101, 51);
+        this.add_skill(401, 55);
+    }
+
+}

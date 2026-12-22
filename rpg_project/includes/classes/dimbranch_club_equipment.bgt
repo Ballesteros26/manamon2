@@ -1,0 +1,27 @@
+// includes/classes/dimbranch_club_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dimbranch_club_equipment : equipment, collect {
+
+    dimbranch_club_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 35;
+        this.set_stat_boost(1, 5, -1.0);
+        this.set_stat_boost(3, -5, -1.0);
+        this.add_skill(11);
+        local_6 = "Dimbranch Club";
+        this.set_name(local_6);
+        this.cost = 6000;
+        this.description = "A club made from a tree in Dimbranch Jungle in the distant land of Tangeria. Whilst wielded, the user may use the move Batter Branch.";
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/promolder_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class promolder_manamon : character {
+
+    promolder_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(58);
+        local_3 = string("");
+        this.set_name("Promolder", false, local_3);
+        this.set_initial_stats(59.0, 80.0, 100.0, 45.0, 68.0, 42.0, 0.0);
+        this.base_experience = 144.0;
+        this.base_gold = 23.0;
+        this.set_rareness(90);
+        this.set_height(1.21);
+        this.set_weight(164.1);
+        this.add_elements(19, -1);
+        this.add_elements(15, -1);
+        local_3 = (((this.name + " is a semi-large creature made of carved stone. It stands on two legs with a third leg used only for administering kicks, not for walking. It has a small pillar of rock at the front with two pebbles serving as eyes. A small amount of mud dribbles down from right below the stone surface serving as ") + get_possessive(this.name)) + " face. Its extra foot has three spiked toes.");
+        this.set_description(local_3);
+        local_3 = (((((("Some travelers mistake " + this.name) + " for a pile of rocks. ") + this.name) + " rubs its spiked toes together to keep them sharp and pointed. It will also use stone walls to sharpen its spiked toes, leaving a characteristic three line pattern on the wall. ") + this.name) + " live in caves, mountains, and other areas where it can blend in with the terrain.");
+        this.set_manapedia_entry(local_3);
+        this.add_ability(62, -1);
+        this.add_skill(6, 1);
+        this.add_skill(103, 7);
+        this.add_skill(232, 10);
+        this.add_skill(121, 13);
+        this.add_skill(199, 17);
+        this.add_skill(118, 21);
+        this.add_skill(15, 24);
+        this.add_skill(123, 27);
+        this.add_skill(254, 30);
+        this.add_skill(124, 35);
+        this.add_skill(272, 39);
+        this.add_skill(256, 43);
+        @local_25 = this.add_transformation(59, 0, 44, -1, -1);
+    }
+
+}

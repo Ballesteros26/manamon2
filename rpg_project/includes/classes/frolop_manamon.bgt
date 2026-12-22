@@ -1,0 +1,40 @@
+// includes/classes/frolop_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class frolop_manamon : character {
+
+    frolop_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(175);
+        local_3 = string("");
+        this.set_name("Frolop", false, local_3);
+        this.set_initial_stats(70.0, 60.0, 35.0, 47.0, 30.0, 60.0, 0.0);
+        this.base_experience = 67.0;
+        this.base_gold = 6.0;
+        this.add_elements(14, -1);
+        local_3 = (((this.name + " is a tall thin bunny rabbit. Like many rabbits, it has long ears. ") + get_possessive(this.name)) + " ears droop down slightly past the neck. Its tail isn't much to talk about. It looks like a puff ball. Its face makes it appear as if its smiling happily.");
+        this.set_description(local_3);
+        this.set_manapedia_entry("This Manamon is usually very timid and antisocial. Its diet mostly consists of vegetables. The faintest sound, as quiet as a human tiptoeing a meter behind it, will cause it to run off with out any of its other senses detecting danger.");
+        this.set_rareness(240);
+        this.set_height(0.22000000000000003);
+        this.set_weight(1.1800000000000002);
+        this.add_ability(27, -1);
+        this.add_skill(0, 1);
+        this.add_skill(132, 1);
+        this.add_skill(220, 5);
+        this.add_skill(165, 12);
+        this.add_skill(5, 17);
+        this.add_skill(40, 23);
+        @local_25 = this.add_transformation(176, 0, 23, -1, -1);
+    }
+
+}

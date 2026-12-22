@@ -1,0 +1,82 @@
+// includes/classes/victory_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class victory_container {
+    victory_container_item[] victory_party;
+    calendar victory_date;
+    uint victory_count;
+    uint defeat_gametime;
+
+    victory_container() {
+    }
+
+    void set_victory_party(character@[]@ arg0)
+    {
+        int local_2;
+        int local_3;
+        victory_container_item@ local_4;
+        victory_party.resize(arg0.get_length());
+        local_2 = arg0.get_length();
+        for (local_3 = 0; local_3 < local_2; local_3++) {
+            @local_4 = victory_container_item();
+            local_4.type = arg0[local_3].type;
+            local_4.nickname = arg0[local_3].nickname;
+            local_4.level = arg0[local_3].level;
+            victory_party[local_3] = local_4;
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_3;
+        dictionary@ local_4;
+        calendar@ local_2;
+        int local_8;
+        int local_9;
+        local_3 = (arg1 + "victory_date");
+        @local_4 = arg0;
+        @local_2 = victory_date;
+        serialize_calendar(local_2, local_4, local_3);
+        arg0.set((arg1 + "victory_count"), int64(victory_count));
+        arg0.set((arg1 + "defeat_gametime"), int64(defeat_gametime));
+        local_8 = victory_party.get_length();
+        arg0.set((arg1 + "victory_party"), int64(local_8));
+        for (local_9 = 0; local_9 < local_8; local_9++) {
+            local_3 = ((arg1 + "victory_party_") + int64(local_9));
+            @local_4 = arg0;
+            victory_party[local_9].serialize(local_4, local_3);
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int local_9;
+        string local_3;
+        dictionary@ local_4;
+        calendar@ local_2;
+        int64 __nvgt_out_6_44;
+        int64 __nvgt_out_6_65;
+        int64 __nvgt_out_6_95;
+        bool __nvgt_ret_95;
+        int local_10;
+        local_3 = (arg1 + "victory_date");
+        @local_4 = arg0;
+        @local_2 = victory_date;
+        deserialize_calendar(local_2, local_4, local_3);
+        arg0.get((arg1 + "victory_count"), __nvgt_out_6_44);
+        victory_count = int(__nvgt_out_6_44);
+        arg0.get((arg1 + "defeat_gametime"), __nvgt_out_6_65);
+        defeat_gametime = int(__nvgt_out_6_65);
+        __nvgt_ret_95 = arg0.get((arg1 + "victory_party"), __nvgt_out_6_95);
+        local_9 = int(__nvgt_out_6_95);
+        victory_party.resize(int(__nvgt_out_6_95));
+        for (local_10 = 0; local_10 < local_9; local_10++) {
+            local_3 = ((arg1 + "victory_party_") + int64(local_10));
+            @local_4 = arg0;
+            victory_party[local_10].deserialize(local_4, local_3);
+        }
+    }
+
+}

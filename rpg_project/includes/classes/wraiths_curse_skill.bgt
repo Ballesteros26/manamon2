@@ -1,0 +1,31 @@
+// includes/classes/wraiths_curse_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wraiths_curse_skill : skill {
+
+    wraiths_curse_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 130;
+        this.set_max_up(8);
+        this.set_type(258);
+        this.accuracy = 100;
+        this.add_element(9);
+        this.set_special(true, true);
+        this.set_description("The user suffers enormous pain in order to deal a severe blow to the foe. The backlash damage is equal to a third of the damage inflicted.");
+        this.percent_backlash = 33.33;
+        local_4 = string("");
+        local_7 = "Wraith's Curse";
+        this.set_name(local_7, local_4);
+    }
+
+}

@@ -1,0 +1,29 @@
+// includes/classes/iron_guard_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class iron_guard_skill : skill {
+
+    iron_guard_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(15);
+        this.set_type(129);
+        this.add_element(20);
+        this.target_self = true;
+        this.add_stat_change(2, 2, 100, false);
+        this.set_description("The user braces itself and causes a ring of shiny metal to fuse with its body, raising its defense by 2 stages.");
+        local_6 = string("");
+        local_7 = "Iron Guard";
+        this.set_name(local_7, local_6);
+    }
+
+}

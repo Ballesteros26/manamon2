@@ -1,0 +1,40 @@
+// includes/classes/boss_hathorilian_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boss_hathorilian_manamon : character {
+
+    boss_hathorilian_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000009);
+        local_3 = "boss_hathorilian";
+        this.set_name("Hathorilian", false, local_3);
+        this.set_initial_stats(10000.0, 120.0, 80.0, 115.0, 120.0, 850.0, 0.0);
+        this.base_experience = 1200.0;
+        this.base_gold = 1333.0;
+        this.set_rareness(10);
+        this.set_height(2.8);
+        this.set_weight(305.0);
+        this.add_elements(15, -1);
+        this.add_elements(7, -1);
+        this.mythic = true;
+        local_4 = (this.name + " is part cow and part eagle, with some human characteristics. The body is that of a woman up until the stomach, where a graceful transition to an anthropomorphized cow's upper body occurs. Two large eagle-like wings are located a little below the neck, with two smaller wings at the bottom of its back. There is a red disk with stars etched into it, suspended between two dangerous looking horns. Two large vaguely humanoid arms extend from the upper body.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("Its skin is rough and hard, the perfect armor. One would not know this without touching it, however, because the skin looks soft, especially on the humanoid areas. By all accounts boss_hathorilian is a peaceful, selfless Manamon that keeps to itself most of the time.");
+        this.add_primary_boss_abilities();
+        this.add_ability(53, -1);
+        this.add_ability(100000009, -1);
+        this.add_skill(30, 1);
+        this.add_skill(271, 1);
+        this.add_skill(40, 1);
+    }
+
+}

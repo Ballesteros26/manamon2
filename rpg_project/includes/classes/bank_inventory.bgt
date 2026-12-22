@@ -1,0 +1,17 @@
+// includes/classes/bank_inventory.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bank_inventory : inventory {
+
+    bank_inventory() {
+        super();
+    }
+
+    void create_pockets()
+    {
+        inventory::create_pockets(3);
+    }
+
+}

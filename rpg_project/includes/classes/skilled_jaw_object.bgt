@@ -1,0 +1,30 @@
+// includes/classes/skilled_jaw_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class skilled_jaw_object : ability {
+
+    skilled_jaw_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 56;
+        local_3 = "Skilled Jaw";
+        this.set_name(local_3);
+        this.description = "The power of the user's biting and fang based moves are boosted.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (arg1.has_attribute(skill_biting)) {
+            return 1.25;
+        }
+        return 1.0;
+    }
+
+}

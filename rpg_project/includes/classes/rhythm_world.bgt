@@ -1,0 +1,109 @@
+// includes/classes/rhythm_world.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class world {
+        rhythm::world_entry@[] entries;
+        string name;
+        bool unlocked;
+        int world_index;
+
+        world() {
+            name = string();
+        }
+
+        void reset()
+        {
+            entries.resize(0);
+            name = "";
+            unlocked = false;
+            world_index = -1;
+        }
+
+        void serialize(dictionary@ arg0, string arg1)
+        {
+            int local_3;
+            int local_6;
+            string local_8;
+            dictionary@ local_9;
+            arg0.set((arg1 + "unlocked"), unlocked);
+            local_3 = entries.get_length();
+            arg0.set((arg1 + "entries"), int64(local_3));
+            for (local_6 = 0; local_6 < local_3; local_6++) {
+                local_8 = ((arg1 + "entries_") + int64(local_6));
+                @local_9 = arg0;
+                entries[local_6].serialize(local_9, local_8);
+            }
+        }
+
+        void deserialize(dictionary@ arg0, string arg1)
+        {
+            int local_4;
+            bool __nvgt_out_2_13;
+            int64 __nvgt_out_6_41;
+            int local_7;
+            string local_9;
+            dictionary@ local_10;
+            arg0.get((arg1 + "unlocked"), __nvgt_out_2_13);
+            unlocked = __nvgt_out_2_13;
+            arg0.get((arg1 + "entries"), __nvgt_out_6_41);
+            local_4 = int(__nvgt_out_6_41);
+            for (local_7 = 0; local_7 < local_4; local_7++) {
+                local_9 = ((arg1 + "entries_") + int64(local_7));
+                @local_10 = arg0;
+                entries[local_7].deserialize(local_10, local_9);
+            }
+        }
+
+        void add_game(string arg0)
+        {
+            rhythm::world_entry@ local_1;
+            @local_1 = rhythm::world_entry();
+            local_1.load_basic(arg0);
+            @local_1.owner = this;
+            entries.insert_last(local_1);
+            local_1.game_index = (entries.get_length() - 1);
+        }
+
+        int get_game_count()
+        {
+            return entries.get_length();
+        }
+
+        void unlock_next_game(world_entry@ arg0)
+        {
+            int local_1;
+            int local_3;
+            int local_4;
+            rhythm::world_entry@ local_5;
+            rhythm::world_entry@ local_6;
+            local_1 = entries.get_length();
+            local_3 = -1;
+            for (local_4 = 0; local_4 < local_1; local_4++) {
+                @local_5 = entries[local_4];
+                @local_6 = arg0;
+                if (local_5 is local_6) {
+                    local_3 = local_4;
+                    break;
+                }
+            }
+            if (((local_3 >= 0) && (local_3 < (entries.get_length() - 1))) && !entries[(local_3 + 1)].unlocked) {
+                entries[(local_3 + 1)].unlocked = true;
+            }
+            if (local_3 == (entries.get_length() - 1)) {
+                if ((rhythm::ui.current_world + 1) < rhythm::ui.worlds.get_length() && !rhythm::ui.worlds[(rhythm::ui.current_world + 1)].unlocked) {
+                    rhythm::ui.worlds[(rhythm::ui.current_world + 1)].unlock();
+                }
+            }
+        }
+
+        void unlock()
+        {
+            unlocked = true;
+            entries[0].unlocked = true;
+        }
+
+    }
+}

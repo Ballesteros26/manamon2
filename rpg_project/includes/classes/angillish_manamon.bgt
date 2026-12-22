@@ -1,0 +1,48 @@
+// includes/classes/angillish_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class angillish_manamon : character {
+
+    angillish_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(207);
+        local_3 = string("");
+        this.set_name("Angillish", false, local_3);
+        this.set_initial_stats(80.0, 73.0, 93.0, 85.0, 80.0, 76.0, 0.0);
+        this.base_experience = 161.0;
+        this.base_gold = 25.0;
+        this.add_elements(2, -1);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " is in the shape of an adult fish. Its skin is still an odd see-through, white color. The fin running down its back has now turned into a beautiful shade of gold. Its fins that have now grown in are also gold. Lastly, there is a gold circle on top of this Manamon's head.");
+        this.set_description(local_4);
+        local_4 = (((("It is said that if you ever kill an " + this.name) + ", you will have 10 years of bad luck. Many people can testify to that rumor having known someone who has bad luck from this creature, or has been through it themselves. In many areas, if you catch an ") + this.name) + " while fishing, you are meant to throw it back immediately, as it is considered sacred by many.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(60);
+        this.set_height(0.8500000000000001);
+        this.set_weight(10.950000000000001);
+        this.add_ability(45, -1);
+        this.add_skill(41, 1);
+        this.add_skill(54, 1);
+        this.add_skill(64, 6);
+        this.add_skill(96, 11);
+        this.add_skill(165, 15);
+        this.add_skill(269, 20);
+        this.add_skill(167, 24);
+        this.add_skill(152, 28);
+        this.add_skill(56, 32);
+        this.add_skill(237, 37);
+        this.add_skill(248, 43);
+        this.add_skill(267, 49);
+        this.add_skill(92, 54);
+    }
+
+}

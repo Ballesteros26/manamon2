@@ -1,0 +1,23 @@
+// includes/classes/holy_artifact_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class holy_artifact_item : transformation_item, collect {
+
+    holy_artifact_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_2;
+        transformation_item::reset();
+        local_2 = "Holy Artifact";
+        this.set_name(local_2);
+        this.type = 79;
+        this.cost = 5000;
+        this.description = "A rare see through gem. Some Manamon who touch it will undergo a species transformation.";
+    }
+
+}

@@ -1,0 +1,28 @@
+// includes/classes/irod_pendent_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class irod_pendent_equipment : equipment, collect {
+
+    irod_pendent_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        item@ local_7;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 135;
+        this.add_ability(10000004, true);
+        this.set_stat_boost(1, 0, 1.25);
+        local_6 = "Irod Pendent";
+        this.set_name(local_6);
+        this.cost = 15000;
+        @local_7 = create_item(31);
+        this.description = (local_7.get_description() + " It increases the strength stat by 25 percent, but the user suffers 10 percent backlash damage on its moves.");
+    }
+
+}

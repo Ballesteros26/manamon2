@@ -1,0 +1,338 @@
+// includes/classes/storage_facility.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class storage_facility {
+    storage_facility_list@ current_partition;
+    storage_facility_list@ secondary_partition;
+    int current_index;
+    dictionary@ store;
+    string prepend;
+    bool active;
+
+    storage_facility() {
+        prepend = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        @current_partition = null;
+        @secondary_partition = null;
+        current_index = 0;
+        prepend = "manamon_storage.";
+        active = false;
+    }
+
+    int get_partition_count()
+    {
+        string local_4;
+        int64 __nvgt_out_6_63;
+        bool __nvgt_ret_63;
+        int local_7;
+        local_4 = (prepend + "lists");
+        if (!store.exists(local_4)) {
+            return 0;
+        }
+        local_4 = (prepend + "lists");
+        __nvgt_ret_63 = store.get(local_4, __nvgt_out_6_63);
+        local_7 = int(__nvgt_out_6_63);
+        return local_7;
+    }
+
+    void set_partition_count(int arg0)
+    {
+        int64 local_5;
+        string local_2;
+        local_5 = int64(arg0);
+        local_2 = (prepend + "lists");
+        store.set(local_2, local_5);
+    }
+
+    void add_list()
+    {
+        int local_1;
+        storage_facility_list@ local_4;
+        storage_facility@ local_5;
+        storage_facility_list@ local_6;
+        local_1 = (this.get_partition_count() + 1);
+        this.set_partition_count(local_1);
+        @local_4 = storage_facility_list();
+        local_4.manamon_list.resize(partition_size);
+        @local_5 = this;
+        @local_4.parent = local_5;
+        local_4.partition_id = (local_1 - 1);
+        @local_6 = local_4;
+        this.save_partition(local_6, local_4.partition_id);
+    }
+
+    string get_partition_name(int arg0 = - 1, bool arg1 = true)
+    {
+        string local_2;
+        int local_3;
+        string local_4;
+        string local_5;
+        string local_6;
+        string local_7;
+        bool __nvgt_ret_75;
+        int64 local_9;
+        if (arg0 == -1) {
+            arg0 = current_index;
+        }
+        local_3 = 0;
+        local_5 = this.get_list_prefix(arg0);
+        local_6 = (local_5 + "name");
+        if (store.exists(local_6)) {
+            local_5 = this.get_list_prefix(arg0);
+            local_6 = (local_5 + "name");
+            __nvgt_ret_75 = store.get(local_6, local_7);
+            local_4 = local_7;
+            if (local_4 != "") {
+                local_3 = 1;
+            }
+        }
+        if ((local_3 == 0) || arg1) {
+            local_9 = int64((arg0 + 1));
+            local_7 = ("partition " + local_9);
+            local_2 = local_7;
+            if (local_3 != 0) {
+                local_2 += ", ";
+            }
+        }
+        if (local_3 != 0) {
+            local_2 += local_4;
+        }
+        return local_2;
+    }
+
+    void set_active_partition(int arg0, bool arg1 = false)
+    {
+        storage_facility_list@ local_1;
+        storage_facility_list@ local_2;
+        storage_facility_list@ local_4;
+        storage_facility_list@ local_5;
+        storage_facility_list@ local_8;
+        string local_12;
+        string local_14;
+        sound@ local_15;
+        @local_1 = current_partition;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            @local_4 = secondary_partition;
+            @local_5 = current_partition;
+            if (local_4 !is local_5) {
+                current_partition.close();
+            }
+        }
+        current_index = arg0;
+        @local_2 = secondary_partition;
+        @local_1 = null;
+        if ((local_2 !is local_1) && (current_index == secondary_partition.partition_id)) {
+            @local_2 = secondary_partition;
+            @current_partition = local_2;
+        } else {
+            @local_8 = this.load_partition(current_index);
+            @current_partition = local_8;
+        }
+        if (!arg1) {
+            local_12 = string("");
+            local_14 = "switch_partition";
+            @local_15 = play_se(local_14, true, 0.0, 0, local_12, false, 100.0);
+        }
+    }
+
+    void set_full_transportal()
+    {
+        if (this.get_first_free_partition() < 0) {
+            full_transportal = true;
+            return;
+        }
+        full_transportal = false;
+    }
+
+    void serialize()
+    {
+        string local_2;
+        local_2 = (prepend + "current_index");
+        store.set(local_2, int64(current_index));
+        local_2 = (prepend + "lists");
+        store.set(local_2, int64(this.get_partition_count()));
+    }
+
+    void deserialize()
+    {
+        string local_2;
+        int64 __nvgt_out_4_24;
+        bool __nvgt_ret_24;
+        int local_6;
+        local_2 = (prepend + "current_index");
+        __nvgt_ret_24 = store.get(local_2, __nvgt_out_4_24);
+        local_6 = int(__nvgt_out_4_24);
+        current_index = local_6;
+    }
+
+    storage_facility_list@ load_partition(int arg0)
+    {
+        storage_facility_list@ local_1;
+        storage_facility@ local_2;
+        string local_4;
+        dictionary@ local_5;
+        @local_1 = storage_facility_list();
+        @local_2 = this;
+        @local_1.parent = local_2;
+        local_1.partition_id = arg0;
+        local_4 = this.get_list_prefix(arg0);
+        @local_5 = store;
+        local_1.deserialize(local_5, local_4);
+        return local_1;
+    }
+
+    void save_partition(storage_facility_list@ arg0, int arg1)
+    {
+        string local_2;
+        dictionary@ local_3;
+        local_2 = this.get_list_prefix(arg1);
+        @local_3 = store;
+        arg0.serialize(local_3, local_2);
+    }
+
+    void save_current_partition()
+    {
+        storage_facility_list@ local_2;
+        @local_2 = current_partition;
+        this.save_partition(local_2, current_index);
+    }
+
+    string get_list_prefix(int arg0)
+    {
+        string local_2;
+        int64 local_5;
+        string local_1;
+        local_2 = (prepend + "_lists_");
+        local_5 = int64(arg0);
+        local_1 = (local_2 + local_5);
+        local_2 = (local_1 + ".");
+        return local_2;
+    }
+
+    bool is_transportal_full()
+    {
+        int local_4;
+        int local_5;
+        int local_6;
+        if ((allowed_partitions < 0) || (this.get_partition_count() < allowed_partitions)) {
+            return false;
+        }
+        local_4 = this.get_partition_count();
+        for (local_5 = 0; local_5 < local_4; local_5++) {
+            local_6 = this.find_empty_slot_binary(local_5);
+            if (local_6 > -1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    int get_first_free_partition()
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        string local_5;
+        local_1 = this.get_partition_count();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            local_4 = this.get_list_prefix(local_3);
+            local_5 = (local_4 + "firstempty");
+            if (store.exists(local_5)) {
+                return local_3;
+            }
+        }
+        if (local_1 < allowed_partitions) {
+            return local_1;
+        }
+        return -1;
+    }
+
+    int find_empty_slot_binary(int arg0)
+    {
+        int local_1;
+        string local_3;
+        string local_4;
+        int64 local_6;
+        for (local_1 = 0; local_1 < partition_size; local_1++) {
+            local_3 = this.get_list_prefix(arg0);
+            local_4 = (local_3 + "manamon_list_");
+            local_6 = int64(local_1);
+            local_3 = (local_4 + local_6);
+            local_4 = (local_3 + "empty");
+            if (store.exists(local_4)) {
+                return local_1;
+            }
+        }
+        return -1;
+    }
+
+    int get_highest_level_of_manamon_in_partition_binary(int arg0)
+    {
+        int local_1;
+        int local_3;
+        string local_4;
+        string local_5;
+        int64 __nvgt_out_10_102;
+        bool __nvgt_ret_102;
+        int local_8;
+        local_1 = -1;
+        local_3 = 0;
+        for (; local_3 < partition_size; local_3++) {
+            local_4 = this.get_list_prefix(arg0);
+            local_5 = (local_4 + "manamon_list_");
+            local_4 = (local_5 + int64(local_3));
+            local_5 = (local_4 + "empty");
+            if (store.exists(local_5)) {
+                continue;
+            }
+            local_4 = this.get_list_prefix(arg0);
+            local_5 = (local_4 + "manamon_list_");
+            local_4 = (local_5 + int64(local_3));
+            local_5 = (local_4 + "level");
+            __nvgt_ret_102 = store.get(local_5, __nvgt_out_10_102);
+            local_8 = int(__nvgt_out_10_102);
+            if (local_8 <= local_1) {
+                continue;
+            }
+            local_1 = local_8;
+        }
+        return local_1;
+    }
+
+    int get_highest_level_of_manamon_binary()
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        int local_5;
+        local_1 = this.get_partition_count();
+        local_3 = -1;
+        for (local_4 = 0; local_4 < local_1; local_4++) {
+            local_5 = this.get_highest_level_of_manamon_in_partition_binary(local_4);
+            if (local_5 > local_3) {
+                local_3 = local_5;
+            }
+        }
+        return local_3;
+    }
+
+    void close_active_partitions()
+    {
+        if (current_partition !is null) {
+            current_partition.close();
+        }
+        if (secondary_partition !is null) {
+            secondary_partition.close();
+        }
+        @current_partition = null;
+        @secondary_partition = null;
+    }
+
+}

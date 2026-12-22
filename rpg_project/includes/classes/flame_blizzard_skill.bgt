@@ -1,0 +1,33 @@
+// includes/classes/flame_blizzard_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flame_blizzard_skill : skill {
+
+    flame_blizzard_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 115;
+        this.set_max_up(5);
+        this.set_type(38);
+        this.accuracy = 75;
+        this.set_special(true, true);
+        this.add_element(1);
+        @local_6 = this.add_status(2, 10, false, -1, -1);
+        this.set_ranges(1, 1);
+        this.set_description("The user summons up a mighty wind. It then releases as much fire as it can. The flame is fanned by the wind and forms into a mighty storm of fire. It may scorch, and it hits multiple opponents.");
+        local_8 = string("");
+        local_9 = "Flame Blizzard";
+        this.set_name(local_9, local_8);
+    }
+
+}

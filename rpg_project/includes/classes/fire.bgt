@@ -1,0 +1,22 @@
+// includes/classes/fire.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fire : interact {
+
+    fire() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.sound_file = "fire";
+        this.type = 11;
+        this.pan_step = 1.5;
+        this.volume_step = 1.9500000476837158;
+        this.set_pause_fade_amount(-10);
+    }
+
+}

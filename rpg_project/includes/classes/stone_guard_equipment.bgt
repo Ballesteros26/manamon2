@@ -1,0 +1,26 @@
+// includes/classes/stone_guard_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_guard_equipment : equipment, collect {
+
+    stone_guard_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 38;
+        this.add_element_modifier(19, 0.5, false);
+        this.add_element_modifier(15, 1.5, false);
+        local_6 = "Stone Guard";
+        this.set_name(local_6);
+        this.cost = 8000;
+        this.description = "A shield designed to lessen the damage of stone attacks. The wearer only suffers half of the damage inflicted by stone type attacks, but as a penalty, the wearer suffers 50 percent more damage from earth attacks.";
+    }
+
+}

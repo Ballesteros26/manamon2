@@ -1,0 +1,46 @@
+// includes/classes/reefe_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class reefe_manamon : character {
+
+    reefe_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(86);
+        local_3 = string("");
+        this.set_name("Reefe", false, local_3);
+        this.set_initial_stats(64.0, 87.0, 56.0, 56.0, 60.0, 73.0, 0.0);
+        this.base_experience = 83.0;
+        this.base_gold = 6.0;
+        this.add_elements(2, -1);
+        local_4 = (this.name + " looks like a typical shark except it has one eye on top of its head and another on the bottom. Its yellow coloring serves as a perfect camouflage when swimming over the sandy seafloor in its coastal habitat. It has a flattened head with a short, broad snout, and the second dorsal fin is almost as large as the first.");
+        this.set_description(local_4);
+        local_4 = (("They are often found in shallow waters. " + this.name) + " uses the many benefits of group living such as enhanced communication, courtship, predatory behavior, and protection. Its eye locations allow it to see virtually everything around it.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(150);
+        this.set_height(0.8600000000000001);
+        this.set_weight(15.4);
+        this.add_ability(17, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(2, 7);
+        this.add_skill(96, 11);
+        this.add_skill(381, 15);
+        this.add_skill(62, 18);
+        this.add_skill(239, 21);
+        this.add_skill(162, 26);
+        this.add_skill(111, 31);
+        this.add_skill(279, 35);
+        @local_24 = this.add_transformation(87, 0, 36, -1, -1);
+    }
+
+}

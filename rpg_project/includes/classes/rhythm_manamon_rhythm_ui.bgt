@@ -1,0 +1,25 @@
+// includes/classes/rhythm_manamon_rhythm_ui.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class manamon_rhythm_ui : rhythm_ui {
+
+        manamon_rhythm_ui() {
+            super();
+        }
+
+        void set_menu_attributes_for_world()
+        {
+            rhythm_ui::set_menu_attributes_for_world();
+            this.menu.allow_escape = true;
+        }
+
+        void make_menu()
+        {
+            @this.menu = ::menu;
+        }
+
+    }
+}

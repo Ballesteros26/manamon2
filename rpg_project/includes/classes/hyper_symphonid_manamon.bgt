@@ -1,0 +1,41 @@
+// includes/classes/hyper_symphonid_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hyper_symphonid_manamon : character {
+
+    hyper_symphonid_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000004);
+        local_3 = string("");
+        this.set_name("Hyper Symphonid", false, local_3);
+        this.set_initial_stats(600.0, 67.0, 79.0, 89.0, 60.0, 80.0, 0.0);
+        this.base_experience = 800.0;
+        this.base_gold = 1500.0;
+        this.set_rareness(40);
+        this.set_height(1.29);
+        this.set_weight(40.2);
+        this.add_elements(8, -1);
+        this.add_elements(17, -1);
+        this.set_original_form(223, false);
+        local_4 = (this.name + " resembles a large, scaly black spider. Eight red eyes stare from its face, matching its pronounced red mandibles. It has an unpleasant look on its face and typically uses its musical talent to play angry, moody music.");
+        this.set_description(local_4);
+        this.intellect = 100;
+        this.add_primary_boss_abilities();
+        this.add_ability(100000004, -1);
+        this.add_skill(211, 1);
+        this.add_skill(298, 1);
+        this.add_skill(300, 1);
+        this.add_skill(301, 1);
+        this.add_skill(243, 1);
+    }
+
+}

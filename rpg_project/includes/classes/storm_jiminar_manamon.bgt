@@ -1,0 +1,45 @@
+// includes/classes/storm_jiminar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class storm_jiminar_manamon : character {
+
+    storm_jiminar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(50000005);
+        local_3 = string("");
+        this.set_name("Storm Jiminar", false, local_3);
+        this.set_initial_stats(70.0, 70.0, 45.0, 80.0, 45.0, 60.0, 0.0);
+        this.base_experience = 77.0;
+        this.base_gold = 20.0;
+        this.set_rareness(100);
+        this.set_height(0.31000000000000005);
+        this.set_weight(19.62);
+        this.add_elements(4, -1);
+        this.add_elements(1, -1);
+        this.set_original_form(28, false);
+        local_4 = (((this.name + " differs from its normal form in several small ways. For one, it is slightly larger. Where yellow fur exists on the normal Jiminar, red fur exists on ") + this.name) + ". Its ears are now orange.");
+        this.set_description(local_4);
+        this.add_ability(57, -1);
+        this.add_alternate_ability(26, -1);
+        this.add_skill(16, 1);
+        this.add_skill(13, 1);
+        this.add_skill(4, 1);
+        this.add_skill(207, 5);
+        this.add_skill(22, 10);
+        this.add_skill(5, 14);
+        this.add_skill(220, 18);
+        this.add_skill(25, 21);
+        @local_24 = this.add_transformation(50000006, 0, 24, -1, -1);
+    }
+
+}

@@ -1,0 +1,47 @@
+// includes/classes/chiroperta_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chiroperta_manamon : character {
+
+    chiroperta_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(112);
+        local_3 = string("");
+        this.set_name("Chiroperta", false, local_3);
+        this.set_initial_stats(60.0, 65.0, 68.0, 55.0, 84.0, 70.0, 0.0);
+        this.base_experience = 84.0;
+        this.base_gold = 13.0;
+        this.set_rareness(130);
+        this.set_height(0.98);
+        this.set_weight(42.6);
+        this.add_elements(9, -1);
+        this.add_elements(7, -1);
+        local_4 = (this.name + " is a winged monster. It has wide wings that are hairless and its body is covered in short black hair. It has two major fangs that are about 50% as long as its head in general. It has a tiny black tail and large ears.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " uses its large ears as a radar system. Not only can they since things in this world, it is believed ") + this.name) + " can sense things in the spirit world as well. It is able to detect movement, walls, and obstacles in the distance without any light at all. Its long fangs are used to pierce and draw blood. If it hasn't drawn blood in a while, it gets very weak.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(22, -1);
+        this.add_alternate_ability(90, -1);
+        this.add_skill(173, 1);
+        this.add_skill(87, 1);
+        this.add_skill(74, 5);
+        this.add_skill(150, 8);
+        this.add_skill(7, 12);
+        this.add_skill(64, 16);
+        this.add_skill(30, 21);
+        this.add_skill(267, 25);
+        this.add_skill(92, 28);
+        @local_24 = this.add_transformation(113, 0, 31, -1, -1);
+    }
+
+}

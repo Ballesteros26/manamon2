@@ -1,0 +1,81 @@
+// includes/classes/ship.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ship {
+    sound_pool@ game;
+    minigame@ owner;
+    int x;
+    int y;
+    int slot;
+    timer action_timer;
+    int speed;
+    int type;
+
+    ship() {
+        slot = -1;
+        this.reset();
+    }
+
+    void reset()
+    {
+        sound_pool@ local_1;
+        sound_pool@ local_2;
+        @local_1 = game;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            game.destroy_sound(slot);
+            slot = -1;
+        }
+        @game = local_2;
+        @owner = null;
+        x = random(0, 20);
+        y = 50;
+        speed = 200;
+        type = random(1, 5);
+    }
+
+    string get_path()
+    {
+        return owner.path;
+    }
+
+    void make_noise(string arg0 = "", bool arg1 = true)
+    {
+        spacemon@ local_1;
+        string local_20;
+        @local_1 = cast<spacemon@>(owner);
+        if (arg0 == "") {
+            arg0 = (((this.get_path() + "ship") + int64(type)) + ".wav");
+        }
+        local_20 = arg0;
+        if (arg1) {
+            slot = game.play_extended_2d(local_20, local_1.game_x, local_1.game_y, x, y, 0, 0, 0, 0, arg1, 0.0, 0.0, 0.0, float(random(98, 102)), true);
+        }
+    }
+
+    bool act()
+    {
+        if (y <= 0) {
+            return this.land();
+        }
+        if (action_timer.get_elapsed() < double(speed)) {
+            return false;
+        }
+        action_timer.restart();
+        y -= 1;
+        game.update_sound_2d(slot, x, y);
+        return false;
+    }
+
+    bool land()
+    {
+        string local_7;
+        local_7 = (((this.get_path() + "land") + int64(type)) + ".wav");
+        this.make_noise(local_7, false);
+        this.reset();
+        return true;
+    }
+
+}

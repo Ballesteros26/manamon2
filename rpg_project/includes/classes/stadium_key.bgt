@@ -1,0 +1,22 @@
+// includes/classes/stadium_key.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stadium_key : key_item, collect {
+
+    stadium_key() {
+        super();
+    }
+
+    void reset()
+    {
+        key_item::reset();
+    }
+
+    string get_item_me()
+    {
+        return "obtain_stadium_key";
+    }
+
+}

@@ -1,0 +1,117 @@
+// includes/classes/weather.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class weather : field_effect_element_boost {
+    double damage_percent;
+
+    weather() {
+        super();
+    }
+
+    void reset()
+    {
+        field_effect_element_boost::reset();
+        this.type = 3;
+        this.targets = 0;
+        this.set_duration(5, 5);
+        damage_percent = 0.0;
+    }
+
+    void set_effect(character@ arg0)
+    {
+        field@ local_2;
+        field@ local_1;
+        int local_3;
+        int local_5;
+        field_effect@ local_7;
+        character@ local_8;
+        @local_2 = @fight.battlefield;
+        @local_1 = local_2;
+        local_3 = local_1.effects.get_length();
+        for (local_5 = 0; local_5 < local_3; local_5++) {
+            if (local_1.effects[local_5].is_weather()) {
+                local_1.effects[local_5].silent = true;
+                @local_7 = local_1.effects[local_5];
+                local_1.remove_effect(local_7);
+                local_5--;
+                local_3--;
+            }
+        }
+        @local_8 = arg0;
+        field_effect::set_effect(local_8);
+    }
+
+    bool end_of_round()
+    {
+        if (damage_percent > 0.0) {
+            this.deal_damage();
+        }
+        return field_effect::end_of_round();
+    }
+
+    bool is_weather()
+    {
+        return true;
+    }
+
+    void deal_damage()
+    {
+        character@[]@ local_2;
+        character@[]@ local_1;
+        int local_3;
+        int local_5;
+        character@ local_6;
+        character@ local_7;
+        int local_8;
+        string local_20;
+        this.play_round_damage_sound();
+        this.speak_round_damage_text();
+        @local_2 = fight.battler_list;
+        @local_1 = local_2;
+        local_3 = local_1.get_length();
+        local_5 = 0;
+        for (; local_5 < local_3; local_5++) {
+            @local_2 = local_1[local_5].owner_party;
+            if (!this.effects_party(local_2)) {
+                continue;
+            }
+            @local_6 = local_1[local_5];
+            if (!this.should_damage_manamon(local_6)) {
+                continue;
+            }
+            @local_7 = local_1[local_5];
+            local_8 = int(percentage(local_7.stat[0].base, damage_percent));
+            if (local_8 < 1) {
+                local_8 = 1;
+            }
+            this.play_hit_sound();
+            local_7.hurt(local_8, local_6, false, 1.0);
+            local_20 = (int64(local_8) + " damage.");
+            battle_message(local_20, false, true);
+            rest(100);
+        }
+    }
+
+    void play_round_damage_sound()
+    {
+    }
+
+    void speak_round_damage_text()
+    {
+    }
+
+    void play_hit_sound()
+    {
+    }
+
+    bool should_damage_manamon(character@ arg0)
+    {
+        if (arg0.immune_to_field_effect(this)) {
+            return false;
+        }
+        return true;
+    }
+
+}

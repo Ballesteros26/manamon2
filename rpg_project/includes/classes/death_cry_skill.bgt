@@ -1,0 +1,34 @@
+// includes/classes/death_cry_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class death_cry_skill : skill {
+
+    death_cry_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_8;
+        string local_4;
+        string local_9;
+        skill::reset();
+        this.effect = 4;
+        this.set_max_up(10);
+        this.set_type(99);
+        this.set_special(true, true);
+        this.add_element(17);
+        this.set_description("The user cries a solemn melody which places a curse on all who hear it, including the user. If nothing is done to prevent the curse from taking effect, any creature still effected will die in two turns.");
+        this.accuracy = 100;
+        this.set_ranges(1, 1);
+        @local_8 = this.add_status(10, 100, false, -1, -1);
+        local_4 = string("");
+        local_9 = "Death Cry";
+        this.set_name(local_9, local_4);
+        this.target_user_party = true;
+        this.include_self_in_party = true;
+    }
+
+}

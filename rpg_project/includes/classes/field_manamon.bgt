@@ -1,0 +1,94 @@
+// includes/classes/field_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_manamon : interact {
+    string name;
+    character@ battler;
+    int creature_type;
+
+    field_manamon() {
+        name = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 5;
+        this.pan_step = 4.5;
+        this.volume_step = 4.5;
+        name = "";
+        creature_type = -1;
+    }
+
+    void init()
+    {
+        this.sound_file = (name + "/intro1");
+        interact::init();
+    }
+
+    void make_noise(string arg0 = "")
+    {
+        string local_2;
+        local_2 = "sounds/voice/monster/";
+        interact::make_noise(local_2);
+    }
+
+    void act()
+    {
+        character@ local_3;
+        character@ local_4;
+        character@[]@ local_5;
+        battle@ local_6;
+        this.set_examined();
+        this.pause_on_act();
+        if (!this.manage_events()) {
+            this.check_texts();
+        }
+        @local_3 = battler;
+        @local_4 = null;
+        if (local_3 !is local_4) {
+            @local_5 = enemy_party;
+            @battler.owner_party = local_5;
+            @local_3 = battler;
+            enemy_party.insert_last(local_3);
+            @local_6 = normal_battle(true);
+            this.set_inactive();
+        }
+        this.resume_on_act();
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_5;
+        dictionary@ local_6;
+        arg0.set((arg1 + "name"), name);
+        arg0.set((arg1 + "creature_type"), int64(creature_type));
+        local_5 = arg1;
+        @local_6 = arg0;
+        interact::serialize(local_6, local_5);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string __nvgt_out_2_16;
+        bool __nvgt_ret_16;
+        int64 __nvgt_out_5_43;
+        string local_7;
+        dictionary@ local_8;
+        __nvgt_ret_16 = arg0.get((arg1 + "name"), __nvgt_out_2_16);
+        name = __nvgt_out_2_16;
+        arg0.get((arg1 + "creature_type"), __nvgt_out_5_43);
+        creature_type = int(__nvgt_out_5_43);
+        local_7 = arg1;
+        @local_8 = arg0;
+        interact::deserialize(local_8, local_7);
+    }
+
+    void preload()
+    {
+    }
+
+}

@@ -1,0 +1,50 @@
+// includes/classes/niamanja_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class niamanja_manamon : character {
+
+    niamanja_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(52);
+        local_3 = string("");
+        this.set_name("Niamanja", false, local_3);
+        this.set_initial_stats(50.0, 65.0, 62.0, 68.0, 68.0, 100.0, 0.0);
+        this.base_experience = 145.0;
+        this.base_gold = 20.0;
+        this.set_rareness(70);
+        this.set_height(1.43);
+        this.set_weight(73.0);
+        this.add_elements(18, -1);
+        this.add_elements(11, -1);
+        local_4 = (this.name + " is a humanoid, muscularly built warrior that wears black pants and slippers, leaving its torso and head completely uncovered. Its skin is dark black with red war paint stripped along its chest and face. It has no hair and wields a large two handed sword.");
+        this.set_description(local_4);
+        local_4 = (((((((("Its sword is actually a part of " + get_possessive(this.name)) + " body. It can be retracted into its body and be conjured again at any moment. It is swift, despite its size. The war paint on a ") + this.name) + " varies slightly among ") + this.name) + ". It is said the variations tell stories about the ") + this.name) + ", but no scientist has discovered how to interpret their individual meanings.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(61, -1);
+        this.add_skill(114, 1);
+        this.add_skill(3, 1);
+        this.add_skill(26, 5);
+        this.add_skill(115, 11);
+        this.add_skill(24, 16);
+        this.add_skill(116, 22);
+        this.add_skill(309, 25);
+        this.add_skill(80, 27);
+        this.add_skill(198, 30);
+        this.add_skill(241, 33);
+        this.add_skill(93, 37);
+        this.add_skill(310, 40);
+        this.add_skill(66, 44);
+        @local_25 = this.add_transformation(53, 0, 45, -1, -1);
+    }
+
+}

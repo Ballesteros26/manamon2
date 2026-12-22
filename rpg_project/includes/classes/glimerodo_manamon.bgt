@@ -1,0 +1,54 @@
+// includes/classes/glimerodo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class glimerodo_manamon : character {
+
+    glimerodo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(271);
+        local_3 = string("");
+        this.set_name("Glimerodo", false, local_3);
+        this.set_initial_stats(80.0, 73.0, 76.0, 98.0, 105.0, 74.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 30.0;
+        this.set_rareness(25);
+        this.set_height(0.7000000000000001);
+        this.set_weight(96.1);
+        this.add_elements(4, -1);
+        this.add_elements(6, -1);
+        local_4 = (("This manamon is similar in appearance to a komodo dragon. It is a large, florescent blue lizard with a number of ever-shifting green and yellow patterns covering its scales. " + this.name) + " four legs are tipped with sharp, glowing white claws - the same color as its eyes. A glowing blue and white striped tongue extends a good distance from its wide, sly mouth.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is a nocturnal hunter and can track its prey for miles. Despite its bright appearance, it is generally not worried about having to sneak up on its quarry. ") + this.name) + " will run at its foe, neon hide blinking and contorting. While the foe is disoriented, it will snap out its tongue, seize its opponent and bring it in for the kill.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(8, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(305, 6);
+        this.add_skill(76, 9);
+        this.add_skill(220, 12);
+        this.add_skill(318, 14);
+        this.add_skill(346, 17);
+        this.add_skill(195, 20);
+        this.add_skill(103, 24);
+        this.add_skill(347, 27);
+        this.add_skill(344, 31);
+        this.add_skill(348, 34);
+        this.add_skill(349, 40);
+        this.add_skill(153, 43);
+        this.add_skill(77, 47);
+        this.add_skill(281, 52);
+        this.add_skill(350, 60);
+        this.add_skill(351, 75);
+        this.add_skill(352, 75);
+    }
+
+}

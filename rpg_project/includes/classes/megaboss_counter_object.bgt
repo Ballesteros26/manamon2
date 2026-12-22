@@ -1,0 +1,84 @@
+// includes/classes/megaboss_counter_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class megaboss_counter_object : ability {
+
+    megaboss_counter_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000021;
+        this.add_runs(12);
+        local_3 = "Megaboss Counter";
+        this.set_name(local_3);
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_8;
+        turn@ local_1;
+        turn@ local_2;
+        character@ local_4;
+        character@ local_5;
+        turn@ local_7;
+        character@[]@ local_9;
+        skill@ local_11;
+        skill@ local_12;
+        @local_1 = this.info.move;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        @local_4 = local_1.get_user();
+        if (local_1.action == 6) {
+            @local_5 = local_1.get_target();
+            @local_4 = local_5;
+        }
+        @local_5 = null;
+        if ((local_4 is local_5) || local_4.is_dead()) {
+            return;
+        }
+        if (local_4.get_greatest_stat_stage() > 2) {
+            @local_5 = this.owner;
+            @local_7 = create_counter_turn(267, local_5);
+            @local_5 = local_4;
+            @local_9 = arg1;
+            local_8 = find_manamon_in_party(local_9, local_5);
+            if (local_8 >= 0) {
+                @local_9 = arg1;
+                local_7.auto_set_targets(local_8, local_9, -1, -1, true);
+            }
+            local_7.the_skill.custom_use_text = "%ownername% countered with %movename%!";
+            @local_2 = local_7;
+            handle_counter_move(local_2);
+        }
+        if (local_1.action == 1) {
+            return;
+        }
+        @local_11 = local_1.the_skill;
+        @local_12 = null;
+        if (local_11 !is local_12) {
+            if ((local_1.the_skill.type == 55) || (local_1.the_skill.type == 155)) {
+                @local_5 = this.owner;
+                @local_7 = create_counter_turn(396, local_5);
+                @local_5 = local_1.target.opImplCast();
+                @local_9 = arg1;
+                local_8 = find_manamon_in_party(local_9, local_5);
+                if (local_8 >= 0) {
+                    @local_9 = arg1;
+                    local_7.auto_set_targets(local_8, local_9, -1, -1, true);
+                }
+                local_7.the_skill.custom_use_text = "%ownername% countered with %movename%!";
+                @local_2 = local_7;
+                handle_counter_move(local_2);
+            }
+        }
+    }
+
+}

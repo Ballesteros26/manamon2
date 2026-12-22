@@ -1,0 +1,22 @@
+// includes/classes/climbable_stone_pillar.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class climbable_stone_pillar : climbable {
+
+    climbable_stone_pillar() {
+        super();
+    }
+
+    void reset()
+    {
+        climbable::reset();
+        this.sound_file = "stone_pillar";
+        this.type = 85;
+        this.intro_text = "It's a stone pillar.";
+        this.volume_step = 3.799999952316284;
+        this.pan_step = 4.0;
+    }
+
+}

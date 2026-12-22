@@ -1,0 +1,30 @@
+// includes/classes/underdog_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class underdog_object : ability {
+
+    underdog_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 97;
+        local_3 = "Underdog";
+        this.set_name(local_3);
+        this.description = "Moves that are elementally not very effective against the target receive a power boost.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (this.info.advantage_multiplier < 1.0) {
+            return 1.2;
+        }
+        return 1.0;
+    }
+
+}

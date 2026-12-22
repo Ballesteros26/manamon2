@@ -1,0 +1,76 @@
+// includes/classes/health_restore.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class health_restore : status {
+    double percent_to_heal;
+
+    health_restore() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 14;
+        this.add_runs(14);
+        this.pseudo_status = true;
+        this.persistent = false;
+        percent_to_heal = 10.0;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_4;
+        int local_15;
+        character@ local_16;
+        string local_17;
+        string local_20;
+        sound@ local_21;
+        secure_double@ local_22;
+        local_4 = int(round(percentage(this.owner.stat[0].base, percent_to_heal), 0));
+        if (local_4 < 1) {
+            local_4 = 1;
+        }
+        local_15 = int(this.owner.stat[0].current);
+        @local_16 = this.owner;
+        heal(local_16, local_4);
+        if (this.owner.stat[0].current.opCmp(double(local_15)) != 0) {
+            local_17 = "sounds/moves/";
+            local_20 = ((this.creating_skill.internal_name + "/") + "heal");
+            @local_21 = play_se(local_20, true, 0.0, 0, local_17, false, 100.0);
+            @local_22 = @this.owner.stat[0].current;
+            local_20 = (((this.owner.display_name + " regained ") + (local_22 - double(local_15))) + " health.");
+            battle_message(local_20, false, true);
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " starts regaining health.");
+        battle_message(local_5, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        status@ local_6;
+        local_1 = arg0.statuses.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (arg0.statuses[local_3].type != this.type) {
+                continue;
+            }
+            @local_6 = arg0.statuses[local_3];
+            if (local_6.creating_skill.type == this.creating_skill.type) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+}

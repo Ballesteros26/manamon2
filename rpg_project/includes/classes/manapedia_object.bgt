@@ -1,0 +1,526 @@
+// includes/classes/manapedia_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class manapedia_object {
+    manapedia_filter_node@ manapedia_filter;
+    manapedia_sort_object@ sort_object;
+
+    manapedia_object() {
+    }
+
+    void reset()
+    {
+        @manapedia_filter = null;
+        @sort_object = null;
+    }
+
+    void launch()
+    {
+        manapedia_display_helper[]@ local_20;
+        string[]@ local_1;
+        int local_3;
+        string local_8;
+        sound@ local_9;
+        string local_17;
+        manapedia_sort_object@ local_21;
+        manapedia_filter_node@ local_22;
+        int __nvgt_ret_201;
+        manapedia_display_helper[]@ local_23;
+        manapedia_display_helper[]@ local_18;
+        sound@ local_16;
+        manapedia_filter_node@ local_24;
+        int local_25;
+        this.reset();
+        string[] __nvgt_list_2_49 = {"more_info", "scroll", "start", "view_entry"};
+        @local_1 = __nvgt_list_2_49;
+        for (local_3 = 0; local_3 < local_1.get_length(); local_3++) {
+            local_8 = (("sounds/sfx/manapedia/" + local_1[local_3]) + ".wav");
+            preload_add(local_8);
+        }
+        local_8 = string("");
+        @local_9 = play_se("manapedia/start", false, 0.0, 0, local_8, false, 100.0);
+        local_17 = "Welcome to the Manapedia. Press S to check how many manamon you've seen, G to see how many you've caught, F to filter Manamon, and R to sort Manamon. Note that only Manamon you've seen will be displayed when using filters or sorting.";
+        local_3 = -1;
+        while (true) {
+            if (false) {
+                break;
+            }
+            loading_manapedia = true;
+            @local_21 = sort_object;
+            @local_22 = manapedia_filter;
+            __nvgt_ret_201 = this.populate_manapedia_menu(local_22, local_21, local_20);
+            @local_23 = local_20;
+            @local_18 = local_23;
+            loading_manapedia = false;
+            if (local_18.is_empty()) {
+                @local_16 = local_9;
+                wait_for_sound(local_16);
+                speak("No Manamon could be found matching your filter.", true, true, false);
+                @local_22 = manapedia_filter;
+                @local_24 = null;
+                if (local_22 is local_24) {
+                    break;
+                }
+                @manapedia_filter = local_22;
+                continue;
+            }
+            if (local_3 < 0) {
+                local_3 = __nvgt_ret_201;
+            }
+            @local_16 = local_9;
+            wait_for_sound(local_16);
+            @local_23 = local_18;
+            local_25 = this.run_manapedia_menu(local_17, local_23, local_3);
+            if (local_25 == -1) {
+                break;
+            }
+            local_17 = "";
+            if (local_25 == -3) {
+                @local_22 = this.filter_manamon();
+                @manapedia_filter = local_22;
+                local_3 = -1;
+                continue;
+            }
+            if (local_25 == -4) {
+                @local_21 = sort_manamon();
+                @sort_object = local_21;
+                local_3 = -1;
+                continue;
+            }
+            local_3 = local_25;
+            this.view_manapedia_entry(local_18[local_25].creature_type);
+        }
+        this.reset();
+    }
+
+    int populate_manapedia_menu(manapedia_filter_node@ arg0, manapedia_sort_object@ arg1, manapedia_display_helper[]@&out arg2)
+    {
+        int local_1;
+        int local_3;
+        manapedia_display_helper[]@ local_4;
+        string local_5;
+        string local_6;
+        string local_7;
+        int local_8;
+        manapedia_filter_node@ local_9;
+        manapedia_filter_node@ local_10;
+        manapedia_sort_object@ local_12;
+        manapedia_sort_object@ local_13;
+        string[][]@ local_18;
+        string[][]@ local_19;
+        string local_20;
+        int local_22;
+        int local_23;
+        int local_28;
+        int local_29;
+        string local_32;
+        int local_33;
+        manapedia_display_helper@ local_34;
+        manapedia_display_helper[]@ local_35;
+        local_1 = -1;
+        local_3 = 0;
+        @local_4 = array<manapedia_display_helper>();
+        local_4.reserve(308);
+        local_5 = "select manamon_id, name, seen from manamon";
+        local_8 = 0;
+        @local_9 = arg0;
+        @local_10 = null;
+        if (local_9 !is local_10) {
+            local_6 = arg0.get_sql();
+        }
+        @local_12 = arg1;
+        @local_13 = null;
+        if (local_12 is local_13) {
+            local_7 = "order by manamon_id asc";
+        } else {
+            local_7 = arg1.get_sql();
+            if (arg1.only_display_captured()) {
+                local_8 = 1;
+            }
+        }
+        if (local_6 != "") {
+            local_6 += " and ";
+        } else {
+            local_6 = "where ";
+        }
+        local_6 += ("manamon_id<" + 308);
+        if (local_8 != 0) {
+            local_6 += " and caught!=0";
+        }
+        @local_12 = arg1;
+        @local_13 = null;
+        @local_9 = arg0;
+        @local_10 = null;
+        if ((local_12 !is local_13) || (local_9 !is local_10)) {
+            local_6 += " and seen!=0";
+        }
+        local_5 += ((((" " + local_6) + " ") + local_7) + ";");
+        @local_18 = array<string[]>();
+        @local_19 = local_18;
+        local_20 = local_5;
+        db.db.execute(local_20, local_19);
+        local_22 = local_18.get_length();
+        for (local_23 = 0; local_23 < local_22; local_23++) {
+            local_28 = int(string_to_number(local_18[local_23][0]));
+            local_29 = ((string_to_number(local_18[local_23][2]) != 0.0) ? 1 : 0);
+            local_3++;
+            if ((local_1 <= -1) && (local_29 != 0)) {
+                local_1 = (local_3 - 1);
+            }
+            local_32 = "unknown, ";
+            if (local_29 != 0) {
+                local_32 = (local_18[local_23][1] + ", ");
+            }
+            local_32 += ("ID " + int64(local_28));
+            local_33 = 0;
+            if (local_29 == 0) {
+                local_33 = 1;
+            }
+            @local_34 = manapedia_display_helper();
+            local_34.creature_type = local_28;
+            local_34.item_text = local_32;
+            local_34.disabled = (local_33 != 0);
+            local_4.insert_last(local_34);
+        }
+        if (local_1 == -1) {
+            local_1 = 1;
+        }
+        @local_35 = local_4;
+        @arg2 = local_35;
+        return local_1;
+    }
+
+    void view_manapedia_entry(int arg0)
+    {
+        int local_6;
+        character@ local_8;
+        character@ local_9;
+        string local_10;
+        string local_16;
+        transformation_entry@ local_18;
+        transformation_entry@ local_19;
+        character@ local_20;
+        string local_21;
+        string local_17;
+        int[]@ local_23;
+        int[]@ local_26;
+        int[]@ local_24;
+        int local_27;
+        string local_30;
+        play_manamon_sfx(arg0, false, random(-5, 5), -5);
+        rest(500);
+        while (true) {
+            has_seen_species(arg0);
+            local_6 = (has_caught_species(arg0) ? 1 : 0);
+            menu_reset(false);
+            set_manapedia_sounds();
+            menu_properties.set_manapedia(true);
+            @local_8 = create_manamon(arg0);
+            @local_9 = local_8;
+            menu_properties.set_focus_character(local_9);
+            local_10 = ("Name, " + local_8.name);
+            if (arg0 < 308) {
+                local_10 += (", ID " + int64(arg0));
+            }
+            local_16 = string("");
+            menu_add_item(local_10, local_16, true);
+            @local_18 = get_transformation_parent(local_8.type);
+            @local_19 = null;
+            if (local_18 !is local_19) {
+                @local_18 = local_18;
+            }
+            @local_19 = null;
+            if (local_18 !is local_19) {
+                @local_20 = create_manamon(local_18.current_species);
+                local_21 = local_20.name;
+                if (!has_seen_species(local_20.type)) {
+                    local_21 = "unknown species";
+                }
+                local_16 = string("");
+                local_17 = ("Transformation of " + local_21);
+                menu_add_item(local_17, local_16, true);
+            }
+            local_16 = string("");
+            local_17 = ("Physical Description: " + local_8.get_description());
+            menu_add_item(local_17, local_16, true);
+            if (local_6 != 0) {
+                local_16 = string("");
+                local_17 = ("Manapedia Entry, " + local_8.get_manapedia_entry());
+                menu_add_item(local_17, local_16, true);
+            }
+            menu_add_item("View known locations", "location", false);
+            menu_add_item("Voice", "voice", false);
+            if (local_6 != 0) {
+                local_17 = string("");
+                local_16 = (((((local_8.name + " weighs ") + local_8.get_weight()) + " KG and is ") + local_8.get_height()) + " meters tall.");
+                menu_add_item(local_16, local_17, true);
+            }
+            local_21 = "You do not own this Manamon.";
+            if (local_6 != 0) {
+                local_21 = "You own this Manamon.";
+            }
+            local_16 = string("");
+            menu_add_item(local_21, local_16, true);
+            if (local_6 != 0) {
+                local_16 = string("");
+                @local_23 = local_8.get_elements(true);
+                local_17 = ("Elements, " + list_elements(local_23));
+                menu_add_item(local_17, local_16, true);
+            }
+            @local_26 = db.get_alternate_forms(arg0);
+            @local_24 = array<int>();
+            @local_24 = local_26;
+            local_27 = 0;
+            for (; local_27 < local_24.get_length(); local_27++) {
+                if (!has_seen_species(local_24[local_27])) {
+                    continue;
+                }
+                @local_20 = create_manamon(local_24[local_27]);
+                local_16 = ("alt" + int64(local_24[local_27]));
+                local_17 = (local_20.name + " information");
+                menu_add_item(local_17, local_16, false);
+            }
+            local_16 = ("Viewing manapedia entry for " + local_8.name);
+            local_27 = menu_run_extended(local_16, true, 1, true, false, true);
+            if (local_27 == 0) {
+                return;
+            }
+            if (local_27 < -1) {
+                speak("You can't filter or sort from here.", true, true, false);
+                continue;
+            }
+            local_30 = menu_get_item_name(local_27);
+            if (string_left(local_30, 3) == "alt") {
+                this.view_manapedia_entry(int(string_to_number(string_trim_left(local_30, 3))));
+                continue;
+            }
+            if (local_30 == "location") {
+                this.view_manamon_locations(arg0);
+                continue;
+            }
+            if (local_30 == "voice") {
+                play_manamon_sfx(arg0, true, random(-5, 5), -5);
+                manapedia_play_voice(arg0);
+                continue;
+            }
+            return;
+        }
+    }
+
+    void view_manamon_locations(int arg0)
+    {
+        string[]@ local_1;
+        character@ local_2;
+        int local_8;
+        int local_9;
+        int local_10;
+        int local_11;
+        int local_12;
+        int local_14;
+        string[]@ local_17;
+        string local_6;
+        string local_21;
+        string local_22;
+        string local_20;
+        @local_1 = array<string>();
+        @local_2 = create_manamon(arg0);
+        menu_reset(false);
+        menu_properties.set_move_noise("manapedia/scroll");
+        menu_properties.set_manapedia(true);
+        local_8 = 0;
+        local_9 = world.get_length();
+        local_10 = 0;
+        local_11 = 0;
+        while (local_11 < local_9) {
+            local_12 = world[local_11].maps.get_length();
+            local_14 = 0;
+            for (; local_14 < local_12; local_14++) {
+                if (world[local_11].maps[local_14].random_encounters.is_empty()) {
+                    continue;
+                }
+                if (world[local_11].maps[local_14].is_destroyed()) {
+                    continue;
+                }
+                @local_17 = array<string>();
+                @local_17 = local_1;
+                if (!(world[local_11].maps[local_14].has_random_encounter(arg0) && (name_is_in_list(local_17, world[local_11].maps[local_14].name) == string(false)))) {
+                    continue;
+                }
+                local_1.insert_last(world[local_11].maps[local_14].name);
+                if (!world[local_11].maps[local_14].has_visited()) {
+                    local_8++;
+                    continue;
+                }
+                local_6 = string("");
+                menu_add_item(world[local_11].maps[local_14].name, local_6, false);
+                if (local_10 != 0) {
+                    continue;
+                }
+                local_10 = 1;
+            }
+            local_11++;
+        }
+        if (local_8 > 0) {
+            local_21 = "locations";
+            if (local_8 == 1) {
+                local_21 = "location";
+            }
+            local_22 = "And ";
+            if (local_10 == 0) {
+                local_22 = (local_2.name + " can be found ");
+            }
+            local_6 = string("");
+            local_20 = (((((local_22 + "in ") + int64(local_8)) + " ") + local_21) + " you have not yet visited.");
+            menu_add_item(local_20, local_6, false);
+        }
+        if ((local_8 == 0) && (local_10 == 0)) {
+            local_6 = string("");
+            menu_add_item("Location information unavailable", local_6, false);
+        }
+        menu.menu_type = 1;
+        menu_run_extended("Location list", true, 0, false, false, true);
+    }
+
+    manapedia_filter_node@ filter_manamon()
+    {
+        string local_4;
+        int local_6;
+        manapedia_filter_node@ local_16;
+        manapedia_filter_node@ local_11;
+        menu_reset(false);
+        set_manapedia_sounds();
+        local_4 = string(0);
+        menu_add_item("View only seen Manamon", local_4, false);
+        local_4 = string(1);
+        menu_add_item("View only captured Manamon", local_4, false);
+        local_4 = string(2);
+        menu_add_item("View only Manamon you've not captured", local_4, false);
+        local_6 = menu_run_extended("Select your filter", true, 1, true, false, true);
+        if (local_6 == 0) {
+            return null;
+        }
+        @local_16 = manapedia_filter_node();
+        local_16.filter = int(string_to_number(menu_get_item_name(local_6)));
+        @local_11 = local_16;
+        return local_11;
+    }
+
+    int run_manapedia_menu(string arg0, manapedia_display_helper[]@ arg1, int arg2)
+    {
+        int local_9;
+        int local_1;
+        string local_5;
+        int local_8;
+        manapedia_display_helper[]@ local_13;
+        sound@ local_17;
+        string local_16;
+        character@ local_18;
+        character@ local_19;
+        local_1 = arg2;
+        local_5 = ((arg0 + " ") + arg1[local_1].item_text);
+        voice.speak_interrupt(local_5);
+        local_8 = 10;
+        while (true) {
+            if (false) {
+                break;
+            }
+            local_9 = local_1;
+            waiting(true, true, 5, true);
+            if (key_pressed(KEY_UP)) {
+                if (control_keys_down()) {
+                    @local_13 = arg1;
+                    local_1 = this.get_prior_enabled_entry(local_13, local_1);
+                } else {
+                    local_1--;
+                }
+            }
+            if (key_pressed(KEY_DOWN)) {
+                if (control_keys_down()) {
+                    @local_13 = arg1;
+                    local_1 = this.get_next_enabled_entry(local_13, local_1);
+                } else {
+                    local_1++;
+                }
+            }
+            if (key_pressed(KEY_RIGHT)) {
+                local_1 += local_8;
+            }
+            if (key_pressed(KEY_LEFT)) {
+                local_1 -= local_8;
+            }
+            if (key_pressed(KEY_HOME)) {
+                local_1 = 0;
+            }
+            if (key_pressed(KEY_END)) {
+                local_1 = (arg1.get_length() - 1);
+            }
+            if (local_1 < 0) {
+                local_1 = 0;
+            }
+            if (local_1 >= arg1.get_length()) {
+                local_1 = (arg1.get_length() - 1);
+            }
+            if (local_9 != local_1) {
+                local_5 = string("");
+                @local_17 = play_se("manapedia/scroll", false, 0.0, 0, local_5, false, 100.0);
+                voice.speak_interrupt(arg1[local_1].item_text);
+            }
+            if (!arg1[local_1].disabled && key_pressed(KEY_RETURN)) {
+                local_16 = string("");
+                @local_17 = play_se("manapedia/view_entry", false, 0.0, 0, local_16, false, 100.0);
+                return local_1;
+            }
+            if (key_pressed(KEY_S)) {
+                local_16 = (("You have seen " + int64(get_seen_manamon_count())) + " manamon.");
+                speak(local_16, false, true, true);
+            }
+            if (key_pressed(KEY_G)) {
+                local_5 = (("You have caught " + int64(get_caught_manamon_count())) + " manamon.");
+                speak(local_5, false, true, true);
+            }
+            if (!arg1[local_1].disabled) {
+                @local_18 = create_manamon(arg1[local_1].creature_type);
+                @local_19 = local_18;
+                manamon_name_hotkeys(local_19);
+            }
+            if (key_pressed(KEY_F)) {
+                return -3;
+            }
+            if (key_pressed(KEY_R)) {
+                return -4;
+            }
+            if (backup_keys()) {
+                play_cancel_noise();
+                return -1;
+            }
+        }
+        return -1;
+    }
+
+    int get_next_enabled_entry(manapedia_display_helper[]@ arg0, int arg1)
+    {
+        int local_1;
+        int local_3;
+        local_1 = arg0.get_length();
+        for (local_3 = (arg1 + 1); local_3 < local_1; local_3++) {
+            if (!arg0[local_3].disabled) {
+                return local_3;
+            }
+        }
+        return arg1;
+    }
+
+    int get_prior_enabled_entry(manapedia_display_helper[]@ arg0, int arg1)
+    {
+        int local_1;
+        for (local_1 = (arg1 - 1); local_1 >= 0; local_1--) {
+            if (!arg0[local_1].disabled) {
+                return local_1;
+            }
+        }
+        return arg1;
+    }
+
+}

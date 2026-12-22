@@ -1,0 +1,51 @@
+// includes/classes/ghost_leonatar_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ghost_leonatar_manamon : character {
+
+    ghost_leonatar_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(50000002);
+        local_3 = string("");
+        this.set_name("Ghost Leonatar", false, local_3);
+        this.set_initial_stats(57.0, 95.0, 55.0, 78.0, 65.0, 90.0, 0.0);
+        this.base_experience = 146.0;
+        this.base_gold = 23.0;
+        this.set_rareness(80);
+        this.set_height(1.7400000000000002);
+        this.set_weight(161.7);
+        this.add_elements(14, -1);
+        this.add_elements(15, -1);
+        this.add_elements(9, -1);
+        this.set_original_form(56, false);
+        local_4 = (this.name + " is an alternate form of Leonatar. It looks the same as this species, except it is thinner and has translucent skin which allows you to see through to its skeletle form beneath.");
+        this.set_description(local_4);
+        this.add_ability(56, -1);
+        this.add_alternate_ability(100, -1);
+        this.add_skill(235, 1);
+        this.add_skill(73, 1);
+        this.add_skill(22, 7);
+        this.add_skill(5, 12);
+        this.add_skill(315, 15);
+        this.add_skill(118, 20);
+        this.add_skill(94, 24);
+        this.add_skill(275, 29);
+        this.add_skill(254, 33);
+        this.add_skill(103, 35);
+        this.add_skill(119, 42);
+        this.add_skill(383, 45);
+        this.add_skill(161, 48);
+        this.add_skill(53, 55);
+        this.add_skill(382, 65);
+    }
+
+}

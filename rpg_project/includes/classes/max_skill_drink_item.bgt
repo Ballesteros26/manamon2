@@ -1,0 +1,25 @@
+// includes/classes/max_skill_drink_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class max_skill_drink_item : usage_point_item, collect {
+
+    max_skill_drink_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_5;
+        usage_point_item::reset();
+        this.type = 42;
+        this.all_moves = false;
+        this.percent = 100.0;
+        local_5 = "Max Skill Drink";
+        this.set_name(local_5);
+        this.description = "A drink which restores the usage points of a single move to maximum.";
+        this.cost = 3000;
+    }
+
+}

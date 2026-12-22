@@ -1,0 +1,285 @@
+// includes/classes/internal_stat.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class internal_stat {
+    uint8 stat_type;
+    uint8 stat_id;
+    double initial;
+    secure_double base;
+    double base_boost;
+    secure_double current;
+    secure_double variation;
+    double trained;
+    double stat_change;
+    int8 stage;
+    bool battle_stat;
+    uint auto_train;
+
+    internal_stat() {
+        this.reset();
+    }
+
+    void reset()
+    {
+        stat_type = 0;
+        stat_id = 0;
+        initial = 0.0;
+        base = 0.0;
+        base_boost = 0.0;
+        current = 0.0;
+        variation = 0.0;
+        trained = 0.0;
+        stat_change = 0.0;
+        stage = 0;
+        battle_stat = false;
+        auto_train = 0;
+    }
+
+    void reset_current()
+    {
+        current = base;
+    }
+
+    void set_variation()
+    {
+        double local_5;
+        local_5 = double(random(1, max_variation));
+        variation = local_5;
+    }
+
+    void add_base_value(double arg0)
+    {
+        secure_double@ local_1;
+        secure_double@ local_8;
+        @local_1 = @base;
+        if ((local_1 + arg0) < 0.0) {
+            @local_1 = @base;
+            arg0 -= double(int((local_1 + arg0)));
+        }
+        base += arg0;
+        base_boost += arg0;
+        @local_1 = @current;
+        @local_8 = @base;
+        if (local_1.opCmp(local_8) > 0) {
+            current = base;
+        }
+    }
+
+    void add_value(double arg0)
+    {
+        secure_double@ local_1;
+        @local_1 = @current;
+        if ((local_1 + arg0) < 0.0) {
+            @local_1 = @current;
+            arg0 -= double(int((local_1 + arg0)));
+        }
+        current += arg0;
+        stat_change += arg0;
+    }
+
+    void subtract_value(double arg0)
+    {
+        current -= arg0;
+        stat_change -= arg0;
+    }
+
+    string display()
+    {
+        string local_7;
+        local_7 = string(floor(current));
+        return local_7;
+    }
+
+    int regain_current(int arg0)
+    {
+        secure_double@ local_7;
+        secure_double@ local_8;
+        current += double(arg0);
+        @local_7 = @current;
+        @local_8 = @base;
+        if (local_7.opCmp(local_8) > 0) {
+            this.reset_current();
+        }
+        @local_8 = @current;
+        return int(absolute((local_8 - double(int(current)))));
+    }
+
+    void add_stat_change()
+    {
+        current += stat_change;
+    }
+
+    int8 change_stage(int8 arg0, bool arg1 = false)
+    {
+        int local_1;
+        secure_double@ local_4;
+        double local_8;
+        int local_11;
+        local_1 = int(stage);
+        stage = int8((int(stage) + int(arg0)));
+        if (int(stage) < -5) {
+            stage = -5;
+        }
+        if (int(stage) > 5) {
+            stage = 5;
+        }
+        @local_4 = @current;
+        if ((int(stage) == local_1) || (local_4.opCmp(0.0) <= 0)) {
+            return 0;
+        }
+        current = base;
+        local_8 = get_stage_percent(stage);
+        if (int(stat_id) == 7) {
+            local_8 = double(get_accuracy_stage_percent(stage));
+        }
+        if (int(stat_id) == 8) {
+            local_8 = double(get_evasion_stage_percent(stage));
+        }
+        if (arg1) {
+            this.add_stat_change();
+        }
+        current = percentage(current, local_8);
+        if (!arg1) {
+            this.add_stat_change();
+        }
+        local_11 = get_delta(local_1, int(stage));
+        if (int(arg0) < 0) {
+            local_11 *= -1;
+        }
+        return int8(local_11);
+    }
+
+    bool full()
+    {
+        if (current.opCmp(@base) != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    double calculate_stat(int arg0, bool arg1 = true)
+    {
+        double local_5;
+        if (battle_stat) {
+            return base;
+        }
+        local_5 = this.additional_stat_calculation_operations(this.stat_formula(arg0));
+        if (arg1) {
+            base = this.additional_stat_calculation_operations(this.stat_formula(arg0));
+        }
+        return local_5;
+    }
+
+    double stat_formula(int arg0)
+    {
+        secure_double@ local_7;
+        @local_7 = @variation;
+        return ceiling(((((local_7 + (2.0 * initial)) + (trained / 4.0)) * (double(arg0) / 100.0)) + 5.0));
+    }
+
+    double additional_stat_calculation_operations(double arg0)
+    {
+        return arg0;
+    }
+
+    void set_stage_to_zero()
+    {
+        int local_1;
+        double local_4;
+        local_4 = double(int(stage));
+        local_1 = int(absolute(local_4));
+        if (local_1 > 0) {
+            this.change_stage(int8(-(local_1)), false);
+            return;
+        }
+        if (local_1 < 0) {
+            this.change_stage(int8(local_1), false);
+        }
+    }
+
+    void serialize(dictionary@ arg0, string arg1, bool arg2 = true)
+    {
+        secure_double@ local_5;
+        string local_6;
+        dictionary@ local_7;
+        arg0.set((arg1 + "stat_type"), int64(int(stat_type)));
+        arg0.set((arg1 + "initial"), initial);
+        @local_5 = @base;
+        local_6 = (arg1 + "base");
+        @local_7 = arg0;
+        serialize_secure(local_7, local_6, local_5);
+        @local_5 = @current;
+        local_6 = (arg1 + "current");
+        @local_7 = arg0;
+        serialize_secure(local_7, local_6, local_5);
+        if (arg2) {
+            @local_5 = @variation;
+            local_6 = (arg1 + "variation");
+            @local_7 = arg0;
+            serialize_secure(local_7, local_6, local_5);
+            arg0.set((arg1 + "auto_train"), int64(auto_train));
+        }
+        arg0.set((arg1 + "trained"), trained);
+        arg0.set((arg1 + "base_boost"), base_boost);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1, bool arg2)
+    {
+        int64 __nvgt_out_3_11;
+        double __nvgt_out_3_33;
+        secure_double@ local_6;
+        string local_7;
+        dictionary@ local_8;
+        int64 __nvgt_out_3_154;
+        double __nvgt_out_3_185;
+        double __nvgt_out_3_222;
+        arg0.get((arg1 + "stat_type"), __nvgt_out_3_11);
+        stat_type = int8(int(__nvgt_out_3_11));
+        arg0.get((arg1 + "initial"), __nvgt_out_3_33);
+        initial = __nvgt_out_3_33;
+        @local_6 = @base;
+        local_7 = (arg1 + "base");
+        @local_8 = arg0;
+        deserialize_secure(local_8, local_7, local_6);
+        @local_6 = @current;
+        local_7 = (arg1 + "current");
+        @local_8 = arg0;
+        deserialize_secure(local_8, local_7, local_6);
+        if (arg2) {
+            @local_6 = @variation;
+            local_7 = (arg1 + "variation");
+            @local_8 = arg0;
+            deserialize_secure(local_8, local_7, local_6);
+            arg0.get((arg1 + "auto_train"), __nvgt_out_3_154);
+            auto_train = int(__nvgt_out_3_154);
+        } else {
+            this.set_variation();
+            auto_train = 0;
+        }
+        arg0.get((arg1 + "trained"), __nvgt_out_3_185);
+        trained = __nvgt_out_3_185;
+        if (arg0.exists((arg1 + "base_boost"))) {
+            arg0.get((arg1 + "base_boost"), __nvgt_out_3_222);
+            base_boost = __nvgt_out_3_222;
+            return;
+        }
+        base_boost = 0.0;
+    }
+
+    bool fully_trained()
+    {
+        if (trained >= 240.0) {
+            return true;
+        }
+        return false;
+    }
+
+    void copy_battle_state(internal_stat@ arg0)
+    {
+        stat_change = arg0.stat_change;
+        this.change_stage(int8((int(stage) + int(arg0.stage))), false);
+    }
+
+}

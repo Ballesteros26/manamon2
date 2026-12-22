@@ -1,0 +1,62 @@
+// includes/classes/climbable.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class climbable : connection {
+    string intro_text;
+    string question_text;
+
+    climbable() {
+        intro_text = string();
+        question_text = string();
+        super();
+    }
+
+    void reset()
+    {
+        connection::reset();
+        this.sound_file = "tree";
+        this.action_file = "climb_tree";
+        this.type = 69;
+        this.pause_entering_transition = 400;
+        intro_text = default_climbable_tree_intro;
+        question_text = "Do you want to climb it?";
+        this.solid = true;
+        this.volume_step = 5.900000095367432;
+        this.pan_step = 6.800000190734863;
+    }
+
+    void act()
+    {
+        string local_8;
+        string local_9;
+        this.pause_on_act();
+        if (intro_text != "") {
+            storyline_scroll(intro_text, true, true, false);
+        }
+        if (!has_rope()) {
+            this.resume_on_act();
+            return;
+        }
+        local_8 = "Yes[nc]No";
+        local_9 = question_text;
+        if (multiple_choice(local_9, local_8, "question", false, true, true) == 2) {
+            this.resume_on_act();
+            return;
+        }
+        connection::act();
+        this.resume_on_act();
+    }
+
+    void set_permissions()
+    {
+        interact::set_permissions();
+    }
+
+    string get_transition_filename()
+    {
+        return "interacts/" + this.action_file;
+    }
+
+}

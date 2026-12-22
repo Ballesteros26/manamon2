@@ -1,0 +1,43 @@
+// includes/classes/metalarve_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class metalarve_manamon : character {
+
+    metalarve_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(200);
+        local_3 = string("");
+        this.set_name("Metalarve", false, local_3);
+        this.set_initial_stats(50.0, 50.0, 60.0, 55.0, 55.0, 60.0, 0.0);
+        this.base_experience = 72.0;
+        this.base_gold = 3.0;
+        this.set_rareness(190);
+        this.set_height(0.55);
+        this.set_weight(14.06);
+        this.add_elements(20, -1);
+        this.add_elements(8, -1);
+        local_4 = (("This manamon is made up of six spheres. The one that is its head is the largest, but the spheres grow progressively smaller from there. The body of this creature is silver and shiny, looking like it is made of metal. It has three pairs of legs, two of which it uses to walk, the other set is in the front of its body. This creature normally stands in an L shape. Lastly, " + this.name) + " has a series of three horns on top of its head that are white. Its eyes are large and it has a mouth with two tiny pincers sticking out of it.");
+        this.set_description(local_4);
+        local_4 = (this.name + " are odd little creatures. No one seems to know what's going on in their mind. They're often found in junkyards where they like to surround themselves in scrap metal. They'll often rub their sides against the scrap metal, making an awfully annoying noise, but they seem to like the raucous noise.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(71, -1);
+        this.add_skill(128, 1);
+        this.add_skill(10, 1);
+        this.add_skill(264, 9);
+        this.add_skill(26, 12);
+        this.add_skill(175, 17);
+        this.add_skill(395, 22);
+        @local_24 = this.add_transformation(201, 0, 24, -1, -1);
+    }
+
+}

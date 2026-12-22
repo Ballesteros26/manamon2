@@ -1,0 +1,45 @@
+// includes/classes/scorchion_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class scorchion_manamon : character {
+
+    scorchion_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(252);
+        local_3 = string("");
+        this.set_name("Scorchion", false, local_3);
+        this.set_initial_stats(55.0, 75.0, 68.0, 80.0, 64.0, 70.0, 0.0);
+        this.base_experience = 104.0;
+        this.base_gold = 5.0;
+        this.add_elements(1, -1);
+        this.add_elements(15, -1);
+        local_3 = (((this.name + " resembles a common scorpian, but its body is covered with bright orange plating. Its legs are a reddish-brown color, as are the pincers at the front of its body. Three yellow eyes dot the front of its head, which itself merges seamlessly into the platelets of its thorax. The tail that rises from its back is nearly the same length as the rest of ") + get_possessive(this.name)) + " body when unfurled and ends in a angry red stinger.");
+        this.set_description(local_3);
+        local_3 = (((this.name + " is able to absorb solar energy into its body where it is stored, condensed and transformed into a magma-like substance that pools in its stinger. Not as viscous as lava, this searing hot venom is capable of melting rock. A nocturnal creature, ") + this.name) + " spends its days burrowed beneath the desert soil with its stinger poking out, absorbing sunlight while it sleeps.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(0.14);
+        this.set_weight(5.1);
+        this.set_rareness(130);
+        this.add_ability(91, -1);
+        this.add_alternate_ability(51, -1);
+        this.add_skill(112, 1);
+        this.add_skill(2, 3);
+        this.add_skill(20, 6);
+        this.add_skill(34, 11);
+        this.add_skill(327, 15);
+        this.add_skill(118, 21);
+        this.add_skill(31, 24);
+        this.add_skill(328, 28);
+        @local_25 = this.add_transformation(253, 0, 32, -1, -1);
+    }
+
+}

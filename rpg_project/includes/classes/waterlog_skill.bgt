@@ -1,0 +1,28 @@
+// includes/classes/waterlog_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class waterlog_skill : skill {
+
+    waterlog_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(20);
+        this.set_type(105);
+        this.add_stat_change(5, -2, 100, false);
+        this.add_element(2);
+        this.set_description("The user submerges the foe in water. Although it does not hurt the foe, it causes their speed to be decreased by 2 stages.");
+        local_6 = string("");
+        local_7 = "Waterlog";
+        this.set_name(local_7, local_6);
+    }
+
+}

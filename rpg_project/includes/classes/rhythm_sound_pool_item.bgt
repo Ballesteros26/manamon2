@@ -1,0 +1,215 @@
+// includes/classes/rhythm_sound_pool_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class sound_pool_item {
+        sound@ handle;
+        string filename;
+        string packname;
+        int x;
+        int y;
+        bool looping;
+        float pan_step;
+        float volume_step;
+        float behind_pitch_decrease;
+        float start_pan;
+        float start_volume;
+        float start_pitch;
+        int left_range;
+        int right_range;
+        int backward_range;
+        int forward_range;
+        int max_distance;
+        bool is_3d;
+        bool paused;
+        bool stationary;
+        double start_offset;
+        bool persistent;
+
+        sound_pool_item() {
+            filename = string();
+            packname = string();
+            this.reset();
+        }
+
+        void reset()
+        {
+            if (handle !is null) {
+                handle.close();
+            }
+            @handle = null;
+            filename = "";
+            packname = "";
+            x = 0;
+            y = 0;
+            looping = false;
+            pan_step = 0.0;
+            volume_step = 0.0;
+            behind_pitch_decrease = 0.0;
+            start_pan = 0.0;
+            start_volume = 0.0;
+            start_pitch = 100.0;
+            left_range = 0;
+            right_range = 0;
+            backward_range = 0;
+            forward_range = 0;
+            max_distance = 0;
+            is_3d = false;
+            paused = false;
+            stationary = false;
+            start_offset = 0.0;
+            persistent = false;
+        }
+
+        void update(int arg0, int arg1)
+        {
+            sound@ local_1;
+            sound@ local_2;
+            int local_6;
+            string local_9;
+            @local_1 = handle;
+            @local_2 = null;
+            if (local_1 is local_2) {
+                return;
+            }
+            if ((max_distance > 0) && looping) {
+                local_6 = this.get_total_distance(arg0, arg1);
+                if ((local_6 > max_distance) && handle.get_active()) {
+                    handle.close();
+                    return;
+                }
+                if ((local_6 <= max_distance) && !handle.get_active()) {
+                    set_sound_storage(packname);
+                    handle.load(filename);
+                    local_9 = get_sound_storage();
+                    set_sound_storage(local_9);
+                    if (handle.get_active()) {
+                        if (start_offset > 0.0) {
+                            handle.seek(start_offset);
+                        }
+                        this.update_listener_position(arg0, arg1);
+                        if (!paused) {
+                            handle.play_looped();
+                        }
+                    }
+                    return;
+                }
+            }
+            this.update_listener_position(arg0, arg1);
+        }
+
+        void update_listener_position(int arg0, int arg1)
+        {
+            int local_3;
+            int local_4;
+            int local_7;
+            int local_8;
+            sound@ local_11;
+            if (!handle.get_active()) {
+                return;
+            }
+            if (stationary) {
+                return;
+            }
+            local_3 = (x - left_range);
+            local_4 = (x + right_range);
+            local_7 = arg0;
+            local_8 = arg1;
+            if (!is_3d) {
+                if ((arg0 >= local_3) && (arg0 <= local_4)) {
+                    @local_11 = handle;
+                    rhythm::position_sound_custom_1d(local_11, arg0, arg0, pan_step, volume_step, start_pan, start_volume);
+                    return;
+                }
+                if (arg0 < local_3) {
+                    @local_11 = handle;
+                    rhythm::position_sound_custom_1d(local_11, arg0, local_3, pan_step, volume_step, start_pan, start_volume);
+                }
+                if (arg0 > local_4) {
+                    @local_11 = handle;
+                    rhythm::position_sound_custom_1d(local_11, arg0, local_4, pan_step, volume_step, start_pan, start_volume);
+                }
+                return;
+            }
+            if (arg0 < local_3) {
+                local_7 = local_3;
+            } else {
+                if (arg0 > local_4) {
+                    local_7 = local_4;
+                }
+            }
+            if (arg1 < (y - backward_range)) {
+                local_8 = (y - backward_range);
+            } else {
+                if (arg1 > (y + forward_range)) {
+                    local_8 = (y + forward_range);
+                }
+            }
+            @local_11 = handle;
+            rhythm::position_sound_custom_2d(local_11, arg0, arg1, local_7, local_8, pan_step, volume_step, behind_pitch_decrease, start_pan, start_volume, start_pitch);
+        }
+
+        int get_total_distance(int arg0, int arg1)
+        {
+            int local_3;
+            int local_4;
+            int local_5;
+            int local_6;
+            int local_7;
+            int local_8;
+            int local_9;
+            if (stationary) {
+                return 0;
+            }
+            local_3 = (x - left_range);
+            local_4 = (x + right_range);
+            local_5 = (y - backward_range);
+            local_6 = (y + forward_range);
+            local_7 = arg0;
+            local_8 = arg1;
+            local_9 = 0;
+            if (!is_3d) {
+                if ((arg0 >= local_3) && (arg0 <= local_4)) {
+                    return local_9;
+                }
+                if (arg0 < local_3) {
+                    local_9 = (local_3 - arg0);
+                }
+                if (arg0 > local_4) {
+                    local_9 = (arg0 - local_4);
+                }
+                return local_9;
+            }
+            if (arg0 < local_3) {
+                local_7 = local_3;
+            } else {
+                if (arg0 > local_4) {
+                    local_7 = local_4;
+                }
+            }
+            if (arg1 < local_5) {
+                local_8 = local_5;
+            } else {
+                if (arg1 > local_6) {
+                    local_8 = local_6;
+                }
+            }
+            if (arg0 < local_7) {
+                local_9 = (local_7 - arg0);
+            }
+            if (arg0 > local_7) {
+                local_9 = (arg0 - local_7);
+            }
+            if (arg1 < local_8) {
+                local_9 += (local_8 - arg1);
+            }
+            if (arg1 > local_8) {
+                local_9 += (arg1 - local_8);
+            }
+            return local_9;
+        }
+
+    }
+}

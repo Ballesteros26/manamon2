@@ -1,0 +1,217 @@
+// includes/classes/telephone.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class telephone {
+    sound background_noise;
+    int dial_tone_slot;
+    int times_to_ring;
+
+    telephone() {
+        string local_3;
+        dial_tone_slot = -1;
+        this.reset();
+        local_3 = "sounds/interacts/phone/background.wav";
+        background_noise.stream(obfuscate_sound_file(local_3));
+        background_noise.play_looped();
+    }
+
+    void reset()
+    {
+        if (dial_tone_slot > -1) {
+            pool.destroy_sound(dial_tone_slot);
+            dial_tone_slot = -1;
+        }
+        background_noise.stop();
+    }
+
+    int monitor()
+    {
+        int local_5;
+        waiting(true, true, 5, true);
+        for (local_5 = 0; local_5 <= 9; local_5++) {
+            if (number_key_pressed(local_5)) {
+                this.press(local_5);
+                return local_5;
+            }
+        }
+        if (key_pressed(KEY_MINUS)) {
+            this.press(10);
+            return 10;
+        }
+        if (key_pressed(KEY_EQUALS)) {
+            this.press(11);
+            return 11;
+        }
+        return -1;
+    }
+
+    void press(int arg0)
+    {
+        string local_1;
+        string local_5;
+        local_1 = int64(arg0);
+        if (arg0 == 10) {
+            local_1 = "star";
+        }
+        if (arg0 == 11) {
+            local_1 = "pound";
+        }
+        local_5 = local_1;
+        this.play_phone_fx(local_5, false);
+    }
+
+    void play_phone_fx(string arg0, bool arg1 = false)
+    {
+        string local_5;
+        string local_8;
+        sound@ local_9;
+        local_5 = "sounds/interacts/phone/";
+        local_8 = arg0;
+        @local_9 = play_se(local_8, arg1, 0.0, 0, local_5, false, 100.0);
+    }
+
+    string call()
+    {
+        string local_1;
+        int local_8;
+        int local_9;
+        int local_12;
+        dial_tone_slot = pool.play_stationary("sounds/interacts/phone/dial_tone.wav", true, true);
+        local_8 = 7;
+        local_9 = 1;
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (backup_keys()) {
+                this.kill_dial_tone();
+                while (true) {
+                    if (audio.all_concluded()) {
+                        break;
+                    }
+                    waiting(true, true, 5, true);
+                }
+                return "";
+            }
+            local_12 = this.monitor();
+            if (local_12 > 9) {
+                continue;
+            }
+            if (local_12 < 0) {
+                continue;
+            }
+            if ((local_9 != 0) && (local_12 == 1)) {
+                local_8 = 11;
+            }
+            if (local_9 != 0) {
+                this.kill_dial_tone();
+                local_9 = 0;
+            }
+            local_1 += int64(local_12);
+            if ((local_1.length() >= local_8) || this.is_special_exception(local_1)) {
+                this.answer(local_1);
+                return local_1;
+            }
+        }
+        return local_1;
+    }
+
+    void delay(int arg0)
+    {
+        timer@ local_1;
+        double local_6;
+        @local_1 = timer();
+        while (true) {
+            local_6 = double(arg0);
+            if (local_1.get_elapsed() > local_6) {
+                break;
+            }
+            this.monitor();
+        }
+    }
+
+    void ring(int arg0 = - 1)
+    {
+        int local_6;
+        int local_4;
+        int local_5;
+        string local_8;
+        if (arg0 > -1) {
+            times_to_ring = arg0;
+        } else {
+            times_to_ring = random(1, 5);
+        }
+        for (local_4 = 1; local_4 <= times_to_ring; local_4++) {
+            this.delay(250);
+            local_5 = 1;
+            if (local_4 == times_to_ring) {
+                local_5 = 0;
+            }
+            local_8 = "sounds/interacts/phone/ring.wav";
+            local_6 = pool.play_stationary(local_8, false, true);
+            while (true) {
+                if (!((local_5 != 0) && pool.sound_is_playing(local_6))) {
+                    break;
+                }
+                this.monitor();
+            }
+            if (local_4 == times_to_ring) {
+                this.delay(random(50, 2500));
+                pool.destroy_sound(local_6);
+                local_6 = -1;
+                return;
+            }
+            this.delay(random(1500, 2200));
+            pool.destroy_sound(local_6);
+        }
+    }
+
+    void answer(string arg0)
+    {
+        telephone@ local_1;
+        @local_1 = this;
+        if (!phone_handler(local_1, arg0)) {
+            if (arg0.length() <= 7) {
+                this.ring(-1);
+                speak("The number you have dialed has been disconnected, or is no longer in service.", true, true, false);
+                return;
+            }
+            this.busy();
+        }
+    }
+
+    void busy()
+    {
+        int local_1;
+        int local_5;
+        string local_7;
+        local_1 = random(3, 8);
+        for (local_5 = 1; local_5 <= local_1; local_5++) {
+            local_7 = "busy";
+            this.play_phone_fx(local_7, true);
+            this.delay(450);
+        }
+    }
+
+    bool is_special_exception(string arg0)
+    {
+        if ((arg0 == "911") || (arg0 == "999")) {
+            return true;
+        }
+        if (arg0 == "0") {
+            return true;
+        }
+        return false;
+    }
+
+    void kill_dial_tone()
+    {
+        if (dial_tone_slot > -1) {
+            pool.destroy_sound(dial_tone_slot);
+            dial_tone_slot = -1;
+        }
+    }
+
+}

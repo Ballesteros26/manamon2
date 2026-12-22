@@ -1,0 +1,32 @@
+// includes/classes/status_shield_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class status_shield_object : ability {
+
+    status_shield_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 100000005;
+        this.set_name("Status Shield");
+        this.description = "The manamon is protected from the most common status ailments, as well as the effects of certain moves.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(9);
+        this.add_status_immunity(6);
+        this.add_status_immunity(11);
+        this.add_status_immunity(2);
+        this.add_status_immunity(19);
+        this.add_status_immunity(10);
+        this.add_status_immunity(4);
+        this.add_status_immunity(0);
+        this.add_status_immunity(1);
+        this.add_status_immunity(3);
+        this.add_status_immunity(15);
+    }
+
+}

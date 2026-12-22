@@ -1,0 +1,555 @@
+// includes/functions/part_12.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+void make_player_computer()
+{
+    int local_2;
+    player.tamer.controlled = false;
+    for (local_2 = 0; local_2 < player.tamer.party.get_length(); local_2++) {
+        player.tamer.party[local_2].set_controlled(false);
+    }
+}
+
+bool last_manamon_with_voice(character@[]@ arg0, int arg1)
+{
+    int local_1;
+    int local_3;
+    local_1 = arg0.get_length();
+    for (local_3 = (arg1 + 1); local_3 < local_1; local_3++) {
+        if (voice_manager.has_voice_for_type(arg0[local_3].get_voice_type())) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int get_first_manamon_with_voice(character@[]@ arg0)
+{
+    int local_1;
+    int local_3;
+    local_1 = arg0.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        if (voice_manager.has_voice_for_type(arg0[local_3].get_voice_type())) {
+            return local_3;
+        }
+    }
+    return -1;
+}
+
+bool is_creating_database()
+{
+    return creating_database;
+}
+
+music_redirector@ add_music_redirector(string arg0, string arg1, string arg2)
+{
+    music_redirector@ local_1;
+    music_redirector@ local_4;
+    @local_1 = music_redirector();
+    if (arg0 != "") {
+        local_1.add_song(arg0);
+    }
+    local_1.set_substitution(arg1);
+    local_1.id = arg2;
+    @local_4 = local_1;
+    music_redirectors.insert_last(local_4);
+    return local_1;
+}
+
+string substitute_music(string arg0)
+{
+    int local_1;
+    int local_3;
+    string local_5;
+    local_1 = music_redirectors.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        local_5 = arg0;
+        if (music_redirectors[local_3].effects_track(local_5)) {
+            return music_redirectors[local_3].substitution;
+        }
+    }
+    return arg0;
+}
+
+void remove_music_redirector(string arg0)
+{
+    int local_1;
+    int local_3;
+    local_1 = music_redirectors.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        if (music_redirectors[local_3].id == arg0) {
+            music_redirectors.remove_at(local_3);
+            local_3--;
+            local_1--;
+        }
+    }
+}
+
+music_redirector@ set_beta_track(string arg0, string arg1)
+{
+    music_redirector@ local_1;
+    music_redirector@ local_4;
+    @local_1 = music_redirector();
+    local_1.add_song(arg0);
+    local_1.set_substitution(arg1);
+    local_1.temporary = true;
+    @local_4 = local_1;
+    music_redirectors.insert_last(local_4);
+    return local_1;
+}
+
+string cleanup_text(string arg0)
+{
+    player_object@ local_1;
+    player_object@ local_2;
+    string local_4;
+    string local_6;
+    @local_1 = player;
+    @local_2 = null;
+    if (local_1 !is local_2) {
+        local_4 = player.name();
+        local_6 = string_replace(arg0, "{playername}", local_4, true);
+        arg0 = local_6;
+    }
+    return arg0;
+}
+
+region@ current_region()
+{
+    return world[current_region_index];
+}
+
+void add_region(region@ arg0)
+{
+    world.insert_last(arg0);
+}
+
+region@ region_from_name(string arg0, int&out arg1 = void)
+{
+    int local_1;
+    int local_3;
+    region@ local_6;
+    string local_7;
+    local_1 = world.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        if (world[local_3].internal_name == arg0) {
+            arg1 = local_3;
+            @local_6 = world[local_3];
+            return local_6;
+        }
+    }
+    local_7 = "Region requested does not exist.";
+    error(local_7);
+    return null;
+}
+
+void set_current_region_by_index(int arg0)
+{
+    if ((current_region_index > -1) && (current_region_index != arg0)) {
+        world[current_region_index].exit_region();
+    }
+    current_region_index = arg0;
+    world[current_region_index].enter_region();
+}
+
+void set_current_region_by_name(string arg0)
+{
+    string local_3;
+    int __nvgt_out_2_11;
+    region@ __nvgt_ret_11;
+    region@ local_4;
+    local_3 = arg0;
+    @__nvgt_ret_11 = region_from_name(local_3, __nvgt_out_2_11);
+    @local_4 = __nvgt_ret_11;
+    set_current_region_by_index(__nvgt_out_2_11);
+}
+
+int get_region_index(region@ arg0)
+{
+    int local_1;
+    int local_3;
+    region@ local_5;
+    region@ local_6;
+    local_1 = world.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        @local_5 = world[local_3];
+        @local_6 = arg0;
+        if (local_5 is local_6) {
+            return local_3;
+        }
+    }
+    return -1;
+}
+
+void set_current_region(region@ arg0)
+{
+    region@ local_2;
+    int local_3;
+    @local_2 = arg0;
+    local_3 = get_region_index(local_2);
+    set_current_region_by_index(local_3);
+}
+
+void force_back_to_field()
+{
+    returning_to_field = true;
+}
+
+double get_percent_between(double arg0, double arg1, double arg2)
+{
+    return ((arg2 - arg0) * 100.0) / (arg1 - arg0);
+}
+
+string parse_region_to_string(string arg0, string&out arg1)
+{
+    string local_1;
+    string[]@ local_5;
+    string[]@ local_3;
+    @local_5 = string_split(arg0, "->", true);
+    @local_3 = array<string>();
+    @local_3 = local_5;
+    if (local_3.get_length() == 2) {
+        local_1 = local_3[0];
+        arg1 = local_3[1];
+    } else {
+        local_1 = "";
+        arg1 = local_3[0];
+    }
+    return local_1;
+}
+
+region@ parse_region(string arg0, string&out arg1)
+{
+    string __nvgt_out_2_13;
+    string local_1;
+    region@ local_6;
+    int __nvgt_out_5_55;
+    region@ __nvgt_ret_55;
+    arg1 = __nvgt_out_2_13;
+    local_1 = parse_region_to_string(arg0, __nvgt_out_2_13);
+    if (local_1 == "") {
+        @local_6 = current_region();
+        return local_6;
+    }
+    @__nvgt_ret_55 = region_from_name(local_1, __nvgt_out_5_55);
+    @local_6 = __nvgt_ret_55;
+    return local_6;
+}
+
+void set_global_ambience(ambience_container@ arg0)
+{
+    @ambience = arg0;
+}
+
+bool position_in_range(location@ arg0, location@ arg1)
+{
+    if (((arg0.x >= arg1.x) && (arg0.x <= arg1.rx)) && ((arg0.y >= arg1.by) && (arg0.y <= arg1.y))) {
+        return true;
+    }
+    return false;
+}
+
+bool debug_skip()
+{
+    return ((!get_SCRIPT_COMPILED() && control_keys_down()) && shift_keys_down()) && key_down(KEY_F1);
+}
+
+vector[]@ get_legal_positions_between(location@ arg0, map@ arg1 = current_map)
+{
+    vector[]@ local_1;
+    int local_2;
+    int local_4;
+    location@ local_11;
+    location@ local_6;
+    @local_1 = array<vector>();
+    for (local_2 = arg0.x; local_2 <= arg0.rx; local_2++) {
+        for (local_4 = arg0.by; local_4 <= arg0.y; local_4++) {
+            @local_11 = location_2d(-1, -1, -2, -2);
+            @local_6 = location_2d(local_2, local_4, -2, -2);
+            if (arg1.is_allowed_here(local_6, false, true, false, local_11)) {
+                local_1.insert_last(vector(float(local_2), float(local_4), 0.0));
+            }
+        }
+    }
+    return local_1;
+}
+
+void remove_vectors_in_range(vector[]@ arg0, location@ arg1)
+{
+    int local_3;
+    int local_4;
+    location@ local_10;
+    location@ local_9;
+    if (arg1.rx < 0) {
+        arg1.rx = arg1.x;
+    }
+    if (arg1.by < 0) {
+        arg1.by = arg1.y;
+    }
+    local_3 = arg0.get_length();
+    for (local_4 = 0; local_4 < local_3; local_4++) {
+        @local_10 = arg1;
+        @local_9 = location_3d(int(arg0[local_4].x), int(arg0[local_4].y), int(arg0[local_4].z), -2, -2, -2);
+        if (position_in_range(local_9, local_10)) {
+            arg0.remove_at(local_4);
+            local_4--;
+            local_3--;
+        }
+    }
+}
+
+calendar@ get_current_time()
+{
+    calendar@ local_1;
+    @local_1 = calendar();
+    return local_1;
+}
+
+bool monster_party_group_contains(monster_party@[]@ arg0, int arg1)
+{
+    int local_1;
+    int local_3;
+    local_1 = arg0.get_length();
+    for (local_3 = 0; local_3 < local_1; local_3++) {
+        if (arg0[local_3].has_random_encounter(arg1)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+int get_lowest(int[]@ arg0)
+{
+    int[]@ local_1;
+    int[]@ local_2;
+    int local_5;
+    int local_6;
+    int local_7;
+    @local_1 = arg0;
+    @local_2 = null;
+    if ((local_1 is local_2) || arg0.is_empty()) {
+        return -1;
+    }
+    local_5 = -1;
+    local_6 = arg0.get_length();
+    for (local_7 = 0; local_7 < local_6; local_7++) {
+        if ((local_5 < 0) || (arg0[local_7] < arg0[local_5])) {
+            local_5 = local_7;
+        }
+    }
+    return arg0[local_5];
+}
+
+int get_highest(int[]@ arg0)
+{
+    int[]@ local_1;
+    int[]@ local_2;
+    int local_5;
+    int local_6;
+    int local_7;
+    @local_1 = arg0;
+    @local_2 = null;
+    if ((local_1 is local_2) || arg0.is_empty()) {
+        return -1;
+    }
+    local_5 = -1;
+    local_6 = arg0.get_length();
+    for (local_7 = 0; local_7 < local_6; local_7++) {
+        if ((local_5 < 0) || (arg0[local_7] > arg0[local_5])) {
+            local_5 = local_7;
+        }
+    }
+    return arg0[local_5];
+}
+
+void set_event_connection(int arg0, event@ arg1, int arg2 = 0)
+{
+    event@ local_5;
+    global_interacts[arg0].set_act_step(false, -9999999);
+    global_interacts[arg0].solid = true;
+    global_interacts[arg0].set_act_explicit(true, -9999999);
+    @local_5 = arg1;
+    add_interact_event(arg0, local_5, arg2, -1, -1);
+}
+
+battle@ create_battle()
+{
+    int local_1;
+    region@ local_3;
+    region@ local_4;
+    battle@ local_5;
+    local_1 = 0;
+    @local_3 = current_region();
+    @local_4 = null;
+    if (local_3 !is local_4) {
+        @local_3 = current_region();
+        local_1 = local_3.battle_type;
+    }
+    @local_5 = create_battle(local_1);
+    return local_5;
+}
+
+int get_identical_elements(int[]@ arg0, int[]@ arg1)
+{
+    int local_1;
+    int local_3;
+    int local_4;
+    int local_5;
+    local_1 = 0;
+    local_3 = arg0.get_length();
+    for (local_4 = 0; local_4 < local_3; local_4++) {
+        local_5 = arg1.find(arg0[local_4]);
+        if (local_5 > -1) {
+            local_1++;
+        }
+    }
+    return local_1;
+}
+
+int[]@ make_int_array(int arg0 = - 1, int arg1 = - 1, int arg2 = - 1)
+{
+    int[]@ local_1;
+    @local_1 = array<int>();
+    if (arg0 >= 0) {
+        local_1.insert_last(arg0);
+    }
+    if (arg1 >= 0) {
+        local_1.insert_last(arg1);
+    }
+    if (arg2 >= 0) {
+        local_1.insert_last(arg2);
+    }
+    return local_1;
+}
+
+bool element_lists_equal(int[]@ arg0, int[]@ arg1)
+{
+    int[]@ local_4;
+    int[]@ local_5;
+    if (arg0.get_length() != arg1.get_length()) {
+        return false;
+    }
+    @local_4 = arg1;
+    @local_5 = arg0;
+    if (get_identical_elements(local_5, local_4) == arg0.get_length()) {
+        return true;
+    }
+    return false;
+}
+
+void set_sight_of_interact(int arg0, location@ arg1)
+{
+    interact@ local_1;
+    location@ local_5;
+    @local_1 = global_interacts[arg0];
+    local_1.set_act_always(true, -9999999);
+    @local_5 = arg1;
+    local_1.set_sight(local_5);
+}
+
+string string_array_to_string(string[] arg0)
+{
+    int local_1;
+    string local_3;
+    int local_4;
+    string local_5;
+    local_1 = arg0.get_length();
+    for (local_4 = 0; local_4 < local_1; local_4++) {
+        local_5 = arg0[local_4];
+        local_3 += local_5;
+    }
+    return local_3;
+}
+
+string[] string_to_string_array(string arg0)
+{
+    int local_1;
+    string[]@ local_3;
+    int local_4;
+    string[]@ local_6;
+    local_1 = arg0.length();
+    @local_3 = array<string>();
+    local_3.reserve(local_1);
+    for (local_4 = 0; local_4 < local_1; local_4++) {
+        local_3.insert_last(arg0[local_4]);
+    }
+    @local_6 = array<string>();
+    @local_6 = local_3;
+    return local_6;
+}
+
+int get_final_stadium_number()
+{
+    int local_1;
+    local_1 = 0;
+    if (has_item(112)) {
+        local_1++;
+    }
+    if (has_item(114)) {
+        local_1++;
+    }
+    if (has_item(113)) {
+        local_1++;
+    }
+    return local_1;
+}
+
+string party_to_string(character@[]@ arg0)
+{
+    int local_1;
+    string[]@ local_3;
+    int local_4;
+    string local_6;
+    string[]@ local_7;
+    local_1 = arg0.get_length();
+    @local_3 = array<string>();
+    local_3.reserve(local_1);
+    for (local_4 = 0; local_4 < local_1; local_4++) {
+        local_3.insert_last(arg0[local_4].display_name);
+    }
+    local_6 = "and";
+    @local_7 = local_3;
+    return combine_strings(local_7, local_6);
+}
+
+string parse_time_from_calendar(calendar@ arg0, bool arg1 = false)
+{
+    int local_1;
+    int local_3;
+    string local_4;
+    string local_5;
+    string local_8;
+    string local_11;
+    string local_10;
+    local_1 = arg0.get_hour();
+    local_3 = arg0.get_minute();
+    local_4 = "AM";
+    if (local_1 >= 12) {
+        local_4 = "PM";
+    }
+    if (local_1 > 12) {
+        local_1 -= 12;
+    }
+    if (local_1 == 0) {
+        local_1 = 12;
+    }
+    local_5 = int64(local_1);
+    local_8 = int64(local_3);
+    if (arg1) {
+        if (local_5.length() < 2) {
+            local_11 = ("0" + int64(local_1));
+            local_5 = local_11;
+        }
+    }
+    if (local_8.length() < 2) {
+        local_10 = ("0" + int64(local_3));
+        local_8 = local_10;
+    }
+    local_11 = (local_5 + ":");
+    local_10 = (local_11 + local_8);
+    local_11 = (local_10 + " ");
+    local_10 = (local_11 + local_4);
+    return local_10;
+}

@@ -1,0 +1,43 @@
+// includes/classes/vibrogen_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vibrogen_manamon : character {
+
+    vibrogen_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(36);
+        local_3 = string("");
+        this.set_name("Vibrogen", false, local_3);
+        this.set_initial_stats(58.0, 60.0, 45.0, 65.0, 55.0, 65.0, 0.0);
+        this.base_experience = 71.0;
+        this.base_gold = 8.0;
+        this.set_rareness(190);
+        this.set_height(1.1);
+        this.set_weight(1.5);
+        this.add_elements(16, -1);
+        this.add_elements(17, -1);
+        local_4 = (((this.name + " looks like a rattlesnake. The horny rings on the tail serving as the rattle are black. Unlike most rattlesnakes, ") + this.name) + " has no eyes and instead has two strange tubular appendages where the eyes of a rattlesnake usually would reside.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " can record sounds with the appendages replacing its eyes. Using its rapidly vibrating rattle, it can play back recorded sounds. This allows the ") + this.name) + " to record mating calls of pray, or roars of beasts to scare away predators.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(7, -1);
+        this.add_skill(6, 1);
+        this.add_skill(4, 1);
+        this.add_skill(23, 5);
+        this.add_skill(92, 11);
+        this.add_skill(140, 14);
+        this.add_skill(93, 17);
+        @local_24 = this.add_transformation(37, 0, 22, -1, -1);
+    }
+
+}

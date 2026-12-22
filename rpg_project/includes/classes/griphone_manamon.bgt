@@ -1,0 +1,46 @@
+// includes/classes/griphone_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class griphone_manamon : character {
+
+    griphone_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(241);
+        local_3 = string("");
+        this.set_name("Griphone", false, local_3);
+        this.set_initial_stats(70.0, 50.0, 70.0, 70.0, 54.0, 67.0, 0.0);
+        this.base_experience = 84.0;
+        this.base_gold = 13.0;
+        this.set_rareness(135);
+        this.add_elements(17, -1);
+        this.add_elements(5, -1);
+        local_3 = (("With the body of a lion cub, the head of a young eagle and a pair of fledgling feathered wings, this Manamon is a sight to behold. Its fur is a golden brown with snow white feathers covering its head and extending down to its shoulders and covering its chest. " + get_possessive(this.name)) + " wings are the same color as the rest of its body.");
+        this.set_description(local_3);
+        local_3 = (this.name + " holds itself in a regal manner for such a relatively small creature. Though they do not have the ability to fly, they will practice taking flight rigorously. Rarely seen in the wild, it can still be identified from afar by its cry which is said to inspire bravery in those who hear it.");
+        this.set_manapedia_entry(local_3);
+        this.set_height(0.9600000000000001);
+        this.set_weight(49.1);
+        this.add_ability(76, -1);
+        this.add_alternate_ability(105, -1);
+        this.add_skill(89, 1);
+        this.add_skill(190, 1);
+        this.add_skill(94, 6);
+        this.add_skill(136, 10);
+        this.add_skill(90, 14);
+        this.add_skill(319, 18);
+        this.add_skill(197, 22);
+        this.add_skill(211, 26);
+        this.add_skill(320, 31);
+        @local_25 = this.add_transformation(242, 0, 32, -1, -1);
+    }
+
+}

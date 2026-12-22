@@ -1,0 +1,97 @@
+// includes/classes/walking_speed_booster_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class walking_speed_booster_item : action_item, collect {
+    int modifier;
+    bool lock_to_map;
+
+    walking_speed_booster_item() {
+        super();
+    }
+
+    void reset()
+    {
+        action_item::reset();
+        this.type = 52;
+        modifier = 0;
+        this.action_file = "speed_booster";
+        this.duration = 5000;
+        lock_to_map = false;
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        int64 local_6;
+        string local_3;
+        local_1 = arg1;
+        @local_2 = arg0;
+        action_item::serialize(local_2, local_1);
+        local_6 = int64(modifier);
+        local_3 = (arg1 + "modifier");
+        arg0.set(local_3, local_6);
+        local_3 = (arg1 + "lock_to_map");
+        arg0.set(local_3, lock_to_map);
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        string local_1;
+        dictionary@ local_2;
+        string local_3;
+        int64 __nvgt_out_5_27;
+        bool __nvgt_ret_27;
+        int local_7;
+        bool __nvgt_out_6_50;
+        local_1 = arg1;
+        @local_2 = arg0;
+        action_item::deserialize(local_2, local_1);
+        local_3 = (arg1 + "modifier");
+        __nvgt_ret_27 = arg0.get(local_3, __nvgt_out_5_27);
+        local_7 = int(__nvgt_out_5_27);
+        modifier = local_7;
+        local_3 = (arg1 + "lock_to_map");
+        arg0.get(local_3, __nvgt_out_6_50);
+        lock_to_map = __nvgt_out_6_50;
+    }
+
+    bool exit_area()
+    {
+        if (lock_to_map) {
+            return true;
+        }
+        return false;
+    }
+
+    bool disallow_saving()
+    {
+        return true;
+    }
+
+    bool is_walking_speed_booster()
+    {
+        return true;
+    }
+
+    void set_modifier(int arg0)
+    {
+        arg0 *= -1;
+        modifier = arg0;
+        if (modifier > 0) {
+            this.sound_file = "slow_down";
+            return;
+        }
+        this.sound_file = "speed_booster";
+    }
+
+    double get_modifier()
+    {
+        double local_3;
+        local_3 = double(modifier);
+        return local_3;
+    }
+
+}

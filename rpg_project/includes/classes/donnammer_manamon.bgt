@@ -1,0 +1,53 @@
+// includes/classes/donnammer_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class donnammer_manamon : character {
+
+    donnammer_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_20;
+        string local_4;
+        transformation_entry@ local_25;
+        character::reset();
+        this.set_type(110);
+        local_3 = string("");
+        this.set_name("Donnammer", false, local_3);
+        this.set_initial_stats(85.0, 83.0, 78.0, 65.0, 90.0, 60.0, 0.0);
+        this.base_experience = 140.0;
+        this.base_gold = 31.0;
+        this.set_rareness(170);
+        this.set_height(1.8);
+        this.set_weight(166.0);
+        this.add_elements(18, -1);
+        this.add_elements(4, -1);
+        local_20 = (this.name + " looks like a walking hammer. It has two legs, a torso, a strong tail, and a massive hammer shaped head. It has no arms so relies on its tail for a lot of things. Its whole body is the color gold and the tip of its head is constantly flashing yellow. Its head is made out of unbreakable and highly conductive steel.");
+        this.set_description(local_20);
+        local_20 = (get_possessive(this.name) + " head is strong and charged with electrical energy. When ");
+        local_20 = ((local_20 + get_possessive(this.name)) + " head makes contact with something, it releases a giant electric shock. In order to attack something, it will fling itself using both feet and tail like a catapult. Its tail is quite valuable as if ");
+        local_4 = ((local_20 + this.name) + " falls over; it needs its tail to stand up.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(21, -1);
+        this.add_skill(16, 1);
+        this.add_skill(76, 1);
+        this.add_skill(180, 5);
+        this.add_skill(18, 10);
+        this.add_skill(263, 13);
+        this.add_skill(133, 18);
+        this.add_skill(371, 23);
+        this.add_skill(145, 26);
+        this.add_skill(172, 30);
+        this.add_skill(181, 35);
+        this.add_skill(144, 41);
+        this.add_skill(122, 46);
+        this.add_skill(180, 50);
+        @local_25 = this.add_transformation(191, 7, 0, 20000, -1);
+    }
+
+}

@@ -1,0 +1,30 @@
+// includes/classes/engagement_ring_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class engagement_ring_item : key_item, collect {
+
+    engagement_ring_item() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        key_item::reset();
+        this.type = 27;
+        local_3 = "Engagement Ring";
+        this.set_name(local_3);
+        this.description = "A ring belonging to a troubled couple.";
+        this.cost = 8000;
+    }
+
+    void upon_sell(int arg0)
+    {
+        if (this.quantity.opCmp(arg0) == 0) {
+            sold_engagement_ring = true;
+        }
+    }
+
+}

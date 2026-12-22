@@ -1,0 +1,916 @@
+// includes/sound_pool.bgt
+// Recovered from rpg.exe. This run declares exactly what BGT's
+// shipped sound_pool.bgt declares, so that is its name.
+
+class sound_pool_item {
+    sound@ handle;
+    string filename;
+    string packname;
+    int x;
+    int y;
+    bool looping;
+    float pan_step;
+    float volume_step;
+    float behind_pitch_decrease;
+    float start_pan;
+    float start_volume;
+    float start_pitch;
+    int left_range;
+    int right_range;
+    int backward_range;
+    int forward_range;
+    int max_distance;
+    bool is_3d;
+    bool paused;
+    bool stationary;
+    double start_offset;
+    bool persistent;
+    bool stream_sound;
+    string speech;
+    bool is_tts;
+    int type;
+
+    sound_pool_item() {
+        filename = string();
+        packname = string();
+        speech = string();
+        stream_sound = false;
+        this.reset();
+    }
+
+    void reset()
+    {
+        if (handle !is null) {
+            handle.close();
+        }
+        @handle = null;
+        filename = "";
+        packname = "";
+        x = 0;
+        y = 0;
+        looping = false;
+        pan_step = 0.0;
+        volume_step = 0.0;
+        behind_pitch_decrease = 0.0;
+        start_pan = 0.0;
+        start_volume = 0.0;
+        start_pitch = 100.0;
+        left_range = 0;
+        right_range = 0;
+        backward_range = 0;
+        forward_range = 0;
+        max_distance = 0;
+        is_3d = false;
+        paused = false;
+        stationary = false;
+        start_offset = 0.0;
+        persistent = false;
+        stream_sound = false;
+        speech = "";
+        is_tts = false;
+        type = 0;
+    }
+
+    bool meets_filter(int arg0)
+    {
+        if (arg0 == -1) {
+            return true;
+        }
+        return arg0 == type;
+    }
+
+    void set_type(int arg0)
+    {
+        type = arg0;
+    }
+
+    void update(int arg0, int arg1)
+    {
+        sound@ local_1;
+        sound@ local_2;
+        int local_6;
+        string local_9;
+        @local_1 = handle;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if ((max_distance > 0) && looping) {
+            local_6 = this.get_total_distance(arg0, arg1);
+            if ((local_6 > max_distance) && handle.get_active()) {
+                handle.close();
+                return;
+            }
+            if ((local_6 <= max_distance) && !handle.get_active()) {
+                set_sound_storage(packname);
+                this.load_sound();
+                local_9 = get_sound_storage();
+                set_sound_storage(local_9);
+                if (handle.get_active()) {
+                    if (start_offset > 0.0) {
+                        handle.seek(start_offset);
+                    }
+                    this.update_listener_position(arg0, arg1);
+                    if (!paused) {
+                        handle.play_looped();
+                    }
+                }
+                return;
+            }
+        }
+        this.update_listener_position(arg0, arg1);
+    }
+
+    void update_listener_position(int arg0, int arg1)
+    {
+        int local_3;
+        int local_4;
+        int local_7;
+        int local_8;
+        sound@ local_11;
+        if (!handle.get_active()) {
+            return;
+        }
+        if (stationary) {
+            return;
+        }
+        local_3 = (x - left_range);
+        local_4 = (x + right_range);
+        local_7 = arg0;
+        local_8 = arg1;
+        if (!is_3d) {
+            if ((arg0 >= local_3) && (arg0 <= local_4)) {
+                @local_11 = handle;
+                position_sound_custom_1d(local_11, arg0, arg0, pan_step, volume_step, start_pan, start_volume);
+                return;
+            }
+            if (arg0 < local_3) {
+                @local_11 = handle;
+                position_sound_custom_1d(local_11, arg0, local_3, pan_step, volume_step, start_pan, start_volume);
+            }
+            if (arg0 > local_4) {
+                @local_11 = handle;
+                position_sound_custom_1d(local_11, arg0, local_4, pan_step, volume_step, start_pan, start_volume);
+            }
+            return;
+        }
+        if (arg0 < local_3) {
+            local_7 = local_3;
+        } else {
+            if (arg0 > local_4) {
+                local_7 = local_4;
+            }
+        }
+        if (arg1 < (y - backward_range)) {
+            local_8 = (y - backward_range);
+        } else {
+            if (arg1 > (y + forward_range)) {
+                local_8 = (y + forward_range);
+            }
+        }
+        @local_11 = handle;
+        position_sound_custom_2d(local_11, arg0, arg1, local_7, local_8, pan_step, volume_step, behind_pitch_decrease, start_pan, start_volume, start_pitch);
+    }
+
+    int get_total_distance(int arg0, int arg1)
+    {
+        int local_3;
+        int local_4;
+        int local_5;
+        int local_6;
+        int local_7;
+        int local_8;
+        int local_9;
+        if (stationary) {
+            return 0;
+        }
+        local_3 = (x - left_range);
+        local_4 = (x + right_range);
+        local_5 = (y - backward_range);
+        local_6 = (y + forward_range);
+        local_7 = arg0;
+        local_8 = arg1;
+        local_9 = 0;
+        if (!is_3d) {
+            if ((arg0 >= local_3) && (arg0 <= local_4)) {
+                return local_9;
+            }
+            if (arg0 < local_3) {
+                local_9 = (local_3 - arg0);
+            }
+            if (arg0 > local_4) {
+                local_9 = (arg0 - local_4);
+            }
+            return local_9;
+        }
+        if (arg0 < local_3) {
+            local_7 = local_3;
+        } else {
+            if (arg0 > local_4) {
+                local_7 = local_4;
+            }
+        }
+        if (arg1 < local_5) {
+            local_8 = local_5;
+        } else {
+            if (arg1 > local_6) {
+                local_8 = local_6;
+            }
+        }
+        if (arg0 < local_7) {
+            local_9 = (local_7 - arg0);
+        }
+        if (arg0 > local_7) {
+            local_9 = (arg0 - local_7);
+        }
+        if (arg1 < local_8) {
+            local_9 += (local_8 - arg1);
+        }
+        if (arg1 > local_8) {
+            local_9 += (arg1 - local_8);
+        }
+        return local_9;
+    }
+
+    void load_sound()
+    {
+        sound_pool_speech_to_sound_hook@ local_2;
+        sound_pool_speech_to_sound_hook@ local_3;
+        sound@ local_5;
+        string local_6;
+        if (is_tts) {
+            @local_2 = sound_pool_speech_to_sound_callback;
+            @local_3 = null;
+            if (local_2 is local_3) {
+                @local_2 = @default_sound_pool_speech_to_sound_callback;
+                @sound_pool_speech_to_sound_callback = local_2;
+            }
+            @local_3 = sound_pool_speech_to_sound_callback;
+            @local_5 = local_3(speech);
+            @handle = local_5;
+            return;
+        }
+        if (stream_sound) {
+            local_6 = obfuscate_sound_file(filename);
+            handle.stream(local_6);
+            return;
+        }
+        local_6 = obfuscate_sound_file(filename);
+        handle.load(local_6);
+    }
+
+}
+
+class sound_pool {
+    int max_distance;
+    float pan_step;
+    float volume_step;
+    float behind_pitch_decrease;
+    bool stream_new_items;
+    sound_pool_hook@ destroy_sound_callback;
+    int last_listener_x;
+    int last_listener_y;
+    sound_pool_item[] items;
+    uint highest_slot;
+    int clean_frequency;
+
+    sound_pool() {
+        items.resize(100);
+        this.set_defaults();
+    }
+
+    sound_pool(int arg0) {
+        items.resize(arg0);
+        this.set_defaults();
+    }
+
+    private void set_defaults()
+    {
+        max_distance = 0;
+        pan_step = 1.0;
+        volume_step = 1.0;
+        behind_pitch_decrease = 0.25;
+        last_listener_x = 0;
+        last_listener_y = 0;
+        highest_slot = 0;
+        clean_frequency = 3;
+        stream_new_items = false;
+        @destroy_sound_callback = null;
+    }
+
+    int play_stationary(string arg0, bool arg1, bool arg2 = false)
+    {
+        return this.play_stationary_extended(arg0, arg1, 0.0, 0.0, 0.0, 100.0, arg2);
+    }
+
+    int play_stationary_extended(string arg0, bool arg1, double arg2, float arg3, float arg4, float arg5, bool arg6 = false)
+    {
+        int local_1;
+        string local_8;
+        int local_9;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        local_8 = arg0;
+        this.set_sound_parameters(local_1, local_8, arg1, arg2, arg3, arg4, arg5, arg6, 0, 0, 0, 0, 0, 0);
+        items[local_1].stationary = true;
+        local_9 = this.handle_new_sound(local_1, 0, 0);
+        if (local_9 < 0) {
+            return local_9;
+        }
+        return local_1;
+    }
+
+    int play_1d(string arg0, int arg1, int arg2, bool arg3, bool arg4 = false)
+    {
+        return this.play_extended_1d(arg0, arg1, arg2, 0, 0, arg3, 0.0, 0.0, 0.0, 100.0, arg4);
+    }
+
+    int play_extended_1d(string arg0, int arg1, int arg2, int arg3, int arg4, bool arg5, double arg6, float arg7, float arg8, float arg9, bool arg10 = false)
+    {
+        int local_1;
+        string local_5;
+        int local_6;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        local_5 = arg0;
+        this.set_sound_parameters(local_1, local_5, arg5, arg6, arg7, arg8, arg9, arg10, arg2, 0, arg3, arg4, 0, 0);
+        items[local_1].behind_pitch_decrease = 0.0;
+        items[local_1].is_3d = false;
+        local_6 = this.handle_new_sound(local_1, arg1, 0);
+        if (local_6 < 0) {
+            return local_6;
+        }
+        return local_1;
+    }
+
+    int play_2d(string arg0, int arg1, int arg2, int arg3, int arg4, bool arg5, bool arg6 = false)
+    {
+        return this.play_extended_2d(arg0, arg1, arg2, arg3, arg4, 0, 0, 0, 0, arg5, 0.0, 0.0, 0.0, 100.0, arg6);
+    }
+
+    int play_extended_2d(string arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, bool arg9, double arg10, float arg11, float arg12, float arg13, bool arg14 = false)
+    {
+        int local_1;
+        string local_3;
+        int local_4;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        local_3 = arg0;
+        this.set_sound_parameters(local_1, local_3, arg9, arg10, arg11, arg12, arg13, arg14, arg3, arg4, arg5, arg6, arg7, arg8);
+        items[local_1].is_3d = true;
+        local_4 = this.handle_new_sound(local_1, arg1, arg2);
+        if (local_4 < 0) {
+            return local_4;
+        }
+        return local_1;
+    }
+
+    int play_speech_stationary(string arg0, bool arg1, bool arg2 = false)
+    {
+        return this.play_speech_stationary_extended(arg0, arg1, 0.0, 0.0, 0.0, 100.0, arg2);
+    }
+
+    int play_speech_stationary_extended(string arg0, bool arg1, double arg2, float arg3, float arg4, float arg5, bool arg6 = false)
+    {
+        int local_1;
+        string local_9;
+        int local_10;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        local_9 = string("");
+        this.set_sound_parameters(local_1, local_9, arg1, arg2, arg3, arg4, arg5, arg6, 0, 0, 0, 0, 0, 0);
+        items[local_1].stationary = true;
+        this.set_sound_pool_item_speech(local_1, arg0);
+        local_10 = this.handle_new_sound(local_1, 0, 0);
+        if (local_10 < 0) {
+            return local_10;
+        }
+        return local_1;
+    }
+
+    int play_speech_1d(string arg0, int arg1, int arg2, bool arg3, bool arg4 = false)
+    {
+        return this.play_speech_extended_1d(arg0, arg1, arg2, 0, 0, arg3, 0.0, 0.0, 0.0, 100.0, arg4);
+    }
+
+    int play_speech_extended_1d(string arg0, int arg1, int arg2, int arg3, int arg4, bool arg5, double arg6, float arg7, float arg8, float arg9, bool arg10 = false)
+    {
+        int local_1;
+        string local_6;
+        int local_7;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        local_6 = string("");
+        this.set_sound_parameters(local_1, local_6, arg5, arg6, arg7, arg8, arg9, arg10, arg2, 0, arg3, arg4, 0, 0);
+        items[local_1].behind_pitch_decrease = 0.0;
+        this.set_sound_pool_item_speech(local_1, arg0);
+        items[local_1].is_3d = false;
+        local_7 = this.handle_new_sound(local_1, arg1, 0);
+        if (local_7 < 0) {
+            return local_7;
+        }
+        return local_1;
+    }
+
+    int play_speech_2d(string arg0, int arg1, int arg2, int arg3, int arg4, bool arg5, bool arg6 = false)
+    {
+        return this.play_speech_extended_2d(arg0, arg1, arg2, arg3, arg4, 0, 0, 0, 0, arg5, 0.0, 0.0, 0.0, 100.0, arg6);
+    }
+
+    int play_speech_extended_2d(string arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, bool arg9, double arg10, float arg11, float arg12, float arg13, bool arg14 = false)
+    {
+        int local_1;
+        int local_4;
+        local_1 = this.reserve_slot();
+        if (local_1 == -1) {
+            return -1;
+        }
+        this.set_sound_parameters(local_1, arg0, arg9, arg10, arg11, arg12, arg13, arg14, arg3, arg4, arg5, arg6, arg7, arg8);
+        items[local_1].is_3d = true;
+        this.set_sound_pool_item_speech(local_1, arg0);
+        local_4 = this.handle_new_sound(local_1, arg1, arg2);
+        if (local_4 < 0) {
+            return local_4;
+        }
+        return local_1;
+    }
+
+    void set_sound_parameters(int arg0, string arg1, bool arg2, double arg3, float arg4, float arg5, float arg6, bool arg7, int arg8 = 0, int arg9 = 0, int arg10 = 0, int arg11 = 0, int arg12 = 0, int arg13 = 0)
+    {
+        sound_pool_item@ local_1;
+        @local_1 = @items[arg0];
+        local_1.filename = arg1;
+        local_1.packname = get_sound_storage();
+        local_1.looping = arg2;
+        local_1.start_offset = arg3;
+        local_1.start_pan = arg4;
+        local_1.start_volume = arg5;
+        local_1.start_pitch = arg6;
+        local_1.persistent = arg7;
+        local_1.x = arg8;
+        local_1.y = arg9;
+        local_1.left_range = arg10;
+        local_1.right_range = arg11;
+        local_1.backward_range = arg12;
+        local_1.forward_range = arg13;
+        local_1.stream_sound = stream_new_items;
+        local_1.pan_step = pan_step;
+        local_1.volume_step = volume_step;
+        local_1.behind_pitch_decrease = behind_pitch_decrease;
+        local_1.max_distance = max_distance;
+    }
+
+    int handle_new_sound(int arg0, int arg1 = 0, int arg2 = 0)
+    {
+        sound_pool_item@ local_1;
+        @local_1 = @items[arg0];
+        if ((!local_1.stationary && (max_distance > 0)) && (local_1.get_total_distance(arg1, arg2) > max_distance)) {
+            if (!local_1.looping) {
+                local_1.reset();
+                return -2;
+            }
+            last_listener_y = arg2;
+            local_1.update(arg1, arg2);
+            if (arg0 > highest_slot) {
+                highest_slot = arg0;
+            }
+            return 0;
+        }
+        local_1.load_sound();
+        if (!local_1.handle.get_active()) {
+            local_1.reset();
+            return -1;
+        }
+        if (local_1.start_offset > 0.0) {
+            local_1.handle.seek(local_1.start_offset);
+        }
+        if (local_1.start_pan != 0.0) {
+            local_1.handle.set_pan(double(local_1.start_pan));
+        }
+        if (local_1.start_volume < 0.0) {
+            local_1.handle.set_volume(double(local_1.start_volume));
+        }
+        local_1.handle.set_pitch(double(local_1.start_pitch));
+        if (!local_1.stationary) {
+            last_listener_x = arg1;
+            last_listener_y = arg2;
+            local_1.update(arg1, arg2);
+        }
+        if (local_1.looping) {
+            local_1.handle.play_looped();
+        } else {
+            local_1.handle.play();
+        }
+        if (arg0 > highest_slot) {
+            highest_slot = arg0;
+        }
+        return 0;
+    }
+
+    bool sound_is_active(int arg0)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        sound@ local_5;
+        sound@ local_6;
+        if (!this.verify_slot(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        @local_5 = local_3.handle;
+        @local_6 = null;
+        if (!local_3.looping && (local_5 is local_6)) {
+            return false;
+        }
+        if (!local_3.looping && !local_3.handle.get_playing()) {
+            return false;
+        }
+        return true;
+    }
+
+    bool sound_is_playing(int arg0)
+    {
+        if (!this.sound_is_active(arg0)) {
+            return false;
+        }
+        return items[arg0].handle.get_playing();
+    }
+
+    bool pause_sound(int arg0)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        if (!this.sound_is_active(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        if (local_3.paused) {
+            return false;
+        }
+        local_3.paused = true;
+        if (local_3.handle.get_playing()) {
+            local_3.handle.pause();
+        }
+        return true;
+    }
+
+    bool resume_sound(int arg0)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        if (!this.verify_slot(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        if (!local_3.paused) {
+            return false;
+        }
+        local_3.paused = false;
+        if ((local_3.max_distance > 0) && (local_3.get_total_distance(last_listener_x, last_listener_y) > local_3.max_distance)) {
+            if (local_3.handle.get_active()) {
+                local_3.handle.close();
+            }
+            return true;
+        }
+        local_3.update(last_listener_x, last_listener_y);
+        if (local_3.handle.get_active() && !local_3.handle.get_playing()) {
+            if (local_3.looping) {
+                local_3.handle.play_looped();
+            } else {
+                local_3.handle.play();
+            }
+        }
+        return true;
+    }
+
+    void pause_all(int arg0 = sound_normal)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        local_1 = 0;
+        local_3 = items.get_length();
+        local_4 = 0;
+        for (; local_4 < local_3; local_4++) {
+            if (!items[local_4].meets_filter(arg0)) {
+                continue;
+            }
+            if (this.sound_is_playing(local_4)) {
+                local_1++;
+            }
+            this.pause_sound(local_4);
+        }
+    }
+
+    void resume_all(int arg0 = sound_normal)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        local_1 = 0;
+        local_3 = items.get_length();
+        local_4 = 0;
+        for (; local_4 < local_3; local_4++) {
+            if (!items[local_4].meets_filter(arg0)) {
+                continue;
+            }
+            this.resume_sound(local_4);
+            if (!this.sound_is_playing(local_4)) {
+                continue;
+            }
+            local_1++;
+        }
+    }
+
+    void destroy_all()
+    {
+        uint local_1;
+        for (local_1 = 0; local_1 < items.get_length(); local_1++) {
+            items[local_1].reset();
+        }
+        highest_slot = 0;
+    }
+
+    void update_listener_1d(int arg0)
+    {
+        this.update_listener_2d(arg0, 0);
+    }
+
+    void update_listener_2d(int arg0, int arg1)
+    {
+        uint local_3;
+        if (items.get_length() == 0) {
+            return;
+        }
+        last_listener_x = arg0;
+        last_listener_y = arg1;
+        for (local_3 = 0; local_3 <= highest_slot; local_3++) {
+            items[local_3].update(arg0, arg1);
+        }
+    }
+
+    bool update_sound_1d(int arg0, int arg1)
+    {
+        return this.update_sound_2d(arg0, arg1, 0);
+    }
+
+    bool update_sound_2d(int arg0, int arg1, int arg2)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        if (!this.verify_slot(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        local_3.x = arg1;
+        local_3.y = arg2;
+        local_3.update(last_listener_x, last_listener_y);
+        return true;
+    }
+
+    bool update_sound_start_values(int arg0, float arg1, float arg2, float arg3)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        sound@ local_5;
+        sound@ local_6;
+        if (!this.verify_slot(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        local_3.start_pan = arg1;
+        local_3.start_volume = arg2;
+        local_3.start_pitch = arg3;
+        local_3.update(last_listener_x, last_listener_y);
+        @local_5 = local_3.handle;
+        @local_6 = null;
+        if (local_3.stationary && (local_5 !is local_6)) {
+            local_3.handle.set_pan(double(arg1));
+            local_3.handle.set_volume(double(arg2));
+            local_3.handle.set_pitch(double(arg3));
+            return true;
+        }
+        if (!local_3.is_3d && (local_3.handle.get_pitch() != double(arg3))) {
+            local_3.handle.set_pitch(double(arg3));
+        }
+        return true;
+    }
+
+    float get_start_volume(int arg0)
+    {
+        return items[arg0].start_volume;
+    }
+
+    bool update_sound_range_1d(int arg0, int arg1, int arg2)
+    {
+        return this.update_sound_range_2d(arg0, arg1, arg2, 0, 0);
+    }
+
+    bool update_sound_range_2d(int arg0, int arg1, int arg2, int arg3, int arg4)
+    {
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_3;
+        if (!this.verify_slot(arg0)) {
+            return false;
+        }
+        @local_4 = @items[arg0];
+        @local_3 = local_4;
+        local_3.left_range = arg1;
+        local_3.right_range = arg2;
+        local_3.backward_range = arg3;
+        local_3.forward_range = arg4;
+        local_3.update(last_listener_x, last_listener_y);
+        return true;
+    }
+
+    bool destroy_sound(int arg0)
+    {
+        sound_pool_hook@ local_4;
+        sound_pool_hook@ local_5;
+        sound_pool@ local_6;
+        if (this.verify_slot(arg0)) {
+            items[arg0].reset();
+            if (arg0 == highest_slot) {
+                this.find_highest_slot(highest_slot);
+            }
+            @local_4 = destroy_sound_callback;
+            @local_5 = null;
+            if (local_4 !is local_5) {
+                @local_6 = this;
+                destroy_sound_callback(local_6, arg0);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    void find_highest_slot(uint arg0)
+    {
+        uint local_3;
+        sound_pool_item@ local_4;
+        sound_pool_item@ local_2;
+        sound@ local_6;
+        sound@ local_7;
+        highest_slot = 0;
+        local_3 = 0;
+        for (; local_3 < arg0; local_3++) {
+            @local_4 = @items[local_3];
+            @local_2 = local_4;
+            @local_6 = local_2.handle;
+            @local_7 = null;
+            if (!local_2.looping && (local_6 is local_7)) {
+                continue;
+            }
+            if (!local_2.looping && !local_2.handle.get_playing()) {
+                continue;
+            }
+            highest_slot = local_3;
+        }
+    }
+
+    void clean_unused()
+    {
+        uint local_4;
+        int local_5;
+        uint local_6;
+        sound_pool_item@ local_7;
+        sound_pool_item@ local_3;
+        sound@ local_8;
+        sound@ local_9;
+        if (items.get_length() == 0) {
+            return;
+        }
+        local_4 = highest_slot;
+        local_5 = 0;
+        local_6 = 0;
+        for (; local_6 <= local_4; local_6++) {
+            @local_7 = @items[local_6];
+            @local_3 = local_7;
+            if (local_3.persistent) {
+                continue;
+            }
+            if (local_3.looping) {
+                continue;
+            }
+            @local_8 = local_3.handle;
+            @local_9 = null;
+            if (local_8 is local_9) {
+                continue;
+            }
+            if (!local_8.get_active()) {
+                continue;
+            }
+            if (!local_8.get_playing() && !local_3.paused) {
+                if (local_6 == highest_slot) {
+                    local_5 = 1;
+                }
+                local_3.reset();
+            }
+        }
+        if (local_5 != 0) {
+            this.find_highest_slot(highest_slot);
+        }
+    }
+
+    bool verify_slot(int arg0)
+    {
+        sound_pool_item@ local_3;
+        sound_pool_item@ local_2;
+        sound@ local_5;
+        sound@ local_6;
+        if (arg0 < 0) {
+            return false;
+        }
+        if (arg0 >= items.get_length()) {
+            return false;
+        }
+        @local_3 = @items[arg0];
+        @local_2 = local_3;
+        if (local_2.persistent) {
+            return true;
+        }
+        if (local_2.looping) {
+            return true;
+        }
+        @local_5 = local_2.handle;
+        @local_6 = null;
+        if (local_5 !is local_6) {
+            return true;
+        }
+        return false;
+    }
+
+    int reserve_slot()
+    {
+        int local_3;
+        uint local_5;
+        uint local_6;
+        sound_pool_item@ local_7;
+        sound_pool_item@ local_4;
+        sound@ local_8;
+        sound@ local_9;
+        sound@ local_10;
+        clean_frequency--;
+        if (clean_frequency == 0) {
+            clean_frequency = 3;
+            this.clean_unused();
+        }
+        local_3 = -1;
+        local_5 = items.get_length();
+        local_6 = 0;
+        for (; local_6 < local_5; local_6++) {
+            @local_7 = @items[local_6];
+            @local_4 = local_7;
+            if (local_4.persistent) {
+                continue;
+            }
+            if (local_4.looping) {
+                continue;
+            }
+            @local_8 = local_4.handle;
+            @local_9 = null;
+            if (local_8 is local_9) {
+                local_3 = local_6;
+                break;
+            }
+            if (!local_8.get_active()) {
+                local_3 = local_6;
+                break;
+            }
+            if (!local_8.get_playing()) {
+                local_3 = local_6;
+                break;
+            }
+        }
+        if (local_3 == -1) {
+            return -1;
+        }
+        local_4.reset();
+        @local_10 = sound();
+        @local_9 = local_10;
+        @local_4.handle = local_9;
+        return local_3;
+    }
+
+    void set_sound_pool_item_speech(int arg0, string arg1)
+    {
+        items[arg0].speech = arg1;
+        items[arg0].is_tts = true;
+    }
+
+}

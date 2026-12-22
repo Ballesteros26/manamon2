@@ -1,0 +1,713 @@
+// includes/classes/rhythm_event.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class event {
+        string id;
+        double position;
+        rhythm::action_item action;
+        rhythm::sound_group@[] sounds;
+        bool success;
+        rhythm::event_trigger[] triggers;
+        bool triggered;
+        double margin_before_success;
+        double margin_after_success;
+        double margin_before_failure;
+        double margin_after_failure;
+        bool interacted;
+        int points;
+        bool has_points;
+        bool resolved;
+        rhythm::event@ resolves;
+        bool stop_success_sound_if_fail;
+        double success_time;
+        double pitch;
+        double pseudo_position;
+        bool fake;
+        string group;
+        rhythm::sound_controller[] sound_controllers;
+        double last_position;
+        weakref<rhythm::song> owner;
+        bool completed_as_computer;
+        int skip_initial_requests;
+        int request_count;
+        bool ignored;
+        bool placeholder;
+        rhythm::event_companion@[] companions;
+        double loop_crossover;
+        bool performed_loop_crossover;
+        bool success_before_crossover;
+
+        event() {
+            id = string();
+            group = string();
+            // OBJTYPE (unhandled)
+            this.reset();
+        }
+
+        void reset()
+        {
+            rhythm::sound_group@ local_3;
+            string local_11;
+            rhythm::sound_group@ local_12;
+            this.reset_status();
+            id = "";
+            this.set_position(-1.0);
+            @local_3 = rhythm::sound_group();
+            local_11 = "miss.wav";
+            local_3.add_sound(local_11, 0.0, 0.0, 100.0, false, null);
+            @local_12 = local_3;
+            this.set_sound_group(local_12, 2, true);
+            margin_before_failure = -1.0;
+            margin_after_failure = -1.0;
+            margin_before_success = -1.0;
+            margin_after_success = -1.0;
+            points = 0;
+            has_points = false;
+            @resolves = null;
+            stop_success_sound_if_fail = true;
+            pitch = 100.0;
+            fake = false;
+            group = "";
+            sound_controllers.resize(0);
+            owner.opHndlAssign(null);
+            last_position = -1.0;
+            completed_as_computer = false;
+            skip_initial_requests = 0;
+            request_count = 0;
+            ignored = false;
+            placeholder = false;
+            companions.resize(0);
+            loop_crossover = 0.0;
+            performed_loop_crossover = false;
+            success_before_crossover = false;
+        }
+
+        void monitor(double arg0, key_state_container@ arg1)
+        {
+            rhythm::key_state_container@ local_1;
+            rhythm::event@ local_5;
+            rhythm::event@ local_6;
+            this.cleanup(arg0);
+            this.handle_triggering_fail_states(arg0);
+            @local_1 = arg1;
+            action.set_key_states(local_1);
+            if (this.triggers_are_fulfilled()) {
+                if (((action.action_type == 1) && success) && !resolved) {
+                    if (!action.still_valid()) {
+                        this.fail();
+                    }
+                }
+                if (!interacted && this.allow_attempt(arg0)) {
+                    @local_5 = resolves;
+                    @local_6 = null;
+                    if (local_5 !is local_6) {
+                        resolves.resolved = true;
+                    }
+                    if ((!rhythm::system.computer_controlled && action.act()) || (rhythm::system.computer_controlled && this.auto_act(arg0))) {
+                        if (this.is_in_success_margin(arg0)) {
+                            success_time = this.calculate_success_time(arg0);
+                            this.succeed();
+                        } else {
+                            this.fail();
+                        }
+                    }
+                }
+            }
+            if (!triggered && (arg0 >= position)) {
+                triggered = true;
+                if (this.triggers_are_fulfilled()) {
+                    this.act();
+                }
+            }
+            last_position = position;
+        }
+
+        void act()
+        {
+            this.on_occurrence().play(owner.opImplCast(), this);
+            this.run_sound_controllers(0);
+        }
+
+        void preload()
+        {
+            int local_1;
+            int local_3;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                sounds[local_3].preload();
+            }
+        }
+
+        void succeed()
+        {
+            rhythm::event@ local_3;
+            rhythm::song@ local_4;
+            rhythm::sound_group@ local_2;
+            success = true;
+            @local_3 = this;
+            @local_4 = owner.opImplCast();
+            @local_2 = this.on_success();
+            local_2.play(local_4, local_3);
+            this.run_sound_controllers(1);
+            interacted = true;
+            if (rhythm::system.computer_controlled) {
+                completed_as_computer = true;
+            }
+        }
+
+        bool allow_attempt(double arg0)
+        {
+            if (this.is_in_failure_margin(arg0) || this.is_in_success_margin(arg0)) {
+                return true;
+            }
+            return false;
+        }
+
+        bool is_in_success_margin(double arg0)
+        {
+            if (this.is_in_before_success_margin(arg0) || this.is_in_after_success_margin(arg0)) {
+                return true;
+            }
+            return false;
+        }
+
+        bool is_in_failure_margin(double arg0)
+        {
+            if (this.is_in_success_margin(arg0)) {
+                return false;
+            }
+            if (this.is_in_before_failure_margin(arg0) || this.is_in_after_failure_margin(arg0)) {
+                return true;
+            }
+            return false;
+        }
+
+        bool is_in_after_failure_margin(double arg0)
+        {
+            if ((arg0 >= (position + margin_after_success)) && (arg0 <= ((position + margin_after_success) + margin_after_failure))) {
+                return true;
+            }
+            return false;
+        }
+
+        bool is_in_before_failure_margin(double arg0)
+        {
+            double local_10;
+            if ((arg0 >= ((position - margin_before_success) - margin_before_failure)) && (arg0 <= (position - margin_before_success))) {
+                return true;
+            }
+            if (loop_crossover != 0.0) {
+                local_10 = (loop_crossover + margin_before_failure);
+                if ((arg0 >= loop_crossover) && (arg0 <= local_10)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        bool is_in_after_success_margin(double arg0)
+        {
+            if ((arg0 >= position) && (arg0 <= (position + margin_after_success))) {
+                return true;
+            }
+            return false;
+        }
+
+        bool is_in_before_success_margin(double arg0)
+        {
+            double local_8;
+            if ((arg0 >= (position - margin_before_success)) && (arg0 < position)) {
+                return true;
+            }
+            if (loop_crossover != 0.0) {
+                local_8 = (loop_crossover + margin_before_failure);
+                if (arg0 > local_8) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        void fail()
+        {
+            rhythm::event@ local_3;
+            rhythm::song@ local_4;
+            rhythm::sound_group@ local_2;
+            if (rhythm::system.computer_controlled) {
+                return;
+            }
+            success = false;
+            @local_3 = this;
+            @local_4 = owner.opImplCast();
+            @local_2 = this.on_failure();
+            local_2.play(local_4, local_3);
+            this.run_sound_controllers(2);
+            interacted = true;
+            if (stop_success_sound_if_fail) {
+                @local_2 = this.on_success();
+                local_2.stop();
+            }
+        }
+
+        void add_trigger(event@ arg0, bool arg1)
+        {
+            rhythm::event_trigger@ local_1;
+            @local_1 = rhythm::event_trigger();
+            @local_1.trigger = arg0;
+            local_1.require_success = arg1;
+            triggers.insert_last(local_1);
+        }
+
+        bool triggers_are_fulfilled()
+        {
+            int local_1;
+            int local_3;
+            local_1 = triggers.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (!triggers[local_3].fulfilled()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        void change_id(string arg0)
+        {
+            id = arg0;
+        }
+
+        void update_references(song@ arg0, macro@ arg1, int arg2 = 0, bool arg3 = false, string arg4 = "")
+        {
+            string local_1;
+            int local_8;
+            int local_9;
+            string local_10;
+            rhythm::event@ local_12;
+            int local_13;
+            int local_14;
+            int local_16;
+            int local_17;
+            int local_19;
+            rhythm::event@ local_21;
+            if (!arg3) {
+                if (arg2 > 0) {
+                    local_1 = ("~~" + int64(arg2));
+                }
+                if (arg1.usage_count > 0) {
+                    local_1 += ("~" + int64(arg1.usage_count));
+                }
+            }
+            local_8 = triggers.get_length();
+            for (local_9 = 0; local_9 < local_8; local_9++) {
+                local_10 = "";
+                if (arg3) {
+                    local_10 = arg4;
+                } else {
+                    local_10 = triggers[local_9].trigger.id;
+                    local_10 += local_1;
+                }
+                @local_12 = arg0.get_event_by_id(local_10);
+                @triggers[local_9].trigger = local_12;
+            }
+            local_9 = sound_controllers.get_length();
+            for (local_13 = 0; local_13 < local_9; local_13++) {
+                local_10 = "";
+                if (arg3) {
+                    local_10 = arg4;
+                } else {
+                    local_10 = sound_controllers[local_13].event_id;
+                    local_10 += local_1;
+                }
+                sound_controllers[local_13].event_id = local_10;
+            }
+            local_13 = sounds.get_length();
+            local_14 = 0;
+            while (local_14 < local_13) {
+                local_16 = 0;
+                while (local_16 < sounds[local_14].group.get_length()) {
+                    local_17 = sounds[local_14].group[local_16].slider_controls.get_length();
+                    local_19 = 0;
+                    for (; local_19 < local_17; local_19++) {
+                        local_10 = "";
+                        if (arg3) {
+                            local_10 = arg4;
+                        } else {
+                            local_10 = sounds[local_14].group[local_16].slider_controls[local_19].event_id;
+                            if (local_10 == "") {
+                                continue;
+                            }
+                            local_10 += local_1;
+                        }
+                        sounds[local_14].group[local_16].slider_controls[local_19].event_id = local_10;
+                    }
+                    local_16++;
+                }
+                local_14++;
+            }
+            @local_12 = resolves;
+            @local_21 = null;
+            if (local_12 !is local_21) {
+                if (arg3) {
+                    local_10 = arg4;
+                } else {
+                    local_10 = (resolves.id + local_1);
+                }
+                @local_21 = arg0.get_event_by_id(local_10);
+                @resolves = local_21;
+            }
+        }
+
+        void update_other_values(song@ arg0, macro@ arg1)
+        {
+            string local_5;
+            string local_1;
+            if (group != "") {
+                local_5 = ("~" + int64(arg1.usage_count));
+                local_1 = (local_5 + "~");
+                local_5 = (local_1 + int64(arg1.combine_count));
+                group += local_5;
+            }
+        }
+
+        void cleanup(double arg0)
+        {
+            int local_9;
+            int local_10;
+            if ((arg0 < 0.0) || (absolute((arg0 - position)) > 5000.0)) {
+                local_9 = sounds.get_length();
+                for (local_10 = 0; local_10 < local_9; local_10++) {
+                    sounds[local_10].cleanup();
+                }
+            }
+        }
+
+        void reset_status()
+        {
+            triggered = false;
+            success = false;
+            interacted = false;
+            completed_as_computer = false;
+            resolved = false;
+            ignored = false;
+            this.cleanup(-1.0);
+        }
+
+        double calculate_success_time(double arg0)
+        {
+            return arg0 - position;
+        }
+
+        int award_points()
+        {
+            double local_2;
+            local_2 = absolute(success_time);
+            if (local_2 < 30.0) {
+                return points;
+            }
+            if (local_2 < 50.0) {
+                return points - 1;
+            }
+            return points - 2;
+        }
+
+        void set_points(int arg0)
+        {
+            points = arg0;
+            has_points = true;
+        }
+
+        void set_pitch(double arg0)
+        {
+            int local_1;
+            int local_3;
+            pitch = arg0;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                sounds[local_3].set_pitch(pitch);
+            }
+        }
+
+        bool perminantly_failed(double arg0)
+        {
+            double local_6;
+            if (points == 0) {
+                return false;
+            }
+            if (success) {
+                return false;
+            }
+            if (interacted) {
+                return true;
+            }
+            local_6 = margin_after_success;
+            if (arg0 > (position + local_6)) {
+                return true;
+            }
+            return false;
+        }
+
+        bool auto_act(double arg0)
+        {
+            double local_3;
+            if (performed_loop_crossover) {
+                return false;
+            }
+            local_3 = position;
+            if (arg0 >= local_3) {
+                return true;
+            }
+            return false;
+        }
+
+        event@ make_copy(song@ arg0)
+        {
+            rhythm::event@ local_1;
+            rhythm::event@ local_2;
+            rhythm::event@ local_3;
+            string local_5;
+            @local_1 = rhythm::event();
+            local_1 = this;
+            @local_2 = resolves;
+            @local_3 = null;
+            if (local_2 !is local_3) {
+                local_5 = resolves.id;
+                @local_2 = arg0.get_event_by_id(local_5);
+                @local_1.resolves = local_2;
+            }
+            @local_3 = local_1;
+            this.copy_sounds_into_object(local_3);
+            return local_1;
+        }
+
+        void set_position(double arg0)
+        {
+            position = arg0;
+            pseudo_position = arg0;
+        }
+
+        double get_position()
+        {
+            return position;
+        }
+
+        void set_sound_group(sound_group@ arg0, int arg1, bool arg2 = true)
+        {
+            arg0.when = arg1;
+            if (arg2) {
+                this.delete_sound_group(arg1);
+            }
+            sounds.insert_last(arg0);
+        }
+
+        sound_group@ get_sound_group(int arg0)
+        {
+            int local_1;
+            int local_3;
+            rhythm::sound_group@ local_4;
+            rhythm::sound_group@ local_5;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (sounds[local_3].when == arg0) {
+                    @local_4 = sounds[local_3];
+                    return local_4;
+                }
+            }
+            @local_5 = rhythm::sound_group();
+            return local_5;
+        }
+
+        sound_group@ on_occurrence()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(0);
+            return local_2;
+        }
+
+        sound_group@ on_miss_start()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(3);
+            return local_2;
+        }
+
+        sound_group@ on_miss_end()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(4);
+            return local_2;
+        }
+
+        sound_group@ on_failure()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(2);
+            return local_2;
+        }
+
+        sound_group@ on_success()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(1);
+            return local_2;
+        }
+
+        sound_group@ on_skip()
+        {
+            rhythm::sound_group@ local_2;
+            @local_2 = this.get_sound_group(5);
+            return local_2;
+        }
+
+        sound_group@ get_sound_by_name(string arg0)
+        {
+            string local_2;
+            int local_1;
+            rhythm::sound_group@ local_4;
+            local_2 = arg0;
+            local_1 = rhythm::name_to_state(local_2);
+            if (local_1 == -1) {
+                return null;
+            }
+            @local_4 = this.get_sound_group(local_1);
+            return local_4;
+        }
+
+        void add_sound_controller(sound_controller@ arg0)
+        {
+            sound_controllers.insert_last(arg0);
+        }
+
+        void run_sound_controllers(int arg0)
+        {
+            int local_1;
+            int local_3;
+            rhythm::event@ local_4;
+            local_1 = sound_controllers.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                @local_4 = this;
+                sound_controllers[local_3].act(local_4, arg0);
+            }
+        }
+
+        void handle_triggering_fail_states(double arg0)
+        {
+            if (last_position == -1.0) {
+                return;
+            }
+            if (this.is_in_after_failure_margin(arg0)) {
+                this.run_sound_controllers(3);
+            }
+            if ((this.is_in_failure_margin(last_position) && !this.is_in_success_margin(arg0)) && !this.is_in_success_margin(arg0)) {
+                this.run_sound_controllers(4);
+            }
+        }
+
+        void copy_sounds_into_object(event@ arg0)
+        {
+            int local_2;
+            int local_3;
+            rhythm::sound_group@ local_5;
+            arg0.sounds.resize(0);
+            local_2 = sounds.get_length();
+            arg0.sounds.resize(local_2);
+            for (local_3 = 0; local_3 < local_2; local_3++) {
+                @local_5 = sounds[local_3].make_copy();
+                @arg0.sounds[local_3] = local_5;
+            }
+        }
+
+        void set_audio_for_sliders(sound@ arg0)
+        {
+            int local_1;
+            int local_3;
+            sound@ local_4;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                @local_4 = arg0;
+                sounds[local_3].set_audio_for_sliders(local_4);
+            }
+        }
+
+        void set_position_from_macro(double arg0)
+        {
+            int local_1;
+            int local_3;
+            int local_4;
+            int local_5;
+            int local_7;
+            double local_10;
+            double local_12;
+            this.set_position(arg0);
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                for (local_4 = 0; local_4 < sounds[local_3].group.get_length(); local_4++) {
+                    local_5 = sounds[local_3].group[local_4].slider_controls.get_length();
+                    for (local_7 = 0; local_7 < local_5; local_7++) {
+                        local_10 = sounds[local_3].group[local_4].slider_controls[local_7].start_position;
+                        local_12 = 0.0;
+                        if (local_10 >= local_12) {
+                            sounds[local_3].group[local_4].slider_controls[local_7].start_position = arg0;
+                        }
+                    }
+                }
+            }
+        }
+
+        void delete_sound_group(int arg0)
+        {
+            int local_1;
+            int local_3;
+            local_1 = sounds.get_length();
+            for (local_3 = 0; local_3 < local_1; local_3++) {
+                if (sounds[local_3].when == arg0) {
+                    sounds.remove_at(local_3);
+                    local_3--;
+                    local_1--;
+                }
+            }
+        }
+
+        bool ignore_event()
+        {
+            if (request_count < skip_initial_requests) {
+                triggered = true;
+                request_count += 1;
+                ignored = true;
+                return true;
+            }
+            return false;
+        }
+
+        void add_companion(string arg0)
+        {
+            rhythm::event_companion@ local_1;
+            @local_1 = rhythm::event_companion();
+            local_1.id = arg0;
+            companions.insert_last(local_1);
+        }
+
+        void set_loop_crossover()
+        {
+            int local_1;
+            local_1 = int((margin_before_failure + absolute((margin_before_failure - margin_before_success))));
+            if ((position - double(local_1)) < 0.0) {
+                loop_crossover = absolute((position - double(local_1)));
+            }
+        }
+
+        int opCmp(event@ arg0)
+        {
+            if (position < arg0.position) {
+                return -1;
+            }
+            if (position > arg0.position) {
+                return 1;
+            }
+            return 0;
+        }
+
+    }
+}

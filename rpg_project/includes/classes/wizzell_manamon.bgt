@@ -1,0 +1,53 @@
+// includes/classes/wizzell_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wizzell_manamon : character {
+
+    wizzell_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(68);
+        local_3 = string("");
+        this.set_name("Wizzell", false, local_3);
+        this.set_initial_stats(70.0, 65.0, 80.0, 80.0, 86.0, 94.0, 0.0);
+        this.base_experience = 142.0;
+        this.base_gold = 7.0;
+        this.set_rareness(80);
+        this.set_height(1.27);
+        this.set_weight(67.0);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " is a large weasel like creature with unusually strong magical aptitude. It has a long brown tail which is unable to bend. It is a focusing point for powerful magic spells. Its eyes are black and never show any signs of life, causing people to incorrectly assume it is a dark creature.");
+        this.set_description(local_4);
+        local_4 = (((((((get_possessive(this.name) + " previous form, Wizz, is often portrayed as a good character in children's stories, where ") + this.name) + " is often portrayed as the villain. ") + this.name) + " has obtained a bad reputation due to its emotionless eyes. ") + this.name) + " are not emotionless by nature, in fact quite the opposite is true.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(13, -1);
+        this.add_alternate_ability(1, -1);
+        this.add_skill(140, 1);
+        this.add_skill(132, 1);
+        this.add_skill(5, 5);
+        this.add_skill(75, 10);
+        this.add_skill(318, 14);
+        this.add_skill(139, 17);
+        this.add_skill(386, 21);
+        this.add_skill(137, 24);
+        this.add_skill(205, 28);
+        this.add_skill(138, 30);
+        this.add_skill(227, 33);
+        this.add_skill(141, 37);
+        this.add_skill(142, 37);
+        this.add_skill(31, 40);
+        this.add_skill(120, 43);
+        this.add_skill(396, 46);
+        this.add_skill(143, 50);
+        this.add_skill(218, 56);
+    }
+
+}

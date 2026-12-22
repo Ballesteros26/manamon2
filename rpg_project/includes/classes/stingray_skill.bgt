@@ -1,0 +1,32 @@
+// includes/classes/stingray_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stingray_skill : skill {
+
+    stingray_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 70;
+        this.set_max_up(23);
+        this.set_type(225);
+        this.accuracy = 100;
+        this.set_special(true, false);
+        this.add_element(16);
+        @local_6 = this.add_status(0, 10, false, -1, -1);
+        this.set_description("The user releases a concentrated line of gunk from its mouth. Though it uses the user's magic attack, it targets the foe's defense stat. It may poison the foe.");
+        local_8 = string("");
+        local_9 = "Stingray";
+        this.set_name(local_9, local_8);
+    }
+
+}

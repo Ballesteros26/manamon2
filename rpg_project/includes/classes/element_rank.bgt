@@ -1,0 +1,24 @@
+// includes/classes/element_rank.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class element_rank {
+    int type;
+    int rank;
+
+    element_rank() {
+    }
+
+    int opCmp(element_rank@ arg0)
+    {
+        if (rank < arg0.rank) {
+            return -1;
+        }
+        if (rank > arg0.rank) {
+            return 1;
+        }
+        return 0;
+    }
+
+}

@@ -1,0 +1,65 @@
+// includes/classes/master_dyaz_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class master_dyaz_manamon : character {
+
+    master_dyaz_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100000003);
+        local_3 = string("");
+        this.set_name("Master Dyaz", true, local_3);
+        this.set_initial_stats(850.0, 120.0, 30.0, 120.0, 30.0, 30000.0, 0.0);
+        this.base_experience = 800.0;
+        this.base_gold = 380.0;
+        this.add_elements(9, -1);
+        local_4 = (this.name + " is the ghostly form of an old man, wearing a rather formal looking suit. He has the beginnings of a bierd, and shortish hair on his head. He carries a staff in his hand. The staff occasionally disappears and reappears in his other hand.");
+        this.set_description(local_4);
+        this.set_rareness(50);
+        this.set_height(0.25);
+        this.set_weight(4.54);
+        this.add_primary_boss_abilities();
+        this.add_ability(100000001, -1);
+        this.add_ability(100000002, -1);
+        this.add_ability(100000003, -1);
+        this.add_skill(119, 1);
+        this.add_skill(275, 1);
+        this.add_skill(295, 1);
+        this.add_skill(268, 1);
+        this.add_skill(76, 1);
+        this.add_skill(102, 1);
+        this.add_skill(409, 1);
+    }
+
+    double calculate_score(character@ arg0, int arg1, skill@ arg2 = null, turn@ arg3 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_6;
+        character@[]@ local_8;
+        turn@ local_11;
+        @local_1 = arg2;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (arg2.type == 409)) {
+            @local_6 = this;
+            @local_8 = fight.get_opposing_party(local_6);
+            if (local_8.get_length() == 1) {
+                return 1000000.0;
+            }
+            return -1.0;
+        }
+        @local_11 = arg3;
+        @local_1 = arg2;
+        @local_6 = arg0;
+        return character::calculate_score(local_6, arg1, local_1, local_11);
+    }
+
+}

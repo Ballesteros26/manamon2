@@ -1,0 +1,49 @@
+// includes/classes/sylphantom_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sylphantom_manamon : character {
+
+    sylphantom_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(220);
+        local_3 = string("");
+        this.set_name("Sylphantom", false, local_3);
+        this.set_initial_stats(120.0, 55.0, 90.0, 70.0, 90.0, 88.0, 0.0);
+        this.base_experience = 151.0;
+        this.base_gold = 30.0;
+        this.set_rareness(60);
+        this.set_height(0.8300000000000001);
+        this.set_weight(0.0);
+        this.add_elements(8, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " has the appearance of a stereotypical fairy, which is to say, it looks like a small humanoid figure with a set of butterfly's wings. It has six such wings, each one a vibrant emerald, that shine with a brilliant light. This glow makes its exact features difficult to ascertain, but it appears similar to a human child, though one who's form consists only of soft smoke.");
+        this.set_description(local_4);
+        local_4 = (((("Legends say that " + this.name) + " holds the power to grant wishes. Many adventurers seek them out in the wild but few have ever seen one. ") + this.name) + " are discerning about who they reveal themselves to. Those who have encountered them report that they are kind, gentle and extremely shy.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(72, -1);
+        this.add_skill(242, 1);
+        this.add_skill(276, 1);
+        this.add_skill(284, 5);
+        this.add_skill(294, 11);
+        this.add_skill(293, 17);
+        this.add_skill(296, 21);
+        this.add_skill(156, 25);
+        this.add_skill(31, 31);
+        this.add_skill(257, 36);
+        this.add_skill(297, 40);
+        this.add_skill(239, 48);
+        this.add_skill(30, 53);
+        this.add_skill(209, 60);
+        this.add_skill(37, 70);
+    }
+
+}

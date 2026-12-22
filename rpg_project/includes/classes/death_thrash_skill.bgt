@@ -1,0 +1,32 @@
+// includes/classes/death_thrash_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class death_thrash_skill : skill {
+
+    death_thrash_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        string local_9;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(369);
+        this.accuracy = 100;
+        this.add_element(10);
+        @local_6 = this.add_status(5, 15, false, -1, -1);
+        @local_6 = this.add_status(5, 30, true, -1, -1);
+        this.set_description("The user attacks the foe with a flurry of physical blows while surrounding them with a cloud of will-draining dark energy. It has a 30% chance to confuse the user, and a 15% chance to confuse the foe.");
+        local_8 = string("");
+        local_9 = "Death Thrash";
+        this.set_name(local_9, local_8);
+    }
+
+}

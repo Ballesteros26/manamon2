@@ -1,0 +1,56 @@
+// includes/classes/dive_point.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dive_point : interact {
+
+    dive_point() {
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 82;
+        this.pan_step = 2.700000047683716;
+        this.volume_step = 2.700000047683716;
+        this.sound_file = "dive_point";
+        this.solid = false;
+    }
+
+    void act()
+    {
+        character@[]@ local_9;
+        character@ local_8;
+        character@ local_10;
+        string local_16;
+        string local_17;
+        sound@ local_19;
+        string local_15;
+        map@ local_20;
+        location@ local_22;
+        this.set_examined();
+        this.pause_on_act();
+        if (!this.manage_events()) {
+            storyline_scroll("The water is so deep!", true, true, false);
+            @local_9 = player.tamer.party;
+            @local_8 = get_manamon_in_party_with_move(279, local_9);
+            @local_10 = null;
+            if (local_8 !is local_10) {
+                local_16 = "Yes[nc]No";
+                local_17 = (("Would you like to dive down using " + get_possessive(local_8.display_name)) + " dive attack?");
+                if (multiple_choice(local_17, local_16, "question", false, true, true) == 1) {
+                    @local_19 = play_move(279, false, 0, -5, "charge_1");
+                    local_17 = string("");
+                    local_15 = (current_map.internal_name + "_underwater");
+                    @local_20 = map_from_name(local_15);
+                    @local_22 = player.get_location();
+                    teleport(local_22, local_20, local_17);
+                }
+            }
+        }
+        this.resume_on_act();
+    }
+
+}

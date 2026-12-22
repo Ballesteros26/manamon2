@@ -1,0 +1,42 @@
+// includes/classes/static_essence_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class static_essence_object : ability {
+
+    static_essence_object() {
+        super();
+    }
+
+    void reset()
+    {
+        status@ local_6;
+        string local_8;
+        ability::reset();
+        this.type = 83;
+        this.add_runs(6);
+        @local_6 = this.add_status(3, 5, false, -1, -1);
+        local_8 = "Paralysis Essence";
+        this.set_name(local_8);
+        this.description = "Every attack the Manamon uses that touches the foe has a 20 percent chance to paralyze the foe.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        character@ local_5;
+        @local_1 = this.info.move.the_skill;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            return;
+        }
+        if (!local_1.touches_foe()) {
+            return;
+        }
+        @local_5 = this.info.target;
+        this.inflict_statuses(local_5);
+    }
+
+}

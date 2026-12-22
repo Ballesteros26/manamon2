@@ -1,0 +1,32 @@
+// includes/classes/flying_frenzy_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class flying_frenzy_skill : skill {
+
+    flying_frenzy_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 110;
+        this.set_max_up(5);
+        this.set_type(380);
+        this.add_element(7);
+        this.accuracy = 100;
+        this.add_stat_change(7, -1, 100, true);
+        this.add_stat_change(5, -1, 100, true);
+        this.set_description("The user creates a powerful wind to aid it as it mindlessly pecks and batters the foe with all of the fury it has. It will lower the user's accuracy and speed by a stage.");
+        local_6 = string("");
+        local_7 = "Flying Frenzy";
+        this.set_name(local_7, local_6);
+        this.set_delay(3221);
+    }
+
+}

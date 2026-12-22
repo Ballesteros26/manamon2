@@ -1,0 +1,126 @@
+// includes/classes/rhythm_world_entry.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+namespace rhythm {
+    class world_entry {
+        string filename;
+        rhythm::song@ the_song;
+        int high_score;
+        bool unlocked;
+        rhythm::world@ owner;
+        int game_index;
+        bool perfect_challenge;
+        bool perfect;
+        bool is_campaign;
+
+        world_entry() {
+            filename = string();
+            this.reset();
+        }
+
+        void reset()
+        {
+            filename = "";
+            @the_song = null;
+            high_score = -1;
+            unlocked = false;
+            game_index = -1;
+            perfect_challenge = false;
+            perfect = false;
+            is_campaign = false;
+        }
+
+        void load(string arg0)
+        {
+            filename = arg0;
+            @the_song = rhythm::system.get_parser(filename).parse(false, null);
+        }
+
+        void load_basic(string arg0)
+        {
+            rhythm::parser@ local_1;
+            filename = arg0;
+            @local_1 = rhythm::parser();
+            local_1.read_file(arg0);
+            @the_song = local_1.parse(true, null);
+        }
+
+        string get_name()
+        {
+            return the_song.name;
+        }
+
+        string get_description()
+        {
+            return the_song.description;
+        }
+
+        void play(bool arg0 = false, bool arg1 = true)
+        {
+            string local_1;
+            rhythm::world_entry@ local_5;
+            if (arg1) {
+                local_1 = filename;
+                this.load(local_1);
+            }
+            the_song.set_perfect_challenge(perfect_challenge);
+            the_song.skip_tutorial = arg0;
+            the_song.begin();
+            rhythm::pool.destroy_all();
+            if (the_song.quit) {
+                return;
+            }
+            if (is_campaign) {
+                return;
+            }
+            if (perfect_challenge) {
+                @local_5 = this;
+                rhythm::ui.perfect_results(local_5);
+                return;
+            }
+            @local_5 = this;
+            rhythm::ui.normal_results(local_5);
+        }
+
+        void serialize(dictionary@ arg0, string arg1)
+        {
+            int64 local_4;
+            string local_1;
+            local_4 = int64(high_score);
+            local_1 = (arg1 + "high_score");
+            arg0.set(local_1, local_4);
+            local_1 = (arg1 + "unlocked");
+            arg0.set(local_1, unlocked);
+            local_1 = (arg1 + "perfect");
+            arg0.set(local_1, perfect);
+        }
+
+        void deserialize(dictionary@ arg0, string arg1)
+        {
+            string local_1;
+            int64 __nvgt_out_3_11;
+            bool __nvgt_ret_11;
+            int local_5;
+            bool __nvgt_out_4_34;
+            bool __nvgt_out_5_55;
+            local_1 = (arg1 + "high_score");
+            __nvgt_ret_11 = arg0.get(local_1, __nvgt_out_3_11);
+            local_5 = int(__nvgt_out_3_11);
+            high_score = local_5;
+            local_1 = (arg1 + "unlocked");
+            arg0.get(local_1, __nvgt_out_4_34);
+            unlocked = __nvgt_out_4_34;
+            local_1 = (arg1 + "perfect");
+            arg0.get(local_1, __nvgt_out_5_55);
+            perfect = __nvgt_out_5_55;
+        }
+
+        void set_perfect_challenge(bool arg0)
+        {
+            perfect_challenge = arg0;
+        }
+
+    }
+}

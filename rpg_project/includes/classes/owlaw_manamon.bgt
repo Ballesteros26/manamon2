@@ -1,0 +1,43 @@
+// includes/classes/owlaw_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class owlaw_manamon : character {
+
+    owlaw_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(31);
+        local_3 = string("");
+        this.set_name("Owlaw", false, local_3);
+        this.set_initial_stats(45.0, 60.0, 45.0, 68.0, 35.0, 60.0, 0.0);
+        this.base_experience = 65.0;
+        this.base_gold = 7.0;
+        this.set_rareness(212);
+        this.set_height(0.46);
+        this.set_weight(10.0);
+        this.add_elements(7, -1);
+        this.add_elements(17, -1);
+        local_4 = (this.name + " is an owl. It has a circular pattern of feathers around each eye. Its beak is different than any other beak. It is shaped like a tube and tapers off into a fine, sharp point. The feathers on its lower body are darkly colored.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("The strange nature of its beak allows it to amplify its oral noises which it uses to make distant predators believe it is bigger and stronger than it actually is. The feathers around its eyes can be moved to help hear sounds further away.");
+        this.add_ability(16, -1);
+        this.add_skill(23, 1);
+        this.add_skill(4, 1);
+        this.add_skill(21, 5);
+        this.add_skill(85, 9);
+        this.add_skill(379, 12);
+        this.add_skill(42, 15);
+        this.add_skill(86, 21);
+        @local_24 = this.add_transformation(32, 0, 23, -1, -1);
+    }
+
+}

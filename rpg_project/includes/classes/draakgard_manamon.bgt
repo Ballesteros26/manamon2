@@ -1,0 +1,47 @@
+// includes/classes/draakgard_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class draakgard_manamon : character {
+
+    draakgard_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(306);
+        local_3 = string("");
+        this.set_name("draakgard", false, local_3);
+        this.set_initial_stats(80.0, 125.0, 100.0, 125.0, 100.0, 50.0, 0.0);
+        this.base_experience = 180.0;
+        this.base_gold = 50.0;
+        this.set_rareness(10);
+        this.set_height(3.0);
+        this.set_weight(449.0);
+        this.add_elements(19, -1);
+        this.add_elements(6, -1);
+        this.mythic = true;
+        local_4 = (this.name + " looks like a large, sickly green rock statue. It is bulky and sturdy with a stone sword in its right and left hand. It can expand wings, claws and spikes from its rocky surface, causing it to look like a dragon. Smoke billows from its rocky slit-like nose.");
+        this.set_description(local_4);
+        local_4 = (this.name + " is one of 3 mythic statuesque manamon in Kiarre. Though it is best known for its ability to extend and retract stones in its body to create a more dragon-like appearance, it can also perform a handful of other interesting transformations, like the ability to turn its body into a column, making it more snake-like than anything else. It is considered to be very wise.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(55, -1);
+        this.add_skill(373, 1);
+        this.add_skill(239, 1);
+        this.add_skill(103, 1);
+        this.add_skill(336, 1);
+        this.add_skill(254, 9);
+        this.add_skill(153, 19);
+        this.add_skill(383, 29);
+        this.add_skill(215, 39);
+        this.add_skill(366, 49);
+        this.add_skill(377, 59);
+        this.add_skill(318, 69);
+    }
+
+}

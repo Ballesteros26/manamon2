@@ -1,0 +1,162 @@
+// includes/classes/chronometry.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chronometry : minigame {
+    int time;
+    int tempo;
+    int[] rhythm;
+    int direction;
+    timer minute;
+    timer metronome;
+
+    chronometry() {
+        super();
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Chronometry.";
+        this.info = "How well can you measure time?[/]Your job is to manually provide energy to a clock's pendulum for a minute.[/]You will be given two starter swings by which you will obtain the tempo, and you must follow from there.[/]Use the up and down arrows to move forwards and backwards respectively.[/]Once a minute has passed, the clock will chime, and you will be given a score based on your accuracy.";
+        this.token_cost = 3;
+    }
+
+    uint play()
+    {
+        string local_6;
+        this.prepare_sounds();
+        this.start();
+        while (true) {
+            if (time <= 0) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            this.monitor();
+            waiting(true, true, 5, true);
+        }
+        this.play_wait("chime");
+        local_6 = (("Your accuracy is " + this.get_accuracy()) + "%.");
+        speak(local_6, true, true, true);
+        return this.get_score();
+    }
+
+    void start()
+    {
+        rhythm.resize(0);
+        tempo = random(60, 120);
+        time = 60;
+        direction = 0;
+        this.initial_swing();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/chronometry/";
+        string[] __nvgt_list_2_44 = {"tick", "tock", "chime"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_44;
+        this.add_preloads(local_3);
+    }
+
+    void initial_swing()
+    {
+        int local_1;
+        int local_3;
+        local_1 = this.get_ms();
+        for (local_3 = 0; local_3 < 2; local_3++) {
+            this.play_sound("tick", false);
+            rest(local_1);
+            this.play_sound("tock", false);
+            rest(local_1);
+        }
+    }
+
+    void monitor()
+    {
+        this.check_keys();
+        this.check_timer();
+    }
+
+    void check_keys()
+    {
+        if (key_pressed(KEY_UP)) {
+            this.tick();
+        }
+        if (key_pressed(KEY_DOWN)) {
+            this.tock();
+        }
+    }
+
+    void check_timer()
+    {
+        if (minute.get_elapsed() < 1000.0) {
+            return;
+        }
+        minute.restart();
+        time -= 1;
+    }
+
+    void tick()
+    {
+        string local_4;
+        if (direction == 1) {
+            return;
+        }
+        direction = 1;
+        local_4 = "tick";
+        this.play_sound(local_4, false);
+        rhythm.insert_last(int(metronome.get_elapsed()));
+        metronome.restart();
+    }
+
+    void tock()
+    {
+        string local_4;
+        if (direction == 0) {
+            return;
+        }
+        direction = 0;
+        local_4 = "tock";
+        this.play_sound(local_4, false);
+        rhythm.insert_last(int(metronome.get_elapsed()));
+        metronome.restart();
+    }
+
+    int get_score()
+    {
+        double local_2;
+        local_2 = this.get_accuracy();
+        if (local_2 >= 100.0) {
+            return 250;
+        }
+        return int((local_2 * (local_2 / 95.0)));
+    }
+
+    double get_accuracy()
+    {
+        double local_5;
+        int local_6;
+        if (rhythm.is_empty()) {
+            return 0.0;
+        }
+        local_5 = 0.0;
+        for (local_6 = 0; local_6 < rhythm.get_length(); local_6++) {
+            local_5 += double(rhythm[local_6]);
+        }
+        return round((100.0 - absolute((double(tempo) - (60.0 / ((local_5 / double(rhythm.get_length())) / 1000.0))))), 2);
+    }
+
+    int get_ms()
+    {
+        if (tempo <= 0) {
+            return 0;
+        }
+        return int(((60.0 / double(tempo)) * 1000.0));
+    }
+
+}

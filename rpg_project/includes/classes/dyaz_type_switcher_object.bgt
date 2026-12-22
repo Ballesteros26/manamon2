@@ -1,0 +1,70 @@
+// includes/classes/dyaz_type_switcher_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class dyaz_type_switcher_object : ability {
+
+    dyaz_type_switcher_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000002;
+        this.add_runs(5);
+        local_3 = "Dyaz Type Switcher";
+        this.set_name(local_3);
+        this.description = "The Manamon's type is changed to a random type every turn based on the opponent's team.";
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        roulette_wheel_selector@ local_1;
+        character@ local_3;
+        character@[]@ local_5;
+        character@[]@ local_2;
+        int local_6;
+        int local_8;
+        int local_9;
+        int local_10;
+        roulette_wheel_selector@ local_12;
+        roulette_node@ local_14;
+        string local_18;
+        @local_1 = roulette_wheel_selector();
+        @local_3 = this.owner;
+        @local_5 = fight.get_opposing_party(local_3);
+        @local_2 = local_5;
+        local_6 = local_2.get_length();
+        for (local_8 = 0; local_8 < local_6; local_8++) {
+            local_9 = local_2[local_8].elements.get_length();
+            for (local_10 = 0; local_10 < local_9; local_10++) {
+                @local_12 = local_1;
+                this.add_possible_type(local_12, local_2[local_8].elements[local_10], false);
+            }
+        }
+        if (local_1.get_node_count() <= 0) {
+            @local_12 = local_1;
+            this.add_possible_type(local_12, 14, true);
+        }
+        @local_14 = local_1.spin_wheel();
+        local_10 = local_14.get_item_type();
+        this.owner.elements[0] = local_14.get_item_type();
+        local_18 = ((this.owner.display_name + " has phased to ") + get_element_name(local_10));
+        battle_message(local_18, false, true);
+    }
+
+    void add_possible_type(roulette_wheel_selector@ arg0, int arg1, bool arg2 = false)
+    {
+        if (!arg2 && (this.owner.elements[0] == arg1)) {
+            return;
+        }
+        if (!arg2 && arg0.has_node(arg1)) {
+            return;
+        }
+        arg0.add_item(arg1, 10);
+    }
+
+}

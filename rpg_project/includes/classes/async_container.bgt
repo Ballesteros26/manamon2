@@ -1,0 +1,272 @@
+// includes/classes/async_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class async_container {
+    thundercloud_network@ net;
+    int type;
+    http@ web;
+    private string body;
+    bool received_data;
+    string api_call;
+    bool completed;
+
+    async_container() {
+        api_call = string();
+        body = string("");
+        received_data = false;
+        this.reset();
+    }
+
+    void reset()
+    {
+        @net = null;
+        type = -1;
+        @web = null;
+        body = "";
+        received_data = false;
+        completed = false;
+    }
+
+    bool poll()
+    {
+        if (!web.get_progress()) {
+            completed = true;
+            return true;
+        }
+        if (!received_data && (body != "")) {
+            if (string_left(web.get_return_code(), 3) != "200") {
+                net.set_last_error(-1);
+                completed = true;
+                return true;
+            }
+            received_data = true;
+        }
+        body += web.request();
+        return false;
+    }
+
+    string get_body(bool arg0 = false)
+    {
+        decryption_key@ local_1;
+        @local_1 = net.encryption.secret;
+        if (arg0) {
+            @local_1 = net.encryption.get_master_key_object();
+        }
+        return net.encryption.decrypt_message(body, local_1);
+    }
+
+    void set_body(string arg0)
+    {
+        body = arg0;
+    }
+
+    bool body_is_empty()
+    {
+        return body == "";
+    }
+
+    string conclude_version_request()
+    {
+        string[]@ local_7;
+        string[]@ local_6;
+        string local_8;
+        if (net.last_error != 0) {
+            net.error_from_server = "Failure in post request.";
+            net.reset_last_error();
+            return string(false);
+        }
+        @local_7 = string_split(this.get_body(false), ",", false);
+        @local_6 = array<string>();
+        @local_6 = local_7;
+        if (local_6.get_length() < 2) {
+            return "";
+        }
+        local_8 = local_6[1];
+        if (string_left(local_8, 2) != "0.") {
+            return "";
+        }
+        local_8 = string_trim_left(local_8, 2);
+        return local_8;
+    }
+
+    bool conclude_connect_request()
+    {
+        string[]@ local_7;
+        string[]@ local_6;
+        int local_8;
+        if (net.last_error != 0) {
+            net.error_from_server = "Failure in post request.";
+            net.reset_last_error();
+            return false;
+        }
+        @local_7 = string_split(this.get_body(false), ",.", false);
+        @local_6 = array<string>();
+        @local_6 = local_7;
+        local_8 = int(string_to_number(local_6[0]));
+        if (local_8 >= 0) {
+            net.self_peer = local_8;
+            net.room_name = net.potential_room_name;
+            return true;
+        }
+        if (local_8 < 0) {
+            @local_7 = local_6;
+            net.handle_error_event(local_7);
+        }
+        return false;
+    }
+
+    bool conclude_disconnect_request()
+    {
+        string local_1;
+        string[]@ local_5;
+        string[]@ local_4;
+        local_1 = this.get_body(false);
+        @local_5 = string_split(local_1, ",.", false);
+        @local_4 = array<string>();
+        @local_4 = local_5;
+        if (local_4.get_length() == 1) {
+            if (string_to_number(local_4[0]) == 0.0) {
+                return true;
+            }
+        }
+        @local_5 = local_4;
+        net.handle_error_event(local_5);
+        net.error_from_server = local_1;
+        net.set_last_error(0);
+        return false;
+    }
+
+    bool conclude_send_request()
+    {
+        string[]@ local_8;
+        string[]@ local_7;
+        if (net.last_error != 0) {
+            alert("Request", ("Request error. " + net.error_from_server));
+            net.reset_last_error();
+            return false;
+        }
+        @local_8 = string_split(this.get_body(false), ",.", false);
+        @local_7 = array<string>();
+        @local_7 = local_8;
+        if (local_7.get_length() > 0) {
+            if (string_to_number(local_7[0]) != 0.0) {
+                @local_8 = local_7;
+                net.handle_error_event(local_8);
+            }
+        }
+        return true;
+    }
+
+    thundercloud_network_event@ conclude_request_request()
+    {
+        thundercloud_network_event@ local_1;
+        string local_2;
+        string[]@ local_5;
+        int local_6;
+        string[]@ local_12;
+        string[]@ local_11;
+        thundercloud_network_event@ local_14;
+        string local_15;
+        int local_17;
+        string local_19;
+        string local_27;
+        int local_25;
+        string local_28;
+        string local_29;
+        string local_30;
+        string local_31;
+        string local_32;
+        message_decode_callback@ local_33;
+        message_decode_callback@ local_34;
+        @local_1 = thundercloud_network_event();
+        local_2 = this.get_body(false);
+        @local_5 = array<string>();
+        local_6 = string_contains(local_2, ",", 1);
+        local_5.insert_last(string_left(local_2, local_6));
+        local_5.insert_last(string_trim_left(local_2, (local_6 + 1)));
+        if (int(string_to_number(local_5[0])) < 0) {
+            @local_12 = string_split(local_2, ".,", false);
+            @local_11 = array<string>();
+            @local_11 = local_12;
+            @local_12 = local_11;
+            net.handle_error_event(local_12);
+            local_1.type = event_none;
+            @local_14 = local_1;
+            return local_14;
+        }
+        if ((local_5.get_length() == 1) || (local_2 == "0")) {
+            local_1.type = event_none;
+        } else {
+            local_1.type = event_receive;
+            local_15 = local_5[(local_5.get_length() - 1)];
+            local_17 = string_contains(local_15, ".", 2);
+            local_1.peer_id = uint(string_to_number(string_mid(local_15, local_17, (local_17 - string_contains(local_15, ".", 1)))));
+            local_19 = string_trim_left(local_15, (local_17 + 1));
+            if (string_left(local_19, "con.".length()) == "con.") {
+                local_1.type = event_connect;
+                local_19 = string_trim_left(local_19, ("con.".length() + 1));
+                net.add_peer(local_1.peer_id);
+            } else {
+                if (string_left(local_19, "rc.".length()) == "rc.") {
+                    local_1.type = event_connect;
+                    local_19 = string_trim_left(local_19, ("rc.".length() + 1));
+                    net.add_peer(local_1.peer_id);
+                } else {
+                    if (string_left(local_19, "dc.".length()) == "dc.") {
+                        local_1.type = event_disconnect;
+                        local_19 = "";
+                        net.remove_peer(local_1.peer_id);
+                    } else {
+                        if (string_left(local_19, "fdc.".length()) == "fdc.") {
+                            local_1.type = event_none;
+                            local_19 = "";
+                            if (local_1.peer_id != net.self_peer) {
+                                if (!net.disconnect()) {
+                                    alert("internal", "internal error disconnecting from force disconnect request.");
+                                }
+                                exit();
+                            }
+                        } else {
+                            if (string_left(local_19, "file".length()) == "file") {
+                                local_1.type = event_none;
+                                local_19 = string_trim_left(local_19, ("file".length() + 1));
+                                @local_12 = string_split(local_19, ".", true);
+                                @local_11 = array<string>();
+                                @local_11 = local_12;
+                                local_27 = local_11[1];
+                                if ((local_27 != "progress") && (local_27 != "done")) {
+                                    local_27 = hex_to_string(local_27);
+                                }
+                                local_25 = 2;
+                                if (local_11.get_length() == 4) {
+                                    local_28 = local_11[2];
+                                    local_25 = 3;
+                                }
+                                local_29 = local_11[local_25];
+                                local_30 = local_28;
+                                local_31 = local_27;
+                                local_32 = local_11[0];
+                                net.handle_file_received(local_32, local_31, local_30, local_29);
+                                local_1.type = event_none;
+                                @local_14 = local_1;
+                                return local_14;
+                            }
+                        }
+                    }
+                }
+            }
+            @local_33 = net.decode_callback;
+            @local_34 = null;
+            if ((local_1.type == event_receive) && (local_33 !is local_34)) {
+                local_1.message = net.decode_callback(local_19);
+            } else {
+                local_1.message = local_19;
+            }
+        }
+        @local_14 = local_1;
+        return local_14;
+    }
+
+}

@@ -1,0 +1,97 @@
+// includes/classes/watersource.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class watersource : interact {
+    bool is_deep_water;
+    string deep_text;
+
+    watersource() {
+        deep_text = string();
+        super();
+    }
+
+    void reset()
+    {
+        interact::reset();
+        this.type = 28;
+        this.solid = false;
+        this.pan_step = 2.0;
+        this.volume_step = 2.25;
+        this.set_importance(0, 0);
+        is_deep_water = false;
+    }
+
+    void init()
+    {
+        tile@ local_1;
+        int local_4;
+        int local_5;
+        location@ local_8;
+        tile@ local_3;
+        @local_1 = get_tile_by_id(19);
+        local_4 = this.position.x;
+        while (local_4 <= this.position.rx) {
+            local_5 = this.position.by;
+            for (; local_5 <= this.position.y; local_5++) {
+                @local_8 = location_2d(local_4, local_5, -2, -2);
+                @local_3 = current_map.tile_at(local_8);
+                if ((local_3.id == 0) || (local_3.id == 27)) {
+                    continue;
+                }
+                @local_3 = local_1;
+                @local_8 = location_2d(local_4, local_5, -2, -2);
+                current_map.set_tile(local_8, local_3);
+            }
+            local_4++;
+        }
+        interact::init();
+    }
+
+    void act()
+    {
+        string local_5;
+        if (is_deep_water) {
+            this.pause_on_act();
+            local_5 = deep_text;
+            storyline_scroll(local_5, true, true, false);
+            this.resume_on_act();
+            return;
+        }
+        if (!this.has_something_to_do()) {
+            return;
+        }
+        this.pause_on_act();
+        this.standard_act();
+        this.resume_on_act();
+    }
+
+    bool should_interact()
+    {
+        if (!this.has_something_to_do() && !is_deep_water) {
+            return false;
+        }
+        return true;
+    }
+
+    bool is_solid_for_player()
+    {
+        if (is_deep_water) {
+            return true;
+        }
+        return this.solid;
+    }
+
+    int pause_get_default_change_by()
+    {
+        return -7;
+    }
+
+    void set_deep_water(bool arg0, string arg1)
+    {
+        is_deep_water = arg0;
+        deep_text = arg1;
+    }
+
+}

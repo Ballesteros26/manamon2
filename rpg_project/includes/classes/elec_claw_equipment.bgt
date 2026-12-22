@@ -1,0 +1,25 @@
+// includes/classes/elec_claw_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class elec_claw_equipment : equipment, collect {
+
+    elec_claw_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 114;
+        this.add_ability(83, false);
+        local_4 = "Elec Claw";
+        this.set_name(local_4);
+        this.cost = 8000;
+        this.description = "This current charged claw can be equipped to a Manamon to give them the ability Static Essence, which makes all moves which make contact with the opponent have a 20 percent chance to paralyze the foe.";
+    }
+
+}

@@ -1,0 +1,53 @@
+// includes/classes/squarpha_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class squarpha_manamon : character {
+
+    squarpha_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(136);
+        local_3 = string("");
+        this.set_name("Squarpha", false, local_3);
+        this.set_initial_stats(75.0, 61.0, 92.0, 83.0, 101.0, 68.0, 0.0);
+        this.base_experience = 148.0;
+        this.base_gold = 9.0;
+        this.set_rareness(80);
+        this.set_height(1.02);
+        this.set_weight(47.3);
+        this.add_elements(2, -1);
+        this.add_elements(5, -1);
+        local_4 = (this.name + " is a dwarf-like water sprite. It is covered in short hair and grows a giant beard its whole life. It has two translucent eyes that have been known to haunt the dreams of humankind.");
+        this.set_description(local_4);
+        local_4 = (((((((("Its personalities are drastically different from " + this.name) + " to ") + this.name) + ". Usually a ") + this.name) + " will either be extremely mean and nasty, or benevolent and loving. It can become invisible by drinking water. In ancient mythology, ") + this.name) + " was called upon by malevolent people to cause trouble for others. It can cast a variety of curses and charms.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(23, -1);
+        this.add_skill(104, 1);
+        this.add_skill(2, 1);
+        this.add_skill(96, 4);
+        this.add_skill(39, 9);
+        this.add_skill(21, 13);
+        this.add_skill(141, 16);
+        this.add_skill(142, 16);
+        this.add_skill(372, 20);
+        this.add_skill(14, 24);
+        this.add_skill(137, 27);
+        this.add_skill(386, 30);
+        this.add_skill(138, 33);
+        this.add_skill(64, 37);
+        this.add_skill(167, 40);
+        this.add_skill(283, 44);
+        this.add_skill(280, 48);
+        this.add_skill(62, 55);
+        this.add_skill(388, 60);
+    }
+
+}

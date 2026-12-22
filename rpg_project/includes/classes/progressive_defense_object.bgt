@@ -1,0 +1,31 @@
+// includes/classes/progressive_defense_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class progressive_defense_object : ability {
+
+    progressive_defense_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 41;
+        local_3 = "Progressive Defense";
+        this.set_name(local_3);
+        this.description = "The foe suffers less damage from enemy attacks the lower its health drops.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        double local_10;
+        double local_12;
+        local_10 = this.owner.stat[0].base;
+        local_12 = get_percent(local_10, this.owner.stat[0].current);
+        return get_floating_percent_of_range(0.4, 0.99, local_12, true);
+    }
+
+}

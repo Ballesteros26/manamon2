@@ -1,0 +1,47 @@
+// includes/classes/technique_cloak_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class technique_cloak_equipment : equipment, collect {
+
+    technique_cloak_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 34;
+        local_3 = "Technique Cloak";
+        this.set_name(local_3);
+        this.cost = 6000;
+        this.description = "The Technique Cloak cuts the damage of moves with at least one of the same elements as the wearer in half.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        int local_1;
+        int[]@ local_4;
+        int[]@ local_3;
+        int local_5;
+        int local_6;
+        local_1 = 0;
+        @local_4 = arg1.elements;
+        @local_3 = local_4;
+        local_5 = local_3.get_length();
+        for (local_6 = 0; local_6 < local_5; local_6++) {
+            if (this.owner.has_element(local_3[local_6])) {
+                local_1 = 1;
+                break;
+            }
+        }
+        if (local_1 == 0) {
+            return 1.0;
+        }
+        return 0.5;
+    }
+
+}

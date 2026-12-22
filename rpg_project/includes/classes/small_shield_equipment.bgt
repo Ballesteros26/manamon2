@@ -1,0 +1,27 @@
+// includes/classes/small_shield_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class small_shield_equipment : equipment, collect {
+
+    small_shield_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 8;
+        this.set_stat_boost(2, 7, -1.0);
+        this.set_stat_boost(4, 5, -1.0);
+        this.add_element_modifier(14, 1.25, false);
+        local_6 = "Small Shield";
+        this.set_name(local_6);
+        this.cost = 2000;
+        this.description = "This small shield increases the wearer's defenses a bit, but leaves the wearer more susceptible to standard type attacks.";
+    }
+
+}

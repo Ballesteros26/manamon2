@@ -1,0 +1,201 @@
+// includes/classes/pierre_behavior_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class pierre_behavior_object : ability {
+    int counter;
+    int dictate_skill;
+
+    pierre_behavior_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 100000028;
+        this.add_runs(5);
+        this.add_runs(14);
+        local_3 = "Pierre Behavior";
+        this.set_name(local_3);
+        counter = 0;
+        dictate_skill = -1;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        character@ local_1;
+        character@[]@ local_5;
+        character@ local_6;
+        skill@[]@ local_7;
+        character@[]@ local_8;
+        int local_9;
+        int local_10;
+        skill@[]@ local_12;
+        skill@[]@ local_11;
+        int local_14;
+        string __nvgt_out_17_168;
+        string __nvgt_out_16_168;
+        skill@ local_15;
+        roulette_wheel_selector@ local_20;
+        int local_13;
+        roulette_node@ local_21;
+        skill@ local_22;
+        string local_24;
+        int local_26;
+        turn@ local_27;
+        turn@ local_28;
+        @local_1 = fight.player_party[0];
+        if (this.info.runs == 14) {
+            @local_5 = arg1;
+            @local_6 = local_1;
+            this.handle_rotation(local_6, local_5);
+        }
+        if (this.info.runs == 5) {
+            @local_7 = array<skill@>();
+            @local_8 = your_party;
+            local_9 = local_8.get_length();
+            local_10 = 0;
+            for (; local_10 < local_9; local_10++) {
+                if (local_8[local_10].is_dead()) {
+                    continue;
+                }
+                @local_12 = local_8[local_10].skills;
+                @local_11 = local_12;
+                local_13 = local_11.get_length();
+                local_14 = 0;
+                for (; local_14 < local_13; local_14++) {
+                    if (local_11[local_14].is_chargeup_skill()) {
+                        continue;
+                    }
+                    @local_6 = this.owner;
+                    if (local_11[local_14].will_fail(local_6, __nvgt_out_17_168, __nvgt_out_16_168)) {
+                        continue;
+                    }
+                    @local_12 = local_7;
+                    if (!((local_11[local_14].effect == 0) && (get_skill_index(local_11[local_14].type, local_12) < 0))) {
+                        continue;
+                    }
+                    @local_15 = local_11[local_14];
+                    local_7.insert_last(local_15);
+                }
+            }
+            if (local_7.is_empty()) {
+                return;
+            }
+            @local_20 = roulette_wheel_selector();
+            local_10 = local_7.get_length();
+            for (local_14 = 0; local_14 < local_10; local_14++) {
+                local_13 = 155500;
+                if (local_1.knows_skill(local_7[local_14].type, true)) {
+                    local_13 = 1;
+                }
+                local_20.add_item(local_14, local_13);
+            }
+            @local_21 = local_20.spin_wheel();
+            @local_22 = local_7[local_21.get_item_type()];
+            play_story_se(true);
+            local_24 = (("Bring forth the one who can use " + local_22.name) + ".");
+            speak(local_24, true, true, false);
+            dictate_skill = local_22.type;
+            counter += 1;
+            if ((counter > 0) && ((counter % 5) == 0)) {
+                local_14 = random(1, 3);
+                if (local_14 <= 3) {
+                    if (local_14 >= 1) {
+                        switch (local_14) {
+                            case 1:
+                                local_26 = 419;
+                                break;
+                            case 2:
+                                local_26 = 417;
+                                break;
+                            case 3:
+                                local_26 = 408;
+                        }
+                    }
+                }
+                @local_6 = this.owner;
+                @local_27 = create_counter_turn(local_26, local_6);
+                @local_5 = arg1;
+                local_27.auto_set_targets(0, local_5, -1, -1, true);
+                @local_28 = local_27;
+                handle_counter_move(local_28);
+            }
+        }
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        skill@ local_1;
+        skill@ local_2;
+        @local_1 = arg0.the_skill;
+        @local_2 = null;
+        if ((local_1 !is local_2) && (arg0.the_skill.type == dictate_skill)) {
+            return -1.0;
+        }
+        return 0.0;
+    }
+
+    void handle_rotation(character@ arg0, character@[]@ arg1)
+    {
+        int local_15;
+        character@[]@ local_3;
+        character@[]@ local_4;
+        character@[]@ local_2;
+        string local_11;
+        character@ local_6;
+        character@ local_13;
+        character@ local_14;
+        string local_17;
+        turn@ local_20;
+        turn@ local_22;
+        while (true) {
+            if (false) {
+                break;
+            }
+            @local_3 = your_party;
+            @local_4 = get_alive_party_members(local_3);
+            @local_2 = array<character@>();
+            @local_2 = local_4;
+            if (local_2.get_length() == 1) {
+                return;
+            }
+            local_11 = (("Character rotation. If you would like, select a character to substitute for " + arg0.display_name) + ".");
+            @local_3 = local_2;
+            @local_6 = select_party_member(local_3, true, local_11, 1, true);
+            @local_13 = null;
+            @local_14 = arg0;
+            if ((local_6 is local_13) || (local_6 is local_14)) {
+                return;
+            }
+            local_17 = ((("Switch to " + local_6.display_name) + "[nc]Knock out ") + local_6.display_name);
+            local_15 = multiple_choice("What would you like to do?", local_17, "question", true, true, true);
+            if (local_15 == 0) {
+                continue;
+            }
+            if (local_15 == 1) {
+                @local_20 = turn();
+                @local_13 = arg0;
+                local_20.user = weakref(local_13);
+                @local_13 = local_6;
+                local_20.set_target(local_13);
+                @local_22 = local_20;
+                fight.handle_substitution(local_22, false);
+                return;
+            }
+            if (local_15 == 2) {
+                play_me("pierre_kill", 9997.0, true, true, true);
+                local_11 = (("Really K O " + local_6.display_name) + "?");
+                if (multiple_choice(local_11, "No[nc]Yes", "question", false, true, true) == 1) {
+                    continue;
+                }
+                local_6.kill();
+                continue;
+            }
+        }
+    }
+
+}

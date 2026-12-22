@@ -1,0 +1,31 @@
+// includes/classes/amplify_voice_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class amplify_voice_skill : skill {
+
+    amplify_voice_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 45;
+        this.set_max_up(15);
+        this.set_type(319);
+        this.set_special(true, true);
+        this.add_element(17);
+        this.accuracy = 100;
+        this.add_stat_change(3, 1, 70, true);
+        this.set_description("The user expels shockwaves from its mouth. The move may not be very strong, but it has a high probability of raising the user's Magic Attack stat.");
+        local_6 = string("");
+        local_7 = "Amplify Voice";
+        this.set_name(local_7, local_6);
+    }
+
+}

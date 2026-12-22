@@ -1,0 +1,53 @@
+// includes/classes/ninjarkin_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ninjarkin_manamon : character {
+
+    ninjarkin_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(53);
+        local_3 = string("");
+        this.set_name("Ninjarkin", false, local_3);
+        this.set_initial_stats(60.0, 78.0, 68.0, 80.0, 85.0, 130.0, 0.0);
+        this.base_experience = 181.0;
+        this.base_gold = 29.0;
+        this.set_rareness(30);
+        this.set_height(1.45);
+        this.set_weight(77.1);
+        this.add_elements(18, -1);
+        this.add_elements(11, -1);
+        local_4 = (((this.name + " is a muscularly built humanoid ninja warrior. It is so in touch with its shadow powers that its figure outline sometimes grows fuzzy. ") + this.name) + " has a large hair braid that runs down to its feet. It also carries two scimitar shaped swords.");
+        this.set_description(local_4);
+        local_4 = (((("If left feral rather than tamed, " + this.name) + " seem to grow an affinity for death. It will sometimes kill psychotically, just for the sheer pleasure of it. ") + this.name) + " is loved by many assassins, gangsters, and other criminals.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(61, -1);
+        this.add_skill(372, 1);
+        this.add_skill(114, 1);
+        this.add_skill(3, 1);
+        this.add_skill(26, 5);
+        this.add_skill(115, 11);
+        this.add_skill(24, 16);
+        this.add_skill(116, 22);
+        this.add_skill(309, 25);
+        this.add_skill(80, 27);
+        this.add_skill(198, 30);
+        this.add_skill(241, 33);
+        this.add_skill(93, 36);
+        this.add_skill(310, 40);
+        this.add_skill(66, 44);
+        this.add_skill(199, 47);
+        this.add_skill(117, 50);
+        this.add_skill(285, 54);
+        this.add_skill(240, 58);
+    }
+
+}

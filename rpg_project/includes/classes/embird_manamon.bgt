@@ -1,0 +1,53 @@
+// includes/classes/embird_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class embird_manamon : character {
+
+    embird_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(118);
+        local_3 = string("");
+        this.set_name("Embird", false, local_3);
+        this.set_initial_stats(55.0, 68.0, 65.0, 70.0, 62.0, 66.0, 0.0);
+        this.base_experience = 110.0;
+        this.base_gold = 13.0;
+        this.set_rareness(140);
+        this.set_height(0.9);
+        this.set_weight(14.5);
+        this.add_elements(7, -1);
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is a large black bird. Its feathers are long and water repellent. It has large wings that stretch 4 meters across and has sharp talons. Its two legs are only used to perch on tree tops.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " is a scavenger, usually feeding off previously deceased monsters. Its eyesight is incredible, letting it see the ground in great detail from up to a mile in the air. ") + this.name) + " can give off heat that can be felt on the ground from a mile in the sky.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(26, -1);
+        this.add_alternate_ability(103, -1);
+        this.add_skill(85, 1);
+        this.add_skill(4, 1);
+        this.add_skill(3, 5);
+        this.add_skill(20, 11);
+        this.add_skill(25, 15);
+        this.add_skill(327, 19);
+        this.add_skill(190, 22);
+        this.add_skill(252, 25);
+        this.add_skill(156, 28);
+        this.add_skill(238, 31);
+        this.add_skill(191, 35);
+        this.add_skill(385, 38);
+        this.add_skill(34, 41);
+        this.add_skill(251, 45);
+        this.add_skill(88, 48);
+        @local_24 = this.add_transformation(119, 1, 21, -1, -1);
+    }
+
+}

@@ -1,0 +1,318 @@
+// includes/classes/sqlite3_legacy.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sqlite3_legacy {
+    private library lib;
+    private int handle;
+    private bool loaded;
+
+    sqlite3_legacy() {
+        loaded = false;
+        handle = 0;
+    }
+
+    bool load_library(const string arg0)
+    {
+        if (loaded) {
+            return false;
+        }
+        loaded = lib.load(arg0);
+        return loaded;
+    }
+
+    bool open_database(const string arg0)
+    {
+        int local_15;
+        dictionary@ local_13;
+        dictionary@ local_3;
+        int64 __nvgt_out_17_101;
+        int64 __nvgt_out_17_112;
+        if (!loaded) {
+            return false;
+        }
+        @local_13 = lib.call("int sqlite3_open(const char*, int*);", arg0, 0);
+        @local_3 = local_13;
+        if (local_3.is_empty()) {
+            return false;
+        }
+        local_3.get("0", __nvgt_out_17_101);
+        local_3.get("2", __nvgt_out_17_112);
+        local_15 = int(__nvgt_out_17_112);
+        if (int(__nvgt_out_17_101) != 0) {
+            this.close_database_handle(local_15);
+            return false;
+        }
+        handle = local_15;
+        return true;
+    }
+
+    bool validate_query(string arg0)
+    {
+        string local_3;
+        if (arg0 == "") {
+            return false;
+        }
+        local_3 = arg0[(arg0.length() - 1)];
+        if (local_3 != ";") {
+            return false;
+        }
+        return true;
+    }
+
+    bool is_ready()
+    {
+        if (!loaded) {
+            return false;
+        }
+        if (handle == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    bool execute(const string arg0, string[][]@ arg1)
+    {
+        int local_7;
+        string[][]@ local_1;
+        string[][]@ local_2;
+        @local_1 = arg1;
+        @local_2 = null;
+        if (local_1 !is local_2) {
+            arg1.resize(0);
+        }
+        if (!this.is_ready()) {
+            return false;
+        }
+        if (!this.validate_query(arg0)) {
+            return false;
+        }
+        local_7 = this.prepare(arg0);
+        if (local_7 < 0) {
+            return false;
+        }
+        @local_1 = arg1;
+        return this.step_through_results(local_7, local_1, true);
+    }
+
+    bool execute(const string arg0)
+    {
+        return this.execute(arg0, null);
+    }
+
+    bool close_database()
+    {
+        if (!loaded) {
+            return false;
+        }
+        if (handle == 0) {
+            return false;
+        }
+        this.close_database_handle(handle);
+        handle = 0;
+        return true;
+    }
+
+    private void close_database_handle(int arg0)
+    {
+        dictionary@ local_12;
+        if (!loaded) {
+            return;
+        }
+        if (arg0 == 0) {
+            return;
+        }
+        @local_12 = lib.call("int sqlite3_close_v2(int*);", arg0);
+    }
+
+    void close_statement_handle(int arg0)
+    {
+        dictionary@ local_12;
+        if (!loaded) {
+            return;
+        }
+        if (arg0 == 0) {
+            return;
+        }
+        @local_12 = lib.call("int sqlite3_finalize(int);", arg0);
+    }
+
+    void reset_statement_handle(int arg0)
+    {
+        dictionary@ local_12;
+        if (!loaded) {
+            return;
+        }
+        if (arg0 == 0) {
+            return;
+        }
+        @local_12 = lib.call("int sqlite3_reset(int);", arg0);
+    }
+
+    int prepare(string arg0)
+    {
+        int local_16;
+        dictionary@ local_12;
+        dictionary@ local_1;
+        int64 __nvgt_out_15_95;
+        int64 __nvgt_out_15_119;
+        @local_12 = lib.call("int sqlite3_prepare_v2(int, const char*, int, int*, int);", handle, arg0, (arg0.length() + 1), 0, 0);
+        @local_1 = local_12;
+        if (local_1.is_empty()) {
+            return -1;
+        }
+        local_1.get("0", __nvgt_out_15_95);
+        if (int(__nvgt_out_15_95) != 0) {
+            return -1;
+        }
+        local_1.get("4", __nvgt_out_15_119);
+        local_16 = int(__nvgt_out_15_119);
+        if (local_16 == 0) {
+            return -1;
+        }
+        return local_16;
+    }
+
+    int get_column_count(int arg0)
+    {
+        dictionary@ local_1;
+        int64 __nvgt_out_15_76;
+        bool __nvgt_ret_76;
+        int local_16;
+        @local_1 = lib.call("int sqlite3_column_count(int);", arg0);
+        if (local_1.is_empty()) {
+            this.close_statement_handle(arg0);
+            return -1;
+        }
+        __nvgt_ret_76 = local_1.get("0", __nvgt_out_15_76);
+        local_16 = int(__nvgt_out_15_76);
+        return local_16;
+    }
+
+    bool step_through_results(int arg0, string[][]@ arg1, bool arg2 = true)
+    {
+        int local_18;
+        int local_24;
+        int local_1;
+        string[][]@ local_3;
+        string[][]@ local_4;
+        string[]@ local_5;
+        int local_6;
+        dictionary@ local_7;
+        int64 __nvgt_out_20_119;
+        int local_22;
+        dictionary@ local_17;
+        string local_23;
+        int64 __nvgt_out_20_251;
+        string local_25;
+        local_1 = 0;
+        @local_3 = arg1;
+        @local_4 = null;
+        if (local_3 !is local_4) {
+            local_1 = this.get_column_count(arg0);
+        }
+        @local_5 = array<string>();
+        if (local_1 > 0) {
+            local_5.resize(local_1);
+        }
+        local_6 = 1;
+        while (true) {
+            @local_7 = lib.call("int sqlite3_step(int);", arg0);
+            if (local_7.is_empty()) {
+                local_6 = 0;
+                break;
+            }
+            local_7.get("0", __nvgt_out_20_119);
+            local_18 = int(__nvgt_out_20_119);
+            if (local_18 == 101) {
+                break;
+            }
+            if (local_18 == 100) {
+                @local_3 = arg1;
+                @local_4 = null;
+                if (local_3 is local_4) {
+                    continue;
+                }
+                for (local_22 = 0; local_22 < local_1; local_22++) {
+                    @local_17 = lib.call("char* sqlite3_column_text(int, int);", arg0, local_22);
+                    @local_7 = local_17;
+                    if (local_7.is_empty()) {
+                        local_23 = get_last_error_text();
+                        alert("Bang", local_23);
+                        local_6 = 0;
+                        break;
+                    }
+                    local_7.get("0", __nvgt_out_20_251);
+                    local_24 = int(__nvgt_out_20_251);
+                    if (local_24 == 0) {
+                        alert("Bang", "Null pointer in column.");
+                        local_6 = 0;
+                        break;
+                    }
+                    local_23 = string_create_from_pointer(local_24, 0);
+                    local_5[local_22] = local_23;
+                }
+                if (local_6 == 0) {
+                    alert("Bang", "We died here.");
+                    break;
+                }
+                arg1.insert_last(local_5);
+                continue;
+            }
+            local_25 = ("We died for an unknown reason.\nError code: " + int64(local_18));
+            alert("Bang", local_25);
+            local_6 = 0;
+            break;
+        }
+        if (local_6 == 0) {
+            @local_3 = arg1;
+            @local_4 = null;
+            if (local_3 !is local_4) {
+                arg1.resize(0);
+            }
+        }
+        if (arg2) {
+            this.close_statement_handle(arg0);
+        } else {
+            this.reset_statement_handle(arg0);
+        }
+        return local_6 != 0;
+    }
+
+    bool bind(int arg0, int arg1, double arg2)
+    {
+        dictionary@ local_1;
+        int64 __nvgt_out_10_76;
+        @local_1 = lib.call("int sqlite3_bind_double(int, int, double);", arg0, arg1, arg2);
+        if (local_1.is_empty()) {
+            return false;
+        }
+        local_1.get("0", __nvgt_out_10_76);
+        if (int(__nvgt_out_10_76) != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    bool bind(int arg0, int arg1, int arg2)
+    {
+        dictionary@ local_1;
+        int64 __nvgt_out_15_76;
+        @local_1 = lib.call("int sqlite3_bind_int(int, int, int);", arg0, arg1, arg2);
+        if (local_1.is_empty()) {
+            return false;
+        }
+        local_1.get("0", __nvgt_out_15_76);
+        if (int(__nvgt_out_15_76) != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    ~sqlite3_legacy()
+    {
+        this.close_database();
+    }
+
+}

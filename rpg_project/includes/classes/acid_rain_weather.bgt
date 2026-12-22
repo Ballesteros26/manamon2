@@ -1,0 +1,57 @@
+// includes/classes/acid_rain_weather.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class acid_rain_weather : weather {
+
+    acid_rain_weather() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        weather::reset();
+        this.type = 9;
+        this.bgs = "acid_rain";
+        local_3 = "The Acid Rain has seased.";
+        local_4 = "Acid Rain begins to fall!";
+        this.set_texts(local_4, local_3);
+        this.damage_percent = 6.25;
+    }
+
+    void play_round_damage_sound()
+    {
+    }
+
+    void speak_round_damage_text()
+    {
+        string local_4;
+        local_4 = "Acid rain continues to fall!";
+        battle_message(local_4, false, true);
+    }
+
+    void play_hit_sound()
+    {
+        string local_5;
+        string local_9;
+        sound@ local_10;
+        local_5 = string("");
+        local_9 = "normaldamage";
+        @local_10 = play_se(local_9, false, 0.0, 0, local_5, false, 100.0);
+    }
+
+    bool should_damage_manamon(character@ arg0)
+    {
+        if (!weather::should_damage_manamon(arg0)) {
+            return false;
+        }
+        if (arg0.has_element(16)) {
+            return false;
+        }
+        return true;
+    }
+
+}

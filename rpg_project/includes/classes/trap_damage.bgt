@@ -1,0 +1,129 @@
+// includes/classes/trap_damage.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class trap_damage : status {
+    double percent;
+    bool disallow_substitution;
+    bool ends_with_user_death;
+
+    trap_damage() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 7;
+        this.add_runs(14);
+        this.set_pseudo();
+        percent = 0.0;
+        disallow_substitution = true;
+        ends_with_user_death = true;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_2;
+        string local_14;
+        string local_18;
+        sound@ local_19;
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        local_2 = 0;
+        if (percent > 0.0) {
+            local_2 = int(percentage(this.owner.stat[0].base, percent));
+            if (local_2 < 1) {
+                local_2 = 1;
+            }
+        }
+        local_14 = "sounds/moves/";
+        local_18 = ((this.creating_skill.internal_name + "/") + "trap");
+        @local_19 = play_se(local_18, true, 0.0, 0, local_14, false, 100.0);
+        if (percent > 0.0) {
+            this.owner.hurt(local_2, null, false, 1.0);
+            local_18 = (((((this.owner.display_name + " suffered ") + int64(local_2)) + " trap damage from ") + this.creating_skill.name) + ".");
+            battle_message(local_18, false, true);
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        status@ local_2;
+        status::infect();
+        if (ends_with_user_death) {
+            @local_2 = this;
+            this.creating_skill.owner.responsible_statuses.insert_last(local_2);
+        }
+        return true;
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void uninfect()
+    {
+        trap_damage@ local_2;
+        int local_1;
+        @local_2 = this;
+        local_1 = this.owner.get_status_index(local_2);
+        if (local_1 < 0) {
+            return;
+        }
+        this.owner.statuses.remove_at(local_1);
+        this.active = false;
+        if (!this.silent) {
+            this.speak_uninfect_text();
+        }
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_7;
+        if (fight.get_outcome() != 1) {
+            return;
+        }
+        local_7 = ((this.owner.display_name + " is no longer trapped by ") + this.creating_skill.name);
+        battle_message(local_7, false, true);
+    }
+
+    bool can_infect(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        trap_damage@ local_6;
+        local_1 = arg0.statuses.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            if (arg0.statuses[local_3].type != this.type) {
+                continue;
+            }
+            @local_6 = cast<trap_damage@>(arg0.statuses[local_3]);
+            if (local_6.creating_skill.type == this.creating_skill.type) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool prevent_exit(int arg0, string&out arg1)
+    {
+        string local_5;
+        string local_3;
+        if (arg0 == 2) {
+            return false;
+        }
+        if (!disallow_substitution && (arg0 == 1)) {
+            return false;
+        }
+        local_5 = ("you are trapped by " + this.creating_skill.name);
+        local_3 = (local_5 + ".");
+        arg1 = local_3;
+        return true;
+    }
+
+}

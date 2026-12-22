@@ -1,0 +1,30 @@
+// includes/classes/shields_up_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class shields_up_object : ability {
+
+    shields_up_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 62;
+        local_3 = "Shields Up";
+        this.set_name(local_3);
+        this.description = "The user will suffer less damage from moves with type advantages if the user is at full health.";
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if ((get_percent(this.owner.stat[0].base, this.owner.stat[0].current) >= 100.0) && (this.info.advantage_multiplier > 1.0)) {
+            return 0.5;
+        }
+        return 1.0;
+    }
+
+}

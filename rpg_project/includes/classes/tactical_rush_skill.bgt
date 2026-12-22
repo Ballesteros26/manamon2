@@ -1,0 +1,32 @@
+// includes/classes/tactical_rush_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tactical_rush_skill : skill {
+
+    tactical_rush_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        element_override@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 70;
+        this.set_max_up(28);
+        this.set_type(231);
+        this.accuracy = 100;
+        this.add_element(14);
+        this.set_description("The Manamon surprises its opponent, and its tamer if it has one, by selecting a random element for the move. The move will always be one of the user's types.");
+        @local_4 = @tactical_rush_formula;
+        this.set_elemental_formula(local_4);
+        local_3 = string("");
+        local_5 = "Tactical Rush";
+        this.set_name(local_5, local_3);
+    }
+
+}

@@ -1,0 +1,55 @@
+// includes/classes/sirens_song_status.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sirens_song_status : status {
+
+    sirens_song_status() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 33;
+        this.add_runs(6);
+        this.add_runs(7);
+        this.length = 5;
+        this.set_pseudo();
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        int local_3;
+        string local_15;
+        if (this.info.runs == 7) {
+            return this.standard_status_handler();
+        }
+        if (this.info.runs == 6) {
+            local_3 = int(percentage(double(int(this.info.damage_dealt)), 25.0));
+            if (local_3 < 1) {
+                local_3 = 1;
+            }
+            this.owner.hurt(local_3, null, false, 1.0);
+            local_15 = (((((this.owner.display_name + " suffered ") + int64(local_3)) + " damage due to ") + this.creating_skill.name) + ".");
+            battle_message(local_15, false, true);
+        }
+        return false;
+    }
+
+    void speak_infect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " is entranced by the foe's song!");
+        battle_message(local_5, false, true);
+    }
+
+    void speak_uninfect_text()
+    {
+        string local_5;
+        local_5 = (this.owner.display_name + " has snapped back to reality.");
+        battle_message(local_5, false, true);
+    }
+
+}

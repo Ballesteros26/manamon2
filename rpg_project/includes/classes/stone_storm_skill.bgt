@@ -1,0 +1,33 @@
+// includes/classes/stone_storm_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stone_storm_skill : skill {
+
+    stone_storm_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        physical_special_override@ local_2;
+        string local_4;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(5);
+        this.set_type(375);
+        this.accuracy = 90;
+        this.add_element(19);
+        this.add_element(7);
+        @local_2 = @teramagma_formula;
+        this.set_physical_special_formula(local_2);
+        this.set_description("The user creates a large rock which it then lifts high into the air with a cyclone. The stone then breaks apart as the cyclone descends on the foe. It will become either physical or special depending on the user's superior stat at the time.");
+        local_4 = string("");
+        local_5 = "Stone Storm";
+        this.set_name(local_5, local_4);
+    }
+
+}

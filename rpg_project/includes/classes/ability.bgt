@@ -1,0 +1,464 @@
+// includes/classes/ability.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class ability : base_object {
+    int type;
+    int[] run_criteria;
+    character@ owner;
+    string name;
+    string description;
+    bool run_if_battle_finished;
+    object_info@ info;
+    bool pseudo_ability;
+    string[] activate_texts;
+    element_modifier@[] element_modifiers;
+    int allowed_owner_skills;
+    int[] status_protections;
+    status@[] status_inflicters;
+    bool hidden;
+    secure_bool equipment_ability;
+    bool sticky;
+    equipment@ owning_equipment;
+
+    ability() {
+        name = string();
+        description = string();
+        super();
+        this.reset();
+    }
+
+    void reset()
+    {
+        type = 0;
+        run_criteria.resize(0);
+        @owner = null;
+        name = "";
+        description = "";
+        run_if_battle_finished = false;
+        pseudo_ability = false;
+        activate_texts.resize(0);
+        allowed_owner_skills = -1;
+        element_modifiers.resize(0);
+        status_protections.resize(0);
+        status_inflicters.resize(0);
+        hidden = false;
+        equipment_ability = false;
+        sticky = false;
+    }
+
+    void reset_helper_values()
+    {
+        @info = null;
+    }
+
+    void set_name(string arg0)
+    {
+        name = arg0;
+    }
+
+    void act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+    }
+
+    void change_stat(stat_change_helper@[]@ arg0, character@ arg1 = null, bool arg2 = false, string arg3 = "", string arg4 = "", bool arg5 = false)
+    {
+        stat_change_message@ local_13;
+        character@ local_1;
+        character@ local_2;
+        string local_4;
+        character@ local_5;
+        character@ local_6;
+        string local_14;
+        stat_change_helper@[]@ local_15;
+        bool __nvgt_ret_227;
+        stat_change_message@ local_16;
+        stat_change_message@ local_12;
+        @local_1 = arg1;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = owner;
+            @arg1 = local_1;
+        }
+        local_4 = "%possessive_manamonname%";
+        @local_5 = arg1;
+        @local_6 = owner;
+        if (local_5 is local_6) {
+            local_4 = "its";
+        }
+        if (arg3 == "") {
+            @local_5 = arg1;
+            @local_6 = owner;
+            if (local_5 is local_6) {
+                arg3 = "%possessive_manamonname%";
+            } else {
+                arg3 = get_possessive(owner.display_name);
+            }
+            arg3 += ((" " + name) + " ability has %statphrase%");
+        }
+        if (arg4 == "") {
+            arg4 = (("%increased_decreased% " + local_4) + " %stats% by %change% %stage%");
+        }
+        local_14 = arg3;
+        @local_15 = arg0;
+        @local_1 = owner;
+        __nvgt_ret_227 = arg1.modify_stat_stages(local_1, local_15, local_14, arg4, arg5, arg2, local_13, local_12);
+        @local_16 = local_12;
+        @local_12 = local_13;
+    }
+
+    void change_stat(int arg0, int arg1, character@ arg2 = null, bool arg3 = false, string arg4 = "", string arg5 = "", bool arg6 = false)
+    {
+        character@ local_1;
+        character@ local_2;
+        stat_change_helper@[]@ local_4;
+        stat_change_helper@ local_5;
+        string local_7;
+        string local_8;
+        stat_change_helper@[]@ local_6;
+        @local_1 = arg2;
+        @local_2 = null;
+        if (local_1 is local_2) {
+            @local_1 = owner;
+            @arg2 = local_1;
+        }
+        @local_4 = array<stat_change_helper@>();
+        @local_5 = create_stat_change(arg0, arg1);
+        local_4.insert_last(local_5);
+        local_7 = arg5;
+        local_8 = arg4;
+        @local_2 = arg2;
+        @local_6 = local_4;
+        this.change_stat(local_6, local_2, arg3, local_8, local_7, arg6);
+    }
+
+    void set_info(object_info@ arg0)
+    {
+        @info = arg0;
+    }
+
+    void add_status_immunity(int arg0)
+    {
+        status_protections.insert_last(arg0);
+    }
+
+    bool prevents_status(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = status_protections.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (status_protections[local_3] == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void add_text(string arg0, int arg1 = - 1)
+    {
+        if (arg1 < 0) {
+            activate_texts.insert_last(arg0);
+            return;
+        }
+        if (arg1 >= activate_texts.get_length()) {
+            activate_texts.resize((arg1 + 1));
+        }
+        activate_texts.insert_at(arg1, arg0);
+    }
+
+    string get_text(int arg0 = 0)
+    {
+        string local_3;
+        string local_7;
+        if ((arg0 < 0) || (arg0 >= activate_texts.get_length())) {
+            return "";
+        }
+        local_3 = activate_texts[arg0];
+        local_3 = string_replace(local_3, "%ownername%", owner.display_name, true);
+        local_7 = owner.display_name;
+        local_3 = string_replace(local_3, "%possessive_ownername%", get_possessive(local_7), true);
+        return local_3;
+    }
+
+    void enter_battle()
+    {
+    }
+
+    void add_element_modifier(int arg0, double arg1, bool arg2 = true)
+    {
+        element_modifier@ local_1;
+        @local_1 = element_modifier();
+        local_1.element = arg0;
+        local_1.multiplier = arg1;
+        local_1.target_self = arg2;
+        element_modifiers.insert_last(local_1);
+    }
+
+    void give_element_modifiers()
+    {
+        int local_1;
+        int local_3;
+        element_modifier@ local_4;
+        local_1 = element_modifiers.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            @local_4 = element_modifiers[local_3];
+            owner.element_modifiers.insert_last(local_4);
+        }
+    }
+
+    status@ add_status(int arg0, int arg1, bool arg2 = false, int arg3 = - 1, int arg4 = - 1)
+    {
+        status@ local_1;
+        @local_1 = create_status(arg0);
+        local_1.probability = arg1;
+        local_1.target_self = arg2;
+        local_1.minimum_turns = arg3;
+        local_1.maximum_turns = arg4;
+        status_inflicters.insert_last(local_1);
+        return local_1;
+    }
+
+    void inflict_statuses(character@ arg0)
+    {
+        int local_1;
+        int local_3;
+        character@ local_4;
+        character@ local_5;
+        status@ local_9;
+        status@ local_11;
+        status@ local_12;
+        string local_14;
+        local_1 = status_inflicters.get_length();
+        local_3 = 0;
+        for (; local_3 < local_1; local_3++) {
+            @local_4 = arg0;
+            if (status_inflicters[local_3].target_self) {
+                @local_5 = owner;
+                @local_4 = local_5;
+            }
+            if (local_4.is_dead()) {
+                return;
+            }
+            if (status_inflicters[local_3].probability < random(1, 100)) {
+                continue;
+            }
+            @local_9 = create_status(status_inflicters[local_3].type);
+            local_9.repair_after_clone();
+            @local_11 = null;
+            if (local_9 is local_11) {
+                continue;
+            }
+            @local_11 = status_inflicters[local_3];
+            @local_12 = local_9;
+            set_min_max_turns(local_12, local_11);
+            local_14 = this.get_text(local_3);
+            if (local_14 != "") {
+                local_9.custom_infect_text = local_14;
+            }
+            @local_12 = local_9;
+            @local_5 = owner;
+            @local_11 = local_4.give_status(local_5, local_12, false);
+            @local_9 = local_11;
+        }
+    }
+
+    bool prevents_stat_change(int arg0)
+    {
+        return false;
+    }
+
+    bool prevent_usage_point_loss()
+    {
+        return false;
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 1.0;
+    }
+
+    double get_defending_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        return 1.0;
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        return false;
+    }
+
+    int get_stat_boost(int arg0)
+    {
+        return 0;
+    }
+
+    bool runs(int arg0)
+    {
+        int local_1;
+        int local_3;
+        local_1 = run_criteria.get_length();
+        for (local_3 = 0; local_3 < local_1; local_3++) {
+            if (run_criteria[local_3] == arg0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void add_runs(int arg0)
+    {
+        run_criteria.insert_last(arg0);
+    }
+
+    double override_attacking_advantage_multiplier(double arg0, character@ arg1, turn@ arg2)
+    {
+        return arg0;
+    }
+
+    double override_defending_advantage_multiplier(double arg0, character@ arg1, turn@ arg2)
+    {
+        return arg0;
+    }
+
+    bool allow_stat_change(character@ arg0, stat_change_helper@ arg1)
+    {
+        return true;
+    }
+
+    double hard_damage_edit_defending(turn@ arg0, double arg1)
+    {
+        return -1.0;
+    }
+
+    void on_transform(character@ arg0)
+    {
+    }
+
+    void serialize(dictionary@ arg0, string arg1)
+    {
+        string local_6;
+        dictionary@ local_7;
+        secure_bool@ local_8;
+        equipment@ local_9;
+        equipment@ local_10;
+        arg0.set((arg1 + "type"), int64(type));
+        local_6 = (arg1 + "hidden");
+        @local_7 = arg0;
+        serialize_bool(local_7, local_6, hidden, false);
+        @local_8 = @equipment_ability;
+        local_6 = (arg1 + "equipment_ability");
+        @local_7 = arg0;
+        serialize_secure(local_7, local_6, local_8, false);
+        local_6 = (arg1 + "sticky");
+        @local_7 = arg0;
+        serialize_bool(local_7, local_6, sticky, false);
+        @local_9 = owning_equipment;
+        @local_10 = null;
+        if (local_9 !is local_10) {
+            @local_9 = owning_equipment;
+            arg0.set((arg1 + "owning_equipment_index"), int64(owner.get_accessory_index(local_9)));
+        }
+    }
+
+    void deserialize(dictionary@ arg0, string arg1)
+    {
+        int64 __nvgt_out_3_11;
+        string local_6;
+        dictionary@ local_7;
+        secure_bool@ local_8;
+        int64 __nvgt_out_3_130;
+        bool __nvgt_ret_130;
+        equipment@ local_12;
+        arg0.get((arg1 + "type"), __nvgt_out_3_11);
+        type = int(__nvgt_out_3_11);
+        local_6 = (arg1 + "hidden");
+        @local_7 = arg0;
+        hidden = deserialize_bool(local_7, local_6, false);
+        @local_8 = @equipment_ability;
+        local_6 = (arg1 + "equipment_ability");
+        @local_7 = arg0;
+        deserialize_secure(local_7, local_6, local_8, false);
+        local_6 = (arg1 + "sticky");
+        @local_7 = arg0;
+        sticky = deserialize_bool(local_7, local_6, false);
+        __nvgt_ret_130 = arg0.get((arg1 + "owning_equipment_index"), __nvgt_out_3_130);
+        if (arg0.get((arg1 + "owning_equipment_index"), __nvgt_out_3_130)) {
+            if (!owner.accessories.is_empty()) {
+                @local_12 = owner.accessories[int(__nvgt_out_3_130)];
+                @owning_equipment = local_12;
+            }
+        }
+    }
+
+    double dynamic_stat_boost(int arg0, double arg1)
+    {
+        return arg1;
+    }
+
+    double get_offensive_critical_hit_modifier(turn@ arg0)
+    {
+        return 1.0;
+    }
+
+    bool force_escape()
+    {
+        return false;
+    }
+
+    void remove_from_field_maintenance()
+    {
+    }
+
+    bool immune_to_field_effect(field_effect@ arg0)
+    {
+        return false;
+    }
+
+    int edit_stat_change(character@ arg0, int arg1, int arg2)
+    {
+        return arg2;
+    }
+
+    string get_description()
+    {
+        return description;
+    }
+
+    void update_references(character@ arg0, character@ arg1)
+    {
+        if (owner is arg0) {
+            @owner = arg1;
+        }
+    }
+
+    equipment@ get_owning_equipment()
+    {
+        return owning_equipment;
+    }
+
+    void battle_maintenance()
+    {
+    }
+
+    void post_status_infect(character@ arg0, status@ arg1, bool arg2, bool arg3)
+    {
+    }
+
+    bool can_owner_exit_field(int arg0, string&out arg1)
+    {
+        return true;
+    }
+
+    double modify_accuracy(skill@ arg0, double arg1)
+    {
+        return arg1;
+    }
+
+    bool can_opponent_exit_field(int arg0, string&out arg1)
+    {
+        return true;
+    }
+
+}

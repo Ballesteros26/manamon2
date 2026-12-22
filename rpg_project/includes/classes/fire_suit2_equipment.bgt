@@ -1,0 +1,25 @@
+// includes/classes/fire_suit2_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class fire_suit2_equipment : equipment, collect {
+
+    fire_suit2_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 3;
+        this.type = 79;
+        this.add_element_modifier(1, 0.6500000000000001, false);
+        local_6 = "Fire Suit V2.0";
+        this.set_name(local_6);
+        this.cost = 12000;
+        this.description = "A suit designed to lessen the damage of flame attacks. The wearer only suffers 65% of the damage inflicted by flame type attacks. Though this suit is slightly less effective than the previous model, the user no longer has to worry about increased damage from plant attacks.";
+    }
+
+}

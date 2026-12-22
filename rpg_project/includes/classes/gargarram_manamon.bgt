@@ -1,0 +1,48 @@
+// includes/classes/gargarram_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class gargarram_manamon : character {
+
+    gargarram_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(188);
+        local_3 = string("");
+        this.set_name("Gargarram", false, local_3);
+        this.set_initial_stats(59.0, 72.0, 83.0, 72.0, 81.0, 94.0, 0.0);
+        this.base_experience = 108.0;
+        this.base_gold = 20.0;
+        this.set_rareness(85);
+        this.set_height(1.03);
+        this.set_weight(54.879999999999995);
+        this.add_elements(19, -1);
+        this.add_elements(9, -1);
+        local_4 = (this.name + " is pure stone. It has a bat-like face with pointed ears and a pushed in snout. Its face is always contorted into a wicked smile and its bottom set of teeth seem too big for its mouth. It also has a pair of horns growing out of its head, similar looking to a ram's. Overall, its body seems pretty scrawny, but the creature still weighs so much due to the stone. This creature also has a massive pair of wings sticking out of its back. The wings are very bony looking.");
+        this.set_description(local_4);
+        local_4 = (((get_possessive(this.name) + " true form is not the one that humans get to see. ") + this.name) + " are actually ghosts that have learned to possess gargoyle statues. You can find these Manamon in cemeteries and other dark places where they can communicate with their other ghost companions. Sometimes, these creatures can be hard to catch. They are masters of remaining perfectly still and will often trick humans trying to find them into thinking that they are mere statues.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(9, -1);
+        this.add_alternate_ability(100, -1);
+        this.add_skill(6, 1);
+        this.add_skill(121, 1);
+        this.add_skill(173, 7);
+        this.add_skill(103, 13);
+        this.add_skill(183, 17);
+        this.add_skill(257, 23);
+        this.add_skill(101, 27);
+        this.add_skill(194, 30);
+        this.add_skill(254, 33);
+        this.add_skill(258, 38);
+        this.add_skill(246, 44);
+        this.add_skill(200, 47);
+    }
+
+}

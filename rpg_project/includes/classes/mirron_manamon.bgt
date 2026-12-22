@@ -1,0 +1,43 @@
+// includes/classes/mirron_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mirron_manamon : character {
+
+    mirron_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(208);
+        local_3 = string("");
+        this.set_name("Mirron", false, local_3);
+        this.set_initial_stats(75.0, 60.0, 50.0, 60.0, 51.0, 50.0, 0.0);
+        this.base_experience = 73.0;
+        this.base_gold = 7.0;
+        this.set_rareness(170);
+        this.set_height(0.6100000000000001);
+        this.set_weight(10.0);
+        this.add_elements(5, -1);
+        local_4 = (((this.name + " is a cube shaped magic Manamon. Its surface is glass-like and an odd white ball seems to be floating inside of this glass-like form. It has the ability to make its entire body into a mirror, making it somewhat invisible, though it isn't hard to tell when a ") + this.name) + " is around if you know what to look for.");
+        this.set_description(local_4);
+        local_4 = (("Being essentially a sentient Mirror, " + this.name) + " is very good at mimicry. If a flame attack is used on it, it will be able to use that same flame attack to deal damage in return. Using its magical abilities, it can also use its own unique attacks.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(46, -1);
+        this.add_skill(237, 1);
+        this.add_skill(100, 1);
+        this.add_skill(62, 6);
+        this.add_skill(31, 10);
+        this.add_skill(276, 13);
+        this.add_skill(197, 17);
+        this.add_skill(266, 20);
+        @local_24 = this.add_transformation(209, 0, 24, -1, -1);
+    }
+
+}

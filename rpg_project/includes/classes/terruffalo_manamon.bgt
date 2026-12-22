@@ -1,0 +1,47 @@
+// includes/classes/terruffalo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class terruffalo_manamon : character {
+
+    terruffalo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(100);
+        local_3 = string("");
+        this.set_name("Terruffalo", false, local_3);
+        this.set_initial_stats(95.0, 114.0, 73.0, 70.0, 73.0, 83.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 30.0;
+        this.set_rareness(50);
+        this.set_height(1.12);
+        this.set_weight(464.7);
+        this.add_elements(15, -1);
+        local_4 = (this.name + " resembles a bison. It has a long shaggy furry coat. It has two curved horns which grow together into one massive horn at the tip. It has long legs with spade-like claws. Despite very short legs, it is a fast runner.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " can move just as fast under ground as they can above ground, that is to say over 35 miles per hour. They can dig very fast with their spade-like claws. When ") + this.name) + " pass under ground, many people mistake the tremor for an earthquake.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(18, -1);
+        this.add_alternate_ability(51, -1);
+        this.add_skill(1, 1);
+        this.add_skill(26, 6);
+        this.add_skill(315, 10);
+        this.add_skill(157, 15);
+        this.add_skill(122, 20);
+        this.add_skill(48, 25);
+        this.add_skill(118, 29);
+        this.add_skill(387, 32);
+        this.add_skill(172, 35);
+        this.add_skill(221, 40);
+        this.add_skill(125, 46);
+        this.add_skill(53, 50);
+    }
+
+}

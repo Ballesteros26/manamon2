@@ -1,0 +1,45 @@
+// includes/classes/elephrost_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class elephrost_manamon : character {
+
+    elephrost_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(286);
+        local_3 = string("");
+        this.set_name("Elephrost", false, local_3);
+        this.set_initial_stats(80.0, 80.0, 70.0, 65.0, 65.0, 40.0, 0.0);
+        this.base_experience = 94.0;
+        this.base_gold = 11.0;
+        this.set_rareness(120);
+        this.set_height(1.6700000000000002);
+        this.set_weight(97.8);
+        this.add_elements(10, -1);
+        this.add_elements(12, -1);
+        local_4 = (("Resembling an elephant skeleton encased in ice, " + this.name) + " is truly a strange sight to behold. Its bone structure is white and its glacial armor a pale blue, similar to crystal. This icy carapace is several times thicker than the bones supporting it.");
+        this.set_description(local_4);
+        local_4 = (("Because of the ice surrounding its skeleton, " + this.name) + " is very sluggish and finds it difficult to get around. It moves at a glacial pace, if you'll pardon the pun. In fact, obscured by the mists of its habitat, many people would be fooled into thinking that this Manamon is little more than an inanimate fossil. Until they're too close, that is.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(80, -1);
+        this.add_skill(176, 1);
+        this.add_skill(94, 1);
+        this.add_skill(360, 8);
+        this.add_skill(40, 12);
+        this.add_skill(146, 15);
+        this.add_skill(277, 19);
+        this.add_skill(158, 22);
+        this.add_skill(116, 27);
+        @local_24 = this.add_transformation(287, 0, 30, -1, -1);
+    }
+
+}

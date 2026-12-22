@@ -1,0 +1,41 @@
+// includes/classes/hipplish_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hipplish_manamon : character {
+
+    hipplish_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(204);
+        local_3 = string("");
+        this.set_name("Hipplish", false, local_3);
+        this.set_initial_stats(70.0, 65.0, 64.0, 64.0, 64.0, 47.0, 0.0);
+        this.base_experience = 74.0;
+        this.base_gold = 7.0;
+        this.add_elements(2, -1);
+        this.add_elements(15, -1);
+        this.set_description("This is a very round creature that looks like it's made up of a series of circles. Its skin is a pale blue color and it has little hairs sticking out all over the place. Its legs are round and squatty. Its face is wrinkly and squished in like a puppy whose snout has yet to grow out.");
+        this.set_manapedia_entry("The stubby legs this manamon has are good for standing still for long periods, but they don't really have the right shape for walking even short distances. It normally doesn't even attempt to walk; rather it will lie on the ground with its legs sprawled out in different directions. When it is in the water it will just idly float wherever the current takes it. It will roll around to navigate on the ground, but it doesn't do this often.");
+        this.set_rareness(180);
+        this.set_height(1.44);
+        this.set_weight(57.230000000000004);
+        this.add_ability(47, -1);
+        this.add_skill(14, 1);
+        this.add_skill(124, 1);
+        this.add_skill(207, 7);
+        this.add_skill(223, 12);
+        this.add_skill(271, 16);
+        this.add_skill(40, 19);
+        this.add_skill(162, 22);
+        @local_23 = this.add_transformation(205, 0, 26, -1, -1);
+    }
+
+}

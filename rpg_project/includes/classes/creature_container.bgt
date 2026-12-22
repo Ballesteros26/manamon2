@@ -1,0 +1,71 @@
+// includes/classes/creature_container.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class creature_container : item, collect {
+    character@ creature;
+    string obtain_text;
+
+    creature_container() {
+        obtain_text = string();
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.type = 57;
+        @creature = null;
+        obtain_text = "";
+    }
+
+    bool can_choose_quantity()
+    {
+        return false;
+    }
+
+    bool obtain()
+    {
+        character@ local_1;
+        character@ local_3;
+        string local_5;
+        string local_6;
+        @local_1 = create_manamon(creature.type);
+        @local_3 = this.get_creature();
+        local_1 = local_3;
+        local_5 = "%playername% received %manamonname%";
+        local_6 = obtain_text;
+        @local_3 = local_1;
+        obtain_creature(local_3, false, local_6, local_5, false);
+        return true;
+    }
+
+    void add_creature(character@ arg0, string arg1)
+    {
+        string local_4;
+        @creature = arg0;
+        local_4 = ("The Manamon " + arg0.name);
+        this.set_name(local_4);
+        this.description = arg0.get_description();
+        obtain_text = arg1;
+    }
+
+    void add_creature(int arg0, int arg1, string arg2)
+    {
+        character@ local_1;
+        string local_6;
+        character@ local_2;
+        @local_1 = create_manamon(arg0);
+        local_1.set_level(arg1, true, true, false);
+        local_6 = arg2;
+        @local_2 = local_1;
+        this.add_creature(local_2, local_6);
+    }
+
+    character@ get_creature()
+    {
+        return creature;
+    }
+
+}

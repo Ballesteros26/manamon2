@@ -1,0 +1,26 @@
+// includes/classes/blessed_necklace_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class blessed_necklace_equipment : equipment, collect {
+
+    blessed_necklace_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        equipment::reset();
+        this.kind = 4;
+        this.type = 21;
+        this.add_element_modifier(11, 0.0, false);
+        this.add_element_modifier(13, 1.1, true);
+        local_6 = "Blessed Necklace";
+        this.set_name(local_6);
+        this.cost = 6000;
+        this.description = "A necklace, supposedly blessed by the gods. The wearer is immune to shadow attacks and the damage of the wearer's holy type moves gets increased by ten percent.";
+    }
+
+}

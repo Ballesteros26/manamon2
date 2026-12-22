@@ -1,0 +1,30 @@
+// includes/classes/boiling_earth_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boiling_earth_skill : skill {
+
+    boiling_earth_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 65;
+        this.set_max_up(15);
+        this.set_type(328);
+        this.accuracy = 100;
+        this.add_element(1);
+        this.add_element(15);
+        this.set_description("The user causes earth to rise up and become coated in burning hot flames. This concoction of earth and fire engulfs the foe.");
+        local_3 = string("");
+        local_4 = "Boiling Earth";
+        this.set_name(local_4, local_3);
+    }
+
+}

@@ -1,0 +1,48 @@
+// includes/classes/bombusect_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bombusect_manamon : character {
+
+    bombusect_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(96);
+        local_3 = string("");
+        this.set_name("Bombusect", false, local_3);
+        this.set_initial_stats(45.0, 80.0, 105.0, 70.0, 100.0, 60.0, 0.0);
+        this.base_experience = 148.0;
+        this.base_gold = 27.0;
+        this.set_rareness(90);
+        this.set_height(0.6500000000000001);
+        this.set_weight(30.0);
+        this.add_elements(8, -1);
+        this.add_elements(10, -1);
+        local_4 = (((((this.name + " is an undead wasp that was created from a dead cocoon monster. ") + this.name) + " is black with streaks of red and yellow circling its stinger. Its stinger has a painfully sharp barb at the tip. ") + this.name) + " has tiny transparent wings and two bug-like eyes.");
+        this.set_description(local_4);
+        local_4 = (((("Despite having such tiny wings, " + this.name) + " is able to fly at very quick speeds. Its wings flap incredibly fast and allow it to gain a great deal of speed before thrusting forward with its sharp stinger. ") + this.name) + " enjoys the taste of rotten plant juice.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(102, -1);
+        this.add_alternate_ability(78, -1);
+        this.add_skill(15, 1);
+        this.add_skill(6, 4);
+        this.add_skill(264, 8);
+        this.add_skill(74, 12);
+        this.add_skill(50, 13);
+        this.add_skill(149, 20);
+        this.add_skill(296, 24);
+        this.add_skill(116, 27);
+        this.add_skill(243, 30);
+        this.add_skill(335, 33);
+        this.add_skill(134, 37);
+        this.add_skill(166, 44);
+    }
+
+}

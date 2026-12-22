@@ -1,0 +1,35 @@
+// includes/classes/independent_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class independent_object : ability {
+
+    independent_object() {
+        super();
+    }
+
+    void reset()
+    {
+        ability::reset();
+        this.type = 93;
+        this.set_name("Independent");
+        this.description = "The Manamon is immune to attacks that damage its UP. It is also immune to forbid, restrain, and stifle.";
+        this.add_text("The move did not effect %targetname%.", -1);
+        this.add_status_immunity(27);
+        this.add_status_immunity(16);
+        this.add_status_immunity(12);
+    }
+
+    bool immune_to_skill(skill@ arg0, string&out arg1 = void, string&out arg2 = void)
+    {
+        string local_3;
+        if (arg0.effect == 12) {
+            local_3 = this.get_text(0);
+            arg1 = local_3;
+            return true;
+        }
+        return false;
+    }
+
+}

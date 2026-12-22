@@ -1,0 +1,32 @@
+// includes/classes/counter_strike_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class counter_strike_skill : skill {
+
+    counter_strike_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        skill_failure_callback@ local_4;
+        string local_3;
+        string local_5;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(332);
+        this.accuracy = 100;
+        this.add_element(14);
+        this.set_description("The user retaliates against the foe's physical attack. This move will only work if the target's last move was physical and directed at the user of Counter Strike.");
+        @local_4 = @counter_strike_failure;
+        this.set_failure_callback(local_4);
+        local_3 = string("");
+        local_5 = "Counter Strike";
+        this.set_name(local_5, local_3);
+    }
+
+}

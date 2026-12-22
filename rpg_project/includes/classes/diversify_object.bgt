@@ -1,0 +1,30 @@
+// includes/classes/diversify_object.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class diversify_object : ability {
+
+    diversify_object() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        ability::reset();
+        this.type = 63;
+        local_3 = "Diversify";
+        this.set_name(local_3);
+        this.description = "Its moves are boosted by 25 percent if they are not of the same type as the user.";
+    }
+
+    double get_damage_multiplier(character@ arg0, skill@ arg1)
+    {
+        if (get_identical_elements(this.owner.elements, arg1.elements) == 0) {
+            return 1.25;
+        }
+        return 1.0;
+    }
+
+}

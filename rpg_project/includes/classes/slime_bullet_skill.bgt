@@ -1,0 +1,38 @@
+// includes/classes/slime_bullet_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class slime_bullet_skill : skill {
+
+    slime_bullet_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        int[]@ local_3;
+        int[]@ local_5;
+        status@ local_9;
+        string local_11;
+        string local_12;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 15;
+        this.set_max_up(20);
+        this.set_type(289);
+        this.accuracy = 90;
+        this.add_element(16);
+        this.set_multiturn(1, 5);
+        int[] __nvgt_list_4_76 = {1, 4, 3, 2, 1};
+        @local_3 = __nvgt_list_4_76;
+        @local_5 = local_3;
+        this.set_multiturn_probabilities(local_5);
+        @local_9 = this.add_status(0, 10, false, -1, -1);
+        this.set_description("The user fires several poisonous balls at the foe. It hits 1 to 5 times, with each having the potential to poison the foe.");
+        local_11 = string("");
+        local_12 = "Slime Bullet";
+        this.set_name(local_12, local_11);
+    }
+
+}

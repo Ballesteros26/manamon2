@@ -1,0 +1,48 @@
+// includes/classes/zebbabern_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class zebbabern_manamon : character {
+
+    zebbabern_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(186);
+        local_3 = string("");
+        this.set_name("Zebbabern", false, local_3);
+        this.set_initial_stats(82.0, 105.0, 56.0, 80.0, 62.0, 76.0, 0.0);
+        this.base_experience = 161.0;
+        this.base_gold = 22.0;
+        this.add_elements(1, -1);
+        local_4 = (this.name + " is the transformation of Flarebra. It has the same course coat, but the colors are inversed. The majority of this creature's coat is that same shade of dark gray, while the wispy flames are a muted red. Its hooves are a matching red and its iris is a similar red color. This Manamon has a tail close to its prior form. Not only does it have a flame enveloping its tail, but it also has a streak of flame going down its head and neck, acting as a mane.");
+        this.set_description(local_4);
+        local_4 = (("The thrill seeking attitude from its days as a Flarebra turns into assertiveness in " + this.name) + ". This creature is a natural born leader and other Manamon in the wild look to them for protection. In battle, they can have a mind of their own. If they strongly disagree with the decision of the human that owns it, it will defy its master and do what it thinks is best.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(80);
+        this.set_height(1.7800000000000002);
+        this.set_weight(87.92);
+        this.add_ability(26, -1);
+        this.add_skill(1, 1);
+        this.add_skill(220, 1);
+        this.add_skill(13, 5);
+        this.add_skill(115, 8);
+        this.add_skill(249, 13);
+        this.add_skill(204, 18);
+        this.add_skill(247, 21);
+        this.add_skill(250, 25);
+        this.add_skill(176, 29);
+        this.add_skill(172, 34);
+        this.add_skill(251, 37);
+        this.add_skill(239, 40);
+        this.add_skill(252, 45);
+        this.add_skill(253, 58);
+    }
+
+}

@@ -1,0 +1,42 @@
+// includes/classes/skelitten_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class skelitten_manamon : character {
+
+    skelitten_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(210);
+        local_3 = string("");
+        this.set_name("Skelitten", false, local_3);
+        this.set_initial_stats(50.0, 75.0, 51.0, 60.0, 50.0, 45.0, 0.0);
+        this.base_experience = 76.0;
+        this.base_gold = 6.0;
+        this.set_rareness(191);
+        this.set_height(0.54);
+        this.set_weight(3.61);
+        this.add_elements(10, -1);
+        local_4 = (("Put simply, " + this.name) + " is the skeleton of a kitten that has come back from the dead. Its bones are cream colored and you can see a few tufts of black hair from when it used to be alive.");
+        this.set_description(local_4);
+        local_4 = (this.name + " seems to have no idea that it has risen from the dead and exudes the typical behaviors of normal kittens that you may have met. This creature constantly craves your attention and will scratch your face if you aren't looking at them. They also tend to really enjoy curling up in its master's lap or rubbing against people's legs.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(35, -1);
+        this.add_skill(164, 1);
+        this.add_skill(4, 1);
+        this.add_skill(264, 6);
+        this.add_skill(284, 10);
+        this.add_skill(285, 14);
+        this.add_skill(286, 17);
+        @local_24 = this.add_transformation(211, 0, 19, -1, -1);
+    }
+
+}

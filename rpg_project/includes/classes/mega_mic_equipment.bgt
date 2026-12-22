@@ -1,0 +1,27 @@
+// includes/classes/mega_mic_equipment.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class mega_mic_equipment : equipment, collect {
+
+    mega_mic_equipment() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        equipment::reset();
+        this.kind = 0;
+        this.type = 58;
+        this.add_skill(208);
+        this.add_required_species(34);
+        this.add_required_species(35);
+        local_3 = "Mega Mic";
+        this.set_name(local_3);
+        this.cost = 7000;
+        this.description = "A microphone designed specifically for Chingle's family. It allows them to use the move Audio Blast.";
+    }
+
+}

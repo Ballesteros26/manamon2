@@ -1,0 +1,70 @@
+// includes/classes/stat_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class stat_item : item, collect {
+    stat_change_helper[] stat_changes;
+
+    stat_item() {
+        super();
+    }
+
+    void reset()
+    {
+        item::reset();
+        this.select_user = true;
+        stat_changes.resize(0);
+        this.field_item = false;
+        this.battle_item = true;
+        this.item_classification = 0;
+    }
+
+    bool use()
+    {
+        character@ local_2;
+        stat_change_helper[]@ local_1;
+        character@ local_3;
+        int local_10;
+        int local_11;
+        string local_9;
+        @local_2 = this.user;
+        @local_1 = stat_changes;
+        @local_3 = this.user;
+        @local_3 = this.user;
+        if (!stats_will_change(local_3, local_1, local_2) || !fight.is_participating(local_3)) {
+            speak("It won't have any effect.", true, true, true);
+            return false;
+        }
+        local_10 = stat_changes.get_length();
+        local_11 = 0;
+        for (; local_11 < local_10; local_11++) {
+            if (stat_changes[local_11].percent_chance < random(1, 100)) {
+                continue;
+            }
+            local_9 = string("");
+            @local_2 = this.user;
+            this.user.modify_stat_stage(local_2, stat_changes[local_11].stat, stat_changes[local_11].modifier, local_9, false);
+        }
+        return true;
+    }
+
+    void play_item_sfx()
+    {
+        string local_3;
+        local_3 = "crunch";
+        this.play_item_se(local_3, false);
+        this.item_wait(250);
+    }
+
+    void add_stat_change(int arg0, int arg1, int arg2 = 100)
+    {
+        stat_change_helper@ local_1;
+        @local_1 = stat_change_helper();
+        local_1.stat = int8(arg0);
+        local_1.modifier = int8(arg1);
+        local_1.percent_chance = arg2;
+        stat_changes.insert_last(local_1);
+    }
+
+}

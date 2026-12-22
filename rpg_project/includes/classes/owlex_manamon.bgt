@@ -1,0 +1,48 @@
+// includes/classes/owlex_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class owlex_manamon : character {
+
+    owlex_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(32);
+        local_3 = string("");
+        this.set_name("Owlex", false, local_3);
+        this.set_initial_stats(57.0, 73.0, 50.0, 85.0, 48.0, 77.0, 0.0);
+        this.base_experience = 127.0;
+        this.base_gold = 19.0;
+        this.set_rareness(124);
+        this.set_height(1.12);
+        this.set_weight(50.5);
+        this.add_elements(7, -1);
+        this.add_elements(17, -1);
+        local_4 = (this.name + " is an owl. It has a large circular pattern of feathers around its beak, vaguely resembling a microphone. Its feet are long and thin. Its eyes are large and can see things from very far away.");
+        this.set_description(local_4);
+        local_4 = (((this.name + " can use its voice to mentally manipulate its foes in small ways. It can soothe prey and make predators calm down simply by using its voice. ") + this.name) + " are often used by doctors to calm hysterical patients.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(16, -1);
+        this.add_skill(23, 1);
+        this.add_skill(4, 1);
+        this.add_skill(21, 5);
+        this.add_skill(85, 9);
+        this.add_skill(379, 12);
+        this.add_skill(42, 15);
+        this.add_skill(86, 21);
+        this.add_skill(87, 25);
+        this.add_skill(73, 30);
+        this.add_skill(321, 34);
+        this.add_skill(63, 37);
+        @local_24 = this.add_transformation(33, 0, 42, -1, -1);
+    }
+
+}

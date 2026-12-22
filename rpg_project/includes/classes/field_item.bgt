@@ -1,0 +1,31 @@
+// includes/classes/field_item.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class field_item : chest {
+
+    field_item() {
+        super();
+    }
+
+    void reset()
+    {
+        chest::reset();
+        this.type = 20;
+        this.pan_step = 4.5;
+        this.volume_step = 4.5;
+        this.sound_file = "item";
+        this.disappear_if_empty = true;
+    }
+
+    void init()
+    {
+        interact::init();
+    }
+
+    void play_open_chest()
+    {
+    }
+
+}

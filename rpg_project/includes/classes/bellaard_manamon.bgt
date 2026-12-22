@@ -1,0 +1,50 @@
+// includes/classes/bellaard_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class bellaard_manamon : character {
+
+    bellaard_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(35);
+        local_3 = string("");
+        this.set_name("Bellaard", false, local_3);
+        this.set_initial_stats(77.0, 97.0, 70.0, 98.0, 80.0, 71.0, 0.0);
+        this.base_experience = 142.0;
+        this.base_gold = 35.0;
+        this.set_rareness(90);
+        this.set_height(1.08);
+        this.set_weight(90.81);
+        this.add_elements(17, -1);
+        this.add_elements(13, -1);
+        local_4 = (this.name + " resembles a large bell like one on a church. When it battles it levitates upright in the air, but for fast travel it will lay down. It has a large rusted metal spike near the top which juts out in front of it. It has no feet, but it does have metallic arms.");
+        this.set_description(local_4);
+        local_4 = (this.name + " lays down on its back to travel. It can travel by propelling itself forward by using a combination of its arms and controlled vibrations. It travels faster this way than through the air by levitating.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(6, -1);
+        this.add_alternate_ability(86, -1);
+        this.add_skill(89, 1);
+        this.add_skill(4, 1);
+        this.add_skill(87, 8);
+        this.add_skill(267, 11);
+        this.add_skill(91, 14);
+        this.add_skill(379, 18);
+        this.add_skill(39, 22);
+        this.add_skill(67, 27);
+        this.add_skill(40, 30);
+        this.add_skill(227, 33);
+        this.add_skill(90, 36);
+        this.add_skill(319, 40);
+        this.add_skill(55, 43);
+        this.add_skill(248, 47);
+    }
+
+}

@@ -1,0 +1,83 @@
+// includes/classes/tamer_class.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class tamer_class {
+    int id;
+    string internal_name;
+    string name;
+    int intellect;
+    location@ sight;
+    string bgm;
+    string male_bgm;
+    string female_bgm;
+    int[] default_items;
+    int gold_bonus;
+    string battle_bgm;
+    string victory_bgm;
+
+    tamer_class() {
+        internal_name = string();
+        name = string();
+        bgm = string();
+        male_bgm = string();
+        female_bgm = string();
+        battle_bgm = string();
+        victory_bgm = string();
+        this.reset();
+    }
+
+    void reset()
+    {
+        location@ local_2;
+        location@ local_3;
+        string local_6;
+        id = 0;
+        name = "";
+        intellect = 0;
+        bgm = "";
+        male_bgm = "";
+        female_bgm = "";
+        @local_2 = sight;
+        @local_3 = null;
+        if (local_2 !is local_3) {
+            sight.fill(1);
+        } else {
+            @local_3 = make_unset_location(1, 1);
+            @sight = local_3;
+        }
+        default_items.resize(0);
+        gold_bonus = 0;
+        battle_bgm = "";
+        local_6 = (default_tamer_battle_bgm + "_victory");
+        victory_bgm = local_6;
+    }
+
+    void set_name(string arg0, string arg1 = "")
+    {
+        name = arg0;
+        if (arg1 == "") {
+            internal_name = create_internal_name(arg0);
+            return;
+        }
+        internal_name = arg1;
+    }
+
+    void set_sight(location@ arg0)
+    {
+        arg0.copy_to(sight);
+        sight.resolve_extended_range();
+    }
+
+    void add_default_item(int arg0)
+    {
+        default_items.insert_last(arg0);
+    }
+
+    int get_gold_bonus()
+    {
+        return gold_bonus;
+    }
+
+}

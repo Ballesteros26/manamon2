@@ -1,0 +1,44 @@
+// includes/classes/marlaunt_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class marlaunt_manamon : character {
+
+    marlaunt_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(203);
+        local_3 = string("");
+        this.set_name("Marlaunt", false, local_3);
+        this.set_initial_stats(56.0, 80.0, 95.0, 55.0, 84.0, 90.0, 0.0);
+        this.base_experience = 155.0;
+        this.base_gold = 18.0;
+        this.set_rareness(120);
+        this.set_height(1.1900000000000002);
+        this.set_weight(20.0);
+        this.add_elements(9, -1);
+        this.set_description("This creature is essentially a tattered black hood. It doesn't appear to have any sort of body underneath. It has two openings for sleeves out of which silver shackles hang. At the end of the shackles, weighted silver balls are attached. The whole creature seems to have an eerie glow to it.");
+        this.set_manapedia_entry("This Manamon will only present itself to a tamer that has either gone through,witnessed, or is going through the following events. Death, extreme hardship, substantial greed, or torture. It doesn't really have any distinct personality traits, but it is said if you spend more than a few hours next to this creature, you will start to feel depressed.");
+        this.add_ability(45, -1);
+        this.add_alternate_ability(100, -1);
+        this.add_skill(235, 1);
+        this.add_skill(3, 1);
+        this.add_skill(2, 4);
+        this.add_skill(101, 11);
+        this.add_skill(120, 15);
+        this.add_skill(267, 21);
+        this.add_skill(275, 26);
+        this.add_skill(276, 30);
+        this.add_skill(163, 33);
+        this.add_skill(161, 38);
+        this.add_skill(206, 44);
+        this.add_skill(219, 47);
+    }
+
+}

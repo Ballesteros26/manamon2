@@ -1,0 +1,49 @@
+// includes/classes/symphonid_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class symphonid_manamon : character {
+
+    symphonid_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(223);
+        local_3 = string("");
+        this.set_name("Symphonid", false, local_3);
+        this.set_initial_stats(80.0, 77.0, 79.0, 107.0, 70.0, 70.0, 0.0);
+        this.base_experience = 167.0;
+        this.base_gold = 30.0;
+        this.set_rareness(40);
+        this.set_height(1.29);
+        this.set_weight(40.2);
+        this.add_elements(8, -1);
+        this.add_elements(17, -1);
+        local_4 = (this.name + " resembles a large, smooth white spider. Its sizable abdomen is marked with a multitude of red patterns that together form something like a sheet of music running down its back. Eight red eyes stare from its face, matching its pronounced red mandibles.");
+        this.set_description(local_4);
+        local_4 = (("This maestro Manamon can now spin entire webs with which to produce its sweet music. These webs are composed of a complex tapestry of different thicknesses and tensions, each one housing a different note ready to be plucked to life. " + this.name) + " dedicates itself to spinning webs and while this activity may appear mundane, in truth what the creature is doing is composing a song waiting to be played.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(6, -1);
+        this.add_skill(230, 1);
+        this.add_skill(10, 1);
+        this.add_skill(211, 3);
+        this.add_skill(39, 6);
+        this.add_skill(140, 12);
+        this.add_skill(299, 16);
+        this.add_skill(298, 19);
+        this.add_skill(86, 24);
+        this.add_skill(300, 29);
+        this.add_skill(242, 32);
+        this.add_skill(247, 35);
+        this.add_skill(137, 41);
+        this.add_skill(301, 44);
+        this.add_skill(243, 47);
+    }
+
+}

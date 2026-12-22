@@ -1,0 +1,52 @@
+// includes/classes/rescumo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rescumo_manamon : character {
+
+    rescumo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(297);
+        local_3 = string("");
+        this.set_name("Rescumo", false, local_3);
+        this.set_initial_stats(30.0, 50.0, 160.0, 55.0, 160.0, 75.0, 0.0);
+        this.base_experience = 190.0;
+        this.base_gold = 26.0;
+        this.add_elements(12, -1);
+        local_4 = (this.name + " looks like a sky blue Saint Bernard dog. Many parts of their fur are white,  however, namely their paws, belly, muzzle, the tip of their tail and their thick collar mane. This thick mane extends from their shoulders up their head, almost like a fur-trimmed hood. The fur on the front of its neck is also thick and a darker blue than the rest of its body.");
+        this.set_description(local_4);
+        local_4 = (("This Manamon is often used on search and rescue missions. Its impeccable sense of smell allows them to track a target for days, over many miles. Although it typically has a friendly disposition, " + this.name) + " will not shy away from a fight, especially if it is in defense of weaker creatures.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(60);
+        this.set_height(1.04);
+        this.set_weight(97.0);
+        this.add_ability(81, -1);
+        this.add_skill(1, 1);
+        this.add_skill(5, 1);
+        this.add_skill(158, 9);
+        this.add_skill(360, 12);
+        this.add_skill(370, 18);
+        this.add_skill(132, 23);
+        this.add_skill(364, 25);
+        this.add_skill(73, 29);
+        this.add_skill(336, 33);
+        this.add_skill(205, 36);
+        this.add_skill(340, 40);
+        this.add_skill(371, 46);
+        this.add_skill(24, 51);
+        this.add_skill(372, 56);
+        this.add_skill(157, 60);
+        this.add_skill(232, 65);
+        this.add_skill(214, 70);
+        this.add_skill(160, 77);
+    }
+
+}

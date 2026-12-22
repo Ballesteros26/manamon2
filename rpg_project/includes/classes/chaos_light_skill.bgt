@@ -1,0 +1,36 @@
+// includes/classes/chaos_light_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class chaos_light_skill : skill {
+
+    chaos_light_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        int[]@ local_3;
+        int local_5;
+        string local_9;
+        string local_10;
+        skill::reset();
+        this.effect = 8;
+        this.set_max_up(-1);
+        this.set_type(416);
+        this.set_special(true, true);
+        this.accuracy = 100;
+        this.always_hits = true;
+        int[] __nvgt_list_4_73 = {1, 2, 3, 4, 5};
+        @local_3 = __nvgt_list_4_73;
+        for (local_5 = 0; local_5 < local_3.get_length(); local_5++) {
+            this.add_stat_change(local_3[local_5], -100, 100, false);
+        }
+        local_9 = string("");
+        local_10 = "Chaos Light";
+        this.set_name(local_10, local_9);
+        this.set_ranges(10, 10);
+    }
+
+}

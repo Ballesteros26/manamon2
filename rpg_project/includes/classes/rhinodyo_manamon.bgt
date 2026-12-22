@@ -1,0 +1,50 @@
+// includes/classes/rhinodyo_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rhinodyo_manamon : character {
+
+    rhinodyo_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(150);
+        local_3 = string("");
+        this.set_name("Rhinodyo", false, local_3);
+        this.set_initial_stats(100.0, 100.0, 70.0, 50.0, 60.0, 85.0, 0.0);
+        this.base_experience = 150.0;
+        this.base_gold = 20.0;
+        this.add_elements(17, -1);
+        local_4 = (this.name + " is a large monster that has the general appearance of a rhinoceros. It has extremely stocky legs, a wide torso, and thick gray skin. Its head has two eyes, a mouth, tiny ears, and features four different sized horns.");
+        this.set_description(local_4);
+        local_4 = (((((get_possessive(this.name) + " horns have small holes in them, allowing ") + this.name) + " to play music using the horns. The larger the horn, the lower the octave. When in desperate circumstances, ") + this.name) + " will use its horns to attack physically, but only if its life is threatened. It can also create high pitched frequencies to deal damage. It can also cause avalanches and landslides with its loud noises.");
+        this.set_manapedia_entry(local_4);
+        this.set_rareness(70);
+        this.set_height(2.8499999999999996);
+        this.set_weight(325.0);
+        this.add_ability(18, -1);
+        this.add_alternate_ability(93, -1);
+        this.add_skill(1, 1);
+        this.add_skill(4, 1);
+        this.add_skill(23, 9);
+        this.add_skill(58, 9);
+        this.add_skill(91, 15);
+        this.add_skill(244, 19);
+        this.add_skill(201, 23);
+        this.add_skill(86, 28);
+        this.add_skill(176, 34);
+        this.add_skill(245, 37);
+        this.add_skill(42, 39);
+        this.add_skill(72, 44);
+        this.add_skill(210, 50);
+        this.add_skill(211, 60);
+        this.add_skill(212, 65);
+    }
+
+}

@@ -1,0 +1,40 @@
+// includes/classes/boom_box_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class boom_box_manamon : character {
+    character@ associated_with;
+
+    boom_box_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        character::reset();
+        this.set_type(100000010);
+        local_3 = string("");
+        this.set_name("Boom Box", false, local_3);
+        this.set_initial_stats(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0);
+        this.base_experience = 1.0;
+        this.base_gold = 1.0;
+        this.set_rareness(1);
+        this.set_height(0.5);
+        this.set_weight(12.65);
+        this.add_elements(14, -1);
+        this.set_description("It's a wooden box, it doesn't look like a portable sound system at all. The name Boom Box refers to the fact it is full of explosives.");
+        this.add_ability(100000010, -1);
+        this.add_primary_boss_abilities();
+        this.add_machine_abilities();
+        @associated_with = null;
+    }
+
+    void act(turn@ arg0, character@[]@ arg1, character@[]@ arg2)
+    {
+        arg0.reset();
+        arg0.action = 1;
+    }
+
+}

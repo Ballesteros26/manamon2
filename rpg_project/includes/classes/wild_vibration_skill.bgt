@@ -1,0 +1,31 @@
+// includes/classes/wild_vibration_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class wild_vibration_skill : skill {
+
+    wild_vibration_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_6;
+        string local_7;
+        skill::reset();
+        this.effect = 0;
+        this.effect_points = 100;
+        this.set_max_up(10);
+        this.set_type(228);
+        this.accuracy = 95;
+        this.add_element(17);
+        this.set_ongoing_effect(2, 3, 5, 5);
+        this.set_special(true, true);
+        this.set_description("The user quickly and uncontrollably begins to vibrate, creating a loud sound. The user is locked into this move for 2 to 3 turns, at the end of which both the user and the target become confused.");
+        local_6 = string("");
+        local_7 = "Wild Vibration";
+        this.set_name(local_7, local_6);
+    }
+
+}

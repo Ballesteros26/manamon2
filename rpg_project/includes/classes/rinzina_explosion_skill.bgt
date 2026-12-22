@@ -1,0 +1,37 @@
+// includes/classes/rinzina_explosion_skill.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class rinzina_explosion_skill : skill {
+
+    rinzina_explosion_skill() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_4;
+        string local_5;
+        charging_status@ local_7;
+        skill::reset();
+        this.effect = 6;
+        this.set_max_up(100000000);
+        this.set_type(421);
+        this.always_hits = true;
+        this.set_ranges(10, 10);
+        local_4 = string("");
+        local_5 = "Rinzina Explosion";
+        this.set_name(local_5, local_4);
+        this.custom_use_text = "Rinzina detinates a massive explosive device.";
+        @local_7 = this.add_charging(true, 1, "%name% grins and licks her lips in anticipation.", false);
+        this.full_health_backlash = 100.0;
+        this.handle_backlash_on_miss = true;
+    }
+
+    bool play_sound_when_move_misses()
+    {
+        return true;
+    }
+
+}

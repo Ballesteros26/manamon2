@@ -1,0 +1,106 @@
+// includes/classes/force_consecutive.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class force_consecutive : status {
+    status@ self_post_consecutive_status;
+    status@ foe_post_consecutive_status;
+
+    force_consecutive() {
+        super();
+    }
+
+    void reset()
+    {
+        status::reset();
+        this.type = 45;
+        this.add_runs(7);
+        @self_post_consecutive_status = null;
+        @foe_post_consecutive_status = null;
+    }
+
+    bool act(character@[]@ arg0, character@[]@ arg1, character@ arg2 = null)
+    {
+        if (this.standard_status_handler()) {
+            return true;
+        }
+        return false;
+    }
+
+    bool infect()
+    {
+        turn@ local_4;
+        turn@ local_5;
+        this.length = random(this.minimum_turns, this.maximum_turns);
+        this.length -= 1;
+        @local_4 = turn();
+        @local_5 = this.owner.current_move;
+        local_4 = local_5;
+        this.owner.set_stuck_on_move(local_4);
+        return status::infect();
+    }
+
+    void speak_infect_text()
+    {
+    }
+
+    void uninfect()
+    {
+        status@ local_2;
+        status@ local_3;
+        character@ local_4;
+        character@ local_5;
+        if (!this.removing_from_field) {
+            @local_2 = self_post_consecutive_status;
+            @local_3 = null;
+            if (local_2 !is local_3) {
+                @local_2 = self_post_consecutive_status;
+                @local_4 = this.owner;
+                @local_3 = this.owner.give_status(local_4, local_2, false);
+            }
+            @local_2 = foe_post_consecutive_status;
+            @local_3 = null;
+            if (local_2 !is local_3) {
+                @local_5 = this.owner.stuck_on_move.target.opImplCast();
+                if (local_5.is_living()) {
+                    @local_2 = foe_post_consecutive_status;
+                    @local_4 = this.owner;
+                    @local_3 = local_5.give_status(local_4, local_2, false);
+                }
+            }
+            @this.owner.stuck_on_move = null;
+        }
+        status::uninfect();
+    }
+
+    void speak_uninfect_text()
+    {
+    }
+
+    void upon_abort_attack()
+    {
+        this.uninfect();
+    }
+
+    void on_use_item(collect@ arg0)
+    {
+        this.uninfect();
+    }
+
+    void upon_miss()
+    {
+        this.uninfect();
+    }
+
+    void upon_fail()
+    {
+        this.uninfect();
+    }
+
+    void on_abort_attack()
+    {
+        this.uninfect();
+    }
+
+}

@@ -1,0 +1,46 @@
+// includes/classes/sirennet_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class sirennet_manamon : character {
+
+    sirennet_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_23;
+        character::reset();
+        this.set_type(250);
+        local_3 = string("");
+        this.set_name("Sirennet", false, local_3);
+        this.set_initial_stats(75.0, 55.0, 50.0, 80.0, 70.0, 80.0, 0.0);
+        this.base_experience = 90.0;
+        this.base_gold = 6.0;
+        this.add_elements(2, -1);
+        this.add_elements(11, -1);
+        this.set_description("This scaly Manamon looks somewhat like a siren. Its body is rather mermaid shaped, but it doesn't look much like a mermaid at all. It has a tail covered in black scales with maroon fins hanging from the bottom. Its body is small and almost frail looking. Its torso and face are covered with the same black scales. It has tiny spikes of scales covering its head.");
+        this.set_manapedia_entry("This creature is malicious to say the least. They enjoy causing pain on other creatures. They will often use their sharp fingernails just to cut another Manamon for fun or head butt a creature with its spikes just to see it in pain afterward.");
+        this.set_male_rate(0);
+        this.set_rareness(100);
+        this.set_height(0.7400000000000001);
+        this.set_weight(12.709999999999999);
+        this.add_ability(50, -1);
+        this.add_skill(1, 1);
+        this.add_skill(209, 1);
+        this.add_skill(210, 7);
+        this.add_skill(14, 10);
+        this.add_skill(285, 13);
+        this.add_skill(320, 18);
+        this.add_skill(99, 23);
+        this.add_skill(87, 26);
+        this.add_skill(280, 31);
+        this.add_skill(62, 34);
+        this.add_skill(246, 37);
+        @local_23 = this.add_transformation(251, 0, 40, -1, -1);
+    }
+
+}

@@ -1,0 +1,49 @@
+// includes/classes/folimoss_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class folimoss_manamon : character {
+
+    folimoss_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(248);
+        local_3 = string("");
+        this.set_name("folimoss", false, local_3);
+        this.set_initial_stats(85.0, 94.0, 92.0, 94.0, 92.0, 50.0, 0.0);
+        this.base_experience = 145.0;
+        this.base_gold = 25.0;
+        this.set_rareness(70);
+        this.set_height(1.08);
+        this.set_weight(22.68);
+        this.add_elements(3, -1);
+        local_4 = (this.name + " is bipedal, a change from its prior form. Instead of its predecessor's fuzzy moss, this Manamon looks like it has a sleek coat of grass covering its body. Its claws are twice as long as they previously were. Its body style is pretty lanky. Its face has no fur at all on it but instead, is just a dark brown color. It will find a stick that it particularly likes and will carry it everywhere; always having it in a position that is ready to strike.");
+        this.set_description(local_4);
+        this.set_manapedia_entry("This is the most energetic out of this chain of transformations. After it gets to pick out its stick, it becomes excited and eager to use its weapon. Many say that the finding of a branch is a sort of rite of passage that this particular Manamon practices.");
+        this.add_ability(49, -1);
+        this.add_skill(68, 1);
+        this.add_skill(6, 1);
+        this.add_skill(47, 1);
+        this.add_skill(207, 1);
+        this.add_skill(205, 9);
+        this.add_skill(170, 13);
+        this.add_skill(234, 17);
+        this.add_skill(172, 20);
+        this.add_skill(122, 23);
+        this.add_skill(171, 26);
+        this.add_skill(43, 32);
+        this.add_skill(325, 37);
+        this.add_skill(120, 41);
+        this.add_skill(206, 45);
+        @local_24 = this.add_transformation(249, 0, 48, -1, -1);
+    }
+
+}

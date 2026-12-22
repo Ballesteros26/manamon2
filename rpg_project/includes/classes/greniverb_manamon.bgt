@@ -1,0 +1,45 @@
+// includes/classes/greniverb_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class greniverb_manamon : character {
+
+    greniverb_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        transformation_entry@ local_24;
+        character::reset();
+        this.set_type(166);
+        local_3 = string("");
+        this.set_name("Greniverb", false, local_3);
+        this.set_initial_stats(65.0, 61.0, 58.0, 68.0, 61.0, 88.0, 0.0);
+        this.base_experience = 133.0;
+        this.base_gold = 25.0;
+        this.add_elements(3, -1);
+        this.add_elements(17, -1);
+        this.set_description("It is a large green gecko. It has large eyes with no lids. Its stinger arches over its back ominously. It has  lobster-like pincers on its front legs, giving it a scorpian look. It has a bulge on its neck which allows it to make loud chirping sounds.");
+        local_3 = (("In some areas, " + this.name) + " is classified as being a lizard, while in other areas it is wrongly referred to as being an arachnid due to its scorpian traits. Its biology shares much more in common with a gecko, and the only scorpianlike traits are its stinger and pincers. It uses a chirping mechanism to communicate similar to common geckos. It can also create loud chirps it can use to disorientate or even damage its foes.");
+        this.set_manapedia_entry(local_3);
+        this.set_rareness(50);
+        this.set_height(0.6000000000000001);
+        this.set_weight(15.1);
+        this.add_ability(19, -1);
+        this.add_skill(1, 1);
+        this.add_skill(3, 1);
+        this.add_skill(98, 8);
+        this.add_skill(103, 14);
+        this.add_skill(89, 16);
+        this.add_skill(225, 20);
+        this.add_skill(155, 24);
+        this.add_skill(226, 27);
+        this.add_skill(50, 30);
+        this.add_skill(227, 35);
+        @local_24 = this.add_transformation(167, 0, 36, -1, -1);
+    }
+
+}

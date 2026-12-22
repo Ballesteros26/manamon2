@@ -1,0 +1,352 @@
+// includes/classes/hangmon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class hangmon : minigame {
+    int creature;
+    int guesses;
+    string word;
+    string user;
+    string board;
+    string species;
+    bool allow_manamon_1;
+    bool allow_manamon_2;
+    bool allow_english;
+
+    hangmon() {
+        word = string();
+        user = string();
+        board = string();
+        species = string();
+        super();
+        allow_manamon_1 = false;
+        allow_manamon_2 = false;
+        allow_english = true;
+    }
+
+    void reset()
+    {
+        minigame::reset();
+        this.intro = "Welcome to Hangmon.";
+        this.info = "A Manamon will be placed on the execution block. You have a board with blank spaces representing a word. At each wrong guess, the Manamon will be hurt. If you fail to guess the word after ten attempts, the Manamon will die. Credits will be awarded according to the Manamon's health. You will use the letters on your keyboard to guess a letter, and you can use the space key to read the current board aloud. . This game may require knowledge of the original Manamon game, so you might not want to play it until you've beaten that game.";
+        this.token_cost = 3;
+    }
+
+    uint play()
+    {
+        string local_7;
+        this.prepare_sounds();
+        if (!this.prepare()) {
+            return 0;
+        }
+        this.speak_intro_message();
+        play_manamon_sfx(creature, true, 0, 0);
+        local_7 = (("The " + species) + " begs you with its eyes to save it. Good luck.");
+        speak(local_7, true, true, true);
+        while (true) {
+            if (false) {
+                break;
+            }
+            if (this.handle_exit()) {
+                return 0;
+            }
+            if (!this.validate_input()) {
+                break;
+            }
+            waiting(true, true, 5, true);
+        }
+        return guesses * word.length();
+    }
+
+    void prepare_sounds()
+    {
+        string[]@ local_3;
+        this.path = "sounds/minigame/hangmon/";
+        string[] __nvgt_list_2_44 = {"correct", "incorrect", "oops"};
+        @local_3 = array<string>();
+        @local_3 = __nvgt_list_2_44;
+        this.add_preloads(local_3);
+    }
+
+    bool prepare()
+    {
+        string[]@ local_2;
+        int local_8;
+        int local_9;
+        character@ local_10;
+        creature = this.get_hangmon_creature();
+        @local_2 = array<string>();
+        if (allow_english) {
+            local_2.insert_last(this.get_word("minigames/data/english.dat", "\t\"Oghma-blaDCC3221001010142\x00Unable to locate primary audio device\x00The key you entered is invalid\x00Would you like to gives %manamonname% a nickname?"));
+        }
+        if (allow_manamon_1) {
+            local_2.insert_last(this.get_word("minigames/data/manamon_1.dat", "\t\"Oghma-blaDCC3221001010142\x00Unable to locate primary audio device\x00The key you entered is invalid\x00Would you like to gives %manamonname% a nickname?"));
+        }
+        local_2.insert_last(this.get_seen_species_word());
+        local_2.insert_last(this.get_seen_species_word());
+        word = local_2[random(0, (local_2.get_length() - 1))];
+        if (word == "") {
+            return false;
+        }
+        board = word;
+        local_8 = board.length();
+        for (local_9 = 0; local_9 < local_8; local_9++) {
+            if (string_is_alphabetic(board[local_9])) {
+                board = set_char_at_index(board, local_9, "*");
+            }
+        }
+        user = "";
+        guesses = 10;
+        @local_10 = create_manamon(creature);
+        species = local_10.name;
+        return true;
+    }
+
+    bool validate_input()
+    {
+        string local_4;
+        if (key_pressed(KEY_SPACE)) {
+            get_characters();
+            this.read_board();
+            return true;
+        }
+        local_4 = get_characters();
+        if (local_4.length() != 1) {
+            return true;
+        }
+        if (!string_is_alphabetic(local_4)) {
+            return true;
+        }
+        speak(local_4, true, true, true);
+        if (this.is_used(local_4)) {
+            speak("Already tried.", true, false, true);
+            get_characters();
+            return true;
+        }
+        if (this.check_letter(local_4) > 0) {
+            return this.correct();
+        }
+        return this.wrong();
+    }
+
+    bool is_used(string arg0)
+    {
+        string local_3;
+        int local_4;
+        string local_6;
+        if (arg0.length() != 1) {
+            return true;
+        }
+        local_3 = string_to_lower_case(arg0);
+        arg0 = local_3;
+        for (local_4 = 0; local_4 < user.length(); local_4++) {
+            local_3 = user[local_4];
+            local_6 = string_to_lower_case(local_3);
+            if (arg0 == local_6) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int check_letter(string arg0)
+    {
+        int local_4;
+        int local_5;
+        string local_8;
+        string local_9;
+        if (arg0.length() != 1) {
+            return -1;
+        }
+        arg0 = string_to_lower_case(arg0);
+        local_4 = 0;
+        local_5 = 0;
+        for (; local_5 < word.length(); local_5++) {
+            if (arg0 != string_to_lower_case(word[local_5])) {
+                continue;
+            }
+            local_4++;
+            local_8 = word[local_5];
+            local_9 = board;
+            board = set_char_at_index(local_9, local_5, local_8);
+        }
+        user += arg0;
+        return local_4;
+    }
+
+    bool correct()
+    {
+        string local_2;
+        this.play_wait("correct");
+        if (string_to_lower_case(board) == string_to_lower_case(word)) {
+            local_2 = (((("Hurray! You have solved the word. The word was: " + word) + ". The ") + species) + " looks at you with relief and happiness and scuttles off.");
+            speak(local_2, true, true, true);
+            return false;
+        }
+        local_2 = ((("Good guess! Your " + species) + " is spared for a while. The board now reads: ") + this.convert_board());
+        speak(local_2, true, true, true);
+        get_characters();
+        return true;
+    }
+
+    bool wrong()
+    {
+        string local_2;
+        sound@ local_10;
+        string local_9;
+        this.play_wait("incorrect");
+        local_2 = string("");
+        @local_10 = play_se("normaldamage", false, 0.0, 0, local_2, false, 100.0);
+        guesses -= 1;
+        if (guesses <= 0) {
+            play_manamon_die_sfx(creature, true, 0);
+            this.play_wait("oops");
+            local_9 = (((((("The " + species) + " looks at you sadly before collapsing. Oops. You've killed your ") + species) + ". The word was ") + word) + ". Better luck next time.");
+            speak(local_9, true, true, true);
+            get_characters();
+            return false;
+        }
+        play_manamon_hurt_sfx(creature, true, 0);
+        local_2 = ((("Ouch! The " + species) + " looks at the board in horror. Obviously not. Try again. ") + this.get_guesses());
+        speak(local_2, true, true, true);
+        get_characters();
+        return true;
+    }
+
+    void read_board()
+    {
+        string local_5;
+        local_5 = this.convert_board();
+        speak(local_5, true, true, true);
+    }
+
+    string get_guesses()
+    {
+        string local_1;
+        string local_7;
+        string local_4;
+        local_1 = "guess";
+        if (guesses != 1) {
+            local_1 += "es";
+        }
+        local_7 = ("You have " + int64(guesses));
+        local_4 = (local_7 + " ");
+        local_7 = (local_4 + local_1);
+        local_4 = (local_7 + " left.");
+        return local_4;
+    }
+
+    string convert_board()
+    {
+        string local_1;
+        int local_2;
+        string local_5;
+        local_1 = "";
+        for (local_2 = 0; local_2 < board.length(); local_2++) {
+            local_5 = board[local_2];
+            local_1 += (this.get_board_character(local_5) + ", ");
+        }
+        local_1 = string_trim_right(local_1, 2);
+        return local_1;
+    }
+
+    string get_board_character(string arg0)
+    {
+        if (arg0 == "*") {
+            return "star";
+        }
+        if (arg0 == " ") {
+            return "space";
+        }
+        if (arg0 == "-") {
+            return "hyphen";
+        }
+        return string_to_upper_case(arg0);
+    }
+
+    string get_word(string arg0, string arg1 = "")
+    {
+        string local_3;
+        file@ local_1;
+        string local_5;
+        string[]@ local_12;
+        string[]@ local_11;
+        local_3 = arg0;
+        @local_1 = open_file(local_3, true);
+        local_5 = local_1.read(0.0);
+        local_1.close();
+        if (arg1 != "") {
+            local_5 = string_decrypt(local_5, string_hash(arg1, 2, true));
+        }
+        if (local_5 == "") {
+            return "";
+        }
+        @local_12 = string_split(local_5, "\r\n", false);
+        @local_11 = array<string>();
+        @local_11 = local_12;
+        return string_to_lower_case(local_11[random(0, (local_11.get_length() - 1))]);
+    }
+
+    int get_hangmon_creature()
+    {
+        int[]@ local_1;
+        @local_1 = get_seen_species_list();
+        return local_1[random(0, (local_1.get_length() - 1))];
+    }
+
+    string get_seen_species_word()
+    {
+        int[]@ local_1;
+        string local_7;
+        @local_1 = get_seen_species_list();
+        local_7 = get_species_name(local_1[random(0, (local_1.get_length() - 1))]);
+        return local_7;
+    }
+
+    void speak_intro_message()
+    {
+        string local_1;
+        string[]@ local_4;
+        string[]@ local_2;
+        int local_11;
+        string[]@ local_12;
+        int local_13;
+        string local_6;
+        @local_4 = string_split(word, " ", true);
+        @local_2 = array<string>();
+        @local_2 = local_4;
+        if (local_2.get_length() <= 1) {
+            local_1 = (("Your word is " + int64(this.count_letters(word))) + " letters long.");
+        } else {
+            local_1 = (("The board contains " + int64(local_2.get_length())) + " words. ");
+            local_11 = local_2.get_length();
+            @local_12 = array<string>();
+            for (local_13 = 0; local_13 < local_11; local_13++) {
+                local_6 = local_2[local_13];
+                local_12.insert_last((((("The " + number_to_sequential_word((local_13 + 1))) + " word has ") + int64(this.count_letters(local_6))) + " letters"));
+            }
+            @local_4 = local_12;
+            local_1 += combine_strings(local_4, "and");
+        }
+        speak(local_1, true, true, true);
+    }
+
+    int count_letters(string arg0)
+    {
+        int local_1;
+        int local_3;
+        int local_4;
+        string local_5;
+        local_1 = arg0.length();
+        local_3 = 0;
+        for (local_4 = 0; local_4 < local_1; local_4++) {
+            local_5 = arg0[local_4];
+            if (string_is_alphabetic(local_5)) {
+                local_3++;
+            }
+        }
+        return local_3;
+    }
+
+}

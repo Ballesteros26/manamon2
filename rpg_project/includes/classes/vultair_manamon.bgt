@@ -1,0 +1,53 @@
+// includes/classes/vultair_manamon.bgt
+// Recovered from rpg.exe. Original file names are not recoverable
+// for a game's own code (a release build of BGT strips the debug information);
+// this file is named for what it holds.
+
+class vultair_manamon : character {
+
+    vultair_manamon() {
+        super();
+    }
+
+    void reset()
+    {
+        string local_3;
+        string local_4;
+        character::reset();
+        this.set_type(119);
+        local_3 = string("");
+        this.set_name("Vultair", false, local_3);
+        this.set_initial_stats(81.0, 105.0, 70.0, 80.0, 77.0, 79.0, 0.0);
+        this.base_experience = 147.0;
+        this.base_gold = 21.0;
+        this.set_rareness(60);
+        this.set_height(2.1);
+        this.set_weight(68.5);
+        this.add_elements(7, -1);
+        this.add_elements(1, -1);
+        local_4 = (((this.name + " is a three legged bird. While its body is covered in black feathers, its wings are made of fire. ") + this.name) + " has the ability to alter its fiery wingspan between 5-20 meters. In contrast to its black feathers, it has a fiery orange crest.");
+        this.set_description(local_4);
+        local_4 = (((((("One advantage " + get_possessive(this.name)) + " first form Embird had over id was the ability to fly in rainy environments. An interesting fact was discovered recently. Scientists know of a strand of ") + this.name) + " that have evolved fireproof, water repellent feathers over the fire wings. This strand of ") + this.name) + " was located in more tropical areas of the world.");
+        this.set_manapedia_entry(local_4);
+        this.add_ability(26, -1);
+        this.add_alternate_ability(103, -1);
+        this.add_skill(85, 1);
+        this.add_skill(4, 1);
+        this.add_skill(3, 5);
+        this.add_skill(20, 11);
+        this.add_skill(25, 15);
+        this.add_skill(327, 19);
+        this.add_skill(190, 22);
+        this.add_skill(252, 26);
+        this.add_skill(156, 30);
+        this.add_skill(238, 34);
+        this.add_skill(191, 38);
+        this.add_skill(34, 44);
+        this.add_skill(38, 48);
+        this.add_skill(251, 53);
+        this.add_skill(385, 56);
+        this.add_skill(88, 60);
+        this.add_skill(380, 65);
+    }
+
+}
